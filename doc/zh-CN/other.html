@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>其他函数和配置变量 — Ren'Py 中文文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/other.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="_ren.py 文件——Python中的Ren’Py" href="ren_py.html">
+    <link rel="prev" title="基于模型的渲染器" href="model.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空间
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 说明文档首页</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 插件开发</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 插件快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 插件开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 插件 API 参考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(图形用户接口)定制化指导</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py语言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">编程语言基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">脚本标签(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">对话(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">显示图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">游戏内菜单</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音频</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音频滤波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可视组件、变换和转场</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多语言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">变换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">变换特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">转场(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">层叠式图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">定制化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">样式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">样式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面语言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行为(action)、值(value)和函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名称</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面语言优化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置项变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">环境设定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">存储区配置项</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">定制鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可视组件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本着色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">启动器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">开发者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">交互式编导器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自动化测试</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">气泡式台词</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本输入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">头像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">画廊、音乐空间和场景回放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精灵(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">定制按键映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">对话历史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色对话</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">启动界面和加载等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py游戏的生命周期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存档、读档和回滚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高级GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面与Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">创作者定义的可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">创作者定义的语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">定制文本标签</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回调函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件读写</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color类</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基于模型的渲染器</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">其他函数和配置变量</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ren-py">Ren’Py版本相关</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.version"><code class="docutils literal notranslate"><span class="pre">renpy.version()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#platform-detection">平台检测</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">内存分析</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.diff_memory"><code class="docutils literal notranslate"><span class="pre">renpy.diff_memory()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.profile_memory"><code class="docutils literal notranslate"><span class="pre">renpy.profile_memory()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.profile_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.profile_rollback()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#renpy-random">renpy.random</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sdl">SDL</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_sdl_dll"><code class="docutils literal notranslate"><span class="pre">renpy.get_sdl_dll()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_sdl_window_pointer"><code class="docutils literal notranslate"><span class="pre">renpy.get_sdl_window_pointer()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#miscellaneous">其他林林总总</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.add_python_directory"><code class="docutils literal notranslate"><span class="pre">renpy.add_python_directory()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.add_to_all_stores"><code class="docutils literal notranslate"><span class="pre">renpy.add_to_all_stores()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.can_fullscreen"><code class="docutils literal notranslate"><span class="pre">renpy.can_fullscreen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.capture_focus"><code class="docutils literal notranslate"><span class="pre">renpy.capture_focus()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.choice_for_skipping"><code class="docutils literal notranslate"><span class="pre">renpy.choice_for_skipping()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.clear_capture_focus"><code class="docutils literal notranslate"><span class="pre">renpy.clear_capture_focus()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.clear_game_runtime"><code class="docutils literal notranslate"><span class="pre">renpy.clear_game_runtime()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.clear_retain"><code class="docutils literal notranslate"><span class="pre">renpy.clear_retain()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.confirm"><code class="docutils literal notranslate"><span class="pre">renpy.confirm()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.count_dialogue_blocks"><code class="docutils literal notranslate"><span class="pre">renpy.count_dialogue_blocks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.count_newly_seen_dialogue_blocks"><code class="docutils literal notranslate"><span class="pre">renpy.count_newly_seen_dialogue_blocks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.count_seen_dialogue_blocks"><code class="docutils literal notranslate"><span class="pre">renpy.count_seen_dialogue_blocks()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.display_notify"><code class="docutils literal notranslate"><span class="pre">renpy.display_notify()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.focus_coordinates"><code class="docutils literal notranslate"><span class="pre">renpy.focus_coordinates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.force_autosave"><code class="docutils literal notranslate"><span class="pre">renpy.force_autosave()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.free_memory"><code class="docutils literal notranslate"><span class="pre">renpy.free_memory()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.full_restart"><code class="docutils literal notranslate"><span class="pre">renpy.full_restart()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_game_runtime"><code class="docutils literal notranslate"><span class="pre">renpy.get_game_runtime()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_image_load_log"><code class="docutils literal notranslate"><span class="pre">renpy.get_image_load_log()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_menu_args"><code class="docutils literal notranslate"><span class="pre">renpy.get_menu_args()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_mouse_name"><code class="docutils literal notranslate"><span class="pre">renpy.get_mouse_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_mouse_pos"><code class="docutils literal notranslate"><span class="pre">renpy.get_mouse_pos()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_on_battery"><code class="docutils literal notranslate"><span class="pre">renpy.get_on_battery()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_physical_size"><code class="docutils literal notranslate"><span class="pre">renpy.get_physical_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_refresh_rate"><code class="docutils literal notranslate"><span class="pre">renpy.get_refresh_rate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_renderer_info"><code class="docutils literal notranslate"><span class="pre">renpy.get_renderer_info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_say_attributes"><code class="docutils literal notranslate"><span class="pre">renpy.get_say_attributes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_skipping"><code class="docutils literal notranslate"><span class="pre">renpy.get_skipping()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_statement_name"><code class="docutils literal notranslate"><span class="pre">renpy.get_statement_name()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_transition"><code class="docutils literal notranslate"><span class="pre">renpy.get_transition()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.iconify"><code class="docutils literal notranslate"><span class="pre">renpy.iconify()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.include_module"><code class="docutils literal notranslate"><span class="pre">renpy.include_module()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#invoke_in_main_thread"><code class="docutils literal notranslate"><span class="pre">invoke_in_main_thread()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.invoke_in_thread"><code class="docutils literal notranslate"><span class="pre">renpy.invoke_in_thread()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.is_in_test"><code class="docutils literal notranslate"><span class="pre">renpy.is_in_test()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.is_init_phase"><code class="docutils literal notranslate"><span class="pre">renpy.is_init_phase()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.is_mouse_visible"><code class="docutils literal notranslate"><span class="pre">renpy.is_mouse_visible()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.is_seen"><code class="docutils literal notranslate"><span class="pre">renpy.is_seen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.is_skipping"><code class="docutils literal notranslate"><span class="pre">renpy.is_skipping()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.is_start_interact"><code class="docutils literal notranslate"><span class="pre">renpy.is_start_interact()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.language_tailor"><code class="docutils literal notranslate"><span class="pre">renpy.language_tailor()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#last_say"><code class="docutils literal notranslate"><span class="pre">last_say()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.load_module"><code class="docutils literal notranslate"><span class="pre">renpy.load_module()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.load_string"><code class="docutils literal notranslate"><span class="pre">renpy.load_string()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.maximum_framerate"><code class="docutils literal notranslate"><span class="pre">renpy.maximum_framerate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.munge"><code class="docutils literal notranslate"><span class="pre">renpy.munge()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.not_infinite_loop"><code class="docutils literal notranslate"><span class="pre">renpy.not_infinite_loop()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.notify"><code class="docutils literal notranslate"><span class="pre">renpy.notify()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.prediction"><code class="docutils literal notranslate"><span class="pre">renpy.prediction()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.queue_event"><code class="docutils literal notranslate"><span class="pre">renpy.queue_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.quit"><code class="docutils literal notranslate"><span class="pre">renpy.quit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.quit_event"><code class="docutils literal notranslate"><span class="pre">renpy.quit_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.reset_physical_size"><code class="docutils literal notranslate"><span class="pre">renpy.reset_physical_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.restart_interaction"><code class="docutils literal notranslate"><span class="pre">renpy.restart_interaction()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.scry"><code class="docutils literal notranslate"><span class="pre">renpy.scry()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#seen_translation"><code class="docutils literal notranslate"><span class="pre">seen_translation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mark_translation_unseen"><code class="docutils literal notranslate"><span class="pre">mark_translation_unseen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mark_translation_seen"><code class="docutils literal notranslate"><span class="pre">mark_translation_seen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.set_mouse_pos"><code class="docutils literal notranslate"><span class="pre">renpy.set_mouse_pos()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.set_physical_size"><code class="docutils literal notranslate"><span class="pre">renpy.set_physical_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.shown_window"><code class="docutils literal notranslate"><span class="pre">renpy.shown_window()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.split_properties"><code class="docutils literal notranslate"><span class="pre">renpy.split_properties()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.stop_skipping"><code class="docutils literal notranslate"><span class="pre">renpy.stop_skipping()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.transition"><code class="docutils literal notranslate"><span class="pre">renpy.transition()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.vibrate"><code class="docutils literal notranslate"><span class="pre">renpy.vibrate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#layout.yesno_screen"><code class="docutils literal notranslate"><span class="pre">layout.yesno_screen()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP请求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截图</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪贴板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用户年龄</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分发版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">构建发行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome浏览器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">树莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序内购</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手机端下载大容量游戏</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手势</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">终端用户文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">处理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">环境变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自动语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">库和开发工具文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">项目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行交互界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎开发者文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本编辑器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮肤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多语言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">变更、许可和制作人员</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">变更日志(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">变更日志 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不兼容的变更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">许可证</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">制作人员</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py开发赞助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文档语言"><a lang="en" href="../other.html">English</a> <span lang="zh-CN" aria-current="true">简体中文</span> <a lang="zh-TW" href="../zh-TW/other.html">繁體中文</a> <a lang="ja" href="../ja/other.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">其他函数和配置变量</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/other.rst" class="fa fa-git-square"> 文档捉虫</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此译本保留了已有译文，部分章节已按随 SDK 附带的 Ren’Py 8.6.2 修订。 <a href="../other.html" lang="zh-CN">查看本页完整的 8.6.2 英文原文</a></p><section id="other-functions-and-variables">
+<span id="id1"></span><h1>其他函数和配置变量<a class="headerlink" href="#other-functions-and-variables" title="Link to this heading"></a></h1>
+<p>此页面记录的是，其他地方没有列出的各类函数和变量。</p>
+<section id="ren-py">
+<span id="ren-py-version"></span><h2>Ren’Py版本相关<a class="headerlink" href="#ren-py" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.version">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tuple</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.version" title="Link to this definition"></a></dt>
+<dd><p>若 <em>tuple</em> 为False，返回一个带有“Ren’Py”的字符串，字符串后半部分是Ren’Py的当前版本信息。</p>
+<p>若 <em>tuple</em> 为True，返回一个元组。元组内每个元素分别表示版本信息的一个整数部分。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.version_string">
+<span class="sig-name descname"><span class="pre">renpy.version_string</span></span><a class="headerlink" href="#var-renpy.version_string" title="Link to this definition"></a></dt>
+<dd><p>Ren’Py的版本号，类似于字符串“Ren’Py 1.2.3.456”的格式。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.version_only">
+<span class="sig-name descname"><span class="pre">renpy.version_only</span></span><a class="headerlink" href="#var-renpy.version_only" title="Link to this definition"></a></dt>
+<dd><p>Ren’Py的版本号，不带Ren’Py前缀，类似于字符串“1.2.3.456”的格式。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.version_tuple">
+<span class="sig-name descname"><span class="pre">renpy.version_tuple</span></span><a class="headerlink" href="#var-renpy.version_tuple" title="Link to this definition"></a></dt>
+<dd><p>Ren’Py的版本号，类似于元组(1, 2, 3, 456)的格式。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.version_name">
+<span class="sig-name descname"><span class="pre">renpy.version_name</span></span><a class="headerlink" href="#var-renpy.version_name" title="Link to this definition"></a></dt>
+<dd><p>一个人类可能的版本名称，类似“Example Version”的格式。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.license">
+<span class="sig-name descname"><span class="pre">renpy.license</span></span><a class="headerlink" href="#var-renpy.license" title="Link to this definition"></a></dt>
+<dd><p>一个表示许可证文本的字符串，这个字符串应该在游戏的“关于”界面中显示。</p>
+</dd></dl>
+
+</section>
+<section id="platform-detection">
+<span id="id2"></span><h2>平台检测<a class="headerlink" href="#platform-detection" title="Link to this heading"></a></h2>
+<p>Ren’Py包含许多变量需要基于运行的平台进行设置。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.windows">
+<span class="sig-name descname"><span class="pre">renpy.windows</span></span><a class="headerlink" href="#var-renpy.windows" title="Link to this definition"></a></dt>
+<dd><p>在Windows平台运行时为True。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.macintosh">
+<span class="sig-name descname"><span class="pre">renpy.macintosh</span></span><a class="headerlink" href="#var-renpy.macintosh" title="Link to this definition"></a></dt>
+<dd><p>在macOS平台运行时为True。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.linux">
+<span class="sig-name descname"><span class="pre">renpy.linux</span></span><a class="headerlink" href="#var-renpy.linux" title="Link to this definition"></a></dt>
+<dd><p>在Linux或者POSIX类操作系统运行时为True。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.android">
+<span class="sig-name descname"><span class="pre">renpy.android</span></span><a class="headerlink" href="#var-renpy.android" title="Link to this definition"></a></dt>
+<dd><p>在安卓平台运行时为True。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.ios">
+<span class="sig-name descname"><span class="pre">renpy.ios</span></span><a class="headerlink" href="#var-renpy.ios" title="Link to this definition"></a></dt>
+<dd><p>在iOS平台运行时为True。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.emscripten">
+<span class="sig-name descname"><span class="pre">renpy.emscripten</span></span><a class="headerlink" href="#var-renpy.emscripten" title="Link to this definition"></a></dt>
+<dd><p>在浏览器内运行时为True。该变量仅在浏览器内才能通过emscripten模块获取，详见 <a class="reference internal" href="web.html#renpy.emscripten.run_script" title="renpy.emscripten.run_script"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.emscripten.run_script()</span></code></a>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-renpy.mobile">
+<span class="sig-name descname"><span class="pre">renpy.mobile</span></span><a class="headerlink" href="#var-renpy.mobile" title="Link to this definition"></a></dt>
+<dd><p>在安卓、iOS平台或浏览器运行时为True。</p>
+</dd></dl>
+
+<p>只有在实际设备运行而非模拟器上运行时，才会设置这些配置项。 这些配置项对平台敏感的Python是有用的。对显示布局(layout)的问题，详见 <a class="reference internal" href="screens.html#screen-variants"><span class="std std-ref">界面变种</span></a>.</p>
+</section>
+<section id="id3">
+<h2>内存分析<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.diff_memory">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">diff_memory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">update</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_constants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.diff_memory" title="Link to this definition"></a></dt>
+<dd><p>分析Ren’Py和游戏使用的对象(object)、贴图(surface)和纹理(texture)内存。将上次调用该函数时和这次调用该函数的内容使用差异，并(在memory.txt和stdout)记录下。</p>
+<p>计算方式是，按照存储区的名称和Ren’Py实现中所有可达的内存。
+如果某个对象通过多个名称可达，就声明为最短可达路径。</p>
+<dl class="simple">
+<dt><cite>skip_constants</cite></dt><dd><p>若为True，调试器将不会扫描巨大的Ren’Py容器，因为那些内存在启动后就不会变化。</p>
+</dd>
+</dl>
+<p>由于通过该函数可以扫描所有Ren’Py使用的内存，所以执行完毕相当耗时。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.profile_memory">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">profile_memory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fraction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">minimum</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">skip_constants</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.profile_memory" title="Link to this definition"></a></dt>
+<dd><p>分析Ren’Py和游戏使用的对象(object)、贴图(surface)和纹理(texture)内存。将使用的内存总数写入memory.txt和stdout。</p>
+<p>计算方式是，按照存储区的名称和Ren’Py实现中所有可达的内存。
+如果某个对象通过多个名称可达，就声明为最短可达路径。</p>
+<dl class="simple">
+<dt><cite>fraction</cite></dt><dd><p>显示使用内存总数的比例。1.0会显示所有使用的内存，.9显示最高的90%。</p>
+</dd>
+<dt><cite>minimum</cite></dt><dd><p>如果某个名称的内存使用小于 <em>minimum</em> 字长，就不会显示。</p>
+</dd>
+<dt><cite>skip_constants</cite></dt><dd><p>若为True，调试器将不会扫描巨大的Ren’Py容器，因为那些内存在启动后就不会变化。</p>
+</dd>
+</dl>
+<p>由于通过该函数会扫描所有Ren’Py使用的内存，所以执行完毕相当耗时。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.profile_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">profile_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.profile_rollback" title="Link to this definition"></a></dt>
+<dd><p>分析回滚系统使用的内存。将回滚系统使用的内存写入到memory.txt和stdout。该函数尝试计算各种存储变量用于回滚的内存量，以及回滚系统内部使用的内存量。</p>
+</dd></dl>
+
+</section>
+<section id="renpy-random">
+<h2>renpy.random<a class="headerlink" href="#renpy-random" title="Link to this heading"></a></h2>
+<p>这个对象是一个随机数生成器，实现了 <a class="reference external" href="http://docs.python.org/release/2.3.4/lib/module-random.html">Python随机数生成接口</a> 。调用这个对象衍生的各种方法可以生成需要的随机数。详见Python中的完整列表。最常用的几个如下：</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">renpy.random.random()</span></code></dt><dd><p>返回一个位于(0.0, 1.0)开区间的随机浮点数。</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">renpy.random.randint(a,</span> <span class="pre">b)</span></code></dt><dd><p>返回一个整数N，a &lt;= N &lt;= b。</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">renpy.random.choice(seq)</span></code></dt><dd><p>从非空序列 <em>seq</em> 随机返回一个元素。</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">renpy.random.shuffle(seq)</span></code></dt><dd><p>打乱序列 <cite>seq</cite> 中元素的顺序。该函数不会返回列表，而是直接修改原列表。</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>与标准的Python随机数生成器不同，这个对象可以与回滚兼容，无论回滚多少次都生成相同的随机数。所以可以使用这个对象代替标准Python随机模块。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 返回一个介于0到1之间的随机浮点数。</span>
+<span class="k">$</span> <span class="n">randfloat</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">random</span><span class="p">()</span>
+
+<span class="c1"># 返回一个介于1到20之间的随机整数。</span>
+<span class="k">$</span> <span class="n">d20roll</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+
+<span class="c1"># 返回列表中的一个随机元素。</span>
+<span class="k">$</span> <span class="n">randfruit</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="k">choice</span><span class="p">([</span><span class="s1">'apple'</span><span class="p">,</span> <span class="s1">'orange'</span><span class="p">,</span> <span class="s1">'plum'</span><span class="p">])</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">renpy.random.Random(seed=None)</span></code></dt><dd><p>返回一个新的随机数生成器对象。与主随机数生成器不同，新的对象使用指定的值作为种子。</p>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+<section id="sdl">
+<span id="id4"></span><h2>SDL<a class="headerlink" href="#sdl" title="Link to this heading"></a></h2>
+<p>通过函数 <a class="reference internal" href="#renpy.get_sdl_dll" title="renpy.get_sdl_dll"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_sdl_dll()</span></code></a> 可以接入SDL2动态链接库(dll)，之后即可直接使用SDL2的函数了。
+不过，通常要求有一些Python ctypes模块的知识，才能正确使用SDL2的函数。</p>
+<p>Ren’Py不保证包含的SDL2版本编译后包含或不包含某些特性(feature)。
+某些平台可以运行，但其他平台可能会报错。
+使用这些函数的返回值之前需要确认是否返回了None。</p>
+<p>下面的例子中，窗口位置信息来源于SDL2：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="kn">import</span> <span class="nn">ctypes</span>
+
+    <span class="k">def</span> <span class="nf">get_window_position</span><span class="p">():</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        通过SDL2检查窗口坐标。返回以窗口左上角为原点坐标的(x, y)值。如果是未知坐标也会返回(0, 0)。</span>
+<span class="sd">        """</span>
+
+        <span class="n">sdl</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">get_sdl_dll</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">sdl</span> <span class="k">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="n">win</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">get_sdl_window_pointer</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">win</span> <span class="k">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+        <span class="n">SDL_GetWindowPosition</span> <span class="o">=</span> <span class="n">sdl</span><span class="o">.</span><span class="n">SDL_GetWindowPosition</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">()</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">c_int</span><span class="p">()</span>
+
+        <span class="n">result</span> <span class="o">=</span> <span class="n">sdl</span><span class="o">.</span><span class="n">SDL_GetWindowPosition</span><span class="p">(</span><span class="n">win</span><span class="p">,</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">byref</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="n">ctypes</span><span class="o">.</span><span class="n">byref</span><span class="p">(</span><span class="n">y</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="n">result</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_sdl_dll">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_sdl_dll</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_sdl_dll" title="Link to this definition"></a></dt>
+<dd><p>该函数返回一个ctypes.cdll对象，指向Ren’Py正在使用的SDL2实例中的库。</p>
+<p>如果无法获取，则返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_sdl_window_pointer">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_sdl_window_pointer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_sdl_window_pointer" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>ctypes.c_void_p | None</p>
+</dd>
+</dl>
+<p>返回主窗口的指针。如果主窗口没有显示(或发生其他问题)，返回None。</p>
+</dd></dl>
+
+</section>
+<section id="miscellaneous">
+<span id="id5"></span><h2>其他林林总总<a class="headerlink" href="#miscellaneous" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.StatementInfo">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">StatementInfo</span></span><a class="headerlink" href="#renpy.StatementInfo" title="Link to this definition"></a></dt>
+<dd><p>正在执行或预测的语句的信息。</p>
+<p>由 <a class="reference internal" href="#renpy.get_statement_info" title="renpy.get_statement_info"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_statement_info()</span></code></a> 返回。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="renpy.StatementInfo.filename">
+<span class="sig-name descname"><span class="pre">filename</span></span><a class="headerlink" href="#renpy.StatementInfo.filename" title="Link to this definition"></a></dt>
+<dd><p>包含该语句的文件名。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="renpy.StatementInfo.linenumber">
+<span class="sig-name descname"><span class="pre">linenumber</span></span><a class="headerlink" href="#renpy.StatementInfo.linenumber" title="Link to this definition"></a></dt>
+<dd><p>该语句的行号。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="renpy.StatementInfo.tlid">
+<span class="sig-name descname"><span class="pre">tlid</span></span><a class="headerlink" href="#renpy.StatementInfo.tlid" title="Link to this definition"></a></dt>
+<dd><p>语句对应的翻译标识符。没有翻译标识符时为 None。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.add_python_directory">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">add_python_directory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.add_python_directory" title="Link to this definition"></a></dt>
+<dd><p>将 <em>path</em> 添加在Python模块(module)和包(package)的路径列表中。这个路劲应该是一个游戏目录相对路劲的字符串。必须在import语句之前调用该函数。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.add_to_all_stores">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">add_to_all_stores</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.add_to_all_stores" title="Link to this definition"></a></dt>
+<dd><p>在创作者定义的命名空间中，添加名为 <cite>name</cite> 的变量，值为 <cite>value</cite> 。
+如果同名变量已存在，则不做任何操作。
+该函数只能在init代码块中运行。游戏启动后再运行该函数将报错。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.callback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Callable</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">NoneType</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">late</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">Callable</span></span></span><a class="headerlink" href="#renpy.callback" title="Link to this definition"></a></dt>
+<dd><p>向 Ren'Py 注册回调。</p>
+<dl class="simple">
+<dt><cite>f</cite></dt><dd><p>要注册的回调函数。如果该参数为 None，本函数返回可注册回调的装饰器，并将 name 初始化为相应值（应为字符串），同时沿用 late 的值。</p>
+</dd>
+<dt><cite>name</cite></dt><dd><p>要注册的回调名称。为 None 时取函数名，并删除末尾的 callback 或 _callback。接着依次在 config 中查找该名称加上 _callbacks 或 _callback 后缀得到的变量。</p>
+</dd>
+<dt><cite>late</cite></dt><dd><p>在运行 <a class="reference internal" href="config.html#var-config.after_init_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.after_init_callbacks</span></code></a> 时注册回调。</p>
+</dd>
+</dl>
+<p>此函数主要用作装饰器，示例如下。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="nd">@renpy</span><span class="o">.</span><span class="n">callback</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start_callback</span><span class="p">():</span>
+        <span class="c1"># Registers with config.start_callbacks.</span>
+        <span class="k">pass</span>
+
+    <span class="nd">@renpy</span><span class="o">.</span><span class="n">callback</span><span class="p">(</span><span class="s2">"label"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">handle_label</span><span class="p">(</span><span class="k">label</span><span class="p">,</span> <span class="n">abnormal</span><span class="p">):</span>
+        <span class="c1"># Registers with config.label_callbacks.</span>
+        <span class="k">pass</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.can_fullscreen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">can_fullscreen</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.can_fullscreen" title="Link to this definition"></a></dt>
+<dd><p>当前平台支持全屏模式就返回True，否则返回False.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.capture_focus">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">capture_focus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.capture_focus" title="Link to this definition"></a></dt>
+<dd><p>若某个可视组件当前获得焦点，捕获该组件的包围矩形，并将其存储为 <cite>name</cite>。
+若没有可视组件获得焦点，移除名为 <cite>name</cite> 的存储内容。</p>
+<p>保存游戏时，捕获的焦点区域不会同时保存。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>该参数应是一个字符串。入参值“tooltip”是特殊的，会自动捕获可视组件提示区域。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.choice_for_skipping">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">choice_for_skipping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.choice_for_skipping" title="Link to this definition"></a></dt>
+<dd><p>告诉Ren’Py即将出现一个选项。该函数当前有两种影响：</p>
+<ul class="simple">
+<li><p>如果Ren’Py正在跳过(skip)，并且“跳过后面选项”设置为停止跳过，那么跳过就会终止。</p></li>
+<li><p>触发自动保存。</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.clear_capture_focus">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">clear_capture_focus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.clear_capture_focus" title="Link to this definition"></a></dt>
+<dd><p>清除名为 <cite>name</cite> 的焦点捕获。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.clear_game_runtime">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">clear_game_runtime</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.clear_game_runtime" title="Link to this definition"></a></dt>
+<dd><p>重置游戏运行时间计数器。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.clear_retain">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">clear_retain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'screens'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'_retain'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.clear_retain" title="Link to this definition"></a></dt>
+<dd><p>清空所有留存的界面。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.confirm">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">confirm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.confirm" title="Link to this definition"></a></dt>
+<dd><p>该函数可以弹出一个包含指定信息的 “确认/取消” 提示界面，并在用户点击任意选项后隐藏界面。</p>
+<p>如果用户点击“确认”则返回True，如果用户点击“取消”则返回False。</p>
+<dl class="simple">
+<dt><cite>message</cite></dt><dd><p>需要显示的提示信息。</p>
+</dd>
+</dl>
+<p>不以下划线开头的关键词参数会直接传给confirm界面。</p>
+<p><a class="reference internal" href="screen_actions.html#Confirm" title="Confirm"><code class="xref py py-func docutils literal notranslate"><span class="pre">Confirm()</span></code></a> 是一个类似功能的行为(action)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.count_dialogue_blocks">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">count_dialogue_blocks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.count_dialogue_blocks" title="Link to this definition"></a></dt>
+<dd><p>返回游戏原生语言的对话段落数量。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.count_newly_seen_dialogue_blocks">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">count_newly_seen_dialogue_blocks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.count_newly_seen_dialogue_blocks" title="Link to this definition"></a></dt>
+<dd><p>返回本次会话(session)中用户首次看到的对话段落数量。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.count_seen_dialogue_blocks">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">count_seen_dialogue_blocks</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.count_seen_dialogue_blocks" title="Link to this definition"></a></dt>
+<dd><p>返回用户在当前游戏进度中看过的所有对话段落数量。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.display_notify">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">display_notify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.display_notify" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#renpy.notify" title="renpy.notify"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.notify()</span></code></a> 函数的默认实现。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.focus_coordinates">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">focus_coordinates</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.focus_coordinates" title="Link to this definition"></a></dt>
+<dd><p>该函数会尝试找到当前获得焦点可视组件的坐标。如果成功找到，返回一个(x, y, w, h)元组。如果没有找到，返回一个(None, None, None, None)元组。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.force_autosave">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">force_autosave</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">take_screenshot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.force_autosave" title="Link to this definition"></a></dt>
+<dd><p>强制后台自动存档。</p>
+<dl class="simple">
+<dt><cite>take_screenshot</cite></dt><dd><p>若为True，进行新的截屏。若为False，使用已存在的截屏。</p>
+</dd>
+<dt><cite>block</cite></dt><dd><p>若为True，将屏蔽所有事件和操作，直到自动存档完成。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.free_memory">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">free_memory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.free_memory" title="Link to this definition"></a></dt>
+<dd><p>尝试释放一些内存。在运行基于renpy的minigame前很有用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.full_restart">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">full_restart</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">transition</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'_invoke_main_menu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'_main_menu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.full_restart" title="Link to this definition"></a></dt>
+<dd><p>让Ren’Py重启，将用户带回到主菜单。</p>
+<dl class="simple">
+<dt><cite>transition</cite></dt><dd><p>如果给定了转场，就运行转场；如果这项是None则不运行转场；如果这项是False，就用 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.end_game_transition()</span></code> 。</p>
+</dd>
+<dt><cite>save</cite></dt><dd><p>若为True，将先存档在 <code class="xref std std-var docutils literal notranslate"><span class="pre">_quit_slot</span></code>，然后让Ren’Py重启，将用户带回到主菜单。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_game_runtime">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_game_runtime</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_game_runtime" title="Link to this definition"></a></dt>
+<dd><p>返回游戏运行时间计数器。</p>
+<p>游戏运行时间计数器返回用户从顶层上下文(context)等待用户输入经过的秒数。(在主菜单和游戏菜单消耗的时间不计入。)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_image_load_log">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_image_load_log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">age</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_image_load_log" title="Link to this definition"></a></dt>
+<dd><p>图像加载激活日志生成器。对最后100项图像加载来说，该函数返回：</p>
+<ul class="simple">
+<li><p>图像加载的时间(1970-01-01 00:00:00 UTC开始计算的秒数)。</p></li>
+<li><p>加载图像文件名。</p></li>
+<li><p>如果图像预加载返回True，如果延迟加载返回False。</p></li>
+</ul>
+<p>输出结果按从新到旧排序。</p>
+<dl class="simple">
+<dt><cite>age</cite></dt><dd><p>如果不是None，只统计经过 <em>age</em> 秒之后加载的图像。</p>
+</dd>
+</dl>
+<p>在config.developer = True的情况下，才保存图像加载日志。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_menu_args">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_menu_args</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_menu_args" title="Link to this definition"></a></dt>
+<dd><p>返回一个元组，其中包含传给当前menu语句的所有入参(以元组形式)和所有关键词入参(以字典形式)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_mouse_name">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_mouse_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">interaction</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_mouse_name" title="Link to this definition"></a></dt>
+<dd><p>返回显示鼠标名称。</p>
+<dl class="simple">
+<dt><cite>interaction</cite></dt><dd><p>若为True，根据互动类型获取鼠标名称。(极少使用)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_mouse_names">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_mouse_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_mouse_names" title="Link to this definition"></a></dt>
+<dd><p>按优先级返回可显示的鼠标指针名称列表。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_mouse_pos">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_mouse_pos</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_mouse_pos" title="Link to this definition"></a></dt>
+<dd><p>返回一个(x, y)元组，表示鼠标指针或当前触摸位置的坐标。如果设备不支持鼠标并且当前没有被触摸，x和y值无意义。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_on_battery">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_on_battery</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_on_battery" title="Link to this definition"></a></dt>
+<dd><p>如果Ren’Py当前运行设备使用内部电池供电，则返回True；
+如果当前运行设备使用外部电源，则返回False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_ongoing_transition">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_ongoing_transition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_ongoing_transition" title="Link to this definition"></a></dt>
+<dd><p>返回正在进行的转场。</p>
+<dl class="simple">
+<dt><cite>layer</cite></dt><dd><p>如果为 None，返回最上层转场。指定图层名字符串时，返回该图层的转场。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_physical_size">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_physical_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_physical_size" title="Link to this definition"></a></dt>
+<dd><p>返回物理窗口的尺寸。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_refresh_rate">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_refresh_rate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">precision</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_refresh_rate" title="Link to this definition"></a></dt>
+<dd><p>返回当前屏幕的刷新率，这是一个fps浮点数。</p>
+<dl>
+<dt><cite>precision</cite></dt><dd><p>Ren’Py能获得的裸数据，fps向下取整。就是说，如果显示器运行在59.95fps，那么函数返回的就是59fps。
+precision参数进一步降低了实际显示的帧数，只能是pricision的整倍数。</p>
+<p>由于所有显示器帧率都是5的整倍数(25、30、60、75和120)，该函数可能会提高准确性。将precision设置为1表示禁用这个功能。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_renderer_info">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_renderer_info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_renderer_info" title="Link to this definition"></a></dt>
+<dd><p>返回一个字典，表示Ren’Py当前使用的渲染器信息。自定中包含下列键(key)：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">"renderer"</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">"gl"</span></code> 或 <code class="docutils literal notranslate"><span class="pre">"sw"</span></code> ，分别对应OpenGL和软件渲染。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"resizable"</span></code></dt><dd><p>仅当窗口可重新调整尺寸的情况下为True。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"additive"</span></code></dt><dd><p>仅当那个渲染器支持额外混合(blend)的情况下为True。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"model"</span></code></dt><dd><p>如果支持基于模型渲染器，则为True。</p>
+</dd>
+</dl>
+<p>另外，键值也可能存在特定渲染器。这个字典应该被认为是不能修改的。可视组件启动后(也就是初始化段落已经结束)，该函数应该只被调用一次。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_say_attributes">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_say_attributes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_say_attributes" title="Link to this definition"></a></dt>
+<dd><p>获得与当前say语句相关的属性(attribute)，如果没有相关属性(attribute)则返回None。</p>
+<p>只有执行或预加载一条say语句时，该函数才可用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_skipping">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_skipping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_skipping" title="Link to this definition"></a></dt>
+<dd><p>如果Ren’Py跳过中则返回True，如果Ren’Py快速跳过中则返回“fast”，如果Ren’Py不在跳过状态则返回False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_statement_info">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_statement_info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_statement_info" title="Link to this definition"></a></dt>
+<dd><p>返回用于描述当前正在执行或预测的语句的 <a class="reference internal" href="#renpy.StatementInfo" title="renpy.StatementInfo"><code class="xref py py-class docutils literal notranslate"><span class="pre">StatementInfo</span></code></a> 对象。可以在自定义语句的 predict 函数中调用。</p>
+<p>如果当前没有语句，则返回 None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_statement_name">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_statement_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_statement_name" title="Link to this definition"></a></dt>
+<dd><p>返回当前语句的名称，结果是一个字符串，类似“say”、“say-nvl”或“window hide”。
+函数的返回结果与 <a class="reference internal" href="config.html#var-config.statement_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.statement_callbacks</span></code></a> 用到的语句名相同。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_transition">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_transition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_transition" title="Link to this definition"></a></dt>
+<dd><p>获取 <em>lay</em> 的转场(transition)，如果 <em>layer</em> 为None则获取整个场景(scene)的转场。该函数返回了在下次交互行为中，队列上层的转场(transition)。如果不存在符合条件的转场则返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.iconify">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">iconify</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.iconify" title="Link to this definition"></a></dt>
+<dd><p>游戏窗口最小化。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.include_module">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">include_module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.include_module" title="Link to this definition"></a></dt>
+<dd><p>类似于 <a class="reference internal" href="#renpy.load_module" title="renpy.load_module"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.load_module()</span></code></a> ，但不会直接加载对应模块，而是根据当前AST码穿插进入初始化队列。</p>
+<p>加载初始化优先级数值不能比包含模块的代码块更小。
+比如，你的模块包含一个优先级为init 10的代码块，那加载的最低优先级数值也至少是10.</p>
+<p>加载模块的部分只能用在初始化代码块(init block)中。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.invoke_in_main_thread">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">invoke_in_main_thread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.invoke_in_main_thread" title="Link to this definition"></a></dt>
+<dd><p>在主线程以指定参数运行函数，交互环境与事件处理函数类似。应从 <a class="reference internal" href="#renpy.invoke_in_thread" title="renpy.invoke_in_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.invoke_in_thread()</span></code></a> 创建的独立线程中调用。</p>
+<p>同一个线程调度多个函数时，函数会按调度的先后执行。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">ran_in_a_thread</span><span class="p">():</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">invoke_in_main_thread</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">invoke_in_main_thread</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>示例中一定会等 <code class="docutils literal notranslate"><span class="pre">a</span></code> 返回后才调用 <code class="docutils literal notranslate"><span class="pre">b</span></code>。从不同线程发出的调用，没有固定顺序。</p>
+<p>初始化阶段不能调用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="invoke_in_main_thread">
+<span class="sig-name descname"><span class="pre">invoke_in_main_thread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#invoke_in_main_thread" title="Link to this definition"></a></dt>
+<dd><p>在主线程中使用指定入参运行指定函数。该函数运行在类似于事件处理器的交互上下文中。
+这是为了能从其他线程调用该函数。其他线程可以使用 <a class="reference internal" href="#renpy.invoke_in_thread" title="renpy.invoke_in_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.invoke_in_thread()</span></code></a> 函数创建。</p>
+<p>如果在单一线程中存在多个可调用的函数，这些函数并不一定会按预计的顺序依次执行。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">ran_in_a_thread</span><span class="p">():</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">invoke_in_main_thread</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">invoke_in_main_thread</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>在这个例子中，<code class="docutils literal notranslate"><span class="pre">a</span></code> 肯定先返回，然后再调用 <code class="docutils literal notranslate"><span class="pre">b</span></code>。从几个不同线程的调用则不一定按此顺序。</p>
+<p>在初始化阶段不能调用该函数。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.invoke_in_thread">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">invoke_in_thread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.invoke_in_thread" title="Link to this definition"></a></dt>
+<dd><p>使用后台线程调用函数 <em>fn</em> ，传入该函数收到的所有入参。线程返回后重新启动交互行为。</p>
+<p>该函数创建一个守护线程(daemon thread)，当Ren’Py关闭后这个线程也会自动停止。</p>
+<p>该线程使用Ren’Py的API能做的事情非常受限。可以调用下列函数修改存储区的变量：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#renpy.restart_interaction" title="renpy.restart_interaction"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.restart_interaction()</span></code></a></p></li>
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.invoke_in_main_thread()</span></code></p></li>
+<li><p><a class="reference internal" href="#renpy.queue_event" title="renpy.queue_event"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.queue_event()</span></code></a></p></li>
+</ul>
+<p>最好在主线程中使用其他Ren’Py的API。</p>
+<p>然而该函数还无法在Web平台正常运行，仅仅能在不报错的情况下直接返回。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_in_test">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_in_test</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_in_test" title="Link to this definition"></a></dt>
+<dd><p>如果Ren’Py当前正在执行测试则返回True，否则返回False。
+在初始化阶段总是返回False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_init_phase">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_init_phase</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_init_phase" title="Link to this definition"></a></dt>
+<dd><p>当Ren’Py正在执行init代码时返回True，其他情况返回False.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_mouse_visible">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_mouse_visible</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_mouse_visible" title="Link to this definition"></a></dt>
+<dd><p>如果鼠标光刻可见则返回True，否则返回False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_seen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_seen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ever</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_seen" title="Link to this definition"></a></dt>
+<dd><p>如果用户已经看过当前的行，则返回True。</p>
+<p>如果 <em>ever</em> 为True，我们检查用户是否看过该行。如果 <em>ever</em> 为False，我们检查该行是否在当前游戏过程中被看过。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_seen_allowed">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_seen_allowed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_seen_allowed" title="Link to this definition"></a></dt>
+<dd><p>仅在回放中且 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.no_replay_seen</span></code> 设为 True、禁止记录已看内容时返回 False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_skipping">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_skipping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_skipping" title="Link to this definition"></a></dt>
+<dd><p>如果Ren’Py当前正处于跳过(skipping)状态则返回True，否则返回False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_start_interact">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_start_interact</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_start_interact" title="Link to this definition"></a></dt>
+<dd><p>如果在当前交互行为中调用了restart_interaction，就返回True。该函数可以用于确定是否某个交互行为已经开始，或者已重新开始。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.language_tailor">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">language_tailor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">chars</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cls</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.language_tailor" title="Link to this definition"></a></dt>
+<dd><p>该函数可用于替换unicode字符的换行类。例如，字符串的换行类可以将其设置为某个象形文字的编码，这个字符的前后就会换行。</p>
+<dl class="simple">
+<dt><cite>chars</cite></dt><dd><p>一个字符串，包含定制的每一个字符。</p>
+</dd>
+<dt><cite>cls</cite></dt><dd><p>A string giving a character class. This should be one of the classes defined in Table
+1 of <a class="reference external" href="http://www.unicode.org/reports/tr14/tr14-30.html">UAX #14: Unicode Line Breaking Algorithm</a>.
+一个字符串，指定字符串类。其须是下表定义中的其中一个类：<a class="reference external" href="http://www.unicode.org/reports/tr14/tr14-30.html">UAX #14: Unicode Line Breaking Algorithm</a>。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.last_say">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">last_say</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.last_say" title="Link to this definition"></a></dt>
+<dd><p>返回包含最近一条 say 语句信息的对象。</p>
+<p>可以在 say 语句执行期间调用。如果当前语句使用普通的 Character，取到的是当前语句的信息。</p>
+<dl class="simple">
+<dt><cite>who</cite></dt><dd><p>发言者，通常是 <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 对象，也可以是其他类型。</p>
+</dd>
+<dt><cite>what</cite></dt><dd><p>包含台词的字符串。如果还没有显示台词，例如在游戏刚启动时，可能为 None。</p>
+</dd>
+<dt><cite>args</cite></dt><dd><p>传给最近一条 say 语句的位置参数元组。</p>
+</dd>
+<dt><cite>kwargs</cite></dt><dd><p>传给最近一条 say 语句的关键字参数字典。</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>与类似函数一样，建议仅在调用后短时间使用此对象。请避免把它写入存档，或让它参与回滚。</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="last_say">
+<span class="sig-name descname"><span class="pre">last_say</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#last_say" title="Link to this definition"></a></dt>
+<dd><p>返回一个对象，包含最后一条say语句的信息。</p>
+<p>在某个say语句中调用该函数，若是某个普通Character对象使用say语句，则返回结果就是 <em>当前</em> 这条say语句，而不是上一句。</p>
+<p><cite>who</cite></p>
+<blockquote>
+<div><p>发言角色。通常是一个 <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 对象，不一定有。</p>
+</div></blockquote>
+<dl class="simple">
+<dt><cite>what</cite></dt><dd><p>一个字符串，表示对话内容。如果对话还未显示，则可能是None。这种情况会发生在游戏刚启动时。</p>
+</dd>
+<dt><cite>args</cite></dt><dd><p>一个元组，包含传入最后一条say语句的入参。</p>
+</dd>
+<dt><cite>kwargs</cite></dt><dd><p>一个字典，包含传入最后一条say语句的关键词入参。</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>与其他类似函数一样，该函数的返回对象短期内还在被其他地方使用或修改。不建议在存档或回滚相关操作中使用此函数的返回对象。</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.load_module">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">load_module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.load_module" title="Link to this definition"></a></dt>
+<dd><p>该函数加载名为 <em>name</em> 的Ren’Py模块(module)。Ren’Py模块包含的Ren’Py脚本会加载进通用(存储)命名空间。Ren’Py脚本包含在名为name.rpym或name.rpymc的文件中。如果某个.rpym文件存在，并且比对应的.rpymc文件更新，就加载.rpym文件并创建新的.rpymc文件。</p>
+<p>模块中所有的初始化语句块(block)(以及其他初始化代码)都在函数返回前运行。模块名未找到或有歧义的情况下会报错。</p>
+<p>应该仅在初始化语句块(init block)中加载模块。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.load_string">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">load_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'&lt;string&gt;'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.load_string" title="Link to this definition"></a></dt>
+<dd><p>将 <em>s</em> 作为Ren’Py脚本加载。</p>
+<p>返回 <em>s</em> 中第一个语句的名称。</p>
+<p><em>filename</em> 是加载 <em>s</em> 后生成的所有语句对应的文件名称。
+(译者注：该函数内部调用renpy.game.script.load_string，要求必须有一个文件名入参。)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.maximum_framerate">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">maximum_framerate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.maximum_framerate" title="Link to this definition"></a></dt>
+<dd><p>强制Ren’Py在 <em>t</em> 秒内以最大帧率重绘界面。如果 <em>t</em> 是None，则不要求使用最大帧率。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.munge">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">munge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.munge" title="Link to this definition"></a></dt>
+<dd><p>munge式命名 <em>name</em> ，开头必须是双下划线“__”。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>需要使用munge处理的文件名。若为None，就使用调用此次munge的文件名。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.not_infinite_loop">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">not_infinite_loop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.not_infinite_loop" title="Link to this definition"></a></dt>
+<dd><p>将无限循环探测计时器重置为 <em>delay</em> 秒。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.notify">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">notify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.notify" title="Link to this definition"></a></dt>
+<dd><p>让Ren’Py使用notify界面显示 <em>message</em> 。默认情况下，显示的 <em>message</em> 消息会以dissolve方式出现，显示2秒，最后以dissolve方式消失。</p>
+<p>对一些不会产生回调函数的行为(action)，比如截屏和快速保存，该函数很有效。</p>
+<p>一次只能显示一条通知。显示第二条通知时，会直接替换第一条通知。</p>
+<p>该函数只是调用 <a class="reference internal" href="config.html#var-config.notify"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.notify</span></code></a> 。可以通过配置项重新实现并替换原函数。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.open_url">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">open_url</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">url</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.open_url" title="Link to this definition"></a></dt>
+<dd><p>在系统浏览器中打开网址，前提是平台支持此功能。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.predicting">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">predicting</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.predicting" title="Link to this definition"></a></dt>
+<dd><p>Ren'Py 正处于预加载阶段时返回 True。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.prediction">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">prediction</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.prediction" title="Link to this definition"></a></dt>
+<dd><p>若Ren’Py处于预加载阶段则返回True。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.queue_event">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">queue_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">up</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.queue_event" title="Link to this definition"></a></dt>
+<dd><p>使用给定的 <em>name</em> 将某个事件放入消息队列。 <em>name</em> 应该是在 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.keymap()</span></code> 中列出的事件名称之一，或者是这些事件组成的列表。</p>
+<dl class="simple">
+<dt><cite>up</cite></dt><dd><p>当事件开始阶段(例如，键盘按键被按下)时，这项应该是False。当事件结束(比如按键被松开)是，这项才会变成True。</p>
+</dd>
+</dl>
+<p>当调用该函数时，事件会被同时放入消息队列。该函数不能替换事件——替换会修改事件的顺序。(替换事件可以使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.keymap()</span></code> 。)</p>
+<p>该函数是线程安全的(threadsafe)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.quit">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">quit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">relaunch</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.quit" title="Link to this definition"></a></dt>
+<dd><p>该函数让Ren’Py完全退出。</p>
+<dl class="simple">
+<dt><cite>relaunch</cite></dt><dd><p>若为True，Ren’Py会在退出前运行自身的一个副本。</p>
+</dd>
+<dt><cite>status</cite></dt><dd><p>Ren’Py返回给操作系统的状态代码。大体来说，0表示成功，负数表示失败。</p>
+</dd>
+<dt><cite>save</cite></dt><dd><p>若为True，在Ren’Py进程结束前，游戏将在 <code class="xref std std-var docutils literal notranslate"><span class="pre">_quit_slot</span></code> 位置存档。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.quit_event">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">quit_event</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.quit_event" title="Link to this definition"></a></dt>
+<dd><p>触发一个退出(quit)事件，比如用户点击了窗口的退出按钮。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.reset_physical_size">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">reset_physical_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.reset_physical_size" title="Link to this definition"></a></dt>
+<dd><p>尝试将物理窗口尺寸设置为renpy.config配置的指定值。(就是配置的screen_width和screen_height。)这在全屏模式下超出屏幕的情况有副作用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.restart_interaction">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">restart_interaction</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.restart_interaction" title="Link to this definition"></a></dt>
+<dd><p>重新启动当前交互行为。包括以下内容，将显示的图像添加到场景(scene)，重新规划界面(screen)，并启动所有队列中的转场(transition)。</p>
+<p>仅在某个交互行为中，该函数才会执行所有工作。交互行为之外，该函数不产生任何效果。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.scry">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">scry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.scry" title="Link to this definition"></a></dt>
+<dd><p>返回当前语句的scry对象。</p>
+<p>scry对象告知Ren’Py当前语句哪些部分未来必定会是True。目前的版本中，scry对象有下列字段：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">nvl_clear</span></code></dt><dd><p>如果在下一个交互行为之前会执行一个 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> 语句则为True。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">say</span></code></dt><dd><p>如果在下一个交互行为之前会执行一个 <code class="docutils literal notranslate"><span class="pre">say</span></code> 语句则为True。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">menu_with_caption</span></code></dt><dd><p>如果在下一个交互行为之前会执行一个含标题的 <code class="docutils literal notranslate"><span class="pre">menu</span></code> 语句则为True。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">who</span></code></dt><dd><p>如果在下一个交互行为之前会执行一个 <code class="docutils literal notranslate"><span class="pre">say</span></code> 语句或含标题的 <code class="docutils literal notranslate"><span class="pre">menu</span></code> 语句，则角色对象将使用该字段。</p>
+</dd>
+</dl>
+<p>scry对象有一个next()方法，可以返回下一条将执行语句的scry对象。如果没有下一条将执行的语句，则返回None。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>与其他类似函数一样，该函数的返回对象短期内还在被其他地方使用或修改。不建议在存档或回滚相关操作中使用此函数的返回对象。</p>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="seen_translation">
+<span class="sig-name descname"><span class="pre">seen_translation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tlid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#seen_translation" title="Link to this definition"></a></dt>
+<dd><p>如果指定tlid的多语言对话已经看过至少一次则返回True。</p>
+<dl class="simple">
+<dt><cite>tlid</cite></dt><dd><p>A string giving the translation id.
+一个字符串，表示多语言对话id。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mark_translation_unseen">
+<span class="sig-name descname"><span class="pre">mark_translation_unseen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tlid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#mark_translation_unseen" title="Link to this definition"></a></dt>
+<dd><p>tlid的多语言对话设置为未看过。</p>
+<dl class="simple">
+<dt><cite>tlid</cite></dt><dd><p>A string giving the translation id.
+一个字符串，表示多语言对话id。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mark_translation_seen">
+<span class="sig-name descname"><span class="pre">mark_translation_seen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tlid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#mark_translation_seen" title="Link to this definition"></a></dt>
+<dd><p>tlid的多语言对话设置为已看过。</p>
+<dl class="simple">
+<dt><cite>tlid</cite></dt><dd><p>A string giving the translation id.
+一个字符串，表示多语言对话id。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.set_mouse_pos">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">set_mouse_pos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.set_mouse_pos" title="Link to this definition"></a></dt>
+<dd><p>让鼠标指针跳到入参x和y指定的位置。如果设备没有鼠标指针，则没有效果。</p>
+<dl class="simple">
+<dt><cite>duration</cite></dt><dd><p>执行鼠标指针移动的时间，单位为秒。这段时间内，鼠标可能不响应用户操作。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.set_physical_size">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">set_physical_size</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.set_physical_size" title="Link to this definition"></a></dt>
+<dd><p>尝试将物理窗口的尺寸设置为 <em>size</em> 。这对全屏模式下的有显示超出屏幕的副作用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.shown_window">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">shown_window</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.shown_window" title="Link to this definition"></a></dt>
+<dd><p>调用该函数确认窗口已经显示。使用“window show”语句的交互行为，会显示一个空窗口，无论该函数是否被调用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.split_properties">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">split_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">properties</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">prefixes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.split_properties" title="Link to this definition"></a></dt>
+<dd><p>将 <em>properties</em> 切割为多个字典，每一个都带上前缀 <em>prefix</em> 。
+该函数轮流使用每一个 <em>prefix</em> 检查 <em>properties</em> 中每一个键(key)。
+如果匹配到某个前缀，将就键(key)的前缀部分去掉作为最终字典的键(key)。</p>
+<p>如果没有匹配到前缀，会抛出异常。(空字符串，””，可以用作最后一个前缀，创建一个全匹配字典。)</p>
+<p>例如，下面的语句将“text”开头的properties分割：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">text_properties</span><span class="p">,</span> <span class="n">button_properties</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">split_properties</span><span class="p">(</span><span class="s2">"text_"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.stop_skipping">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">stop_skipping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.stop_skipping" title="Link to this definition"></a></dt>
+<dd><p>若Ren’Py处于跳过(skipping)状态，则停止跳过。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.transition">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">transition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">always</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.transition" title="Link to this definition"></a></dt>
+<dd><p>设置下次交互行为使用的转场(transition)。</p>
+<dl class="simple">
+<dt><cite>layer</cite></dt><dd><p>转场应用于这个参数表示的图层(layer)。若为None，转场应用于整个场景(scene)。</p>
+</dd>
+<dt><cite>always</cite></dt><dd><p>若为False，函数遵循定义的转场环境设定设置。若为True，使用运行转场。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.vibrate">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">vibrate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">duration</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.vibrate" title="Link to this definition"></a></dt>
+<dd><p>让设备震动 <em>duration</em> 秒。现在只支持安卓。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="layout.yesno_screen">
+<span class="sig-prename descclassname"><span class="pre">layout.</span></span><span class="sig-name descname"><span class="pre">yesno_screen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">no</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#layout.yesno_screen" title="Link to this definition"></a></dt>
+<dd><p>该函数产生一个yes/no提示界面，并显示给定的提示信息。当用于选择了yes或者no之后，就隐藏界面。</p>
+<dl class="simple">
+<dt><cite>message</cite></dt><dd><p>显示的提示消息。</p>
+</dd>
+<dt><cite>yes</cite></dt><dd><p>用户选择yes后运行的行为(action)。</p>
+</dd>
+<dt><cite>no</cite></dt><dd><p>用户选择no后运行的行为(action)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="model.html" class="btn btn-neutral float-left" title="基于模型的渲染器" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ren_py.html" class="btn btn-neutral float-right" title="_ren.py 文件——Python中的Ren’Py" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

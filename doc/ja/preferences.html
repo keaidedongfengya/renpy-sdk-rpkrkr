@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preference 変数 — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../preferences.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="Store 変数" href="store_variables.html">
+    <link rel="prev" title="Config 変数" href="config.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Preference 変数</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#mixer-defaults">ミキサーのデフォルト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mixer-functions">ミキサー関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#preferences.set_mixer"><code class="docutils literal notranslate"><span class="pre">preferences.set_mixer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preferences.get_mixer"><code class="docutils literal notranslate"><span class="pre">preferences.get_mixer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preferences.set_mute"><code class="docutils literal notranslate"><span class="pre">preferences.set_mute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preferences.get_mute"><code class="docutils literal notranslate"><span class="pre">preferences.get_mute()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../preferences.html">English</a> <a lang="zh-CN" href="../zh-CN/preferences.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/preferences.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Preference 変数</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/preferences.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../preferences.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="preference-variables">
+<h1>Preference 変数<a class="headerlink" href="#preference-variables" title="Link to this heading"> link</a></h1>
+<p>Preference 変数は Ren'Py の preference の値を格納します(訳注 config が主に開発者が設定するものであるのに対し、 preference はユーザーが設定できる項目を指します)。preference の値が <a class="reference internal" href="screen_actions.html#Preference" title="Preference"><code class="xref py py-func docutils literal notranslate"><span class="pre">Preference()</span></code></a> アクションを使用して起動時に設定されるべきなのに対し、 preference のデフォルト値は preference 変数と default ステートを組み合わせて使用して設定するべきです。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">preferences</span><span class="o">.</span><span class="n">text_cps</span> <span class="o">=</span> <span class="mi">40</span>
+</pre></div>
+</div>
+<p>デフォルトのテキストスピードを秒間 40 文字に設定します。 default ステートメントは preference のデフォルト値を設定するだけで、preference が設定されるとデフォルトの値は変更されます。例えば、プレイヤーがスピードを 50 に変更すると、次回ゲーム起動時も 50 を保持します。もしアップグレードでデフォルト値が 42 になったなら、プレイヤーの設定は 42 に変更されます(プレイヤーはまた変更できます)。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.afm_after_click">
+<span class="sig-name descname"><span class="pre">preferences.afm_after_click</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.afm_after_click" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、自動読み進めはクリック後も続きます。 False なら、クリックで自動読み進めは終ります。 "auto-forward after click" preference に相当するものです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.afm_enable">
+<span class="sig-name descname"><span class="pre">preferences.afm_enable</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.afm_enable" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、自動読み進めが有効化され、False なら無効化します。これは "auto-forward time" preference に相当するものです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.afm_time">
+<span class="sig-name descname"><span class="pre">preferences.afm_time</span></span> <span class="pre">=</span> <span class="pre">15</span><a class="headerlink" href="#var-preferences.afm_time" title="Link to this definition"> link</a></dt>
+<dd><p>自動読み進めの待ち時間です。早さは行の長さを考慮するため待ち時間への換算方法は複雑ですが、数値が大きいほどゆっくりです。 "auto-forward" preference と等価です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.desktop_rollback_side">
+<span class="sig-name descname"><span class="pre">preferences.desktop_rollback_side</span></span> <span class="pre">=</span> <span class="pre">"disable"</span><a class="headerlink" href="#var-preferences.desktop_rollback_side" title="Link to this definition"> link</a></dt>
+<dd><p>デスクトッププラットフォームでは、ウィンドウの指定した側をタッチまたはクリックするとロールバックします。 "left" または "right",  "disable" のどれかです。デスクトッププラットフォームではこれは "rollback side" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.mobile_rollback_side">
+<span class="sig-name descname"><span class="pre">preferences.mobile_rollback_side</span></span> <span class="pre">=</span> <span class="pre">"disable"</span><a class="headerlink" href="#var-preferences.mobile_rollback_side" title="Link to this definition"> link</a></dt>
+<dd><p>モバイルプラットフォームでは、ウィンドウの指定した側をタッチまたはクリックするとロールバックします。 "left" または "right",  "disable" のどれかです。モバイルプラットフォームではこれは "rollback side" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.language">
+<span class="sig-name descname"><span class="pre">preferences.language</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-preferences.language" title="Link to this definition"> link</a></dt>
+<dd><p>起動時にプレイヤーが選択した言語です。これは None またはデフォルトの言語、ゲームが翻訳される言語を含む文字列です。</p>
+<p>これを使用してデフォルトの言語を設定し、現在の言語を判定できます。 <a class="reference internal" href="translation.html#Language" title="Language"><code class="xref py py-func docutils literal notranslate"><span class="pre">Language()</span></code></a> アクションを使って言語を変更できます。</p>
+<p>詳細は <a class="reference internal" href="translation.html"><span class="doc">翻訳</span></a> を参照ください。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.emphasize_audio">
+<span class="sig-name descname"><span class="pre">preferences.emphasize_audio</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.emphasize_audio" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、Ren'Py は他のチャンネルのボリュームを減らして <a class="reference internal" href="config.html#var-config.emphasize_audio_channels"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.emphasize_audio_channels</span></code></a> で見付かるオーディオチャンネルを強調します(例えばボイス再生中に音楽の音量を絞ります)。 False なら、動作しません。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.fullscreen">
+<span class="sig-name descname"><span class="pre">preferences.fullscreen</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.fullscreen" title="Link to this definition"> link</a></dt>
+<dd><p>Ren'Py がフルスクリーンモードであるとき、これは True で、ウィンドウモードなら  False です。 "display" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.gl_framerate">
+<span class="sig-name descname"><span class="pre">preferences.gl_framerate</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-preferences.gl_framerate" title="Link to this definition"> link</a></dt>
+<dd><p>これは整数または None です。 None が指定されなければ、Ren'Py が達成しようとする目標フレイムレートです。これが低く設定されると(例えば 30)、ハイフレームレートのモニター(60 フレームレート)では Ren'Py は1フレームおきにのみ描画します。</p>
+<p>None なら、 Ren'Py はモニターの最大フレームレートで描画を試みます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.gl_powersave">
+<span class="sig-name descname"><span class="pre">preferences.gl_powersave</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-preferences.gl_powersave" title="Link to this definition"> link</a></dt>
+<dd><p>これは Ren'Py が未変更のスクリーンを再描画する頻度を決定します。True なら、Ren'Py は秒間 5 回のみスクリーンを描画します。 False なら、常に毎フレームレート描画します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.gl_tearing">
+<span class="sig-name descname"><span class="pre">preferences.gl_tearing</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.gl_tearing" title="Link to this definition"> link</a></dt>
+<dd><p>これはゲームが意図したフレームレートを維持できないとき、テアリング (True) とフレームスキップ (False) どちらを優先するかを決定します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.mouse_move">
+<span class="sig-name descname"><span class="pre">preferences.mouse_move</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-preferences.mouse_move" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、マウスは自動的に選択されたボタンに移動します。 False なら、移動しません。 "automatic move" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.show_empty_window">
+<span class="sig-name descname"><span class="pre">preferences.show_empty_window</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-preferences.show_empty_window" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、 window show と window auto ステートメントが機能します。 False なら、 それらのステートメントは無効化されます。 "show empty window" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.skip_after_choices">
+<span class="sig-name descname"><span class="pre">preferences.skip_after_choices</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.skip_after_choices" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、選択肢後にスキップは再開します。 False なら選択肢は Ren'Py のスキップを停止します。 "after choices" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.skip_unseen">
+<span class="sig-name descname"><span class="pre">preferences.skip_unseen</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.skip_unseen" title="Link to this definition"> link</a></dt>
+<dd><p>False なら、 Ren'Py はすべてのテキストをスキップします。 False なら、 Ren'Py は未読テキストのみスキップします。 "skip" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.text_cps">
+<span class="sig-name descname"><span class="pre">preferences.text_cps</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-preferences.text_cps" title="Link to this definition"> link</a></dt>
+<dd><p>テキスト表示のスピードです。 0 は瞬時、そうでなければ、これは秒間の文字数です。"text speed" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.transitions">
+<span class="sig-name descname"><span class="pre">preferences.transitions</span></span> <span class="pre">=</span> <span class="pre">2</span><a class="headerlink" href="#var-preferences.transitions" title="Link to this definition"> link</a></dt>
+<dd><p>どのトランジションが表示されるかを決定します。 2 はすべてのトランジションを、 0 はトランジションをしません( 1 は予約されています)。 "transitions" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.video_image_fallback">
+<span class="sig-name descname"><span class="pre">preferences.video_image_fallback</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.video_image_fallback" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、画像がビデオスプライトの代わりに表示されます。 False なら、ビデオスプライトが通常どおり使用されます。 "video sprites" preference とは逆です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.voice_sustain">
+<span class="sig-name descname"><span class="pre">preferences.voice_sustain</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.voice_sustain" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、ボイスは完了するか、他のボイスの再生で置き換わるまで再生を続けます。 False なら、そのボイスの行の台詞が進行するとボイスは停止します。 "voice sustain" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.wait_voice">
+<span class="sig-name descname"><span class="pre">preferences.wait_voice</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-preferences.wait_voice" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、自動読み進めはボイスファイルやセルフボイシングが終るまで進行を待ちます。 False なら、待ちません。 "wait for voice" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.system_cursor">
+<span class="sig-name descname"><span class="pre">preferences.system_cursor</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.system_cursor" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、システムのカーソルが強制的に使用され、 <a class="reference internal" href="config.html#var-config.mouse"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mouse</span></code></a> と <a class="reference internal" href="config.html#var-config.mouse_displayable"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mouse_displayable</span></code></a> の値は無視されます。 False なら無視されません。 "system cursor" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.audio_when_minimized">
+<span class="sig-name descname"><span class="pre">preferences.audio_when_minimized</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-preferences.audio_when_minimized" title="Link to this definition"> link</a></dt>
+<dd><p>False ならウィンドウ最小化でオーディオチャンネルは停止し、戻すと再開します。 True ならウィンドウ状態はオーディオに影響しません。 "audio when minimized" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.audio_when_unfocused">
+<span class="sig-name descname"><span class="pre">preferences.audio_when_unfocused</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-preferences.audio_when_unfocused" title="Link to this definition"> link</a></dt>
+<dd><p>False ならウィンドウがフォーカスを失うとオーディオチャンネルが停止し、戻ると再開します。 True ならウィンドウフォーカス状態はオーディオに影響しません。 "audio when unfocused" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.web_cache_preload">
+<span class="sig-name descname"><span class="pre">preferences.web_cache_preload</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.web_cache_preload" title="Link to this definition"> link</a></dt>
+<dd><p>True ならゲームファイルはウェブブラウザのキャッシュにロードされ、ゲームがオフラインでプレイできるようにします。 False なら、ゲームはキャッシュにはロードされず、プレイにはインターネットへのアクセスが必要になります。 "web cache preload" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.voice_after_game_menu">
+<span class="sig-name descname"><span class="pre">preferences.voice_after_game_menu</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.voice_after_game_menu" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、ゲームメニューを開いても再生を続けます。 False なら、メニューを開くとボイスは停止します。 "voice after menu" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.restore_window_position">
+<span class="sig-name descname"><span class="pre">preferences.restore_window_position</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-preferences.restore_window_position" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、ゲーム再開時にウィンドウの位置の復元を試みます。 False なら、しません。 "restore window position" preference に相当します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.force_mono">
+<span class="sig-name descname"><span class="pre">preferences.force_mono</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-preferences.force_mono" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、 Ren'Py はステレオ音源をモノラルにミックスしてから再生します。 False ならステレオ音源は通常どおり再生されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.tts_voice">
+<span class="sig-name descname"><span class="pre">preferences.tts_voice</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-preferences.tts_voice" title="Link to this definition"></a></dt>
+<dd><p>セルフボイシングで使う音声の名前です。None なら既定の音声を使います。「self voicing voice」設定と等価です。利用できる音声はプラットフォームや各コンピューターで異なり、現在設定できる値は <a class="reference internal" href="self_voicing.html#renpy.get_tts_voices" title="renpy.get_tts_voices"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_tts_voices()</span></code></a> から取得できます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.tts_speed">
+<span class="sig-name descname"><span class="pre">preferences.tts_speed</span></span> <span class="pre">=</span> <span class="pre">1.0</span><a class="headerlink" href="#var-preferences.tts_speed" title="Link to this definition"></a></dt>
+<dd><p>セルフボイシングの読み上げ速度です。1.0 から 3.0 の範囲で、1.0 が最も遅く、3.0 が最も速くなります。「self voicing speed」設定と等価です。</p>
+</dd></dl>
+
+<section id="mixer-defaults">
+<span id="id1"></span><h2>ミキサーのデフォルト<a class="headerlink" href="#mixer-defaults" title="Link to this heading"> link</a></h2>
+<p>これらの変数は <code class="docutils literal notranslate"><span class="pre">default</span></code> ステートメントでのみ設定できます。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.volume.main">
+<span class="sig-name descname"><span class="pre">preferences.volume.main</span></span> <span class="pre">=</span> <span class="pre">1.0</span><a class="headerlink" href="#var-preferences.volume.main" title="Link to this definition"> link</a></dt>
+<dd><p>main ミキサーのデフォルトの音量であり、チャンネル毎のミキサーの設定に加えてすべてのチャンネルに適用されます。これは 0.0 と 1.0 の間の数であるべきで、 1.0 が最大音量です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.volume.music">
+<span class="sig-name descname"><span class="pre">preferences.volume.music</span></span> <span class="pre">=</span> <span class="pre">1.0</span><a class="headerlink" href="#var-preferences.volume.music" title="Link to this definition"> link</a></dt>
+<dd><p>music ミキサーのデフォルトの音量で、 music や movie チャンネルに使用されます。これは 0.0 と 1.0 の間の数であるべきで、 1.0 が最大音量です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.volume.sfx">
+<span class="sig-name descname"><span class="pre">preferences.volume.sfx</span></span> <span class="pre">=</span> <span class="pre">1.0</span><a class="headerlink" href="#var-preferences.volume.sfx" title="Link to this definition"> link</a></dt>
+<dd><p>sfx ミキサーのデフォルト音量で、 sound と audio チャンネルに使用されます。これは 0.0 と 1.0 の間の数であるべきで、 1.0 が最大音量です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-preferences.volume.voice">
+<span class="sig-name descname"><span class="pre">preferences.volume.voice</span></span> <span class="pre">=</span> <span class="pre">1.0</span><a class="headerlink" href="#var-preferences.volume.voice" title="Link to this definition"> link</a></dt>
+<dd><p>voice ミキサーのデフォルト音量で、 voice オーディオチャンネル (voice ステートメントや auto-voice など ) に使用されます。これは 0.0 と 1.0 の間の数であるべきで、 1.0 が最大音量です。</p>
+</dd></dl>
+
+<p><a class="reference internal" href="audio.html#renpy.music.register_channel" title="renpy.music.register_channel"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.register_channel()</span></code></a> で定義されたチャンネルが使われる場合、それらのチャンネルのデフォルトの音量は preferences.volume.`mixer` 構文 (ここでの <cite>mixer</cite> はミキサーの名前です) を使って設定できます。</p>
+<p>例えば、これは music ミキサーを75%に設定し、 SFX ミキサーを50%に設定します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">preferences</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="k">music</span> <span class="o">=</span> <span class="mf">0.75</span>
+<span class="k">default</span> <span class="n">preferences</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="n">sfx</span> <span class="o">=</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+</section>
+<section id="mixer-functions">
+<h2>ミキサー関数<a class="headerlink" href="#mixer-functions" title="Link to this heading"> link</a></h2>
+<p>ミキサーの音量についての詳細は <a class="reference internal" href="audio.html#volume"><span class="std std-ref">Volume</span></a> を参照してください。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="preferences.set_mixer">
+<span class="sig-prename descclassname"><span class="pre">preferences.</span></span><span class="sig-name descname"><span class="pre">set_mixer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mixer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#preferences.set_mixer" title="Link to this definition"> link</a></dt>
+<dd><p><cite>mixer</cite> を <cite>volume</cite> に設定します。</p>
+<dl class="simple">
+<dt><cite>mixer</cite></dt><dd><p>ミキサー名の文字列です。デフォルトのミキサーは "main" と "music", "sfx", "voice" です ("main" は特別なミキサーです) 。</p>
+</dd>
+<dt><cite>volume</cite></dt><dd><p>0.0 から 1.0 の間の数値です。 0.0 は -40dB で 1.0 は 0 dB になります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="preferences.get_mixer">
+<span class="sig-prename descclassname"><span class="pre">preferences.</span></span><span class="sig-name descname"><span class="pre">get_mixer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mixer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#preferences.get_mixer" title="Link to this definition"> link</a></dt>
+<dd><p><cite>mixer</cite> のボリュームを取得します。ミキサーがミュート状態なら、これは 0.0 を返します。0.0 から 1.0 の間の数値を返し、 0.0 は -40dB で 1.0 は 0 dB になります。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="preferences.set_mute">
+<span class="sig-prename descclassname"><span class="pre">preferences.</span></span><span class="sig-name descname"><span class="pre">set_mute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mixer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mute</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#preferences.set_mute" title="Link to this definition"> link</a></dt>
+<dd><p><cite>mixer</cite> のミュートを設定します。 <cite>mute</cite> が True なら、ミキサーはミュートされます。 <cite>mute</cite> が False なら、ミュートになる前のミキサーの音量に戻ります。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="preferences.get_mute">
+<span class="sig-prename descclassname"><span class="pre">preferences.</span></span><span class="sig-name descname"><span class="pre">get_mute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mixer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#preferences.get_mute" title="Link to this definition"> link</a></dt>
+<dd><p><cite>mixer</cite> のミュート設定を所得します。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="config.html" class="btn btn-neutral float-left" title="Config 変数" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="store_variables.html" class="btn btn-neutral float-right" title="Store 変数" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

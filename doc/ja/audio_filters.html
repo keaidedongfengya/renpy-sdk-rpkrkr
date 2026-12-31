@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>オーディオフィルター — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../audio_filters.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="ムービー" href="movie.html">
+    <link rel="prev" title="オーディオ" href="audio.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">オーディオフィルター</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#filter-reuse">フィルターの再使用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#silence-padding">無音パディング</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">オーディオフィルター</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Allpass"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Allpass()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Bandpass"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Bandpass()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Comb"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Comb</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Delay"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Delay</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Highpass"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Highpass()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Highshelf"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Highshelf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Lowpass"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Lowpass()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Lowshelf"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Lowshelf()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Mix"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Mix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Multiply"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Multiply</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Notch"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Notch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Null"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Null</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Peaking"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Peaking()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Reverb"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Reverb()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.Sequence"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.Sequence</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.audio.filter.WetDry"><code class="docutils literal notranslate"><span class="pre">renpy.audio.filter.WetDry</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../audio_filters.html">English</a> <a lang="zh-CN" href="../zh-CN/audio_filters.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/audio_filters.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">オーディオフィルター</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/audio_filters.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../audio_filters.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="audio-filters">
+<h1>オーディオフィルター<a class="headerlink" href="#audio-filters" title="Link to this heading"> link</a></h1>
+<p>オーディオフィルタによりオーディオファイルのサウンドとはチャンネルのサウンドを変更できます。リバーブ、ディレイ/エコー、ハイパス/ローパスフィルタを含むエフェクトなどをサウンドに加えられます。</p>
+<p>オーディオフィルターは renpy.audio.filter モジュールにあります。厳密には必須ではありませんが、 <code class="docutils literal notranslate"><span class="pre">af</span></code> のような短いエイリアスをモジュールに付けるようお勧めします</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">af</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">audio</span><span class="o">.</span><span class="n">filter</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="audio.html#renpy.music.set_audio_filter" title="renpy.music.set_audio_filter"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.set_audio_filter()</span></code></a> 関数を使って、次のようにフィルタを呼び出せます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">music</span><span class="o">.</span><span class="n">set_audio_filter</span><span class="p">(</span><span class="s2">"music"</span><span class="p">,</span> <span class="n">af</span><span class="o">.</span><span class="n">Reverb</span><span class="p">(</span><span class="mf">0.5</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>デフォルトでは、フィルターはキューに入れられた、あるいは再生された次のオーディオファイルの開始時に有効になります。現在再生中またはキューに入っているオーディオにフィルタを適用したい場合は、 <cite>replace</cite> 引数を使います</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">music</span><span class="o">.</span><span class="n">set_audio_filter</span><span class="p">(</span><span class="s2">"music"</span><span class="p">,</span> <span class="n">af</span><span class="o">.</span><span class="n">Lowpass</span><span class="p">(</span><span class="mi">440</span><span class="p">),</span> <span class="n">replace</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これは、できるだけ早くオーディオにフィルタを適用します。</p>
+<p>最後に、フィルターに None を渡せば、チャンネルからフィルタを削除できます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">music</span><span class="o">.</span><span class="n">set_audio_filter</span><span class="p">(</span><span class="s2">"music"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>(<cite>replace</cite> を True にして None を渡すことも出来ます)</p>
+<section id="filter-reuse">
+<h2>フィルターの再使用<a class="headerlink" href="#filter-reuse" title="Link to this heading"> link</a></h2>
+<p>チャンネルにフィルターを設定すると、そのチャンネルで再生されるすべてのオーディオにフィルタが適用されます。具体的には、コムフィルター、ディレイフィルター、リバーブフィルターがフィルターが変更されない限り、新しいオーディオファイルの再生が開始された後も、しばらくの間、古いオーディオファイルから情報を出力し続けます。</p>
+<p>これは Ren'Py がオーディオ情報を filter オブジェクト内に格納しているためです。一般に、チャネル間でフィルター オブジェクトを共有したり、1 つのチャネルにあるフィルター オブジェクトを複数回使用したりすることはお勧めできません。</p>
+</section>
+<section id="silence-padding">
+<h2>無音パディング<a class="headerlink" href="#silence-padding" title="Link to this heading"> link</a></h2>
+<p>オーディオフィルターがアクティブで、チャンネルの最後にキューに入れられたサウンドが再生を終了すると、Ren'Py はチャンネルに 2 秒間の無音を追加し、ディレイフィルターとリバーブフィルターが再生を終了する時間を確保します。</p>
+<p>さらに無音が必要な場合は、次のようにキューに入れられます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">queue</span> <span class="k">sound</span> <span class="s2">"&lt;silence 10"</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h2>オーディオフィルター<a class="headerlink" href="#id1" title="Link to this heading"> link</a></h2>
+<p>フィルターが受け取られるところでは、代わりにリストでも指定できます。これはそれらのフィルターの組み合わせである <a class="reference internal" href="#renpy.audio.filter.Sequence" title="renpy.audio.filter.Sequence"><code class="xref py py-class docutils literal notranslate"><span class="pre">renpy.audio.filter.Sequence</span></code></a> を表します。つまり</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="k">music</span><span class="o">.</span><span class="n">set_audio_filter</span><span class="p">(</span><span class="s2">"music"</span><span class="p">,</span> <span class="p">[</span><span class="n">af</span><span class="o">.</span><span class="n">Reverb</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span> <span class="n">af</span><span class="o">.</span><span class="n">Lowpass</span><span class="p">(</span><span class="mi">440</span><span class="p">)])</span>
+</pre></div>
+</div>
+<p>これは次と等しいです</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="k">music</span><span class="o">.</span><span class="n">set_audio_filter</span><span class="p">(</span><span class="s2">"music"</span><span class="p">,</span>
+    <span class="n">af</span><span class="o">.</span><span class="n">Sequence</span><span class="p">([</span>
+        <span class="n">af</span><span class="o">.</span><span class="n">Reverb</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span>
+        <span class="n">af</span><span class="o">.</span><span class="n">Lowpass</span><span class="p">(</span><span class="mi">440</span><span class="p">),</span>
+        <span class="p">]))</span>
+</pre></div>
+</div>
+<p>それとは別に、オーディオフィルターは次のクラスで構成されています。パフォーマンス上の理由から、ユーザーが独自に定義はできません。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Allpass">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Allpass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">350</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Allpass" title="Link to this definition"> link</a></dt>
+<dd><p>オールパスフィルターはすべての周波数を通過させますが、さまざまな周波数間の位相関係を変更します。</p>
+<dl class="simple">
+<dt><cite>frequency</cite></dt><dd><p>位相変化の中心にある周波数です。</p>
+</dd>
+<dt><cite>q</cite></dt><dd><p>位相シフトのシャープネスをコントロールします。値が大きいほど、位相シフトが急になります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Bandpass">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Bandpass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">350</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Bandpass" title="Link to this definition"> link</a></dt>
+<dd><p>バンドパスフィルター</p>
+<dl class="simple">
+<dt><cite>frequency</cite></dt><dd><p>中心周波数。</p>
+</dd>
+<dt><cite>q</cite></dt><dd><p>バンドの幅をコントロールします。Qの値が大きくなると、幅は狭くなります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.audio.filter.Comb">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Comb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Comb" title="Link to this definition"> link</a></dt>
+<dd><p>コムフィルター。コムフィルターは、フィルタ処理され、係数が掛けられた遅延と入力との混合で構成されており、さらに遅延にフィードバックされ、フィルターが複数回適用されます。</p>
+<dl class="simple">
+<dt><cite>delay</cite></dt><dd><p>遅延 (秒単位)。遅延のリストが指定されると、各サブチャネルは対応する量だけ遅延します。各遅延は 0.01 秒以上でなければなりません。</p>
+</dd>
+<dt><cite>filter</cite></dt><dd><p>遅延信号に適用するフィルター。None なら、Null フィルタが使用されます。</p>
+</dd>
+<dt><cite>multiplier</cite></dt><dd><p>フィルター処理された信号に乗算する量。</p>
+</dd>
+<dt><cite>wet</cite></dt><dd><p>True ならフィルターの出力は、入力とフィルター処理および乗算された信号の合計になります。 False なら出力は単にフィルター処理と乗算された信号のみになります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.audio.filter.Delay">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Delay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Delay" title="Link to this definition"> link</a></dt>
+<dd><p>このフィルターは遅延を実装します。入力に提供されるサンプルは、 <cite>delay</cite> 秒後に出力から出力されます。</p>
+<dl class="simple">
+<dt><cite>delay</cite></dt><dd><p>遅延 (秒単位)。遅延のリストが指定されると、各サブチャネルは対応する量だけ遅延します。各遅延は 0.01 秒以上でなければなりません。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Gain">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Gain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Gain" title="Link to this definition"></a></dt>
+<dd><p>入力のゲインを db デシベル調整するオーディオフィルターです。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Highpass">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Highpass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">350</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Highpass" title="Link to this definition"> link</a></dt>
+<dd><p>12/dB オクターブロールオフのハイパスフィルターです。</p>
+<dl class="simple">
+<dt><cite>frequency</cite></dt><dd><p>カットオフ周波数。</p>
+</dd>
+<dt><cite>q</cite></dt><dd><p>応答のピークの度合いをデシベル単位で制御します。このフィルタタイプの場合、この値は従来のQではなく、デシベル単位の共振値です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Highshelf">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Highshelf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">350</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Highshelf" title="Link to this definition"> link</a></dt>
+<dd><p>すべての周波数を通過させるが、特定の周波数を超える周波数を一定量ブーストするハイシェルフフィルターです。</p>
+<dl class="simple">
+<dt><cite>frequency</cite></dt><dd><p>低い周波数。</p>
+</dd>
+<dt><cite>gain</cite></dt><dd><p>低い周波数よりも高い周波数をブーストする量(デシベル単位)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Lowpass">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Lowpass</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">350</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Lowpass" title="Link to this definition"> link</a></dt>
+<dd><p>12/dBオクターブロールオフのローパスフィルター。</p>
+<dl class="simple">
+<dt><cite>frequency</cite></dt><dd><p>カットオフ周波数。</p>
+</dd>
+<dt><cite>q</cite></dt><dd><p>応答のピークの度合いをデシベル単位で制御します。このフィルタタイプの場合、この値は従来のQではなく、デシベル単位の共振値です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Lowshelf">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Lowshelf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">350</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Lowshelf" title="Link to this definition"> link</a></dt>
+<dd><p>すべての周波数を通すが、特定の周波数を下回る周波数を一定量ブーストするローシェルフフィルター。</p>
+<dl class="simple">
+<dt><cite>frequency</cite></dt><dd><p>上限周波数。</p>
+</dd>
+<dt><cite>gain</cite></dt><dd><p>上限周波数より低い周波数をブーストする量(デシベル単位)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.audio.filter.Mix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Mix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Mix" title="Link to this definition"> link</a></dt>
+<dd><p>入力を複数のストリームに分割し、各引数をストリームに適用し、それらのストリームを合計してミックスするオーディオ フィルター。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="kn">import</span> <span class="nn">renpy.audio.filter</span> <span class="k">as</span> <span class="nn">af</span>
+
+    <span class="c1"># This mixes the unchanged input with a delay.</span>
+    <span class="k">$</span> <span class="n">echo</span> <span class="o">=</span> <span class="n">af</span><span class="o">.</span><span class="n">Mix</span><span class="p">(</span><span class="n">af</span><span class="o">.</span><span class="n">Null</span><span class="p">(),</span> <span class="n">af</span><span class="o">.</span><span class="n">Delay</span><span class="p">(</span><span class="mf">.3</span><span class="p">))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.audio.filter.Multiply">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Multiply</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Multiply" title="Link to this definition"> link</a></dt>
+<dd><p>入力に <cite>multiplier</cite> を掛けるオーディオフィルター。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Notch">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Notch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">350</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Notch" title="Link to this definition"> link</a></dt>
+<dd><p>バンドパスフィルターの反対です。 <cite>frequency</cite> を囲む範囲内の周波数はカットされ、他の周波数は通過します。</p>
+<dl class="simple">
+<dt><cite>frequency</cite></dt><dd><p>中心周波数。</p>
+</dd>
+<dt><cite>q</cite></dt><dd><p>ノッチの幅をコントロールします。 q の値が大きくなるにつれて、幅は狭くなります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.audio.filter.Null">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Null</span></span><a class="headerlink" href="#renpy.audio.filter.Null" title="Link to this definition"> link</a></dt>
+<dd><p>入力を変更せずに出力に渡すオーディオ フィルターです。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Peaking">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Peaking</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">350</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gain</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Peaking" title="Link to this definition"> link</a></dt>
+<dd><p>すべての周波数を通すが、特定の周波数の周りの周波数を一定量ブーストするピーキングフィルター。</p>
+<dl class="simple">
+<dt><cite>frequency</cite></dt><dd><p>中心周波数。</p>
+</dd>
+<dt><cite>q</cite></dt><dd><p>ピークのシャープネスをコントロールします。値が大きいほど、ピークがシャープになります。</p>
+</dd>
+<dt><cite>gain</cite></dt><dd><p>中心周波数付近の周波数をブーストする量(デシベル単位)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.audio.filter.Reverb">
+<span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Reverb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">resonance</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">.5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dampening</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">880</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_multiplier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_times</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[0.0253,</span> <span class="pre">0.0269,</span> <span class="pre">0.029,</span> <span class="pre">0.0307,</span> <span class="pre">0.0322,</span> <span class="pre">0.0338,</span> <span class="pre">0.0353,</span> <span class="pre">0.0367]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay_subchannel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allpass_frequences</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[225,</span> <span class="pre">556,</span> <span class="pre">441,</span> <span class="pre">341]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Reverb" title="Link to this definition"> link</a></dt>
+<dd><p>部屋やホールの音をシミュレートする人工リバーブフィルターで、 Freeverb にいくらかインスパイアされています。</p>
+<dl class="simple">
+<dt><cite>resonance</cite></dt><dd><p>リバーブのフィードバックの量です。これは 0 から 1 の間でなければなりません。数値が大きいほど、リバーブが長持ちします。値が大きすぎると、リバーブが制御不能になります。</p>
+</dd>
+<dt><cite>dampening</cite></dt><dd><p>これにより、各残響にローパスフィルターが適用され、音が空気中を通過するときに高周波数が失われるのをシミュレートします。</p>
+</dd>
+<dt><cite>wet</cite></dt><dd><p>リバーブ信号が出力に渡される前に適用される乗数。</p>
+</dd>
+<dt><cite>dry</cite></dt><dd><p>入力信号が出力に渡される前に入力信号に適用される乗数。これを 0.0 に設定すると、リバーブだけが聞こえ、元のサウンドは聞こえません。</p>
+</dd>
+<dt><cite>delay_multiplier</cite></dt><dd><p>遅延時間に適用される乗数。リバーブの長さを調整するために使用できます。</p>
+</dd>
+<dt><cite>delay_times</cite></dt><dd><p>初期反射の作成に使用される遅延時間のリスト (秒単位)です。これらはコムフィルターを作成するために使用されます。</p>
+</dd>
+<dt><cite>delay_subchannel</cite></dt><dd><p>2 番目のサブチャネルを作成するために各遅延時間に追加される時間 (秒単位)です。これは、ステレオ効果を作成するために使用されます。</p>
+</dd>
+<dt><cite>allpass_frequences</cite></dt><dd><p>後期反射をシミュレートするオールパスフィルターの作成に使用される周波数のリスト(ヘルツ単位)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.audio.filter.Sequence">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">Sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.Sequence" title="Link to this definition"> link</a></dt>
+<dd><p>入力を一連のフィルターに順番に適用する AudioFilter。これはオーディオフィルターのリストが与えられたときに内部的に使用されるため、これを直接使用することはめったにありません。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.audio.filter.WetDry">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">renpy.audio.filter.</span></span><span class="sig-name descname"><span class="pre">WetDry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.audio.filter.WetDry" title="Link to this definition"> link</a></dt>
+<dd><p>入力とフィルターの出力を混合するフィルター。</p>
+<dl class="simple">
+<dt><cite>filter</cite></dt><dd><p>入力に適用するフィルター。</p>
+</dd>
+<dt><cite>wet</cite></dt><dd><p>通常は 0.0 から 1.0 までの乗数で、混合するフィルターの量を制御します。</p>
+</dd>
+<dt><cite>dry</cite></dt><dd><p>通常は 0.0 から 1.0 までの乗数で、混合される入力の量を制御します。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="audio.html" class="btn btn-neutral float-left" title="オーディオ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="movie.html" class="btn btn-neutral float-right" title="ムービー" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

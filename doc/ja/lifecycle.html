@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>実行中の Ren'Py ゲームのライフサイクル — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../lifecycle.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="ステートメントに相当するもの" href="statement_equivalents.html">
+    <link rel="prev" title="スプラッシュスクリーンとプレスプラッシュ" href="splashscreen_presplash.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">実行中の Ren'Py ゲームのライフサイクル</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#boot-time">ブートタイム</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#script-parsing-phase">スクリプト解析フェーズ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#init-phase">初期化フェーズ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init-offset-statement">init offset ステートメント</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#script-execution">スクリプトの実行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#before-splashscreen">スプラッシュスクリーン前</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#splashscreen">スプラッシュスクリーン</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main-menu">メインメニュー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#in-game-phase">ゲームフェーズ</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../lifecycle.html">English</a> <a lang="zh-CN" href="../zh-CN/lifecycle.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/lifecycle.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">実行中の Ren'Py ゲームのライフサイクル</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/lifecycle.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../lifecycle.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="lifecycle-of-a-running-ren-py-game">
+<h1>実行中の Ren'Py ゲームのライフサイクル<a class="headerlink" href="#lifecycle-of-a-running-ren-py-game" title="Link to this heading"> link</a></h1>
+<p>Ren'Py のゲームを起動するとき、それが実行ファイルからであれランチャーからであれ、閉じるまで一連のステップをたどります。このページでは、このライフサイクルのさまざまなフェーズと、それに関連するさまざまなステートメントを公開します。</p>
+<section id="boot-time">
+<h2>ブートタイム<a class="headerlink" href="#boot-time" title="Link to this heading"> link</a></h2>
+<p>ゲームウィンドウが表示されるまでに、さまざまなことが起こっています。これがブートタイムです。この時点で見える可能性があるのは、 <a class="reference internal" href="splashscreen_presplash.html#presplash"><span class="std std-ref">presplash</span></a> だけです。</p>
+<section id="script-parsing-phase">
+<span id="early-phase"></span><h3>スクリプト解析フェーズ<a class="headerlink" href="#script-parsing-phase" title="Link to this heading"> link</a></h3>
+<p>ゲームのコードを読むために、 Ren'Py はゲームの <code class="docutils literal notranslate"><span class="pre">.rpy</span></code> (と <code class="docutils literal notranslate"><span class="pre">_ren.py</span></code>) ファイルを一つずつ読み込みます。これが "解析"フェーズ、または "初期 "フェーズです。ファイルの読み込み順は次の通りです。 :</p>
+<ol class="arabic simple">
+<li><p>:file`renpy/common` 内部のファイルはユニコード順にフルパスを使用して読み込まれます。これは Ren'Py によってのみ使用されます。</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">game/libs/libs.txt</span></code> がある場合のみ、 <code class="file docutils literal notranslate"><span class="pre">game/libs</span></code> 内のファイルはその最初のディレクトリーを除去してユニコード順に読み込まれます。この順番では、 <code class="file docutils literal notranslate"><span class="pre">game/libs/plants/aloe.rpy</span></code> は <code class="file docutils literal notranslate"><span class="pre">game/libs/animals/zebra.rpy</span></code> の前に読み込まれます。</p></li>
+</ol>
+<ol class="arabic simple" start="5">
+<li><p><code class="file docutils literal notranslate"><span class="pre">game</span></code> のファイルはユニコード順に完全パスで読み込まれます (この順序では <code class="file docutils literal notranslate"><span class="pre">game/animals/zebra.rpy</span></code> は <code class="file docutils literal notranslate"><span class="pre">game/plants/aloe.rpy</span></code> の前に読み込まれます)。</p></li>
+<li><p><code class="file docutils literal notranslate"><span class="pre">game/mods/mods.txt</span></code> がある場合のみ、 <code class="file docutils literal notranslate"><span class="pre">game/mods</span></code> 内のファイルはその最初のディレクトリーを除去してユニコード順に読み込まれます。この順番では、 <code class="file docutils literal notranslate"><span class="pre">game/mods/plants/aloe.rpy</span></code> は <code class="file docutils literal notranslate"><span class="pre">game/mods/animals/zebra.rpy</span></code> の前に読み込まれます。</p></li>
+</ol>
+<p>最初に実行されるクリエイターが書いたコードは、 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">early</span></code> ブロックに書かれたものです。これらのブロックは、そのファイルが読み込まれてパースされた後、次のファイルが読み込まれる前に実行されます。このため、 <a class="reference internal" href="cds.html"><span class="doc">ユーザー定義ステートメント</span></a> や <a class="reference internal" href="screen_python.html#creator-defined-sl"><span class="std std-ref">ユーザー定義スクリーン言語ステートメント</span></a> 、新しいカスタムの <a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">ワーパー</span></a> など、解析の方法を変更するようなステートメントは <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">early</span></code> ブロックで記述しなければならないのです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span> <span class="pre">early</span></code> という構文に出会うことがありますが、これは冗長で、 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">early</span></code> に対してコードがどのように実行されるかは何も変わりません。</p>
+</section>
+<section id="init-phase">
+<span id="id1"></span><h3>初期化フェーズ<a class="headerlink" href="#init-phase" title="Link to this heading"> link</a></h3>
+<p>解析/初期フェーズの後、"初期化" フェーズが開始されます。このとき、 <a class="reference internal" href="python.html#init-python-statement"><span class="std std-ref">init python ステートメント</span></a> や <a class="reference internal" href="python.html#define-statement"><span class="std std-ref">define ステートメント</span></a> , <a class="reference internal" href="transforms.html#transform-statement"><span class="std std-ref">transform ステートメント</span></a> , <a class="reference internal" href="displaying_images.html#image-statement"><span class="std std-ref">image ステートメント</span></a>, <a class="reference internal" href="screens.html#screen-statement"><span class="std std-ref">screen ステートメント</span></a>, <a class="reference internal" href="style.html"><span class="doc">style</span></a> ステートメントなどのいくつかのステートメントが実行されます。</p>
+<p>初期化フェーズは -999 から 999 までの連続したエポック、つまり初期化の優先順位に分割されます。この用語が意味するところとは逆に、低い優先順位のエポックが高い優先順位のエポックより先に実行されます。ゲームでは -99 から 99 までの優先度の使用を勧めます。 ライブラリーと mod では -999 から -100, 100 から 999 の使用を勧めます。-999 から 999 外の優先度は Ren'Py 内部で予約されています。</p>
+<p>デフォルトでは、これらのステートメントは init offset 0 で実行されます。 しかし、 <a class="reference internal" href="#init-offset-statement"><span class="std std-ref">init offset ステートメント</span></a> や他の方法でオフセットできます。 <a class="reference internal" href="displaying_images.html#image-statement"><span class="std std-ref">image ステートメント</span></a> はこれらのルールの例外で、デフォルトでは init 優先度 500 で実行され、 init offset ステートメントはこの 500 を置き換えるのではなく、追加したり減算したりします。</p>
+<p><a class="reference internal" href="displaying_images.html#image-directory"><span class="std std-ref">画像 ディレクトリー</span></a> からの自動画像定義は優先度0で行われます。</p>
+<p><cite>define ステートメント &lt;define-statement&gt;</cite> が初期化時に実行されます。 define ステートメントで設定された変数は変更しないでください、 Ren'Py はパフォーマンス最適化の目的でこれらの変数を定数と見なします。</p>
+<p><a class="reference internal" href="python.html#default-statement"><span class="std std-ref">default</span></a> ステートメントは初期化時には実行されませんが、ステートメントの優先順位は、それらが実行される順序に影響を与えることに注意してください。</p>
+<section id="init-offset-statement">
+<span id="id2"></span><h4>init offset ステートメント<a class="headerlink" href="#init-offset-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">offset</span></code> ステートメントは、初期化時に実行されるすべてのステートメントに優先順位のオフセットを設定します。これはファイルの先頭に置かれるべきもので、現在のブロックと子ブロックにある、次の init priority ステートメントに続くすべてのステートメントに適用されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">offset</span> <span class="o">=</span> <span class="mi">42</span>
+</pre></div>
+</div>
+<p>このコードでは優先度のオフセットを 42 に設定しています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">offset</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="k">define</span> <span class="n">foo</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="k">init</span> <span class="k">offset</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">define</span> <span class="n">foo</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">init</span> <span class="k">offset</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>最初の deffine ステートメントは優先度 2 で実行されるので 二つ目の define ステートメントの後に実行されます。 <code class="docutils literal notranslate"><span class="pre">foo</span></code> は 2 の値になります。</p>
+</section>
+</section>
+</section>
+<section id="script-execution">
+<h2>スクリプトの実行<a class="headerlink" href="#script-execution" title="Link to this heading"> link</a></h2>
+<p>これは、 Ren'Py の通常のステートメント実行時と <a class="reference internal" href="label.html"><span class="doc">ラベルと制御フロー</span></a> で説明されているルールの適用時についてです。</p>
+<p>このフェーズで変更された変数は、ゲームのセーブ時に保存され、ゲームのロード時に復元されます。ゲームウィンドウは、このフェーズで発生する最初のインタラクション中に表示されます。</p>
+<p>Ren'Py は設定変数の値をキャッシュできるため、スクリプトの実行が開始されたら config 変数を変更しないでください。</p>
+<section id="before-splashscreen">
+<h3>スプラッシュスクリーン前<a class="headerlink" href="#before-splashscreen" title="Link to this heading"> link</a></h3>
+<p>このセクションの項目は、 Ren'Py の開始時、またはメインメニューへの帰還後についてです。これらはスプラッシュスクリーンがスキップされても実行されます。</p>
+<p>スプラッシュスクリーンが表示される前に、 <a class="reference internal" href="python.html#default-statement"><span class="std std-ref">default ステートメント</span></a> が実行されます。次に、 <a class="reference internal" href="config.html#var-config.start_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.start_callbacks</span></code></a> が実行されます。</p>
+</section>
+<section id="splashscreen">
+<h3>スプラッシュスクリーン<a class="headerlink" href="#splashscreen" title="Link to this heading"> link</a></h3>
+<p>あれば <a class="reference internal" href="splashscreen_presplash.html#adding-a-splashscreen"><span class="std std-ref">splashscreen</span></a> ラベルが処理が返るまで実行されます。</p>
+<p>スプラッシュスクリーンは Ren'Py が実行されるたびに一度だけ表示され、スクリプトの実行が再開されたときにはスキップされます。</p>
+<p>(例えスキップされたとしても) スプラッシュスクリーンの最後に、 Ren'Pyは <code class="docutils literal notranslate"><span class="pre">scene</span> <span class="pre">black</span></code> を実行してスプラッシュスクリーンをクリアし、デフォルトの黒い背景を提供します。</p>
+</section>
+<section id="main-menu">
+<h3>メインメニュー<a class="headerlink" href="#main-menu" title="Link to this heading"> link</a></h3>
+<p>あれば <code class="docutils literal notranslate"><span class="pre">before_main_menu</span></code> ラベルが実行されます。その後処理が返ると、 <code class="docutils literal notranslate"><span class="pre">main_menu</span></code> ラベルがあればそれが実行され、なければ <a class="reference internal" href="screen_special.html#main-menu-screen"><span class="std std-ref">main_menu</span></a> スクリーンが表示されます。詳細は <a class="reference internal" href="label.html#special-labels"><span class="std std-ref">特別なラベル</span></a> を参照してください。</p>
+<p>メインメニュー自体は、 <a class="reference internal" href="label.html#context"><span class="std std-ref">context</span></a> の中で実行されます。 Ren'Py は <a class="reference internal" href="screen_actions.html#Start" title="Start"><code class="xref py py-class docutils literal notranslate"><span class="pre">Start</span></code></a> アクションを呼び出してこのコンテキストを抜けだせ、このアクションはラベル、もしくは何も指定されていない場合は <code class="docutils literal notranslate"><span class="pre">start</span></code> ラベルにジャンプします。 <code class="docutils literal notranslate"><span class="pre">main_menu</span></code> ラベルから処理を返しても、 <code class="docutils literal notranslate"><span class="pre">start</span></code> ラベルからゲームフェーズに入り、一方ゲームをロードすると、ゲームが保存された場所からゲームフェーズに入ります。</p>
+</section>
+<section id="in-game-phase">
+<h3>ゲームフェーズ<a class="headerlink" href="#in-game-phase" title="Link to this heading"> link</a></h3>
+<p>ゲームを実際にプレイするフェーズであり、一般的にプレイヤーが最も多くの時間を費やすモードです。これはゲームが終了するか、ゲームが再開し、メインメニューに戻るまで続きます。</p>
+<p>ゲームフェーズの間、 <a class="reference internal" href="screen_actions.html#ShowMenu" title="ShowMenu"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShowMenu</span></code></a> アクションを使用して、新しいコンテキストでスクリーンを表示できます。</p>
+<p>ゲームフェーズは、プレイヤーがゲームを終了するか、ゲームを再開してメインメニューに戻るまで継続します。ゲームは <a class="reference internal" href="label.html"><span class="doc">ラベルと制御フロー</span></a> で説明したように、スタック上にコールがないときに処理を返して再開できます。また、 <a class="reference internal" href="screen_actions.html#MainMenu" title="MainMenu"><code class="xref py py-class docutils literal notranslate"><span class="pre">MainMenu</span></code></a> アクションや <a class="reference internal" href="other.html#renpy.full_restart" title="renpy.full_restart"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.full_restart()</span></code></a> 関数によってもゲームを再開できることがあります。</p>
+<p>ゲームが再開すると、すべての非永続的データはリセットされ、スクリプトの実行フェーズの終わりの状態に戻り、スクリプトの実行フェーズがスプラッシュスクリーンをスキップして再び始まります。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="splashscreen_presplash.html" class="btn btn-neutral float-left" title="スプラッシュスクリーンとプレスプラッシュ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="statement_equivalents.html" class="btn btn-neutral float-right" title="ステートメントに相当するもの" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

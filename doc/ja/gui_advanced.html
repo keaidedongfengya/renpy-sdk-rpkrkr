@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高度な GUI — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../gui_advanced.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="スクリーンと Python" href="screen_python.html">
+    <link rel="prev" title="永続データ" href="persistent.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">高度な GUI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#python-functions">Python 関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gui.button_properties"><code class="docutils literal notranslate"><span class="pre">gui.button_properties()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.init"><code class="docutils literal notranslate"><span class="pre">gui.init()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.rebuild"><code class="docutils literal notranslate"><span class="pre">gui.rebuild()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.text_properties"><code class="docutils literal notranslate"><span class="pre">gui.text_properties()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.variant"><code class="docutils literal notranslate"><span class="pre">gui.variant()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#more-on-gui-rebuild">guit.rebuild</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#the-default-statement-the-gui-namespace-and-gui-rebuild">default ステートメント, gui 名前空間, gui.rebuild</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#gui-preferences">GUI Preferences</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gui.SetPreference"><code class="docutils literal notranslate"><span class="pre">gui.SetPreference()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.TogglePreference"><code class="docutils literal notranslate"><span class="pre">gui.TogglePreference()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.preference"><code class="docutils literal notranslate"><span class="pre">gui.preference()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example">例</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../gui_advanced.html">English</a> <a lang="zh-CN" href="../zh-CN/gui_advanced.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/gui_advanced.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">高度な GUI</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/gui_advanced.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../gui_advanced.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="advanced-gui">
+<span id="gui-advanced"></span><h1>高度な GUI<a class="headerlink" href="#advanced-gui" title="Link to this heading"> link</a></h1>
+<p>この章では gui の高度な使用についての雑多な事柄を扱います。</p>
+<section id="python-functions">
+<h2>Python 関数<a class="headerlink" href="#python-functions" title="Link to this heading"> link</a></h2>
+<p>GUI をサポートするPython関数がいくつかあります。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.button_properties">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">button_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.button_properties" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンの <cite>kind</cite> を指定すると、そのボタンの標準のスタイルプロパティーの辞書を返します。これは以下の組み合わせです。 :</p>
+<dl class="simple">
+<dt><a class="reference internal" href="style_properties.html#style-property-background"><code class="xref std std-propref docutils literal notranslate"><span class="pre">background</span></code></a></dt><dd><p>下記に記述します。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-padding"><code class="xref std std-propref docutils literal notranslate"><span class="pre">padding</span></code></a></dt><dd><p>(あれば)  gui.kind_borders.padding へのものです。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-xsize"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xsize</span></code></a></dt><dd><p>(あれば)  gui.kind_widthへのものです。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-ysize"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ysize</span></code></a></dt><dd><p>(あれば)  gui.kind_height へのものです。</p>
+</dd>
+</dl>
+<p>(<cite>kind</cite> が文字列 "nvl_button"ならば、これは gui.nvl_button_background 変数の方を探すことに注意してください)</p>
+<p>background は以下のうち最初にあったものをその背景画像とするフレームです。</p>
+<ul class="simple">
+<li><p>gui/button/kind_[prefix_].background.png</p></li>
+<li><p>gui/button/[prefix_].background.png</p></li>
+</ul>
+<p>gui 変数 gui.kind_borders があればそれが使用され、そうでなければ <a class="reference internal" href="gui.html#var-gui.button_borders"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.button_borders</span></code></a> が使用されます。 gui.kind_tile があれば、それが Borders がタイリングされるかを決定し、そうでなければ <a class="reference internal" href="gui.html#var-gui.button_tile"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.button_tile</span></code></a> がタイリングを制御します。</p>
+<p>[prefix_] の意味は <a class="reference internal" href="style_properties.html#style-prefix-search"><span class="std std-ref">スタイル接頭辞検索</span></a> を参照してください。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.init">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fov</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">75</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.init" title="Link to this definition"> link</a></dt>
+<dd><p>GUI を初期化します。</p>
+<dl class="simple">
+<dt><cite>width</cite></dt><dd><p>デフォルトウィンドウの幅です。</p>
+</dd>
+<dt><cite>height</cite></dt><dd><p>デフォルトウィンドウの高さです。</p>
+</dd>
+<dt><cite>fov</cite></dt><dd><p>3d ステージの視野です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.rebuild">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">rebuild</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.rebuild" title="Link to this definition"> link</a></dt>
+<dd><p>GUIを再構築します。</p>
+<p>これはかなり遅い関数であることに注意してください。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.text_properties">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">text_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.text_properties" title="Link to this definition"> link</a></dt>
+<dd><p>テキストボタンの <cite>kind</cite> を指定すると、そのボタンの標準のスタイルプロパティーの辞書を返します。これは以下の組み合わせです。 :</p>
+<dl class="simple">
+<dt><a class="reference internal" href="style_properties.html#style-property-font"><code class="xref std std-propref docutils literal notranslate"><span class="pre">font</span></code></a></dt><dd><p>あれば gui.kind_text_font へのものです。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-size"><code class="xref std std-propref docutils literal notranslate"><span class="pre">size</span></code></a></dt><dd><p>(あれば)  gui.kind_text_size へのものです。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-xalign"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xalign</span></code></a></dt><dd><p>(あれば)  gui.kind_text_xalign へのものです。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-textalign"><code class="xref std std-propref docutils literal notranslate"><span class="pre">textalign</span></code></a></dt><dd><p>(あれば)  gui.kind_text_xalign へのものです。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-layout"><code class="xref std std-propref docutils literal notranslate"><span class="pre">layout</span></code></a></dt><dd><p>gui.kind_text_xalign が 0 以上 1 以下なら、 "subtitle" へのものです。</p>
+</dd>
+</dl>
+<p>テキストの <a class="reference internal" href="style_properties.html#style-property-color"><code class="xref std std-propref docutils literal notranslate"><span class="pre">color</span></code></a> スタイルプロパティーを設定する変数も複数あります。</p>
+<dl class="simple">
+<dt>color</dt><dd><p>あれば gui.kind_text_colorへのものです。変数が設定されておらず、 <cite>accent</cite>  が True ならば、テキストの色をデフォルトのアクセントカラーに設定します。</p>
+</dd>
+<dt>insensitive_color</dt><dd><p>(あれば)  gui.kind_text_insensitive_color へのものです。</p>
+</dd>
+<dt>idle_color</dt><dd><p>(あれば)  gui.kind_text_idle_color へのものです。</p>
+</dd>
+<dt>hover_color</dt><dd><p>(あれば)  gui.kind_text_hover_color へのものです。</p>
+</dd>
+<dt>selected_color</dt><dd><p>(あれば)  gui.kind_text_selected_color へのものです。</p>
+</dd>
+</dl>
+<p>他のすべての <a class="reference internal" href="style_properties.html#text-style-properties"><span class="std std-ref">テキストスタイルプロパティー</span></a> も利用可能です。 <cite>kind</cite> が None でないときは、 <a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置スタイルプロパティー</span></a> も利用可能です。例えば gui.kind_text_outlines は outline スタイルプロパティーを設定し、 gui.kind_text_kerning はカーニングを設定します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.variant">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">variant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.variant" title="Link to this definition"> link</a></dt>
+<dd><p>デコレーターは gui が最初の初期化時および再構築時のたびに関数が呼び出されるようにします。これは次の形式で関数のデコレーターとしての使用を意図しています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="nd">@gui</span><span class="o">.</span><span class="na">variant</span>
+<span class="k">def</span> <span class="nf">small</span><span class="p">():</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">30</span>
+    <span class="c1"># ...</span>
+</pre></div>
+</div>
+<p><cite>f</cite> (関数)とスクリーン variant を指定する <cite>variant</cite> (文字列)で呼び出しても使えます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">gui.button_text_properties(kind=None,</span> <span class="pre">accent=False):</span></span></dt>
+<dd><p><a class="reference internal" href="#gui.text_properties" title="gui.text_properties"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.text_properties()</span></code></a> の廃止されたエイリアスです。</p>
+</dd></dl>
+
+<section id="more-on-gui-rebuild">
+<h3>guit.rebuild<a class="headerlink" href="#more-on-gui-rebuild" title="Link to this heading"> link</a></h3>
+<p>gui.rebuild 関数は GUI を更新して Ren'Py の 現在の状態を反映するやや遅い関数です。これは以下のことをします。 :</p>
+<ul class="simple">
+<li><p>gui 名前空間で変数を定義するすべての <code class="docutils literal notranslate"><span class="pre">define</span></code> ステートメントを再実行します。</p></li>
+<li><p>現在の言語ですべての <code class="docutils literal notranslate"><span class="pre">translate</span> <span class="pre">python</span></code> ブロックを再実行します。</p></li>
+<li><p>すべての  <code class="docutils literal notranslate"><span class="pre">style</span></code> ステートメントを再実行します。</p></li>
+<li><p>システムのすべてのスタイルを再構築します。</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> ブロックは <code class="docutils literal notranslate"><span class="pre">gui.rebuild</span></code> で再実行されないことに注意してください。このため</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="n">persistent</span><span class="o">.</span><span class="na">text_size</span>
+</pre></div>
+</div>
+<p>と</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="n">persistent</span><span class="o">.</span><span class="na">text_size</span>
+</pre></div>
+</div>
+<p>は異なります。</p>
+</section>
+<section id="the-default-statement-the-gui-namespace-and-gui-rebuild">
+<span id="gui-default"></span><h3>default ステートメント, gui 名前空間, gui.rebuild<a class="headerlink" href="#the-default-statement-the-gui-namespace-and-gui-rebuild" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">default</span></code> ステートメントは <code class="docutils literal notranslate"><span class="pre">gui</span></code> 名前空間に適用されると意味が変わります。 <code class="docutils literal notranslate"><span class="pre">gui</span></code> 名前空間の変数に適用されると、 default ステートメントの実行に define ステートメントが挟まれ、default ステートメントは <code class="xref py py-func docutils literal notranslate"><span class="pre">gui.rebulid()</span></code> が呼び出されても再実行されません。</p>
+<p>つまり、以下のコードがあるとすると</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">gui</span><span class="o">.</span><span class="n">accent_color</span> <span class="o">=</span> <span class="s2">"#c04040"</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">hover_color</span> <span class="o">=</span> <span class="n">gui</span><span class="o">.</span><span class="n">accent_color</span>
+</pre></div>
+</div>
+<p>ゲームの最初の起動時、accent color が設定され、hover color は accent color に設定されます(共に様々なスタイルの色に使用されます)。</p>
+<p>しかし、ゲームスクリプトとして以下のソースがあると</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">gui</span><span class="o">.</span><span class="n">accent_color</span> <span class="o">=</span> <span class="s2">"#4040c0"</span>
+<span class="k">$</span> <span class="n">gui</span><span class="o">.</span><span class="n">rebuild</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Ren'Py は define のみを再実行し、 hover color を accent color に設定し、スタイルを更新します。これにより、ゲーム中に gui の一部を変更可能になります。</p>
+<p>実行時に gui 変数を設定する場合、 <code class="docutils literal notranslate"><span class="pre">after_load</span></code> ラベルで gui.rebuild を呼び出す必要がある場合があります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">after_load</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">gui</span><span class="o">.</span><span class="n">rebuild</span><span class="p">()</span>
+    <span class="k">return</span>
+</pre></div>
+</div>
+<p>これは、 `` default`` で設定された変数にのみ適用されます。 GUI名前空間のすべての変数は、 <code class="docutils literal notranslate"><span class="pre">default</span></code> または <code class="docutils literal notranslate"><span class="pre">define</span></code> で設定されるべきです。</p>
+</section>
+</section>
+<section id="gui-preferences">
+<span id="id1"></span><h2>GUI の環境設定<a class="headerlink" href="#gui-preferences" title="Link to this heading"> link</a></h2>
+<p>Ren'Py は1つの関数に対応するアクションから成る GUI Preference システムもサポートしています。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.SetPreference">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">SetPreference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rebuild</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.SetPreference" title="Link to this definition"> link</a></dt>
+<dd><p>このアクションは <cite>name</cite> の gui preference を <cite>value</cite> に設定します。</p>
+<dl class="simple">
+<dt><cite>rebuild</cite></dt><dd><p>デフォルトでは True で、 <a class="reference internal" href="#gui.rebuild" title="gui.rebuild"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.rebuild()</span></code></a> を呼び出して変更を反映します。これは一般的に True ですが、 gui.SetPreference アクションが複数の場合は最後の1つ以外すべて False であるべきです。</p>
+</dd>
+</dl>
+<p>これはとても遅いアクションで、ボタンがホバーされるときの使用には適さないでしょう。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.TogglePreference">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">TogglePreference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rebuild</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.TogglePreference" title="Link to this definition"> link</a></dt>
+<dd><p>このアクションは <cite>name</cite> の gui preference を <cite>a</cite> と <cite>b</cite> の値でトグルします。値が <cite>a</cite> と等しければ、選択状態になります。</p>
+<dl class="simple">
+<dt><cite>rebuild</cite></dt><dd><p>デフォルトでは True で、 <a class="reference internal" href="#gui.rebuild" title="gui.rebuild"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.rebuild()</span></code></a> を呼び出して変更を反映します。これは一般的に True ですが、 gui.SetPreference アクションが複数の場合は最後の1つ以外すべて False であるべきです。</p>
+</dd>
+</dl>
+<p>これはとても遅いアクションで、ボタンがホバーされるときの使用には適さないでしょう。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.preference">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">preference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">...</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.preference" title="Link to this definition"> link</a></dt>
+<dd><p>この関数は <cite>name</cite> の gui preference の値を返します。</p>
+<dl class="simple">
+<dt><cite>default</cite></dt><dd><p>指定されると、この値はその gui preference のデフォルトの値になります。デフォルト値はその preference が最初に使用される時に指定されなければいけません。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<section id="example">
+<h3>例<a class="headerlink" href="#example" title="Link to this heading"> link</a></h3>
+<p>GUI preference システムは変数定義時に、Preference の名前とデフォルト値とともに <a class="reference internal" href="#gui.preference" title="gui.preference"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.preference()</span></code></a> を呼び出して使用します。例えば、 gui preferences を使用してテキストのフォントとサイズを定義できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_font</span> <span class="o">=</span> <span class="n">gui</span><span class="o">.</span><span class="n">preference</span><span class="p">(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"DejaVuSans.ttf"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="n">gui</span><span class="o">.</span><span class="n">preference</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>こうすると、 <a class="reference internal" href="#gui.SetPreference" title="gui.SetPreference"><code class="xref py py-class docutils literal notranslate"><span class="pre">gui.SetPreference</span></code></a> と <a class="reference internal" href="#gui.TogglePreference" title="gui.TogglePreference"><code class="xref py py-class docutils literal notranslate"><span class="pre">gui.TogglePreference</span></code></a> アクションを使用して、 preferences の値の変更が可能になります。こちらは Preferences スクリーンに追加できるいくつかの例になります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">vbox</span><span class="p">:</span>
+    <span class="na">style_prefix</span> <span class="s2">"check"</span>
+    <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Options"</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"OpenDyslexic"</span><span class="p">)</span> <span class="na">action</span> <span class="n">gui</span><span class="o">.</span><span class="n">TogglePreference</span><span class="p">(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"OpenDyslexic-Regular.otf"</span><span class="p">,</span> <span class="s2">"DejaVuSans.ttf"</span><span class="p">)</span>
+
+<span class="k">vbox</span><span class="p">:</span>
+    <span class="na">style_prefix</span> <span class="s2">"radio"</span>
+    <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Text Size"</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Small"</span><span class="p">)</span> <span class="na">action</span> <span class="n">gui</span><span class="o">.</span><span class="n">SetPreference</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Medium"</span><span class="p">)</span> <span class="na">action</span> <span class="n">gui</span><span class="o">.</span><span class="n">SetPreference</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Big"</span><span class="p">)</span> <span class="na">action</span> <span class="n">gui</span><span class="o">.</span><span class="n">SetPreference</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="persistent.html" class="btn btn-neutral float-left" title="永続データ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="screen_python.html" class="btn btn-neutral float-right" title="スクリーンと Python" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>多語言支持 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/translation.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="可視組件" href="displayables.html">
+    <link rel="prev" title="文本" href="text.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">多語言支持</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#primary-and-alternate-languages">主語言和備選語言</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#generating-translation-files">生成翻譯文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#translating-dialogue">多語言對話</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#translation-units">多語言支持的單元</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#translate">translate語句</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#more-complex-translations">更複雜的多語言支持</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#translation-tips">小建議</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#string-translations">菜單和字串的多語言支持</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#translating-substitutions">多語言替換</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extract-merge-translations">提取和復用多語言字串</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#image-file-translation">圖片和文件的多語言支持</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#style-translations">樣式的多語言支持</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deferred-translations">翻譯文件延遲載入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#default-language">預設語言</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#translation-info-screen">多語言資訊界面</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#translation-actions-functions-and-variables">多語言支持的行為、函數和變數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Language"><code class="docutils literal notranslate"><span class="pre">Language</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.change_language"><code class="docutils literal notranslate"><span class="pre">renpy.change_language()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_translation_identifier"><code class="docutils literal notranslate"><span class="pre">renpy.get_translation_identifier()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.known_languages"><code class="docutils literal notranslate"><span class="pre">renpy.known_languages()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">_()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id17"><code class="docutils literal notranslate"><span class="pre">__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id18"><code class="docutils literal notranslate"><span class="pre">___()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#p"><code class="docutils literal notranslate"><span class="pre">_p()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.translate_string"><code class="docutils literal notranslate"><span class="pre">renpy.translate_string()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#unsanctioned-translations">非常規多語言支持</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../translation.html">English</a> <a lang="zh-CN" href="../zh-CN/translation.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/translation.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">多語言支持</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/translation.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../translation.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="translation">
+<span id="id1"></span><h1>多語言支持<a class="headerlink" href="#translation" title="Link to this heading"></a></h1>
+<p>(譯者註：原文為“Translation”。將translation直譯為“翻譯”，容易引發歧義，所以文件中單獨出現時一律使用“多語言支持”，“translation file”則翻譯為“翻譯文件”。)
+Ren’Py包含了視覺系小說多語言支持的綜合框架。有4類要素支持多語言：</p>
+<dl class="simple">
+<dt>對話</dt><dd><p>腳本的主對話能夠支持多語言，包括各行文本內容的分割、合併、刪除和調整的一套規則。</p>
+</dd>
+<dt>菜單和介面字串</dt><dd><p>所有介面文本都支持多語言。</p>
+</dd>
+<dt>圖像和文件</dt><dd><p>選擇某種語言時，可以使用對應的一系列圖片和其他文件。</p>
+</dd>
+<dt>樣式</dt><dd><p>可以基於語言實現樣式訂製化，這樣遊戲會自動切換為對應某種語言的樣式。</p>
+</dd>
+</dl>
+<p>目前Ren’Py的多語言支持主要聚焦在標準化的多語言支持。如果實現的話，創作者就可以使用將遊戲腳本直接扔給多語言解釋器，或者自己創建多語言模板。目前支持的非標準化多語言支持有諸多限制。</p>
+<section id="primary-and-alternate-languages">
+<span id="id2"></span><h2>主語言和備選語言<a class="headerlink" href="#primary-and-alternate-languages" title="Link to this heading"></a></h2>
+<p>Ren’Py需要每一個作品都使用一種主語言編寫。這種主語言無論具體是哪國的，都被稱作 <code class="docutils literal notranslate"><span class="pre">None</span></code> 語言。(如果使用英語編寫，英語就是 <code class="docutils literal notranslate"><span class="pre">None</span></code> 語言。)</p>
+<p>備選語言在作品中出現時，推薦使用原來的Python標識符連寫兩次。(格式為，以字母或下劃線開頭，後面跟字母、數字或者下劃線。)</p>
+<p>當選用None語言後，Ren’Py的大多數多語言支持功能都會關閉，
+例如Ren’Py內建的異常提示字串和默認菜單項等。
+在你項目代碼中找不到這些字串，也不會放入遊戲的最終分發版中。
+你可以在 <code class="file docutils literal notranslate"><span class="pre">game/tl/None/common.rpym</span></code> 文件中找到這些字串。
+這些字串的用處有兩點：
+1. 非英語做為None語言時提供多語言支持；
+2. 允許創作者在遊戲中自訂翻譯。</p>
+<p>啟動器的語言會作為項目創建時的預設語言。Ren’Py內部的字串初始化時也會使用同種語言。</p>
+</section>
+<section id="generating-translation-files">
+<span id="id3"></span><h2>生成翻譯文件<a class="headerlink" href="#generating-translation-files" title="Link to this heading"></a></h2>
+<p>當項目腳本是正常可用的情況下，我們可以在Ren’Py啟動器中選擇“生成翻譯文件”。啟動器將提示你需要生成的語言名稱，然後創建或更新翻譯文件。</p>
+<p>翻譯文件是在game文件夾中一個名為“tl”的子文件夾下的同名目錄中。例如，如果你為tutorial項目創建了piglatin的語言支持，對應的語言支持文件將會放在 <code class="file docutils literal notranslate"><span class="pre">tutorial/game/tl/piglatin</span></code> 目錄下。</p>
+<p>每一個遊戲腳本文件都會被創建對應的翻譯文件。common.rpy文件也會被創建，其內容包含所有Ren’Py製作遊戲使用的通用字串的多語言支持。</p>
+</section>
+<section id="translating-dialogue">
+<span id="id4"></span><h2>多語言對話<a class="headerlink" href="#translating-dialogue" title="Link to this heading"></a></h2>
+<p>因為Ren’Py是一個視覺系小說引擎，我們最需要的自然就是對話的多語言支持。Ren’Py包含了一個具有可塑性的框架，允許對話內容的分割、合併、調整順序及整段刪除。</p>
+<section id="translation-units">
+<span id="id5"></span><h3>多語言支持的單元<a class="headerlink" href="#translation-units" title="Link to this heading"></a></h3>
+<p>一個由0個或多個可支持多語言的語句構成的語句塊(block)是多語言支持的基礎單元，後面可選加上一條say語句。可支持多語言的語句包括voice和nvl語句。例如下面腳本中的：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="n">e</span> <span class="s2">"Thank you for taking a look at the Ren'Py translation framework."</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+
+    <span class="n">e</span> <span class="s2">"We aim to provide a comprehensive framework for translating dialogue, strings, images, and styles."</span>
+
+    <span class="n">e</span> <span class="s2">"Pretty much everything your game needs!"</span>
+</pre></div>
+</div>
+<p>這段腳本可以分割為多個多語言支持單元。每個單元都有對應的一個標識符用於聲明該單元。標識符根據單元前的腳本標籤(label)和單元內的語句來生成。(如果多個單元被聲明為同一個多語言數字，從第二個單元開始會自動添加上一個自然數編號便於區分。)</p>
+<p>在上面的樣例腳本中，第一個單元生成的標識號為start_636ae3f5，包含這條語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Thank you for taking a look at the Ren'Py translation framework."</span>
+</pre></div>
+</div>
+<p>第二個單元的標識號是start_bd1ad9e1m，包含這條語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"We aim to provide a comprehensive framework for translating dialogue, strings, images, and styles."</span>
+</pre></div>
+</div>
+<p>第三個單元的標識號是start_9e949aac，包含這條語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Pretty much everything your game needs!"</span>
+</pre></div>
+</div>
+<p>當遊戲腳本載入時，這些多語言支持的單元會被Ren’Py自動創建。</p>
+</section>
+<section id="translate">
+<span id="translation-statement"></span><span id="translate-statement"></span><h3>translate語句<a class="headerlink" href="#translate" title="Link to this heading"></a></h3>
+<p>當你生成了對某種語言的支持時，Ren’Py會針對每一個多語言支持單元生成一條translate語句。我們再以剛才的那段腳本舉例，Ren’Py生成的語句如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># game/script.rpy:95</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_636ae3f5</span><span class="p">:</span>
+
+    <span class="c1"># e "Thank you for taking a look at the Ren'Py translation framework."</span>
+    <span class="n">e</span> <span class="s2">""</span>
+
+<span class="c1"># game/script.rpy:99</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_bd1ad9e1</span><span class="p">:</span>
+
+    <span class="c1"># e "We aim to provide a comprehensive framework for translating dialogue, strings, images, and styles."</span>
+    <span class="n">e</span> <span class="s2">""</span>
+
+<span class="c1"># game/script.rpy:101</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_9e949aac</span><span class="p">:</span>
+
+    <span class="c1"># e "Pretty much everything your game needs!"</span>
+    <span class="n">e</span> <span class="s2">""</span>
+</pre></div>
+</div>
+<p>編輯這個文件就可以實現對piglatin語言的支持了。完成編輯後的樣子如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># game/script.rpy:95</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_636ae3f5</span><span class="p">:</span>
+    <span class="c1"># e "Thank you for taking a look at the Ren'Py translation framework."</span>
+    <span class="n">e</span> <span class="s2">"Ankthay ouyay orfay akingtay away ooklay atway ethay En'Pyray anslationtray ameworkfray."</span>
+
+<span class="c1"># game/script.rpy:99</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_bd1ad9e1</span><span class="p">:</span>
+
+    <span class="c1"># e "We aim to provide a comprehensive framework for translating dialogue, strings, images, and styles."</span>
+    <span class="n">e</span> <span class="s2">"Eway aimway otay ovidepray away omprehensivecay ameworkfray orfay anslatingtray ialogueday, ingsstray, imagesway, andway ylesstay."</span>
+
+<span class="c1"># game/script.rpy:101</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_9e949aac</span><span class="p">:</span>
+
+    <span class="c1"># e "Pretty much everything your game needs!"</span>
+    <span class="n">e</span> <span class="s2">"Ettypray uchmay everythingway ouryay amegay eedsnay!"</span>
+</pre></div>
+</div>
+<p>當引擎在主線腳本中遇到一個語句塊(block)，Ren’Py就會檢查是否存在對應的translate語句存在。如果存在的話，Ren’Py將會執行translate語句，並向用戶顯示對應語言的內容。</p>
+</section>
+<section id="more-complex-translations">
+<span id="id6"></span><h3>更複雜的多語言支持<a class="headerlink" href="#more-complex-translations" title="Link to this heading"></a></h3>
+<p>translate語句中數量並不要求與原語言語句數量保持1比1。例如，一行很長的語句可以分割：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># game/script.rpy:99</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_bd1ad9e1</span><span class="p">:</span>
+    <span class="c1"># e "We aim to provide a comprehensive framework for translating dialogue, strings, images, and styles."</span>
+    <span class="n">e</span> <span class="s2">"Eway aimway otay ovidepray away omprehensivecay ameworkfray..."</span>
+    <span class="n">e</span> <span class="s2">"...orfay anslatingtray ialogueday, ingsstray, imagesway, andway ylesstay."</span>
+</pre></div>
+</div>
+<p>或者某條語句可以移除，並用 <code class="docutils literal notranslate"><span class="pre">pass</span></code> 語句代替。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># game/script.rpy:101</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_9e949aac</span><span class="p">:</span>
+
+     <span class="c1"># e "Pretty much everything your game needs!"</span>
+     <span class="k">pass</span>
+</pre></div>
+</div>
+<p>甚至可以運行非對話型的語句，比如條件語句或者Python語句。例如，我們可以把下面這句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"You scored [points] points!"</span>
+</pre></div>
+</div>
+<p>在其他語言中寫成：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># game/script.rpy:103</span>
+<span class="k">translate</span> <span class="n">piglatin</span> <span class="n">start_36562aba</span><span class="p">:</span>
+
+    <span class="c1"># e "You scored [points] points!"</span>
+    <span class="k">$</span> <span class="n">latin_points</span> <span class="o">=</span> <span class="n">to_roman_numerals</span><span class="p">(</span><span class="n">points</span><span class="p">)</span>
+    <span class="n">e</span> <span class="s2">"Ouyay oredscay [latin_points] ointspay!"</span>
+</pre></div>
+</div>
+</section>
+<section id="translation-tips">
+<span id="id7"></span><h3>小建議<a class="headerlink" href="#translation-tips" title="Link to this heading"></a></h3>
+<p>在處理多語言支持的對話內容時必須非常小心，特別是某個腳本標籤(label)下某個對話內容重複多次的情況。在某些時候，有必要在主語言腳本中直接聲明多語言支持的標識符，像這條語句：</p>
+<p>有時候，需要修改原語言對話內容中的某一行，但不想要修改所有翻譯文件的對應內容。
+例如，英語中修復了個拼寫錯誤，但不想要修改俄語的翻譯文件。</p>
+<p>此時可以在say語句中使用 <code class="docutils literal notranslate"><span class="pre">id</span></code> 從句，指定語言的翻譯ID。
+例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="n">e</span> <span class="s2">"This used to have a typo."</span> <span class="na">id</span> <span class="n">start_61b861a2</span>
+</pre></div>
+</div>
+<p>增加文本標籤(label)也可能會導致多語言支持衝突。為了防止這種情況出現，腳本標籤(label)後加上一個 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 分句就可以在翻譯文件生成時忽略這個標籤：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">ignored_by_translation</span> <span class="k">hide</span><span class="p">:</span>
+    <span class="s2">"..."</span>
+</pre></div>
+</div>
+<p>由於多語言語句塊(block)中可以包含Python語句，這些Python語句不應該在超過其所處語句塊(block)之外造成任何副作用。這是因為，切換語言會重啟多語言支持語句塊(block)，語句塊內的Python語句的副作用會發生多次。</p>
+</section>
+</section>
+<section id="string-translations">
+<span id="menu-and-string-translations"></span><span id="id8"></span><h2>菜單和字串的多語言支持<a class="headerlink" href="#string-translations" title="Link to this heading"></a></h2>
+<p>除了對話，Ren’Py也可以提供菜單與其他字串內文本的多語言支持。介面的各種語言文本條數是嚴格1比1對應的。某個字串被對上的話，就能被另一種語言的字串替換。</p>
+<p>當生成翻譯文件時，Ren’Py會掃描腳本文件中的菜單和 _()函數中定義的字串。然後它會將這些字串內容放入一個多語言字串語句塊(block)中。例如，如果我們有如下的腳本內容：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">))</span>
+
+<span class="c1"># ...</span>
+
+<span class="k">menu</span><span class="p">:</span>
+
+    <span class="s2">"Go West"</span><span class="p">:</span>
+        <span class="c1"># ...</span>
+
+    <span class="s2">"Head East"</span><span class="p">:</span>
+        <span class="c1"># ...</span>
+</pre></div>
+</div>
+<p>Ren’Py會自動生成：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="n">piglatin</span> <span class="k">strings</span><span class="p">:</span>
+
+    <span class="k">old</span> <span class="s2">"Eileen"</span>
+    <span class="k">new</span> <span class="s2">""</span>
+
+    <span class="k">old</span> <span class="s2">"Go West"</span>
+    <span class="k">new</span> <span class="s2">""</span>
+
+    <span class="k">old</span> <span class="s2">"Head East"</span>
+    <span class="k">new</span> <span class="s2">""</span>
+</pre></div>
+</div>
+<p>完成後的多語言支持內容為：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="n">piglatin</span> <span class="k">strings</span><span class="p">:</span>
+
+    <span class="k">old</span> <span class="s2">"Eileen"</span>
+    <span class="k">new</span> <span class="s2">"Eileenway"</span>
+
+    <span class="k">old</span> <span class="s2">"Go West"</span>
+    <span class="k">new</span> <span class="s2">"Ogay Estway"</span>
+
+    <span class="k">old</span> <span class="s2">"Head East"</span>
+    <span class="k">new</span> <span class="s2">"Eadhay Eastway"</span>
+</pre></div>
+</div>
+<p>字串的多語言支持用於在對話中內插的某些字串。那些字串不能以對話形式支持多語言。</p>
+<p>如果某個字串同時用在多處，可以使用{#…}文本標籤(tag)加以區別。儘管這些字串使用同樣的名字，Ren’Py把這些稍有差別的字串看作需要多語言支持：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"New"</span>
+<span class="s2">"New{#project}"</span>
+<span class="s2">"New{#game}"</span>
+<span class="s2">"New{#playlist}"</span>
+</pre></div>
+</div>
+<p>translate字串語句可以用來對None語言腳本的轉換。在使用非英語編寫的遊戲中，translate字串語句可以用來轉換Ren’Py的用戶介面。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="kc">None</span> <span class="k">strings</span><span class="p">:</span>
+    <span class="k">old</span> <span class="s2">"Start Game"</span>
+    <span class="k">new</span> <span class="s2">"Artstay Amegay"</span>
+</pre></div>
+</div>
+<section id="translating-substitutions">
+<span id="id9"></span><h3>多語言替換<a class="headerlink" href="#translating-substitutions" title="Link to this heading"></a></h3>
+<p>!t標誌用於表示多語言的字串轉換。下面這段腳本使用了原對話和多語言字串的組合：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">mood_points</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"great"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"awful"</span><span class="p">)</span>
+
+<span class="s2">"I'm feeling [mood!t]."</span>
+</pre></div>
+</div>
+</section>
+<section id="extract-merge-translations">
+<span id="id10"></span><h3>提取和復用多語言字串<a class="headerlink" href="#extract-merge-translations" title="Link to this heading"></a></h3>
+<p>多語言字串可以從某個項目中提取，然後移植到另一個項目。完成這點需要以下步驟：</p>
+<ul class="simple">
+<li><p>選取來源項目，並選擇“生成翻譯文件”。</p></li>
+<li><p>輸入需要提取的語言，並點擊“導出字串翻譯”。</p></li>
+<li><p>回到主選單，選取目標項目，並選擇“生成翻譯文件”。</p></li>
+<li><p>輸入需要復用的語言(通常與之前提取的語言相通)，並選擇“合併字串翻譯”。</p></li>
+</ul>
+<p>這裡有兩個選項，控制語言的復用功能：</p>
+<dl class="simple">
+<dt>替換已存在的翻譯</dt><dd><p>如果選用這項，已經存在的重要翻譯文件會被覆蓋。默認情況下，復用過程會拒絕覆蓋已經存在的重要翻譯文件。</p>
+</dd>
+<dt>反轉語言</dt><dd><p>在復用之前反轉主備語言類型。例如，使用一個原本英語為主語言俄語為備選語言的項目，復用為“俄語為主語言英語為備選語言”的項目時，就需要勾選該項。</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="image-file-translation">
+<span id="id11"></span><h2>圖片和文件的多語言支持<a class="headerlink" href="#image-file-translation" title="Link to this heading"></a></h2>
+<p>當讓一個遊戲支持多語言時，最好替換文件時帶一個語言版本號。例如，某個圖片包含文本，最好的辦法是使用帶其他文字的圖片替換。而那個新的圖片帶一個語言版本號。</p>
+<p>Ren’Py遇到這種情況時，會在translation文件夾裡尋找對應的圖片。例如，假如使用了“piglatin”語言，並載入了“library.png”圖片，Ren’Py就會使用 <code class="file docutils literal notranslate"><span class="pre">game/tl/piglatin/library.png</span></code> 圖片代替 <code class="file docutils literal notranslate"><span class="pre">game/library.png</span></code>。</p>
+<p>如果檔案位置直接在game目錄中，該目錄應該包含在對應的語言中。
+例如，文件 <code class="file docutils literal notranslate"><span class="pre">game/gui/main_menu.png</span></code>，可以使用 <code class="file docutils literal notranslate"><span class="pre">game/tl/piglatin/gui/main_menu.png</span></code> 作為多語言替換圖。</p>
+</section>
+<section id="style-translations">
+<span id="id12"></span><h2>樣式的多語言支持<a class="headerlink" href="#style-translations" title="Link to this heading"></a></h2>
+<p>當對某個遊戲實現多語言支持時，最好變更樣式(style)——特別是那些與字體相關的樣式。Ren’Py使用多語言樣式語句塊(block)和多語言python語句塊處理這類情況。這些語句塊(block)可以更改語言相關的變數和樣式。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="n">piglatin</span> <span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">font</span> <span class="s2">"stonecutter.ttf"</span>
+</pre></div>
+</div>
+<p>更常見的是，對話使用的字體由 <a class="reference internal" href="gui.html#var-gui.text_font"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.text_font</span></code></a> 決定。
+系統文本，比如異常界面、可達性菜單和GUI菜單，都由 <a class="reference internal" href="gui.html#var-gui.system_font"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.system_font</span></code></a> 項決定。
+系統使用的字體應能同時顯示ASCII碼和其他對應語言文字。
+綜上，可以這樣訂製：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="n">piglatin</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_font</span> <span class="o">=</span> <span class="s2">"stonecutter.ttf"</span>
+    <span class="n">gui</span><span class="o">.</span><span class="n">system_font</span> <span class="o">=</span> <span class="s2">"Noto Sans.ttf"</span>
+</pre></div>
+</div>
+<p>當某種語言被啟用——無論是遊戲開始時還是中途修改語言——Ren’Py都會重設初始化環節內所有樣式的內容。
+Ren’Py會運行所有與當前啟用語言相關的 <code class="docutils literal notranslate"><span class="pre">translate</span> <span class="pre">python</span></code> 語句塊、style語句塊和translate style語句塊，保證文件中這些語句塊被優先執行。
+最後，Ren’Py會重建所有樣式，並使語言修改生效。</p>
+<p>樣式的多語言支持可以添加在任何.rpy文件中。</p>
+</section>
+<section id="deferred-translations">
+<span id="id13"></span><h2>翻譯文件延遲載入<a class="headerlink" href="#deferred-translations" title="Link to this heading"></a></h2>
+<p>比較大的遊戲如果一口氣載入所有翻譯文件相當耗時。為了能提速，Ren’Py提供了翻譯文件延遲載入功能。
+若要啟用該功能，需要在腳本中添加：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">defer_tl_scripts</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<p>通常這行會寫在 <code class="file docutils literal notranslate"><span class="pre">options.rpy</span></code> 或其他載入優先度高於翻譯文件的腳本中。</p>
+<p>當該項為True時，Ren’Py不會在初始化階段載入 <code class="file docutils literal notranslate"><span class="pre">tl/</span><em><span class="pre">language</span></em></code> 目錄下的腳本。
+之後，只有首次啟用某種語言後，Ren’Py才會在遊戲啟動時載入對應翻譯文件。</p>
+<p>由於在初始化階段不載入 <code class="file docutils literal notranslate"><span class="pre">tl/</span><em><span class="pre">language</span></em></code> 目錄的文件，所以這些文件不應包含在初始化階段必須執行的內容。
+比如 <code class="docutils literal notranslate"><span class="pre">init</span></code> 或 <code class="docutils literal notranslate"><span class="pre">python</span></code> 開頭的語句塊，<code class="docutils literal notranslate"><span class="pre">screen</span></code>、<code class="docutils literal notranslate"><span class="pre">image</span></code>、<code class="docutils literal notranslate"><span class="pre">transform</span></code> 等語句。
+翻譯文件應該只有以 <code class="docutils literal notranslate"><span class="pre">translate</span></code>、<code class="docutils literal notranslate"><span class="pre">translate</span> <span class="pre">python</span></code> 和 <code class="docutils literal notranslate"><span class="pre">translate</span> <span class="pre">style</span></code> 開頭的語句塊。</p>
+</section>
+<section id="default-language">
+<span id="id14"></span><h2>預設語言<a class="headerlink" href="#default-language" title="Link to this heading"></a></h2>
+<p>使用以下方法可以選擇預設語言：</p>
+<ul class="simple">
+<li><p>根據設置的RENPY_LANGUAGE環境變數。</p></li>
+<li><p>根據設置的 <a class="reference internal" href="#var-config.language"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.language</span></code></a> 。</p></li>
+<li><p>使用之前遊戲中選擇的語言選項。</p></li>
+<li><p>遊戲第一次執行，並且 <a class="reference internal" href="config.html#var-config.enable_language_autodetect"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.enable_language_autodetect</span></code></a> 的值是True時，Ren’Py會嘗試使用 <a class="reference internal" href="config.html#var-config.locale_to_language_function"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.locale_to_language_function</span></code></a> 或 <a class="reference internal" href="config.html#var-config.locale_to_language_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.locale_to_language_map</span></code></a> 自動檢測語言。</p></li>
+<li><p>遊戲第一次執行時，使用 <a class="reference internal" href="config.html#var-config.default_language"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_language</span></code></a> 。</p></li>
+<li><p>以上情況都未配置，使用None語言。</p></li>
+</ul>
+</section>
+<section id="translation-info-screen">
+<span id="id15"></span><h2>多語言資訊界面<a class="headerlink" href="#translation-info-screen" title="Link to this heading"></a></h2>
+<p>進入開發者菜單(Shift+D)後選擇“Show Translation Info”，可以發現一個關於多語言的界面。
+對於非開發人員，該界面可以使用如下腳本顯示：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">screen</span> <span class="n">_translation_info</span>
+</pre></div>
+</div>
+</section>
+<section id="translation-actions-functions-and-variables">
+<span id="id16"></span><h2>多語言支持的行為、函數和變數<a class="headerlink" href="#translation-actions-functions-and-variables" title="Link to this heading"></a></h2>
+<p>切換語言的主要辦法是使用語言的行為函數。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ChangeResourcePathTranslation">
+<span class="sig-name descname"><span class="pre">ChangeResourcePathTranslation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">translation</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ChangeResourcePathTranslation" title="Link to this definition"></a></dt>
+<dd><p>更改 path 下的資源所使用的翻譯路徑。</p>
+<dl class="simple">
+<dt><cite>path</cite></dt><dd><p>資源路徑前綴，需要包含載入資源時指定的目錄。例如，通過 <a class="reference internal" href="audio.html#renpy.music.play" title="renpy.music.play"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.play()</span></code></a> 載入的音訊使用 <code class="docutils literal notranslate"><span class="pre">audio/</span></code> 前綴。</p>
+</dd>
+<dt><cite>translation</cite></dt><dd><p>要采用的翻譯路徑前綴。為 None 時刪除這項映射，恢復根據全局語言查找。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Language">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Language</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">language</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Language" title="Link to this definition"></a></dt>
+<dd><p>將遊戲語言改為 <cite>language</cite> 。</p>
+<dl class="simple">
+<dt><cite>language</cite></dt><dd><p>一個字串，表示切換的目標語言，若為None表示遊戲腳本預設語言。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>語言行為函數可以用於在自訂配置界面添加一個語言自訂選項。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">frame</span><span class="p">:</span>
+    <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+    <span class="k">has</span> <span class="k">vbox</span>
+
+    <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Language"</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="s2">"English"</span> <span class="na">action</span> <span class="n">Language</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="s2">"Igpay Atinlay"</span> <span class="na">action</span> <span class="n">Language</span><span class="p">(</span><span class="s2">"piglatin"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>還有三個與多語言支持相關的函數：</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.change_language">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">change_language</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">language</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.change_language" title="Link to this definition"></a></dt>
+<dd><p>一個字串，表示切換的目標語言命，若為None表示遊戲腳本預設語言。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_translation_identifier">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_translation_identifier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_translation_identifier" title="Link to this definition"></a></dt>
+<dd><p>返回當前語句的翻譯文件標識符。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_translation_info">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_translation_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_translation_info" title="Link to this definition"></a></dt>
+<dd><p>傳回指定標識符的譯文資訊。language 為 None 時傳回原文資訊。</p>
+<dl class="simple">
+<dt><cite>identifier</cite></dt><dd><p>翻譯標識符。為 None 時傳回當前顯示文字的資訊。</p>
+</dd>
+<dt><cite>language</cite></dt><dd><p>語言名稱。為 None 時傳回原文資訊。</p>
+</dd>
+</dl>
+<p>查不到任何資訊時傳回 None，否則傳回具有下列屬性的物件。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="renpy.language">
+<span class="sig-name descname"><span class="pre">language</span></span><a class="headerlink" href="#renpy.language" title="Link to this definition"></a></dt>
+<dd><p>譯文所用的語言。</p></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="identifier">
+<span class="sig-name descname"><span class="pre">identifier</span></span><a class="headerlink" href="#identifier" title="Link to this definition"></a></dt>
+<dd><p>譯文的標識符。</p></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="filename">
+<span class="sig-name descname"><span class="pre">filename</span></span><a class="headerlink" href="#filename" title="Link to this definition"></a></dt>
+<dd><p>包含該譯文的檔名。</p></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="linenumber">
+<span class="sig-name descname"><span class="pre">linenumber</span></span><a class="headerlink" href="#linenumber" title="Link to this definition"></a></dt>
+<dd><p>該譯文在檔案中的行號。</p></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="source">
+<span class="sig-name descname"><span class="pre">source</span></span><a class="headerlink" href="#source" title="Link to this definition"></a></dt>
+<dd><p>組成譯文的字符串列表。這里只包括某些語句，其中包含構成大多數譯文的 say 語句。</p></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.known_languages">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">known_languages</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.known_languages" title="Link to this definition"></a></dt>
+<dd><p>返回已知語言的集。不包含預設語言None。</p>
+</dd></dl>
+
+<p>此外，還有四個與字串多語言支持相關的函數：</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">_</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd><p>(單下劃線)返回字串 <cite>s</cite> 的原語言內容。Ren’Py會搜尋該函數傳入的字串，並把它們加入到多語言支持字串列表中。這些字串不會轉換為其他語言，直到他們被顯示過。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id17">
+<span class="sig-name descname"><span class="pre">__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id17" title="Link to this definition"></a></dt>
+<dd><p>(雙下劃線)返回字串 <cite>s</cite> 轉換成當前語言後的內容。該函數返回的字串會被加入到多語言支持字串列表中。注意字串可以經歷過雙重轉換。如果其匹配到一個對應的多語言字串則顯示轉換後的結果。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id18">
+<span class="sig-name descname"><span class="pre">___</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id18" title="Link to this definition"></a></dt>
+<dd><p>(連續3個下劃線)立刻將 <cite>s</cite> 轉換成當前語言。若在 <a class="reference internal" href="text.html#text-interpolation"><span class="std std-ref">文本內插</span></a> 中調用此函數，則會在作用域內使用本地變數調用。
+注意，此時顯示的字串可能經過了兩次轉換。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="p">
+<span class="sig-name descname"><span class="pre">_p</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#p" title="Link to this definition"></a></dt>
+<dd><p>將一個字串重新格式化並標記其是支持多語言的。使用文本組件顯示的字串是轉換過語言的。該函數的用途是，使用表單格式(form)定義多行字串：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">about</span> <span class="o">=</span> <span class="n">_p</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">    These two lines will be combined together</span>
+<span class="s2">    to form a long line.</span>
+
+<span class="s2">    This line will be separate.</span>
+<span class="s2">    """</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>重新格式化會將整段文本斷行，移除每行開頭和結尾的空白。整段文本末尾的空白行會被刪除。段落中的空白行會被插入段落分割符。{p}文本標籤(tag)可以斷行，但不會增加新的空白行。</p>
+<p>在字串多語言支持中的使用方式如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">old</span> <span class="s2">"These two lines will be combined together to form a long line.</span><span class="se">\n\n</span><span class="s2">This line will be separate."</span>
+<span class="k">new</span> <span class="n">_p</span><span class="p">(</span><span class="s2">"""</span>
+<span class="s2">    These two lines will be combined together</span>
+<span class="s2">    to form a long line. Bork bork bork.</span>
+
+<span class="s2">    This line will be separate. Bork bork bork.</span>
+<span class="s2">    """</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.translate_string">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">translate_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">language</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;renpy.object.Sentinel</span> <span class="pre">object</span> <span class="pre">at</span> <span class="pre">0x7f5afce071f0&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.translate_string" title="Link to this definition"></a></dt>
+<dd><p>將 <cite>s</cite> 立刻翻譯為指定語言 <cite>language</cite> 並返回。
+如果 <cite>language</cite> 的值是Default，使用設置(preferences)中的語言。
+經過該函數翻譯後的字串 <strong>不會</strong> 被添加到可翻譯字串列表中。指定某個字串的語言可能會導致其發生兩次翻譯的情況。</p>
+</dd></dl>
+
+<p>這裡有兩個語言相關的變數。一個是 <a class="reference internal" href="config.html#var-config.default_language"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_language</span></code></a> ，用於改變遊戲預設語言。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_preferences.language">
+<span class="sig-name descname"><span class="pre">_preferences.language</span></span><a class="headerlink" href="#var-_preferences.language" title="Link to this definition"></a></dt>
+<dd><p>當前語言名稱，如果使用的是預設語言則是None。需要改變語言的話，調用 <a class="reference internal" href="#renpy.change_language" title="renpy.change_language"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.change_language()</span></code></a> 函數。</p>
+</dd></dl>
+
+</section>
+<section id="unsanctioned-translations">
+<span id="id19"></span><h2>非常規多語言支持<a class="headerlink" href="#unsanctioned-translations" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>創建非常規多語言支持前，最好獲取原遊戲創作者的許可。</p>
+</div>
+<p>在沒有遊戲創作者原生支持的情況下，Ren’Py也有一點支持可以創建多語言支持。Ren’Py能根據遊戲內所有字串自動生成一個字串多語言支持的文件。因為多語言字串可以用在未轉換過的對話，這個小技巧可以讓遊戲直接支持多語言。</p>
+<p>想要創建一個字串翻譯文件，需要執行以下步驟：</p>
+<ul class="simple">
+<li><p>設置環境變數RENPY_LANGUAGE為你想要添加的目標語言。</p></li>
+<li><p>設置環境變數RENPY_UPDATE_STRINGS為一個非空值。</p></li>
+<li><p>執行遊戲直到看見目標文本內容。</p></li>
+</ul>
+<p>這些操作會更新 <code class="file docutils literal notranslate"><span class="pre">game/tl/language/strings.rpy</span></code> 文件，其中包含所有多語言字串的一個模板。</p>
+<p>如果某個遊戲內部不支持更改語言，可以在 <a class="reference internal" href="#var-config.language"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.language</span></code></a>
+中使用一個 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> 語句塊(block)，強行切換到目標語言。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_preferences.resource_path_translations">
+<span class="sig-name descname"><span class="pre">_preferences.resource_path_translations</span></span> <span class="pre">=</span> <span class="pre">{}</span><a class="headerlink" href="#var-_preferences.resource_path_translations" title="Link to this definition"></a></dt>
+<dd><p>將資源路徑前綴映射為翻譯路徑前綴。在按照全局語言搜索之前，載入器會先使用這項映射。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.language">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.language</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-config.language" title="Link to this definition"></a></dt>
+<dd><p>若不是None，會在遊戲啟動時切換為該語言，覆蓋用戶之前更改過的設置。</p>
+</dd></dl>
+
+<p>除了使用字串的多語言支持解決對話的問題，上面描述的非常規多語言支持技巧也可以應用在圖片和樣式上。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="text.html" class="btn btn-neutral float-left" title="文本" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="displayables.html" class="btn btn-neutral float-right" title="可視組件" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

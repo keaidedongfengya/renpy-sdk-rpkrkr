@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transform プロパティー — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../transform_properties.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="トランジション" href="transitions.html">
+    <link rel="prev" title="Transform" href="transforms.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Transform プロパティー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#list-of-transform-properties">transform プロパティーの一覧</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#positioning">配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rotation">回転</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#zoom-and-flip">ズームと反転</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#pixel-effects">ピクセルエフェクト</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#polar-positioning">極座標配置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#polar-positioning-of-the-anchor">極座標配置でのアンカー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cropping-and-resizing">トリミングとサイズ変更</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#panning-and-tiling">パンとタイリング</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#transitions">トランジション</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#other">その他</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#property-order">プロパティーの順番</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#deprecated-transform-properties">廃止された transform プロパティーの一覧</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../transform_properties.html">English</a> <a lang="zh-CN" href="../zh-CN/transform_properties.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/transform_properties.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Transform プロパティー</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/transform_properties.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../transform_properties.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="transform-properties">
+<h1>Transform プロパティー<a class="headerlink" href="#transform-properties" title="Link to this heading"> link</a></h1>
+<p>Transform プロパティーは displayable をどう描画するか設定するために、 <a class="reference internal" href="transforms.html"><span class="doc">Transform</span></a> によって使用されます。これらは通常、 <a class="reference internal" href="transforms.html#atl"><span class="std std-ref">ATL</span></a> または <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform</span></code></a> クラスを使用して設定されます。</p>
+<section id="list-of-transform-properties">
+<span id="id1"></span><h2>transform プロパティーの一覧<a class="headerlink" href="#list-of-transform-properties" title="Link to this heading"> link</a></h2>
+<p>以下の transform プロパティーが存在します。</p>
+<p>型が <a class="reference internal" href="style_properties.html#term-position"><span class="xref std std-term">position</span></a> として指定されている場合、その相対要素は、含んでいる領域 (<a class="reference internal" href="#transform-property-pos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">pos</span></code></a> の場合) または displayable (<a class="reference internal" href="#transform-property-anchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">anchor</span></code></a> の場合) のサイズの割合として解釈されます。</p>
+<p>すべてのプロパテーィが独立しているわけではないことに注意してください。たとえば、 <a class="reference internal" href="#transform-property-xalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xalign</span></code></a> と <a class="reference internal" href="#transform-property-xpos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xpos</span></code></a> はどちらも、同じ基本データの一部を更新します。 <code class="docutils literal notranslate"><span class="pre">parallel</span></code> ステートメントでは、同じデータを共有するプロパティーを調整するブロックが 1 つ以上あるべきではありません。 angle プロパティーと radius プロパティーは、水平位置と垂直位置の両方を設定します。</p>
+<section id="positioning">
+<h3>配置<a class="headerlink" href="#positioning" title="Link to this heading"> link</a></h3>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-pos">
+<span class="sig-name descname"><span class="pre">pos</span></span><a class="headerlink" href="#transform-property-pos" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(position, position)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>(0, 0)</p>
+</dd>
+</dl>
+<p>これを含む領域の左上隅に対する位置です。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xpos">
+<span class="sig-name descname"><span class="pre">xpos</span></span><a class="headerlink" href="#transform-property-xpos" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>position</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0</p>
+</dd>
+</dl>
+<p>これを含む領域の左端に対する水平位置です。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-ypos">
+<span class="sig-name descname"><span class="pre">ypos</span></span><a class="headerlink" href="#transform-property-ypos" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>position</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0</p>
+</dd>
+</dl>
+<p>これを含む領域の上端に対する垂直位置です。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-anchor">
+<span class="sig-name descname"><span class="pre">anchor</span></span><a class="headerlink" href="#transform-property-anchor" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(position, position)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>(0, 0)</p>
+</dd>
+</dl>
+<p>displayable の左上隅に対するアンカー位置です。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xanchor">
+<span class="sig-name descname"><span class="pre">xanchor</span></span><a class="headerlink" href="#transform-property-xanchor" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>position</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0</p>
+</dd>
+</dl>
+<p>displayable の左端に対する水平アンカー位置です。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-yanchor">
+<span class="sig-name descname"><span class="pre">yanchor</span></span><a class="headerlink" href="#transform-property-yanchor" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>position</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0</p>
+</dd>
+</dl>
+<p>displayable の上端に対する垂直アンカー位置です。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-align">
+<span class="sig-name descname"><span class="pre">align</span></span><a class="headerlink" href="#transform-property-align" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(float, float)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>(0.0, 0.0)</p>
+</dd>
+</dl>
+<p>pos と anchor を同じ値にするのに相当します。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xalign">
+<span class="sig-name descname"><span class="pre">xalign</span></span><a class="headerlink" href="#transform-property-xalign" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0.0</p>
+</dd>
+</dl>
+<p>xpos および xanchor をこの値に設定するのに相当します。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-yalign">
+<span class="sig-name descname"><span class="pre">yalign</span></span><a class="headerlink" href="#transform-property-yalign" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0.0</p>
+</dd>
+</dl>
+<p>ypos および yanchor をこの値に設定するのに相当します。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="#transform-property-offset" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(absolute, absolute)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>(0, 0)</p>
+</dd>
+</dl>
+<p>displayable の縦横方向のオフセットのピクセル数です。正の数は下または右向きのオフセットになります。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xoffset">
+<span class="sig-name descname"><span class="pre">xoffset</span></span><a class="headerlink" href="#transform-property-xoffset" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>absolute</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0</p>
+</dd>
+</dl>
+<p>displayable の水平方向のオフセットのピクセル数です。正の数の右向きのオフセットです。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-yoffset">
+<span class="sig-name descname"><span class="pre">yoffset</span></span><a class="headerlink" href="#transform-property-yoffset" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>absolute</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0</p>
+</dd>
+</dl>
+<p>displayable の縦方向のオフセットのピクセル数です。正の数は下向きのオフセットです。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xycenter">
+<span class="sig-name descname"><span class="pre">xycenter</span></span><a class="headerlink" href="#transform-property-xycenter" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(position, position)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>(0.0, 0.0)</p>
+</dd>
+</dl>
+<p>xpos をこのプロパティーの値に、xanchor を 0.5 に設定するのに相当します。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xcenter">
+<span class="sig-name descname"><span class="pre">xcenter</span></span><a class="headerlink" href="#transform-property-xcenter" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>position</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0.0</p>
+</dd>
+</dl>
+<p>xpos をこのプロパティーの値に、xanchor を 0.5 に設定するのに相当します。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-ycenter">
+<span class="sig-name descname"><span class="pre">ycenter</span></span><a class="headerlink" href="#transform-property-ycenter" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>position</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0.0</p>
+</dd>
+</dl>
+<p>ypos をこのプロパティーの値に、ranchor を 0.5 に設定するのに相当しますえ</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-subpixel">
+<span class="sig-name descname"><span class="pre">subpixel</span></span><a class="headerlink" href="#transform-property-subpixel" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>boolean</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>False</p>
+</dd>
+</dl>
+<p>True の場合、サブピクセル(訳注: 1ピクセル以下での描画)による位置決めを使用して子は配置されます。</p>
+<p>Subpixel によるポジションニングは複数のピクセルに渡って描画され、特定の1つのピクセルには描画されない(透明度を含む)色に影響を与えます。subpixel ポジションは (通常) 移動と組み合わせて使用され、その画像はその端が画面の可視領域にあれば移動方向に透明な境界をもつようになります。</p>
+<p>例えばあるキャラクターの立ち絵が水平に移動しているなら、左右に透明な境界線を持つことになります。背景に対するパンニングでは可視領域を拡張して端が見えないのでこれらは起こりません。</p>
+</dd></dl>
+
+</section>
+<section id="rotation">
+<h3>回転<a class="headerlink" href="#rotation" title="Link to this heading"> link</a></h3>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-rotate">
+<span class="sig-name descname"><span class="pre">rotate</span></span><a class="headerlink" href="#transform-property-rotate" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float または None</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None なら、回転は起こりません。そうでなければ、画像はこの角度だけ時計回りに回転します。displayable を回転すると、rotate_pad の設定に従ってリサイズされます。 xanchor および yanchor が 0.5 でなければ、これによって位置取りが変わることがあります。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-rotate_pad">
+<span class="sig-name descname"><span class="pre">rotate_pad</span></span><a class="headerlink" href="#transform-property-rotate_pad" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>boolean</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>True</p>
+</dd>
+</dl>
+<p>True の場合、回転された displayable の幅と高さが、元の幅と高さの斜辺と同じになるように埋め込まれます。これは transform が中身を回転させてもサイズが変わらないことを保証します。 False の場合、 transform は transform された displayable を含む最小限のサイズになります。これは固定回転に向いています。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-transform_anchor">
+<span class="sig-name descname"><span class="pre">transform_anchor</span></span><a class="headerlink" href="#transform-property-transform_anchor" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>boolean</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>False</p>
+</dd>
+</dl>
+<p>True なら anchor の位置は切り取られた子に配置され、子の transform とともに拡大や回転します。つまりこれは anchor をそれを中心に子が回転したり、サイズが変更したりする点にします。</p>
+</dd></dl>
+
+</section>
+<section id="zoom-and-flip">
+<h3>ズームと反転<a class="headerlink" href="#zoom-and-flip" title="Link to this heading"> link</a></h3>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-zoom">
+<span class="sig-name descname"><span class="pre">zoom</span></span><a class="headerlink" href="#transform-property-zoom" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>1.0</p>
+</dd>
+</dl>
+<p>displayable を指定した係数倍ズームします。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xzoom">
+<span class="sig-name descname"><span class="pre">xzoom</span></span><a class="headerlink" href="#transform-property-xzoom" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>1.0</p>
+</dd>
+</dl>
+<p>displayable を指定した係数倍水平にズームします。負の値は画像を水平に反転します。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-yzoom">
+<span class="sig-name descname"><span class="pre">yzoom</span></span><a class="headerlink" href="#transform-property-yzoom" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>1.0</p>
+</dd>
+</dl>
+<p>displayable を指定した係数倍垂直にズームします。負の値は画像を垂直に反転します。</p>
+</dd></dl>
+
+</section>
+<section id="pixel-effects">
+<h3>ピクセルエフェクト<a class="headerlink" href="#pixel-effects" title="Link to this heading"> link</a></h3>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-nearest">
+<span class="sig-name descname"><span class="pre">nearest</span></span><a class="headerlink" href="#transform-property-nearest" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>boolean</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>True なら displayable とその子は最近傍補間を使用して描画されます。 False なら displayable とその子は双一次補間で描画されます。None なら親の設定から引き継がれるか、 <a class="reference internal" href="config.html#var-config.nearest_neighbor"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.nearest_neighbor</span></code></a> が使用されます。これはデフォルトでは False です。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#transform-property-alpha" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>1.0</p>
+</dd>
+</dl>
+<p>displayable の不透明度を制御します。</p>
+<p>alpha transform は transform の子で構成される各画像に独立して適用されます。これはキャラクターとの距離を考慮してキャラクターを見るときのように、子が重なり合っていると望まぬ結果になるかもしれません。 <a class="reference internal" href="displayables.html#Flatten" title="Flatten"><code class="xref py py-func docutils literal notranslate"><span class="pre">Flatten()</span></code></a> displayable はこれらの問題の手助けになるでしょう。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-additive">
+<span class="sig-name descname"><span class="pre">additive</span></span><a class="headerlink" href="#transform-property-additive" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0.0</p>
+</dd>
+</dl>
+<p>Ren'Py が加算合成をどう処理するかを制御します。 1.0 なら Ren'Py は ADD 処理を使用し、 0.0 なら OVER 処理を使用して描画します。</p>
+<p>Additive blending は transform のそれぞれの子に独立して処理されます。</p>
+<p>完全な加算合成は対象のアルファチャンネルを置き換えず、加算合成された画像は不透明な部分に直接描画されていなければ見えないでしょう ( viewport, <a class="reference internal" href="displayables.html#Flatten" title="Flatten"><code class="xref py py-func docutils literal notranslate"><span class="pre">Flatten()</span></code></a>, <a class="reference internal" href="displayables.html#Frame" title="Frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">Frame()</span></code></a> や一部のトランジションのような複雑な処理は加算合成で問題を起こすかもしれません )。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-matrixcolor">
+<span class="sig-name descname"><span class="pre">matrixcolor</span></span><a class="headerlink" href="#transform-property-matrixcolor" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None, Matrix または  MatrixColor</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None またはこの transform の子が描画するすべての色を置き換えるプロパティーの値です。補間は MatrixColor が使用されたときのみサポートされます。 MatrixColor は構造的に同じです。詳細は <a class="reference internal" href="matrixcolor.html"><span class="doc">Matrixcolor</span></a> を参照してください。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-blur">
+<span class="sig-name descname"><span class="pre">blur</span></span><a class="headerlink" href="#transform-property-blur" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>displayable の境界まで <cite>blur</cite> ピクセル分この transform の子をブラーします。ブラー方法の正確な詳細は Ren'Py のバージョンで変更するかもしれません。また、特に画像のブラーが変化していくときはブラーが人工的に感じられるかもしれません。</p>
+<p>ブラー処理をすると子が引き延ばさ、ブラー処理前に子は透明な背景に描画されます。</p>
+</dd></dl>
+
+</section>
+<section id="polar-positioning">
+<h3>極座標配置<a class="headerlink" href="#polar-positioning" title="Link to this heading"> link</a></h3>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-around">
+<span class="sig-name descname"><span class="pre">around</span></span><a class="headerlink" href="#transform-property-around" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(position, position)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>(0.0, 0.0)</p>
+</dd>
+</dl>
+<p>これを含む領域の左上端に対する (<a class="reference internal" href="#transform-property-angle"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">angle</span></code></a> と <a class="reference internal" href="#transform-property-radius"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">radius</span></code></a> から算出される) 極座標の開始位置を指定します。この2つの合計が最終的な <a class="reference internal" href="#transform-property-pos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">pos</span></code></a> になります。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-angle">
+<span class="sig-name descname"><span class="pre">angle</span></span><a class="headerlink" href="#transform-property-angle" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+<p>極座標で指定する位置の角度成分を指定します。これは 0 がスクリーンの上、90 が右になる度数で測定されます。</p>
+<p>Ren'Py はこの角度を0度以上360度未満の間に固定します。この範囲外の値が設定された場合、この範囲内の同等の角度に設定されてから使用されます。(これを-10に設定することは、350に設定することと同じです)。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-radius">
+<span class="sig-name descname"><span class="pre">radius</span></span><a class="headerlink" href="#transform-property-radius" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>position</p>
+</dd>
+</dl>
+<p>極座標で指定される位置の半径成分です。</p>
+<p>浮動小数ならば、その transform に対して利用可能な幅と高さの小さい方にスケーリングされます。</p>
+</dd></dl>
+
+</section>
+<section id="polar-positioning-of-the-anchor">
+<h3>極座標配置でのアンカー<a class="headerlink" href="#polar-positioning-of-the-anchor" title="Link to this heading"> link</a></h3>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>極座標を使用してアンカーの配置もできますが、単に <a class="reference internal" href="#transform-property-anchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">anchor</span></code></a> を (0.5, 0.5) に設定して、displayable の中心に配置する方が便利な場合が多いです。</p>
+</div>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-anchoraround">
+<span class="sig-name descname"><span class="pre">anchoraround</span></span><a class="headerlink" href="#transform-property-anchoraround" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(position, position)</p>
+</dd>
+</dl>
+<p>これは、 displayable の左上隅を基準にした始点を指定し、そこから ( <a class="reference internal" href="#transform-property-anchorangle"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">anchorangle</span></code></a> と <a class="reference internal" href="#transform-property-anchorradius"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">anchorradius</span></code></a> から計算される) 極ベクトルが描画されます。この 2 つの合計により、最終的な <a class="reference internal" href="#transform-property-anchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">anchor</span></code></a> が得られます。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-anchorangle">
+<span class="sig-name descname"><span class="pre">anchorangle</span></span><a class="headerlink" href="#transform-property-anchorangle" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(float)</p>
+</dd>
+</dl>
+<p>極座標におけるアンカー位置の角度成分を指定します。これは 0 が上、90 が右になる度数で指定されます。</p>
+<p>Ren'Py はこの角度を0度以上360度未満の間に固定します。この範囲外の値が設定された場合、この範囲内の同等の角度に設定されてから使用されます。(これを-10に設定することは、350に設定することと同じです)。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-anchorradius">
+<span class="sig-name descname"><span class="pre">anchorradius</span></span><a class="headerlink" href="#transform-property-anchorradius" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(position)</p>
+</dd>
+</dl>
+<p>極座標で指定されるアンカー位置の半径成分です。</p>
+<p>float の場合、displayable のサイズと形状に合わせて水平方向と垂直方向に拡大縮小されます: 高さが幅と等しくない場合、半径は厳密には絶対座標というわけではないので、 anchorangle を変化させたときに楕円運動になります。そのため、このプロパティーには <code class="docutils literal notranslate"><span class="pre">int</span></code> または <a class="reference internal" href="style_properties.html#absolute" title="absolute"><code class="xref py py-func docutils literal notranslate"><span class="pre">absolute()</span></code></a> の値のみを渡すことをお勧めします。</p>
+</dd></dl>
+
+</section>
+<section id="cropping-and-resizing">
+<h3>トリミングとサイズ変更<a class="headerlink" href="#cropping-and-resizing" title="Link to this heading"> link</a></h3>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-crop">
+<span class="sig-name descname"><span class="pre">crop</span></span><a class="headerlink" href="#transform-property-crop" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または (position, position, position, position)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None でなければ displayable は指定されたボックスに切り取られます。ボックスは (x, y, width, height) のタプルとして指定され、x と y は子の左上隅に対するボックスの左上隅の座標です。すべての値は元の画像の境界の外側に拡大できますが、幅と高さは正の値である必要があり、外側の領域は透明になります。</p>
+<p>cornerとcropが指定されると、cropがcornerより優先されます。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-corner1">
+<span class="sig-name descname"><span class="pre">corner1</span></span><a class="headerlink" href="#transform-property-corner1" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または (position, position)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None を指定するか、crop ボックスの左上隅を指定します。値は元画像の境界より外側に拡張できます。 corner より crop が優先されます。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-corner2">
+<span class="sig-name descname"><span class="pre">corner2</span></span><a class="headerlink" href="#transform-property-corner2" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または (position, position)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None または、 crop ボックスの右下隅を指定します。値は元の画像の境界外に拡大できますが、 <a class="reference internal" href="#transform-property-corner1"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">corner1</span></code></a> より小さくてはいけません。 corner より crop が優先されます。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xysize">
+<span class="sig-name descname"><span class="pre">xysize</span></span><a class="headerlink" href="#transform-property-xysize" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または (position, position)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None でなければ Displayable を指定のサイズにスケールします。これは <a class="reference internal" href="#transform-property-xsize"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xsize</span></code></a> と <a class="reference internal" href="#transform-property-ysize"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">ysize</span></code></a> プロパティーをそれぞれ1つ目と2つ目の要素に設定するのと同じです。</p>
+<p>これは <a class="reference internal" href="#transform-property-fit"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">fit</span></code></a> プロパティーに影響されます。.</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xsize">
+<span class="sig-name descname"><span class="pre">xsize</span></span><a class="headerlink" href="#transform-property-xsize" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または position</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None または、displayable の幅が合わせられる値を指定します。</p>
+<p>これは <a class="reference internal" href="#transform-property-fit"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">fit</span></code></a> プロパティーに影響されます。.</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-ysize">
+<span class="sig-name descname"><span class="pre">ysize</span></span><a class="headerlink" href="#transform-property-ysize" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または position</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None または、displayable の高さが合わせられる値を指定します。</p>
+<p>これは <a class="reference internal" href="#transform-property-fit"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">fit</span></code></a> プロパティーに影響されます。.</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><a class="headerlink" href="#transform-property-fit" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または文字列</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>以下の表に応じて Displayable のサイズを合わせます。ここでの「方向」は次の通りです。 :</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#transform-property-xsize"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xsize</span></code></a> と <a class="reference internal" href="#transform-property-ysize"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">ysize</span></code></a> の両方が None でなければ、両方のサイズが方向として扱われます。</p></li>
+<li><p>それらのプロパティーの一方のみが None でなければその方向のみが使用されます。</p></li>
+<li><p>そうではなく、 fit が None でなければ、その transform が含まれている領域が方向として使用されます。</p></li>
+</ul>
+<p>fit と xsize, ysize がすべて None なら、このプロパティーは適用されません。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%">
+<col style="width: 85.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">contain</span></code></p></td>
+<td><p>アスペクト比を維持して各方向の指定を超えない範囲で大きくする</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cover</span></code></p></td>
+<td><p>アスペクト比を維持してすべての方向の指定に合う、または超えるように小さくする</p></td>
+</tr>
+<tr class="row-even"><td><p>None または <code class="docutils literal notranslate"><span class="pre">fill</span></code></p></td>
+<td><p>displayable を正確に方向指定に合うように引き延ばす</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scale-down</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">contain</span></code>  同様ですが、 displayable のサイズを増加させない</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scale-up</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cover</span></code> 同様だが、 displayable のサイズを小さくしない</p></td>
+</tr>
+</tbody>
+</table>
+</dd></dl>
+
+</section>
+<section id="panning-and-tiling">
+<h3>パンとタイリング<a class="headerlink" href="#panning-and-tiling" title="Link to this heading"> link</a></h3>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xpan">
+<span class="sig-name descname"><span class="pre">xpan</span></span><a class="headerlink" href="#transform-property-xpan" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None か、360度のパノラマ画像を水平に振る角度と解釈されます。画像の中心は0度として扱われ、左右はそれぞれ-180から180度になります。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-ypan">
+<span class="sig-name descname"><span class="pre">ypan</span></span><a class="headerlink" href="#transform-property-ypan" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None か、360度のパノラマ画像を縦に振る角度と解釈されます。画像の中心は0度として扱われ、上下はそれぞれ-180から180度になります。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-xtile">
+<span class="sig-name descname"><span class="pre">xtile</span></span><a class="headerlink" href="#transform-property-xtile" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>1</p>
+</dd>
+</dl>
+<p>水平に敷き詰める画像の個数です。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-ytile">
+<span class="sig-name descname"><span class="pre">ytile</span></span><a class="headerlink" href="#transform-property-ytile" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>1</p>
+</dd>
+</dl>
+<p>縦に敷き詰める画像の個数です。</p>
+</dd></dl>
+
+</section>
+<section id="transitions">
+<h3>トランジション<a class="headerlink" href="#transitions" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="transitions.html#atl-transitions"><span class="std std-ref">ATL トランジション</span></a> を参照してください。</p>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-delay">
+<span class="sig-name descname"><span class="pre">delay</span></span><a class="headerlink" href="#transform-property-delay" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>0.0</p>
+</dd>
+</dl>
+<p>この transform がトランジションとして使われるなら、これはトランジションの持続時間になります。 <a class="reference internal" href="transitions.html#atl-transitions"><span class="std std-ref">ATL トランジション</span></a> を参照してください。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-events">
+<span class="sig-name descname"><span class="pre">events</span></span><a class="headerlink" href="#transform-property-events" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>boolean</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>True</p>
+</dd>
+</dl>
+<p>True の場合、この transform の子にイベントが渡されます。False の場合、イベントはブロックされます(これはATL トランジション で使用され、イベントが old_widget に達することを防ぎます)。</p>
+</dd></dl>
+
+</section>
+<section id="other">
+<h3>その他<a class="headerlink" href="#other" title="Link to this heading"> link</a></h3>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-fps">
+<span class="sig-name descname"><span class="pre">fps</span></span><a class="headerlink" href="#transform-property-fps" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float または None</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None でなければ transform 内部の時間を離散的になるように変更します。例えば、 transform の fps が 10 なら、 transform 内の時間は 0.1 の倍数に切り捨てられます。これにより、より低いフレームレートをシミュレートできます。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-show_cancels_hide">
+<span class="sig-name descname"><span class="pre">show_cancels_hide</span></span><a class="headerlink" href="#transform-property-show_cancels_hide" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>boolean</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>True</p>
+</dd>
+</dl>
+<p>非表示中のものと同じタグや名前の displayable や スクリーンが表示されると、通常は非表示中の Displayable やスクリーンは削除されて非表示の transform はキャンセルされます。非表示する transform でこのプロパティーが False なら、このキャンセルは起きず、非表示の tranform は最後まで実行されます。</p>
+</dd></dl>
+
+<p>ドキュメントの他の部分で記述される一連の transform プロパティーもあります。 :</p>
+<dl class="simple">
+<dt>3D Stage プロパティー :</dt><dd><p><a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-point_to"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">point_to</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-orientation"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">orientation</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-xrotate"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xrotate</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-yrotate"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">yrotate</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-zrotate"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">zrotate</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-matrixanchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixanchor</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-matrixtransform"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixtransform</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-zpos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">zpos</span></code></a>, <a class="reference internal" href="3dstage.html#transform-property-zzoom"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">zzoom</span></code></a></p>
+</dd>
+<dt>Model-based rendering プロパティー :</dt><dd><p><a class="reference internal" href="model.html#transform-property-blend"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">blend</span></code></a>, <a class="reference internal" href="model.html#transform-property-mesh"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">mesh</span></code></a>, <a class="reference internal" href="model.html#transform-property-mesh_pad"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">mesh_pad</span></code></a>, <a class="reference internal" href="model.html#transform-property-shader"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">shader</span></code></a></p>
+</dd>
+<dt>GL プロパティー :</dt><dd><p><a class="reference internal" href="model.html#gl-properties"><span class="std std-ref">GL properties</span></a> を参照してください。</p>
+</dd>
+<dt>Uniforms:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">u_</span></code> で始まるプロパティーは <a class="reference internal" href="model.html#custom-shaders"><span class="std std-ref">custom shaders</span></a> に使用される uniform です。</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="property-order">
+<h2>プロパティーの順番<a class="headerlink" href="#property-order" title="Link to this heading"> link</a></h2>
+<p>transform プロパティーは、次の順序で適用されます。</p>
+<ol class="arabic simple">
+<li><p>fps</p></li>
+<li><p>mesh, blur</p></li>
+<li><p>tile</p></li>
+<li><p>pan</p></li>
+<li><p>crop, corner1, corner2</p></li>
+<li><p>xysize, size, maxsize</p></li>
+<li><p>zoom, xzoom, yzoom</p></li>
+<li><p>point_to</p></li>
+<li><p>orientation</p></li>
+<li><p>xrotate, yrotate, zrotate</p></li>
+<li><p>rotate</p></li>
+<li><p>zpos</p></li>
+<li><p>matrixtransform, matrixanchor</p></li>
+<li><p>zzoom</p></li>
+<li><p>perspective</p></li>
+<li><p>nearest, blend, alpha, additive, shader</p></li>
+<li><p>matrixcolor</p></li>
+<li><p>GL プロパティーとユニフォーム変数</p></li>
+<li><p>位置プロパティー</p></li>
+<li><p>show_cancels_hide</p></li>
+</ol>
+</section>
+<section id="deprecated-transform-properties">
+<h2>廃止された transform プロパティーの一覧<a class="headerlink" href="#deprecated-transform-properties" title="Link to this heading"> link</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>より最近の機能と衝突する可能性があるため現在のゲームでは次のプロパティーは使用するべきでありません。これらは互換性を保つためだけに同じ動作を実現する新しい方法とともに残されています。</p>
+</div>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-alignaround">
+<span class="sig-name descname"><span class="pre">alignaround</span></span><a class="headerlink" href="#transform-property-alignaround" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>(float, float)</p>
+</dd>
+</dl>
+<p><a class="reference internal" href="#transform-property-anchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">anchor</span></code></a>, <a class="reference internal" href="#transform-property-around"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">around</span></code></a>, <a class="reference internal" href="#transform-property-anchoraround"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">anchoraround</span></code></a> を同じ値にします。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-crop_relative">
+<span class="sig-name descname"><span class="pre">crop_relative</span></span><a class="headerlink" href="#transform-property-crop_relative" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>boolean</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>True</p>
+</dd>
+</dl>
+<p>Falseなら <a class="reference internal" href="#transform-property-crop"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">crop</span></code></a>, <a class="reference internal" href="#transform-property-corner1"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">corner1</span></code></a>, <a class="reference internal" href="#transform-property-corner2"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">corner2</span></code></a> の浮動小数要素は元画像の高さと幅の割合ではなくピクセル数の絶対値として処理されます。</p>
+<p>ピクセル数の絶対値を表現する場合には、 crop_relative プロパティーを使用する代わりに <a class="reference internal" href="style_properties.html#absolute" title="absolute"><code class="xref py py-func docutils literal notranslate"><span class="pre">absolute()</span></code></a> インスタンスをそれらのプロパティーに指定するべきです。必要であれば、不明確な型の値は <a class="reference internal" href="style_properties.html#absolute" title="absolute"><code class="xref py py-func docutils literal notranslate"><span class="pre">absolute()</span></code></a> callable でラップできます。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-size">
+<span class="sig-name descname"><span class="pre">size</span></span><a class="headerlink" href="#transform-property-size" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または (int, int)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>これは、浮動小数点値をピクセルの絶対数として解釈する <a class="reference internal" href="#transform-property-xysize"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xysize</span></code></a> の古いバージョンです。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-maxsize">
+<span class="sig-name descname"><span class="pre">maxsize</span></span><a class="headerlink" href="#transform-property-maxsize" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または (int, int)</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None を指定しなければ、 指定したサイズのボックスに収まる範囲でアスペクト比を維持しつつ displayable を拡大します。</p>
+<p>同じ結果を得るには、 <a class="reference internal" href="#transform-property-xysize"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xysize</span></code></a> プロパティーにその値を与え、 <a class="reference internal" href="#transform-property-fit"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">fit</span></code></a> プロパティーの値に "contain" を設定します。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="transforms.html" class="btn btn-neutral float-left" title="Transform" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transitions.html" class="btn btn-neutral float-right" title="トランジション" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

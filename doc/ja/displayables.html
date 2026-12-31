@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Displayable — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../displayables.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="Transform" href="transforms.html">
+    <link rel="prev" title="翻訳" href="translation.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Displayable</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#images">画像</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Image"><code class="docutils literal notranslate"><span class="pre">Image()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#svg-images">SVG 画像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#image-like-displayables">イメージライク displayable</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#AlphaMask"><code class="docutils literal notranslate"><span class="pre">AlphaMask</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Borders"><code class="docutils literal notranslate"><span class="pre">Borders</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Borders.padding"><code class="docutils literal notranslate"><span class="pre">Borders.padding</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#Composite"><code class="docutils literal notranslate"><span class="pre">Composite()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Crop"><code class="docutils literal notranslate"><span class="pre">Crop()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#DynamicImage"><code class="docutils literal notranslate"><span class="pre">DynamicImage</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Flatten"><code class="docutils literal notranslate"><span class="pre">Flatten</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Frame"><code class="docutils literal notranslate"><span class="pre">Frame</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Null"><code class="docutils literal notranslate"><span class="pre">Null</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Solid"><code class="docutils literal notranslate"><span class="pre">Solid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Tile"><code class="docutils literal notranslate"><span class="pre">Tile</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#text-displayables">Text Displayables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dynamic-displayables">動的 displayable</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ConditionSwitch"><code class="docutils literal notranslate"><span class="pre">ConditionSwitch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#DynamicDisplayable"><code class="docutils literal notranslate"><span class="pre">DynamicDisplayable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ShowingSwitch"><code class="docutils literal notranslate"><span class="pre">ShowingSwitch()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#layer-displayables">Layer Displayable</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Layer"><code class="docutils literal notranslate"><span class="pre">Layer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#layout-boxes-and-grids">レイアウトボックスとグリッド</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Fixed"><code class="docutils literal notranslate"><span class="pre">Fixed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#HBox"><code class="docutils literal notranslate"><span class="pre">HBox()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#VBox"><code class="docutils literal notranslate"><span class="pre">VBox()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Grid"><code class="docutils literal notranslate"><span class="pre">Grid()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#effects">効果</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#AlphaBlend"><code class="docutils literal notranslate"><span class="pre">AlphaBlend()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#image-manipulators">画像マニピュレータ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#placeholders">プレースホルダ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Placeholder"><code class="docutils literal notranslate"><span class="pre">Placeholder</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#displayable-prefixes">Displayable Prefixes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">その他参照</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../displayables.html">English</a> <a lang="zh-CN" href="../zh-CN/displayables.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/displayables.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Displayable</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/displayables.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../displayables.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="displayables">
+<span id="id1"></span><h1>Displayable<a class="headerlink" href="#displayables" title="Link to this heading"> link</a></h1>
+<p>displayable は、ユーザーに表示されるオブジェクトです。Ren'Py の displayable には多くの用途があります。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">image</span></code> ステートメントを使って画像名に代入する。</p></li>
+<li><p>screen 言語の <code class="docutils literal notranslate"><span class="pre">add</span></code> ステートメントを使って screen に追加する。</p></li>
+<li><p>設定変数に代入する。</p></li>
+<li><p>スタイルプロパティーに代入する。</p></li>
+</ul>
+<p>displayable を受け取る Ren'Py の関数や変数には、次の指定できます。 :</p>
+<ul class="simple">
+<li><p>後述の関数のいずれかを呼び出して作成された Displayable 型のオブジェクト。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:</span></code> を含む文字列。滅多に使用されませんが、 <a class="reference internal" href="#displayable-prefix"><span class="std std-ref">displayable prefixes</span></a> 節を参照してください。</p></li>
+<li><p>ドット  <code class="docutils literal notranslate"><span class="pre">.</span></code> を含む文字列。このような文字列は <a class="reference internal" href="#Image" title="Image"><code class="xref py py-func docutils literal notranslate"><span class="pre">Image()</span></code></a> によってファイル名として解釈されます。</p></li>
+<li><p>カラー カラーは "#rgb", "#rgba", "#rrggbb", または "#rrggbbaa" の形式の 16 進数の文字列または、 <a class="reference internal" href="color_class.html#Color" title="Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a> クラス、 (r, g, b, a) のそれぞれが 0 から 255 までの整数のタプルで指定されます。カラーは <a class="reference internal" href="#Solid" title="Solid"><code class="xref py py-func docutils literal notranslate"><span class="pre">Solid()</span></code></a> に渡されます。</p></li>
+<li><p>画像名 上記以外の文字列は image ステートメントや <a class="reference internal" href="displaying_images.html#images-directory"><span class="std std-ref">image directory</span></a> で定義された画像への参照として解釈されます。</p></li>
+<li><p>リスト リストが指定されると、各要素は後述するように拡張され、ファイル名や画像名にマッチするか確認されます。マッチすれば拡張は止まり、マッチしたものが上述のように処理されます。</p></li>
+</ul>
+<p>文字列には "eileen [mood]" や "eileen_[outfit]_[mood].png" のように1 つ以上の角括弧があるかもしれません。そのような文字列が指定されると、dynamic image が作成されます。dynamic image には各インタラクション(say または menu ステートメントなど)の開始時に処理される <a class="reference internal" href="text.html#text-interpolation"><span class="std std-ref">データの置換</span></a> があります。結果の文字列は上記のルールに基いて処理されます。</p>
+<p>"[prefix_]" を含む文字列は、現在の displayable に対応する各スタイル接頭辞に置き換えられます。</p>
+<section id="images">
+<span id="id2"></span><h2>画像<a class="headerlink" href="#images" title="Link to this heading"> link</a></h2>
+<p>最もよく使われる displayable は Image です。これはディスクからファイルを読み込んで表示します。Image はよく使われるため、 displayable を期待する文脈にファイル名の文字列が使われると、その Image が自動的に作成されます。 Image を直接使う必要があるのは、スタイルプロパティーから画像を作成したいときだけです。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Image">
+<span class="sig-name descname"><span class="pre">Image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimize_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oversample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">96</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mipmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Image" title="Link to this definition"> link</a></dt>
+<dd><p>ファイルから画像をロードします。 <cite>filename</cite> はファイル名の文字列です。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>これは拡張子も含む画像ファイル名です。</p>
+</dd>
+<dt><cite>optimize_bounds</cite></dt><dd><p>True なら、画像のうち矩形領域内部の不透明なピクセルの部分のみが GPU メモリーにロードされます(これを False にするのは画像を shader への入力に使用するときのみです)。</p>
+</dd>
+<dt><cite>oversample</cite></dt><dd><p>この値が1より大きい場合、画像はオーバーサンプリングされ、論理的なサイズより多くのピクセルが使用されているとみなされます。例えば、2048x2048の画像ファイルに対してオーバーサンプルが2であれば、レイアウト上1024x1024の画像として扱われます。</p>
+</dd>
+<dt><cite>dpi</cite></dt><dd><p>SVG画像のDPIです。これはデフォルトでは96ですが、増やしてより大きな、減らしてより小さなSVG画像を描画できます。</p>
+</dd>
+<dt><cite>mipmap</cite></dt><dd><p>これが "auto" なら、ゲームがデフォルトサイズの 75% 未満に縮小された場合にのみ、画像のミップマップが生成されます。これが True なら、ミップマップは常に生成されます。これが False の場合、ミップマップは生成されません。 None の場合、デフォルトでは config.mipmap から所得します。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="RawTexture">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RawTexture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">premultiply</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RawTexture" title="Link to this definition"></a></dt>
+<dd><p>画像をテクスチャとして読み込み、境界を最適化しません。</p>
+<dl class="simple">
+<dt><cite>premultiply</cite></dt><dd><p>False の場合、読み込み時にアルファの事前乗算を行わず、色チャンネルをそのままシェーダーに渡します。法線マップのように色チャンネルをアルファで伸縮すべきでないデータを含むテクスチャに適しています。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># These two lines are equivalent.</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="o">=</span> <span class="s2">"logo.png"</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">)</span>
+
+<span class="c1"># Using Image allows us to specify a default position as part of</span>
+<span class="c1"># an image.</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="n">right</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>4つの画像ファイルフォーマットの使用を推奨します。 :</p>
+<ul class="simple">
+<li><p>AVIF</p></li>
+<li><p>WEBP</p></li>
+<li><p>PNG</p></li>
+<li><p>JPG</p></li>
+</ul>
+<p>1つのベクター画像ファイルフォーマットの使用を推奨します。 :</p>
+<ul class="simple">
+<li><p>SVG</p></li>
+</ul>
+<p>ノンアニメーション Gif, Bmp ファイルもサポートしますが、近代的なゲームでは使用しないべきです。</p>
+<p>画像をディスク上のファイルからロードし、それを画面に描画できるようにデコードするのには時間がかかります。数10 から数 100 分の1秒ほどになるので、ロード処理の所要時間は許容できるフレームレートに収まらず、ユーザーをいらいらさせます。</p>
+<p>画像のサイズは一定で、また画像は入力やゲームの状態、利用できる空間の大きさに応じては変わりません。ですから必要になる前に画像を読み込み、画像キャッシュと呼ばれるメモリ空間に配置できます。画像をキャッシュにデコードしておけば、画面に素早く描画できます。</p>
+<p>Ren'Py は、将来使われる画像を予想し、実際に使われる前にロードしようとします。キャッシュの空間を他の画像に使う必要ができたとき、Ren'Py は使われなくなった画像を消去します。</p>
+<p>デフォルトでは、Ren'Py は前もって最大画像データ 8 画面分だけキャッシュします(画面が 800x600 なら、その画面は 800x600 の画像 1 枚、400x600 の画像 2 枚、などのデータに相当します)。 これは <a class="reference internal" href="config.html#var-config.image_cache_size"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.image_cache_size</span></code></a>  設定変数で変更できます。</p>
+<p>経験上、画像キャッシュはピクセルあたりメインメモリ 4 バイトとビデオメモリ 4 バイトを消費します。ただし、正確な量は実装によって、または無視できないオーバーヘッドがあるかどうかによって異なります。</p>
+</section>
+<section id="svg-images">
+<h2>SVG 画像<a class="headerlink" href="#svg-images" title="Link to this heading"> link</a></h2>
+<p>Ren'Py は NanoSVG ライブラリーを使用して、多くの SVG 1.0 画像をサポートします。いくつか未サポートの機能が含まれます。 :</p>
+<ul class="simple">
+<li><p>テキスト要素は無視されます。テキストがパスに変換されていれば、描画されます。</p></li>
+<li><p>組み込みのビットマップは無視されます。</p></li>
+<li><p>スクリプトは無視されます。</p></li>
+<li><p>アニメーションは無視されます。</p></li>
+</ul>
+<p>NanoSVG がサポートする機能のリストは <a class="reference external" href="https://core.tcl-lang.org/tips/doc/trunk/tip/507.md">こちらで</a> みられます。</p>
+<p>SVG画像の描画されないプロパティーのすべてはパスに変換を推奨します。</p>
+<p>Ren'Py は SVG 画像を仮想スクリーンが 96dpi であるかのようにレンダリングします。ウィンドウが拡大または縮小された場合、SVG 画像はそれぞれ拡大または縮小され、 <a class="reference internal" href="displaying_images.html#oversampling"><span class="std std-ref">oversampling</span></a> を使用して正しい仮想サイズでの画像レンダリングを保証します。</p>
+<p>これはスケーリングされなければ SVG がシャープに描画されるようにします。</p>
+</section>
+<section id="image-like-displayables">
+<h2>イメージライク displayable<a class="headerlink" href="#image-like-displayables" title="Link to this heading"> link</a></h2>
+<p>これらの displayable は長方形の領域であり、入力に反応しないことからイメージライクであると呼びます。これらは普通の画像と異なり、領域を満たすように大きさを変えたり (Frame, Tile, および Solid)、ユーザーが大きさを指定できたり (Composite, LiveCrop, Null) します。画像マニピュレータではありません。</p>
+<p>イメージライク displayable は <a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置スタイルプロパティー</span></a> を取ります。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="AlphaMask">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">AlphaMask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#AlphaMask" title="Link to this definition"> link</a></dt>
+<dd><p>この displayable は <cite>child</cite> から色を取り出し、そのアルファチャンネルは <cite>child</cite> と <cite>mask</cite> のアルファチャンネルを乗算したものになります。結果として <cite>child</cite> と同じ色で、 <cite>child</cite> か <cite>mask</cite> どちらかで透明な部分が透明になり、 <cite>child</cite> と <cite>mask</cite> 両方で不透明な部分が不透明になります。</p>
+<p><cite>child</cite> と <cite>mask</cite> パラメーターは任意の displayable にできます。 AlphaMask のサイズは <cite>child</cite> のサイズになります。 <cite>invert</cite> パラメーターを使用してマスクのアルファチャンネルを反転できます。</p>
+<p>mask のred チャンネルを使用する <a class="reference internal" href="im.html#im.AlphaMask" title="im.AlphaMask"><code class="xref py py-func docutils literal notranslate"><span class="pre">im.AlphaMask()</span></code></a> とは別の引数をとることに注意してください。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Borders">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Borders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_left</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_right</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_bottom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Borders" title="Link to this definition"> link</a></dt>
+<dd><p>このオブジェクトは境界のサイズとタイリングの情報を <a class="reference internal" href="#Frame" title="Frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">Frame()</span></code></a> に与えます。これはウィンドウやフレームの <a class="reference internal" href="style_properties.html#style-property-padding"><code class="xref std std-propref docutils literal notranslate"><span class="pre">padding</span></code></a> スタイルプロパティーに指定されるパッディング情報も渡せます。</p>
+<dl class="simple">
+<dt><cite>left</cite>, <cite>top</cite>, <cite>right</cite>, <cite>bottom</cite></dt><dd><p>これらはフレームに使用される挿入図のサイズを提供し、各サイズが各側面のパッディングに加えられます。これらは 0 または 正の整数であるべきです。</p>
+</dd>
+<dt><cite>pad_left</cite>, <cite>pad_top</cite>, <cite>pad_right</cite>, <cite>pad_bottom</cite></dt><dd><p>これらは各側面のパディングに加えられ、 正または負です ( 例えば、 <cite>left</cite> が 5, <cite>pad_left</cite> が -3 なら、最終的なパディングは 2 です )。</p>
+</dd>
+</dl>
+<p>パッディング情報はフィールドとして渡します。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Borders.padding">
+<span class="sig-name descname"><span class="pre">padding</span></span><a class="headerlink" href="#Borders.padding" title="Link to this definition"> link</a></dt>
+<dd><p>これは 4 要素のタプルで、各4つの側面のパディングを含みます。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Composite">
+<span class="sig-name descname"><span class="pre">Composite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Composite" title="Link to this definition"> link</a></dt>
+<dd><p>これは他の displayable を合成して <cite>size</cite> の新しい displayable を作成します。 <cite>size</cite> は (width, height) のタプルです。</p>
+<p>残りの位置引数は Composite 内に画像を配置するために使用されます。残りの位置引数は各グループの第一要素が (x, y) のタプルで、第二要素がその位置に合成される displayable の 2 つからなります。</p>
+<p>Displayable は後ろから前へ合成されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">composite</span> <span class="o">=</span> <span class="n">Composite</span><span class="p">(</span>
+    <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">600</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"body.png"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"clothes.png"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="s2">"expression.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Crop">
+<span class="sig-name descname"><span class="pre">Crop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Crop" title="Link to this definition"> link</a></dt>
+<dd><p><cite>child</cite> を <cite>rect</cite> に刈りこんで displayable を作成します。ここで <cite>rect</cite> は (x, y, width, height) タプルです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">cropped</span> <span class="o">=</span> <span class="n">Crop</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span> <span class="s2">"eileen happy"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DynamicImage">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DynamicImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DynamicImage" title="Link to this definition"> link</a></dt>
+<dd><p>dynamic image はテキスト置換により新しい displayable の文字列を生成するテキストを持つ displayable です。そのような置換は各インタラクションの開始時に処理されます。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Flatten">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Flatten</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drawable_resolution</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Flatten" title="Link to this definition"> link</a></dt>
+<dd><p>これは複数のテクスチャで構成された <cite>child</cite> を一つのテクスチャに貼り付けます。</p>
+<p>alpha transform プロパティーのような特定の処理は displayable を構成するすべてのテクスチャに適用され、スクリーン上でテクスチャが重なり合っていると誤った結果になる可能性があります。貼り付けは複数のテクスチャから一つのテクスチャを作成し、この問題を防ぎます。</p>
+<p>貼り付けは比較的重い処理なので絶対的に必要なときのみ使用するべきです。</p>
+<dl class="simple">
+<dt><cite>drawable_resolution</cite></dt><dd><p>デフォルトでは True であり、通常は正しい選択ですが、スケーリングされたときに、テクスチャーにノイズが発生する可能性があります。 False に設定すると、ノイズが変わり、場合によってはより好ましいものになる可能性があります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Frame">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Frame" title="Link to this definition"> link</a></dt>
+<dd><p>境界の幅と高さを保ちながら、利用できる領域を満たすようにリサイズする displayable です。ウィンドウやボタンの背景によく使われます。</p>
+<figure class="align-default" id="id3">
+<img alt="_images/frame_example.png" src="_images/frame_example.png">
+<figcaption>
+<p><span class="caption-text">フレームを使用し、画像サイズを2倍にリサイズ。</span><a class="headerlink" href="#id3" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt><cite>image</cite></dt><dd><p>Frame によって大きさを変えられる画像マニピュレータです。</p>
+</dd>
+<dt><cite>left</cite></dt><dd><p>左側面の境界サイズです。これは <a class="reference internal" href="#Borders" title="Borders"><code class="xref py py-func docutils literal notranslate"><span class="pre">Borders()</span></code></a> オブジェクトでもよく、その場合オブジェクトは他のパラメーターの位置にも使用されます。</p>
+</dd>
+<dt><cite>top</cite></dt><dd><p>上側の境界のサイズです。</p>
+</dd>
+<dt><cite>right</cite></dt><dd><p>右側の境界のサイズです。None なら、デフォルトでは <cite>left</cite> です。</p>
+</dd>
+<dt><cite>bottom</cite></dt><dd><p>下側の境界のサイズです。None なら、デフォルトでは <cite>top</cite> です。</p>
+</dd>
+<dt><cite>tile</cite></dt><dd><p>True なら、拡大でなくタイル張りによって画像領域をリサイズします。文字列 "integer" に設定されると、各方向に最も近い整数個のタイルが使用されます。必要な領域に一致するようすべてのタイルが拡大縮小されます。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Resize the background of the text window if it's too small.</span>
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">style</span><span class="o">.</span><span class="k">window</span><span class="o">.</span><span class="na">background</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"frame.png"</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Null">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Null</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Null" title="Link to this definition"> link</a></dt>
+<dd><p>画面上に空のボックスを作成する displayable です。このボックスの大きさは <cite>width</cite> と <cite>height</cite> で制御できます。これは、displayable が子を要求しているが適切な子が無いときや、ボックス内の空間を埋めるのに使えます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">logo</span> <span class="n">spaced</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="n">Null</span><span class="p">(</span><span class="na">width</span><span class="o">=</span><span class="mi">100</span><span class="p">),</span> <span class="s2">"logo.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Solid">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Solid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Solid" title="Link to this definition"> link</a></dt>
+<dd><p>割り当てられた領域を <cite>color</cite> で満たす displayable です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">white</span> <span class="o">=</span> <span class="n">Solid</span><span class="p">(</span><span class="s2">"#fff"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Tile">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Tile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'tile'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Tile" title="Link to this definition"> link</a></dt>
+<dd><p>この displayable に割り当てられた領域まで <cite>child</cite> をタイル張りします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">bg</span> <span class="n">tile</span> <span class="o">=</span> <span class="n">Tile</span><span class="p">(</span><span class="s2">"bg.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="text-displayables">
+<h2>テキストの Displayable<a class="headerlink" href="#text-displayables" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="text.html#text-displayables"><span class="std std-ref">Text Displayables</span></a> 参照。</p>
+</section>
+<section id="dynamic-displayables">
+<h2>動的 displayable<a class="headerlink" href="#dynamic-displayables" title="Link to this heading"> link</a></h2>
+<p>動的 Displayable はゲームの状態に合わせて子 Displayable を表示します。</p>
+<p>これらの動的 displayable は常にその現在の状態を表示します。このため、動的 displayable はトランジションに参加せず(ないしは正しく参加しません)、トランジション前後の両方の状態で同様に表示されます。</p>
+<p>動的 displayable はめったに変更しないものや (キャラクターカスタマイズのように) この方法で定義された画像が画面上にないときの使用を想定しています。キャラクターの表情のように頻繁に変わる物は想定していません。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ConditionSwitch">
+<span class="sig-name descname"><span class="pre">ConditionSwitch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ConditionSwitch" title="Link to this definition"> link</a></dt>
+<dd><p>これは、Python 条件式に基づいて表示するものを変える displayable です。位置引数は、次を二つ一組にまとめて指定しなければなりません:</p>
+<ul class="simple">
+<li><p>Python 式を含む文字列</p></li>
+<li><p>条件式が True の時に使う displayable</p></li>
+</ul>
+<p>最初に True になった条件式の displayable が表示され、少なくとも一つの条件式が True にならなければなりません。</p>
+<p>ここで使用する条件は外部から可視である副作用をもつべきではありません。</p>
+<dl class="simple">
+<dt><cite>predict_all</cite></dt><dd><p>True なら、起こりうるすべての displayable がその表示時に予測されます。　False なら、現在の条件でのみ予測されます。None なら <a class="reference internal" href="config.html#var-config.conditionswitch_predict_all"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.conditionswitch_predict_all</span></code></a> が使用されます。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">jill</span> <span class="o">=</span> <span class="n">ConditionSwitch</span><span class="p">(</span>
+    <span class="s2">"jill_beers &gt; 4"</span><span class="p">,</span> <span class="s2">"jill_drunk.png"</span><span class="p">,</span>
+    <span class="s2">"True"</span><span class="p">,</span> <span class="s2">"jill_sober.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DynamicDisplayable">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DynamicDisplayable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DynamicDisplayable" title="Link to this definition"> link</a></dt>
+<dd><p>Pythonの関数に基づき、インタラクションの過程でその子を変更できる displayable です。そのレイアウトは関数が返す子 displayable のプロパティによって制御されるため、どんなプロパティも取りません。</p>
+<dl>
+<dt><cite>function</cite></dt><dd><p>次の引数を渡して呼び出される関数です :</p>
+<ul class="simple">
+<li><p>その displayable が表示されている時間</p></li>
+<li><p>同じタグの displayable が表示されている時間。</p></li>
+<li><p>DynamicDisplayable に渡された任意の位置引数とキーワード引数。</p></li>
+</ul>
+<p>これは (d, redraw) タプルを返すべきです。ここで :</p>
+<ul class="simple">
+<li><p><cite>d</cite> は表示する displayable です。</p></li>
+<li><p><cite>redraw</cite> は、関数を再び呼び出すまでの最大待ち時間です。None にすると、次のインタラクションが始まるまでもうこの関数は呼び出されません。</p></li>
+</ul>
+<p><cite>function</cite> は、インタラクションが始まるごとに呼び出されます</p>
+</dd>
+</dl>
+<p>特別に、 <cite>function</cite> は評価が  displayable である Python 文字列にもできます。その場合、関数はインタラクションごとに一度実行されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Shows a countdown from 5 to 0, updating it every tenth of</span>
+<span class="c1"># a second until the time expires.</span>
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">show_countdown</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="k">at</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">st</span> <span class="o">&gt;</span> <span class="mf">5.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Text</span><span class="p">(</span><span class="s2">"0.0"</span><span class="p">),</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="mf">5.0</span> <span class="o">-</span> <span class="n">st</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">d</span><span class="p">,</span> <span class="mf">0.1</span>
+
+<span class="k">image</span> <span class="n">countdown</span> <span class="o">=</span> <span class="n">DynamicDisplayable</span><span class="p">(</span><span class="n">show_countdown</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ShowingSwitch">
+<span class="sig-name descname"><span class="pre">ShowingSwitch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ShowingSwitch" title="Link to this definition"> link</a></dt>
+<dd><p>これは、画面に表示されている画像に基づいて表示する画像を変える displayable です。位置引数は、次を二つ一組にまとめて指定しなければなりません :</p>
+<ul class="simple">
+<li><p>画像名の文字列。または、デフォルトを表す None</p></li>
+<li><p>条件式が True の時に使う displayable</p></li>
+</ul>
+<p>デフォルトの画像は指定されなければなりません。</p>
+<dl class="simple">
+<dt><cite>predict_all</cite></dt><dd><p>True なら、起こりうるすべての displayable がその表示時に予測されます。　False なら、現在の条件でのみ予測されます。None なら <a class="reference internal" href="config.html#var-config.conditionswitch_predict_all"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.conditionswitch_predict_all</span></code></a> が使用されます。</p>
+</dd>
+</dl>
+<p>ShowingSwitch の使い方の一つは、キャラクターの現在の表情に応じて画像を変えることです。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">emotion_indicator</span> <span class="o">=</span> <span class="n">ShowingSwitch</span><span class="p">(</span>
+   <span class="s2">"eileen concerned"</span><span class="p">,</span> <span class="s2">"emotion_indicator concerned"</span><span class="p">,</span>
+   <span class="s2">"eileen vhappy"</span><span class="p">,</span> <span class="s2">"emotion_indicator vhappy"</span><span class="p">,</span>
+   <span class="kc">None</span><span class="p">,</span> <span class="s2">"emotion_indicator happy"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="layer-displayables">
+<h2>Layer Displayable<a class="headerlink" href="#layer-displayables" title="Link to this heading"> link</a></h2>
+<p>Layer Displayable はゲームの状態に基づきあるレイヤーの中身を表示します。 <a class="reference internal" href="config.html#var-config.detached_layers"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.detached_layers</span></code></a> との併用を想定しています。</p>
+<p>Dynamic Displayableと同様に、表示されるレイヤーは常に現在の状態を表示することに注意してください。このため、ある Layer Displayable の内容は、表示されている Layer を対象としたトランジションでない限り、トランジションに参加しません。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Layer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clipping</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Layer" title="Link to this definition"> link</a></dt>
+<dd><p>これによりあるレイヤーを他のレイヤーに Displayable として表示できます。 detached レイヤーとの併用が想定されています。</p>
+<p>レイヤーのそのレイヤー自体への表示は出来ません。</p>
+<dl>
+<dt><cite>layer</cite></dt><dd><p>表示するレイヤー</p>
+</dd>
+<dt><cite>clipping</cite></dt><dd><p>False なら、そのレイヤーの内容はその領域を超えた部分がカットされずにはみ出る可能性があります。</p>
+<p>config.layer_clipping にそのレイヤーがあればこのオプションは無視され、その設定で指定されたようにクリッピングが行われるます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># A new detached layer to hold the contents of a broadcast.</span>
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">detached_layers</span> <span class="o">+=</span> <span class="p">[</span> <span class="s2">"broadcast"</span> <span class="p">]</span>
+
+<span class="c1"># A layer displayable to represent a TV and watch the broadcast layer.</span>
+<span class="k">image</span> <span class="n">tv</span> <span class="o">=</span> <span class="n">Window</span><span class="p">(</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"broadcast"</span><span class="p">),</span> <span class="na">background</span><span class="o">=</span><span class="s1">'#000'</span><span class="p">,</span> <span class="na">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="k">style</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
+
+<span class="k">image</span> <span class="n">living_room</span> <span class="o">=</span> <span class="n">Placeholder</span><span class="p">(</span><span class="s1">'bg'</span><span class="p">,</span> <span class="k">text</span><span class="o">=</span><span class="s1">'living_room'</span><span class="p">)</span>
+<span class="k">image</span> <span class="n">studio</span> <span class="o">=</span> <span class="n">Solid</span><span class="p">(</span><span class="s1">'7c7'</span><span class="p">)</span>
+<span class="k">image</span> <span class="n">eileen</span> <span class="o">=</span> <span class="n">Placeholder</span><span class="p">(</span><span class="s1">'girl'</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">example</span><span class="p">:</span>
+    <span class="k">pause</span>
+
+    <span class="c1"># Set up the broadcast scene.</span>
+    <span class="k">scene</span> <span class="n">studio</span> <span class="k">onlayer</span> <span class="n">broadcast</span>
+    <span class="k">with</span> <span class="kc">None</span>
+
+    <span class="c1"># Begin a new scene in the living room.</span>
+    <span class="k">scene</span> <span class="n">living_room</span>
+
+    <span class="c1"># Show the TV in the lower right corner of ths screen.</span>
+    <span class="k">show</span> <span class="n">tv</span><span class="p">:</span>
+      <span class="na">align</span> <span class="p">(</span><span class="mf">.75</span><span class="p">,</span> <span class="mf">.75</span><span class="p">)</span> <span class="na">zoom</span> <span class="mf">.3</span>
+
+    <span class="c1"># Show Eileen in the broadcast.</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="k">onlayer</span> <span class="n">broadcast</span>
+
+    <span class="c1"># Dissolve into the living room, as Eileen enters the TV from the right.</span>
+    <span class="k">with</span> <span class="p">{</span><span class="s1">'master'</span><span class="p">:</span> <span class="n">dissolve</span><span class="p">,</span> <span class="s1">'broadcast'</span><span class="p">:</span> <span class="n">moveinright</span><span class="p">}</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+</section>
+<section id="layout-boxes-and-grids">
+<h2>レイアウトボックスとグリッド<a class="headerlink" href="#layout-boxes-and-grids" title="Link to this heading"> link</a></h2>
+<p>レイアウトボックスは、その子 displayable を画面にレイアウトする displayable です。子 displayable を、水平や垂直に並べたり、一定の配置法でレイアウトしたりできます。</p>
+<p>ボックス displayable は、任意の数の位置引数とキーワードを取ります。位置引数はボックスに子として加えられる displayable となります。キーワード引数はボックスに適用されるスタイルプロパティーです。</p>
+<p>ボックスは <a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置スタイルプロパティー</span></a> と <a class="reference internal" href="style_properties.html#box-style-properties"><span class="std std-ref">ボックススタイルプロパティー</span></a> を取ります。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Fixed">
+<span class="sig-name descname"><span class="pre">Fixed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Fixed" title="Link to this definition"> link</a></dt>
+<dd><p>画面を満たすボックスです。このメンバは奥から手前に並べられ、この位置は位置プロパティーで制御されます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="HBox">
+<span class="sig-name descname"><span class="pre">HBox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#HBox" title="Link to this definition"> link</a></dt>
+<dd><p>ボックスで、このメンバは左から右へ並べられます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VBox">
+<span class="sig-name descname"><span class="pre">VBox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#VBox" title="Link to this definition"> link</a></dt>
+<dd><p>ボックスで、このメンバは上から下へ並べられます。</p>
+</dd></dl>
+
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Display two logos, to the left and right of each other.</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="k">hbox</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="s2">"logo.png"</span><span class="p">)</span>
+
+<span class="c1"># Display two logos, one on top of the other.</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="k">vbox</span> <span class="o">=</span> <span class="n">VBox</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="s2">"logo.png"</span><span class="p">)</span>
+
+<span class="c1"># Display two logos. Since both default to the upper-left</span>
+<span class="c1"># corner of the screen, we need to use Image to place</span>
+<span class="c1"># those logos on the screen.</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="k">fixed</span> <span class="o">=</span> <span class="n">Fixed</span><span class="p">(</span>
+    <span class="n">Image</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="n">Image</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>グリッドはその子を画面上のグリッドに表示します。これは <a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置スタイルプロパティー</span></a> と <a class="reference internal" href="style_properties.html#style-property-spacing"><code class="xref std std-propref docutils literal notranslate"><span class="pre">spacing</span></code></a> スタイルプロパティーを受け取ります。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Grid">
+<span class="sig-name descname"><span class="pre">Grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cols</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rows</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Grid" title="Link to this definition"> link</a></dt>
+<dd><p>グリッドに displayable を配置します。最初の 2 つの位置引数はグリッドの縦と横の列の数です。この後にはグリッドを満す <cite>columns * rows</cite> 個の displayable の位置引数が続かなければなりません。</p>
+</dd></dl>
+
+</section>
+<section id="effects">
+<h2>効果<a class="headerlink" href="#effects" title="Link to this heading"> link</a></h2>
+<p>これらの displayable は、特定の視覚効果を作成するのに使われます。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="AlphaBlend">
+<span class="sig-name descname"><span class="pre">AlphaBlend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#AlphaBlend" title="Link to this definition"> link</a></dt>
+<dd><p>このトランジションは、ある displayable から別の displayable へのトランジションに <cite>control</cite> displayable ( ほとんどはATL transform を並べたものです )を使います。その transform が評価され、 transform が不透明な領域は <cite>new</cite> displayable が使われ、 transform が透明な領域は <cite>old</cite> displayable が使われます。</p>
+<dl class="simple">
+<dt><cite>alpha</cite></dt><dd><p>True であれば、画像は背後のものと合成されます。デフォルトの False であれば、画像は不透明で背後のものを上書きします。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="image-manipulators">
+<h2>画像マニピュレータ<a class="headerlink" href="#image-manipulators" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="im.html"><span class="doc">Image manipulators</span></a> は、他の画像や画像マニピュレーターだけに transform や操作を適用するレガシーな種類の Displayable であり、他の種類の Displayable には作用しません。</p>
+<p>画像マニピュレータは displayable が使える所ならどこででも使えますが、その逆はできません。<a class="reference internal" href="#Image" title="Image"><code class="xref py py-func docutils literal notranslate"><span class="pre">Image()</span></code></a> は画像マニピュレータの一種なので、Image は画像マニピュレータが要求されたときはいつでも使えます。</p>
+<p>それらの使用はレガシーなものです。かつてドキュメントに記されていた多くの画像マニピュレータは本質的に問題があるため、すでに使用されていません。 <a class="reference internal" href="im.html#im.Data" title="im.Data"><code class="xref py py-func docutils literal notranslate"><span class="pre">im.Data()</span></code></a> を除いて多くの場合で <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> displayable はそれらの問題を解決しつつ同様な機能を提供します。</p>
+<p>画像マニピュレータのリストは <a class="reference internal" href="im.html"><span class="doc">画像マニピュレータ</span></a> を参照してください。</p>
+</section>
+<section id="placeholders">
+<h2>プレースホルダ<a class="headerlink" href="#placeholders" title="Link to this heading"> link</a></h2>
+<p>プレースホルダ displayable を使用して適切な背景やキャラクターを表示します。開発者モードで未定義の画像が使用されるとプレースホルダが自動的に使用されます。プレースホルダ displayable はデフォルトが適切でないときには手動でも使用出来ます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># By default, the girl placeholder will be used.</span>
+<span class="k">image</span> <span class="n">sue</span> <span class="o">=</span> <span class="n">Placeholder</span><span class="p">(</span><span class="s2">"boy"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">sue</span> <span class="n">angry</span>
+    <span class="s2">"Sue"</span> <span class="s2">"How do you do? Now you gonna die!"</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="Placeholder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Placeholder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">full</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Placeholder" title="Link to this definition"> link</a></dt>
+<dd><p>この displayable を使用して プレースホルダキャラクターや背景を表示出来ます。</p>
+<dl>
+<dt><cite>base</cite></dt><dd><p>表示される画像の種類です。これは次の内のひとつであるべきです。 :</p>
+<dl>
+<dt>'bg'</dt><dd><p>背景プレースホルダを表示するために、現在は画面を灰色で埋め、スクリーン上部に画像の名前を表示します。</p>
+</dd>
+<dt>'boy'</dt><dd><p>肩に画像の名前をいれて男性プレースホルダを表示します。</p>
+</dd>
+<dt>'girl'</dt><dd><p>肩に画像の名前をいれて女性プレースホルダを表示します。</p>
+</dd>
+<dt>None</dt><dd><p>画像名が "bg" や "cg",  "event", で始まるか、 'bg' を使用していたら、自動的に使用する画像タイプを判断します。</p>
+<p>それ以外では <cite>girl</cite> プレースホルダを使用します。</p>
+</dd>
+</dl>
+</dd>
+<dt><cite>full</cite></dt><dd><p>True なら全身画像が使用されます。そうでなければ 3/4 画像が使用されます。</p>
+</dd>
+<dt><cite>flip</cite></dt><dd><p>True なら画像は水平に反転します。</p>
+</dd>
+<dt><cite>text</cite></dt><dd><p>指定された場合、これ以外のテキストはプレースホルダーに表示されません。そうでなければテキストはそれを表示するために使用された show の指示を反映します。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="displayable-prefixes">
+<span id="displayable-prefix"></span><h2>Displayable の接頭辞<a class="headerlink" href="#displayable-prefixes" title="Link to this heading"> link</a></h2>
+<p>Displayable 接頭辞は開発者に独自の displayable の定義を可能にし、 Ren'Py で displayable が使用可能などこででも使用できます。接頭辞のある displayable はコロンを含む文字列です。接頭辞はコロンの左側で、その右側にあるものが引数となります。 <a class="reference internal" href="config.html#var-config.displayable_prefix"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.displayable_prefix</span></code></a> 変数は接頭辞を関数に対応させます。その関数は引数を受け取り、 displayable または None を返します。</p>
+<p>例えば、オリジナルの二倍の大きさの画像を返す big 接頭辞を作成します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="o">-</span><span class="mi">10</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">embiggen</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Transform</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="na">zoom</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">config</span><span class="o">.</span><span class="n">displayable_prefix</span><span class="p">[</span><span class="s2">"big"</span><span class="p">]</span> <span class="o">=</span> <span class="n">embiggen</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">-10</span></code> によって接頭辞は使用するどの画像よりも前に定義され、その接頭辞を使用して画像の定義ができます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">big</span> <span class="o">=</span> <span class="s2">"big:eileen happy"</span>
+</pre></div>
+</div>
+<p>また、 displayable が要求されるどこにでも使用できます。</p>
+</section>
+<section id="see-also">
+<h2>その他参照<a class="headerlink" href="#see-also" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="displaying_images.html"><span class="doc">画像の表示</span></a> : これらすべての Displayable を画面に表示させるための基本的な方法です。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="translation.html" class="btn btn-neutral float-left" title="翻訳" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transforms.html" class="btn btn-neutral float-right" title="Transform" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

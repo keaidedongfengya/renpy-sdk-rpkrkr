@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>開發者工具 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/developer_tools.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="互動式編導器(interactive director)" href="director.html">
+    <link rel="prev" title="啟動器" href="launcher.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">開發者工具</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#lint">Lint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shift-o">Shift+O 控制台</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shift-e-editor">Shift+E Editor 幫助與支持</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shift-d">Shift+D 開發者菜單</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shift-r">Shift+R 重新載入腳本</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_autoreload"><code class="docutils literal notranslate"><span class="pre">renpy.get_autoreload()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.reload_script"><code class="docutils literal notranslate"><span class="pre">renpy.reload_script()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.set_autoreload"><code class="docutils literal notranslate"><span class="pre">renpy.set_autoreload()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#shift-i">Shift+I 樣式檢查</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fast-skipping">&gt;鍵快速跳過</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#warping-to-a-line">傳送至某行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#debug-functions">除錯函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.filename_line_override"><code class="docutils literal notranslate"><span class="pre">renpy.filename_line_override()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_filename_line"><code class="docutils literal notranslate"><span class="pre">renpy.get_filename_line()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.log"><code class="docutils literal notranslate"><span class="pre">renpy.log()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.unwatch"><code class="docutils literal notranslate"><span class="pre">renpy.unwatch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.warp_to_line"><code class="docutils literal notranslate"><span class="pre">renpy.warp_to_line()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.watch"><code class="docutils literal notranslate"><span class="pre">renpy.watch()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#launcher-customization">訂製啟動器</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../developer_tools.html">English</a> <a lang="zh-CN" href="../zh-CN/developer_tools.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/developer_tools.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">開發者工具</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/developer_tools.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../developer_tools.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="developer-tools">
+<span id="id1"></span><h1>開發者工具<a class="headerlink" href="#developer-tools" title="Link to this heading"></a></h1>
+<p>Ren’Py包含一些功能，可以讓開發工作變得更容易。其中很多功能需要配置項 <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> 設置為True才能執行。</p>
+<section id="lint">
+<span id="id2"></span><h2>Lint<a class="headerlink" href="#lint" title="Link to this heading"></a></h2>
+<p>Lint工具(可從啟動器中使用)可以檢查遊戲中的潛在錯誤和待最佳化項，並向開發組提供相關建議。
+有些問題在當前平台不會出現，但可能會影響其他平台的使用者，所以還是推薦盡可能修復所有錯誤。</p>
+<p>Lint工具包含遊戲的很多有用資訊和狀態。</p>
+<p>注意，通過了Lint的檢查並不等於執行了完整的測試流程。</p>
+</section>
+<section id="shift-o">
+<span id="shift-o-console"></span><span id="console"></span><h2>Shift+O 控制台<a class="headerlink" href="#shift-o" title="Link to this heading"></a></h2>
+<p>除錯控制台(debug console)可以在交互模式下運行Ren’Py腳本和Python語句，而且能立刻看到運行結果。控制台可以在開發者模式下，或者當 <a class="reference internal" href="config.html#var-config.console"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.console</span></code></a> 為True時運行。組合鍵“shift+O”能打開控制台。</p>
+<p>控制台可以用於：</p>
+<ul class="simple">
+<li><p>跳轉到某個腳本標籤(label)。</p></li>
+<li><p>在交互模式下嘗試運行Ren’Py腳本語句。</p></li>
+<li><p>運算某個Python表達式或語句並查看結果。</p></li>
+<li><p>在遊戲過程中追蹤Python表達式。</p></li>
+</ul>
+<p>主要命令如下：</p>
+<ul class="simple">
+<li><p>clear：清除控制台歷史記錄</p></li>
+<li><p>escape：啟用轉義 Unicode 字串中的 Unicode 符號。</p></li>
+<li><p>exit：退出控制台</p></li>
+<li><p>help：顯示此幫助資訊</p></li>
+<li><p>jump &lt;標籤&gt;：跳轉到此標籤</p></li>
+<li><p>load &lt;檔位&gt;：讀取該檔位的存檔</p></li>
+<li><p>long：在控制台中列印出對象的完整表徵。</p></li>
+<li><p>reload：重新載入遊戲，並刷新腳本</p></li>
+<li><p>save &lt;檔位&gt;：儲存存檔到該檔位</p></li>
+<li><p>short：在控制台中縮短對象的表徵（默認）。</p></li>
+<li><p>stack：列印返回棧</p></li>
+<li><p>unescape：禁止轉義 Unicode 字串中的 Unicode 符號，並按原樣列印（默認）。</p></li>
+<li><p>unwatch &lt;表達式&gt;：停止監視該表達式</p></li>
+<li><p>unwatchall：停止監視所有表達式</p></li>
+<li><p>watch &lt;表達式&gt;：監視該 python 表達式</p></li>
+<li><p>watch short：簡短表徵所跟蹤的表達式（默認）</p></li>
+<li><p>watch long：按原樣表徵所跟蹤的表達式</p></li>
+<li><p>&lt;renpy 腳本語句&gt;：運行此語句</p></li>
+<li><p>&lt;python 表達式或語句&gt;：運行此表達式或語句</p></li>
+</ul>
+<p>(譯者註：以上命令的內容源自SDK中的 launcher/game/tl/schinese/developer.rpy 文件，為zedraxlo在github上提交的翻譯。
+部分名詞可能與文件其他部分有出入。)</p>
+</section>
+<section id="shift-e-editor">
+<span id="shift-e-editor-support"></span><h2>Shift+E Editor 幫助與支持<a class="headerlink" href="#shift-e-editor" title="Link to this heading"></a></h2>
+<p>shift+E會打開預設的文本編輯器，在啟動器中可以使用 <a class="reference internal" href="editor.html"><span class="doc">集成文本編輯器</span></a> 進行訂製。
+之後會打開腳本文件並跳轉到當前語句對應的那行。</p>
+<p>詳見 <a class="reference internal" href="editor.html"><span class="doc">集成文本編輯器</span></a> 。</p>
+</section>
+<section id="shift-d">
+<span id="shift-d-developer-menu"></span><h2>Shift+D 開發者菜單<a class="headerlink" href="#shift-d" title="Link to this heading"></a></h2>
+<p>當 <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> 為True時，使用組合鍵“shift+D”會顯示開發者菜單，並提供下面那些功能的簡易接入。</p>
+</section>
+<section id="shift-r">
+<span id="shift-r-reloading"></span><h2>Shift+R 重新載入腳本<a class="headerlink" href="#shift-r" title="Link to this heading"></a></h2>
+<p>當 <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> 為True時，使用組合鍵“shift+R”會保存當前遊戲，重新載入遊戲腳本，並重新載入遊戲。這個操作通常會回到你使用“shift+R”之前未修改過的最近那條語句。</p>
+<p>第一次使用重新載入功能後，遊戲會進入自動重新載入模式。
+遊戲中使用的任何文件發生改變都會重新載入遊戲。</p>
+<p>這個功能允許開發者使用外部編輯器修改腳本後，不需要退出並重啟Ren’Py就能看到修改後的效果。</p>
+<p>需要注意的是遊戲狀態，包含了變數值和場景列表重載後會被重設。這意味著某些語句的執行結果可能也發生了變化，需要回滾並重新執行那些語句才能看到修改後的效果。</p>
+<p>重播(replay)狀態下使用shift+R不會生效。</p>
+<p>下列函數使用純Python實現。注意，這些函數只能在開發者模式下使用。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_autoreload">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_autoreload</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_autoreload" title="Link to this definition"></a></dt>
+<dd><p>獲取自動載入標識。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.reload_script">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">reload_script</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.reload_script" title="Link to this definition"></a></dt>
+<dd><p>使Ren’Py保存遊戲，重新載入腳本，然後讀檔。</p>
+<p>該函數只能在開發模式下調用，只支持Windows、macOS和Linux系統。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.set_autoreload">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">set_autoreload</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">autoreload</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.set_autoreload" title="Link to this definition"></a></dt>
+<dd><p>設置自動重新載入標識，該標識決定是否在文件改變後自動重新載入遊戲。
+在使用 <a class="reference internal" href="#renpy.reload_script" title="renpy.reload_script"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.reload_script()</span></code></a> 重新載入腳本後，自動重新載入標識符才會變成啟用狀態。</p>
+</dd></dl>
+
+</section>
+<section id="shift-i">
+<span id="shift-i-style-inspecting"></span><h2>Shift+I 樣式檢查<a class="headerlink" href="#shift-i" title="Link to this heading"></a></h2>
+<p>當 <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> 為True，使用組合鍵“shift+I”能觸發樣式檢查。樣式檢查中會顯示滑鼠指針下面的可視組件列表。並顯示每一個可視組件的類型、樣式和渲染尺寸。</p>
+<p>點擊樣式名稱會顯示使用該樣式的特性以及對應的可視組件。</p>
+</section>
+<section id="fast-skipping">
+<span id="id3"></span><h2>&gt;鍵快速跳過<a class="headerlink" href="#fast-skipping" title="Link to this heading"></a></h2>
+<p>當 <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> 或 <a class="reference internal" href="config.html#var-config.fast_skipping"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.fast_skipping</span></code></a> 為True時，使用“快速跳過”快捷鍵(預設是“&gt;”)，將觸發遊戲立刻跳到下一個重要互動。出於這種需求，重要互動不由say語句、轉場(transition)和暫停(pause)命令觸發的。通常情況下，快速跳過會直接跳到下一個菜單選項，但也會在用戶自訂的互動行為前停止。</p>
+</section>
+<section id="warping-to-a-line">
+<span id="id4"></span><h2>傳送至某行<a class="headerlink" href="#warping-to-a-line" title="Link to this heading"></a></h2>
+<p>Ren’Py支持腳本中“傳送(warp)至某行”功能，不需要開發者運行整個腳本到達那處。儘管使用傳送技巧總是會伴隨著一大堆告警(warning)資訊，在提供即時預覽方面依然很常用。</p>
+<p>調用傳送功能時，使用命令行運行Ren’Py，使用參數 <code class="docutils literal notranslate"><span class="pre">--warp</span></code> ，後面再跟上filename:line，這樣就能傳送到需要的那行。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="n">exe</span> <span class="n">my_project</span> <span class="o">--</span><span class="k">warp</span> <span class="n">script</span><span class="o">.</span><span class="k">rpy</span><span class="p">:</span><span class="mi">458</span>
+</pre></div>
+</div>
+<p>(<em>my_project</em> 是工程基礎目錄的全路徑。)</p>
+<p>調用傳送功能時，Ren’Py出列了一系列工作。它首先找到程序中的所有scene語句，然後嘗試找到使用scene語句到達腳本中每條語句的路徑，接著選取最接近目標行的路徑(在目標行前或正好到達目標行)。Ren’Py從找到的語句倒推至某個scene語句，記錄下使用的路徑。然後Ren’Py會執行找到的路徑上所有scene和show、hide語句。最後Ren’Py將主控流程切換到目標語句。</p>
+<p>關於傳送功能，有幾條重要事項需要說明。第一條是，傳送時只能檢查單一路徑，這意味著這條路徑是實際執行路徑之一，在其他路徑上可能還是存在bug。總體來說，這條路徑不考慮遊戲邏輯，所以它也可能是一條實際上並不存在的路徑。(對於重流程的遊戲，這的確是個大問題，特別是包含大量Python語句的情況。)</p>
+<p>然而，最大的問題是，在傳送的目標語句前的Python語句不會執行。這表示所有變數都是未經初始化的，使用時可能直接讓程序掛掉。為了防止這個問題，創作者可以定義一個腳本標籤(label) <code class="docutils literal notranslate"><span class="pre">after_warp</span></code> ，寫一些只有傳送後才會執行的語句。這個腳本標籤可以在程序中配置變數，並在預覽中返回。</p>
+<p>傳送功能需要 <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> 設置為True。</p>
+</section>
+<section id="debug-functions">
+<span id="id5"></span><h2>除錯函數<a class="headerlink" href="#debug-functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.filename_line_override">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">filename_line_override</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.filename_line_override" title="Link to this definition"></a></dt>
+<dd><p>臨時覆蓋檔案名和行號。這是一個上下文管理器，使用方式如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">renpy</span><span class="o">.</span><span class="n">filename_line_override</span><span class="p">(</span><span class="s2">"myfile.rpy"</span><span class="p">,</span> <span class="mi">42</span><span class="p">):</span>
+    <span class="c1"># ...</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_filename_line">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_filename_line</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_filename_line" title="Link to this definition"></a></dt>
+<dd><p>返回當前語句的檔案名和行號的二元元組。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_warping">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_warping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_warping" title="Link to this definition"></a></dt>
+<dd><p>Ren'Py 正在重建跳轉目標之前的狀態時傳回 True。將 <code class="docutils literal notranslate"><span class="pre">warp</span></code> 屬性設為 True 的自訂 say 可呼叫物件，可以據此更新對話狀態，無需和玩家互動。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.log">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.log" title="Link to this definition"></a></dt>
+<dd><p>若 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.log()</span></code> 沒有配置，則不執行任何操作。否則，將打開日誌檔案(如果還沒有打開的話)，根據 <a class="reference internal" href="config.html#var-config.log_width"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.log_width</span></code></a> 配置的寬度將資訊格式化，並列印在日誌檔案上。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.unwatch">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">unwatch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.unwatch" title="Link to this definition"></a></dt>
+<dd><p>停止監視(watch)指定的Python表達式。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.warp_to_line">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">warp_to_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">warp_spec</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.warp_to_line" title="Link to this definition"></a></dt>
+<dd><p>該函數使用一個“檔案名:行號”的鍵值對，然後嘗試跳轉到對應行號的語句。</p>
+<p>該函數的效果與 <cite>–warp</cite> 命令相同。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.watch">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">watch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.watch" title="Link to this definition"></a></dt>
+<dd><p>監視(watch)指定的Python表達式，資訊顯示在螢幕的右上角。</p>
+</dd></dl>
+
+</section>
+<section id="launcher-customization">
+<span id="id6"></span><h2>訂製啟動器<a class="headerlink" href="#launcher-customization" title="Link to this heading"></a></h2>
+<p>現在可以訂製Ren’Py的啟動器，自行選擇顯示項目內哪些目錄和文件並作為可點擊按鈕。
+若有這種需求，可以創建一個如下的 project.json 文件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"renpy_launcher"</span><span class="p">:</span>
+    <span class="p">{</span>
+        <span class="s2">"open_directory"</span><span class="p">:</span>
+        <span class="p">{</span>
+            <span class="s2">"game"</span><span class="p">:</span> <span class="s2">"game"</span><span class="p">,</span>
+            <span class="s2">"base"</span><span class="p">:</span> <span class="s2">"."</span><span class="p">,</span>
+            <span class="s2">"images"</span><span class="p">:</span> <span class="s2">"game/images"</span><span class="p">,</span>
+            <span class="s2">"audio"</span><span class="p">:</span> <span class="s2">"game/audio"</span><span class="p">,</span>
+            <span class="s2">"gui"</span><span class="p">:</span> <span class="s2">"game/gui"</span>
+        <span class="p">},</span>
+        <span class="s2">"edit_file"</span><span class="p">:</span>
+        <span class="p">{</span>
+            <span class="s2">"script.rpy"</span><span class="p">:</span> <span class="s2">"game/script.rpy"</span><span class="p">,</span>
+            <span class="s2">"options.rpy"</span><span class="p">:</span> <span class="s2">"game/options.rpy"</span><span class="p">,</span>
+            <span class="s2">"gui.rpy"</span><span class="p">:</span> <span class="s2">"game/gui.rpy"</span><span class="p">,</span>
+            <span class="s2">"screens.rpy"</span><span class="p">:</span> <span class="s2">"game/screens.rpy"</span>
+        <span class="p">}</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>若此文件已存在，創作者可以直接編輯 renpy_launcher 下的元素，將目錄和文件改為自己指定的內容。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="launcher.html" class="btn btn-neutral float-left" title="啟動器" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="director.html" class="btn btn-neutral float-right" title="互動式編導器(interactive director)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

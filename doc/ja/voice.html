@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ボイス — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../voice.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="テキスト" href="text.html">
+    <link rel="prev" title="ムービー" href="movie.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ボイス</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#voice-tags">ボイスタグ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automatic-voice">自動ボイス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#multilingual-voice">多言語音声</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#voice-functions">ボイスの関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#get_voice_info"><code class="docutils literal notranslate"><span class="pre">_get_voice_info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#VoiceInfo.filename"><code class="docutils literal notranslate"><span class="pre">VoiceInfo.filename</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#VoiceInfo.auto_filename"><code class="docutils literal notranslate"><span class="pre">VoiceInfo.auto_filename</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#VoiceInfo.tag"><code class="docutils literal notranslate"><span class="pre">VoiceInfo.tag</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#VoiceInfo.sustain"><code class="docutils literal notranslate"><span class="pre">VoiceInfo.sustain</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">voice()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#voice_can_replay"><code class="docutils literal notranslate"><span class="pre">voice_can_replay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#voice_replay"><code class="docutils literal notranslate"><span class="pre">voice_replay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#voice_sustain"><code class="docutils literal notranslate"><span class="pre">voice_sustain()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#voice-actions">ボイスのアクション</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#PlayCharacterVoice"><code class="docutils literal notranslate"><span class="pre">PlayCharacterVoice()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#SetCharacterVolume"><code class="docutils literal notranslate"><span class="pre">SetCharacterVolume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#SetVoiceMute"><code class="docutils literal notranslate"><span class="pre">SetVoiceMute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ToggleVoiceMute"><code class="docutils literal notranslate"><span class="pre">ToggleVoiceMute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#VoiceReplay"><code class="docutils literal notranslate"><span class="pre">VoiceReplay()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../voice.html">English</a> <a lang="zh-CN" href="../zh-CN/voice.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/voice.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ボイス</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/voice.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../voice.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="voice">
+<h1>ボイス<a class="headerlink" href="#voice" title="Link to this heading"> link</a></h1>
+<p>Ren'Py では台詞と同時にボイスを再生出来ます。このためには <code class="docutils literal notranslate"><span class="pre">voice</span></code> ステートメントで再生するボイスファイルの名前を指定します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">voice</span> <span class="s2">"line0001.ogg"</span>
+<span class="s2">"Welcome to Ren'Py"</span>
+</pre></div>
+</div>
+<p>通常再生中のボイスは次の動作が始まると停止されます。 <code class="docutils literal notranslate"><span class="pre">voice</span> <span class="pre">sustain</span></code> ステートメントを使うと次の動作にもまたがってボイスの再生を続けます。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">voice</span> <span class="s2">"line0001.ogg"</span>
+<span class="s2">"Welcome to Ren'Py..."</span>
+
+<span class="k">voice</span> <span class="k">sustain</span>
+<span class="s2">"... your digital storytelling engine."</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="config.html#var-config.voice_filename_format"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.voice_filename_format</span></code></a> 変数を使うとボイスファイルの名前をカスタマイズして、ディレクトリーと拡張子を省略できるようにします。</p>
+<section id="voice-tags">
+<h2>ボイスタグ<a class="headerlink" href="#voice-tags" title="Link to this heading"> link</a></h2>
+<p>Ren'Py にはボイスタグ機能が含まれており、特定キャラクターのボイスをミュートするかどうか選択できます。このシステムを利用するにはそれぞれの <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> に <code class="docutils literal notranslate"><span class="pre">voice_tag</span></code> 引数を与え、 <a class="reference internal" href="#SetVoiceMute" title="SetVoiceMute"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetVoiceMute()</span></code></a> または <a class="reference internal" href="#ToggleVoiceMute" title="ToggleVoiceMute"><code class="xref py py-func docutils literal notranslate"><span class="pre">ToggleVoiceMute()</span></code></a> アクションを使ってプレイヤーがボイスの切り替えをできるようにします。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">voice_tag</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">l</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Lucy"</span><span class="p">,</span> <span class="n">voice_tag</span><span class="o">=</span><span class="s2">"lucy"</span><span class="p">)</span>
+
+<span class="k">screen</span> <span class="n">voice_toggle</span><span class="p">:</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">textbutton</span> <span class="s2">"Mute Eileen"</span> <span class="na">action</span> <span class="n">ToggleVoiceMute</span><span class="p">(</span><span class="s2">"eileen"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Mute Lucy"</span> <span class="na">action</span> <span class="n">ToggleVoiceMute</span><span class="p">(</span><span class="s2">"lucy"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="k">screen</span> <span class="n">voice_toggle</span>
+
+    <span class="k">voice</span> <span class="s2">"e01.ogg"</span>
+    <span class="n">e</span> <span class="s2">"You can turn a character's voice on and off."</span>
+
+    <span class="k">voice</span> <span class="s2">"l01.ogg"</span>
+    <span class="n">l</span> <span class="s2">"Yeah! Now I can finally shut you up!"</span>
+
+    <span class="k">voice</span> <span class="s2">"l02.ogg"</span>
+    <span class="n">l</span> <span class="s2">"Wait... that means they can mute me as well! Really?"</span>
+</pre></div>
+</div>
+</section>
+<section id="automatic-voice">
+<span id="id1"></span><h2>自動ボイス<a class="headerlink" href="#automatic-voice" title="Link to this heading"> link</a></h2>
+<p>Ren'Py は再生するボイスファイルの自動的な決定をサポートしており、台詞毎に voice ステートメントを書かなくてもボイスを再生出来るようにします。</p>
+<p>これは各行の台詞に対応する識別子と一致するボイスファイルを作成して行われます。使用する識別子の決定には先ずランチャーから「 Extract Dialogue 」、「 Tab-delimited Spreadsheet (dialogue.tab) 」、「 Continue 」を選択して台詞をスプレッドシートに出力します。これはスプレッドシートのプログラムでロード可能な dialogue.tab ファイルを作成します。</p>
+<p>スプレッドシートの最初の行は使用する識別子で、他の行には台詞のより詳しい情報が載ります。</p>
+<p>Ren'Py でボイスを自動的に再生させるには、<a class="reference internal" href="config.html#var-config.auto_voice"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.auto_voice</span></code></a> に <code class="docutils literal notranslate"><span class="pre">{id}</span></code> を含む文字列を設定してください。台詞が表示されると、 <code class="docutils literal notranslate"><span class="pre">{id}</span></code> が台詞の識別子に置き換えられ、ファイル名となります。そのファイル名が見つかれば、再生されます。</p>
+<p>例えば以下のようなスクリプトがあり、</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">config</span><span class="o">.</span><span class="n">auto_voice</span> <span class="o">=</span> <span class="s2">"voice/</span><span class="si">{id}</span><span class="s2">.ogg"</span>
+</pre></div>
+</div>
+<p>台詞の識別子が <code class="docutils literal notranslate"><span class="pre">demo_minigame_03fc91ef</span></code> なら、対応する行が表示されるとRen'Py は <code class="file docutils literal notranslate"><span class="pre">voice/demo_minigame_03fc91ef.ogg</span></code> ファイルを探し、ファイルが存在すれば再生します。</p>
+</section>
+<section id="multilingual-voice">
+<h2>多言語音声<a class="headerlink" href="#multilingual-voice" title="Link to this heading"> link</a></h2>
+<p>Ren'Py の翻訳システムを利用して、複数の言語にゲームを吹き替える場合、 <a class="reference internal" href="translation.html#image-file-translation"><span class="std std-ref">画像とファイルの翻訳</span></a> を利用できます。原語が英語、吹き替え版がフランス語のゲームで、次のようなダイアログがある場合</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">voice</span> <span class="s2">"omelette.ogg"</span>
+<span class="n">e</span> <span class="s2">"I like scrambled eggs with cheese..."</span>
+</pre></div>
+</div>
+<p>英語版を <code class="file docutils literal notranslate"><span class="pre">game/omelette.ogg</span></code> に、フランス語版を <code class="file docutils literal notranslate"><span class="pre">game/tl/french/omelette.ogg</span></code> に配置すると、ゲーム内でフランス語が有効になったとき、 Ren'Py はフランス語版を使用するようになります。</p>
+<p>自動音声の場合も、 <code class="file docutils literal notranslate"><span class="pre">game/tl/</span><em><span class="pre">&lt;language&gt;</span></em></code> から始まる翻訳ファイルのファイルパスと、 <code class="file docutils literal notranslate"><span class="pre">game/</span></code>から始まるオリジナルファイルのファイルパスが一致すれば、同じように動作します。</p>
+</section>
+<section id="voice-functions">
+<h2>ボイスの関数<a class="headerlink" href="#voice-functions" title="Link to this heading"> link</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="get_voice_info">
+<span class="sig-name descname"><span class="pre">_get_voice_info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#get_voice_info" title="Link to this definition"> link</a></dt>
+<dd><p>現在の say ステートメントで再生されているボイスの情報を返します。この関数は say ステートメントの実行中のみ呼び出されます。</p>
+<p>返されたオブジェクトは以下のフィールドを持ちます。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VoiceInfo.filename">
+<span class="sig-prename descclassname"><span class="pre">VoiceInfo.</span></span><span class="sig-name descname"><span class="pre">filename</span></span><a class="headerlink" href="#VoiceInfo.filename" title="Link to this definition"> link</a></dt>
+<dd><p>再生されたボイスのファイル名か、ファイルが再生されていないなら None です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VoiceInfo.auto_filename">
+<span class="sig-prename descclassname"><span class="pre">VoiceInfo.</span></span><span class="sig-name descname"><span class="pre">auto_filename</span></span><a class="headerlink" href="#VoiceInfo.auto_filename" title="Link to this definition"> link</a></dt>
+<dd><p>Ren'Py が自動ボイスのために探したファイル名で、見つからなければ None です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VoiceInfo.tag">
+<span class="sig-prename descclassname"><span class="pre">VoiceInfo.</span></span><span class="sig-name descname"><span class="pre">tag</span></span><a class="headerlink" href="#VoiceInfo.tag" title="Link to this definition"> link</a></dt>
+<dd><p>話しているキャラクターに与えられた voice_tag パラメーターです。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VoiceInfo.sustain">
+<span class="sig-prename descclassname"><span class="pre">VoiceInfo.</span></span><span class="sig-name descname"><span class="pre">sustain</span></span><a class="headerlink" href="#VoiceInfo.sustain" title="Link to this definition"> link</a></dt>
+<dd><p>ファイルがこのインタラクション中に再生されていたら False, 以前のインタラクションから継続していたら True です。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">voice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id0" title="Link to this definition"> link</a></dt>
+<dd><p><cite>filename</cite> をボイスチャンネルで再生します。 voice ステートメントに相当します。</p>
+<dl>
+<dt><cite>filename</cite></dt><dd><p>再生するファイルの名前です。この値は <a class="reference internal" href="config.html#var-config.voice_filename_format"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.voice_filename_format</span></code></a> とともに使用されて、再生されるファイルの名前となります。</p>
+</dd>
+<dt><cite>tag</cite></dt><dd><p>この値は None にするか、または再生するボイスタグの文字列にします。None の場合は次のインタラクションを起こすキャラクターの voice_tag がデフォルトとなります。</p>
+<p>ボイスタグは、どのキャラクターが話しているかを指定するために使われ、各々のキャラクターのボイスをミュートにするかどうかをユーザーが切り替えられるようにします。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="voice_can_replay">
+<span class="sig-name descname"><span class="pre">voice_can_replay</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#voice_can_replay" title="Link to this definition"> link</a></dt>
+<dd><p>現在のボイスをもう一度再生できる場合に true を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="voice_replay">
+<span class="sig-name descname"><span class="pre">voice_replay</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#voice_replay" title="Link to this definition"> link</a></dt>
+<dd><p>可能であれば現在のボイスを再度再生します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="voice_sustain">
+<span class="sig-name descname"><span class="pre">voice_sustain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ignored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#voice_sustain" title="Link to this definition"> link</a></dt>
+<dd><p>voice sustain ステートメントと等価です。</p>
+</dd></dl>
+
+</section>
+<section id="voice-actions">
+<span id="id2"></span><h2>ボイスのアクション<a class="headerlink" href="#voice-actions" title="Link to this heading"> link</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="PlayCharacterVoice">
+<span class="sig-name descname"><span class="pre">PlayCharacterVoice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PlayCharacterVoice" title="Link to this definition"> link</a></dt>
+<dd><p>これは、まるで <cite>voice_tag</cite> のキャラクターが話すかのように、 voice チャンネルで <cite>sample</cite> を再生します。これにより、音量は設定されますが、ファイルのその他の音声関連の処理は実行されません - ユーザーがキャラクターの音量を決定するのに役立つメニューでの使用を目的としています。</p>
+<dl class="simple">
+<dt><cite>voice_tag</cite></dt><dd><p>話しているキャラクターのボイスグです。これを使用して使用されるボリュームを決定できます。</p>
+</dd>
+<dt><cite>sample</cite></dt><dd><p>サウンドファイルへのフルパスです。</p>
+</dd>
+<dt><cite>selected</cite></dt><dd><p>True なら、このアクションを使用するボタンは sample が再生中は selected としてマークされます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="SetCharacterVolume">
+<span class="sig-name descname"><span class="pre">SetCharacterVolume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetCharacterVolume" title="Link to this definition"> link</a></dt>
+<dd><p>各キャラクターのボリュームを調整出来るようにします。 <cite>volume</cite> が None なら、 <cite>voice_tag</cite> のボリュームの値を変更する BarValue を返します。そうでなければ <cite>voice_tag</cite> を <cite>volume</cite> に設定します。</p>
+<p><cite>volume</cite> は 0.0 から 1.0 までの数字で、 <cite>voice</cite> チャンネルに対するミキサーボリュームの割り合いとして解釈されます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="SetVoiceMute">
+<span class="sig-name descname"><span class="pre">SetVoiceMute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mute</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetVoiceMute" title="Link to this definition"> link</a></dt>
+<dd><p><cite>mute</cite> が true の場合は、与えられた <cite>voice_tag</cite> で再生されるボイスをミュートにします。 <cite>mute</cite> が false の場合は、 <cite>voice_tag</cite> で再生されるボイスのミュートを解除します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ToggleVoiceMute">
+<span class="sig-name descname"><span class="pre">ToggleVoiceMute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ToggleVoiceMute" title="Link to this definition"> link</a></dt>
+<dd><p><cite>voice_tag</cite> のミュート状態を切り替えます。基本的に与えられたタグがミュートのときに選択状態になりますが、 <cite>invert</cite> が true の場合はミュートでない時に選択状態になります。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VoiceReplay">
+<span class="sig-name descname"><span class="pre">VoiceReplay</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#VoiceReplay" title="Link to this definition"> link</a></dt>
+<dd><p>最も最近に再生されたボイスを再度再生します。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="movie.html" class="btn btn-neutral float-left" title="ムービー" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="text.html" class="btn btn-neutral float-right" title="テキスト" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

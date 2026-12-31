@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>音訊 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/audio.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="音訊濾波器" href="audio_filters.html">
+    <link rel="prev" title="條件語句" href="conditional.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">音訊</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#audio-namespace">音訊命名空間和目錄</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#play">play語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#stop">stop語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#queue">queue語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#partial-playback">節選播放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sync-start">同步起始位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#volume">音量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#playing-silence">播放靜音</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-actions">行為函數</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#functions">相關函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#AudioData"><code class="docutils literal notranslate"><span class="pre">AudioData()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.mark_audio_seen"><code class="docutils literal notranslate"><span class="pre">renpy.mark_audio_seen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.mark_audio_unseen"><code class="docutils literal notranslate"><span class="pre">renpy.mark_audio_unseen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.play"><code class="docutils literal notranslate"><span class="pre">renpy.play()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.seen_audio"><code class="docutils literal notranslate"><span class="pre">renpy.seen_audio()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.get_duration"><code class="docutils literal notranslate"><span class="pre">renpy.music.get_duration()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.get_loop"><code class="docutils literal notranslate"><span class="pre">renpy.music.get_loop()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.get_pause"><code class="docutils literal notranslate"><span class="pre">renpy.music.get_pause()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.get_playing"><code class="docutils literal notranslate"><span class="pre">renpy.music.get_playing()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.get_pos"><code class="docutils literal notranslate"><span class="pre">renpy.music.get_pos()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.is_playing"><code class="docutils literal notranslate"><span class="pre">renpy.music.is_playing()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.play"><code class="docutils literal notranslate"><span class="pre">renpy.music.play()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.pump"><code class="docutils literal notranslate"><span class="pre">renpy.music.pump()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.queue"><code class="docutils literal notranslate"><span class="pre">renpy.music.queue()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.register_channel"><code class="docutils literal notranslate"><span class="pre">renpy.music.register_channel()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.set_audio_filter"><code class="docutils literal notranslate"><span class="pre">renpy.music.set_audio_filter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.set_mixer"><code class="docutils literal notranslate"><span class="pre">renpy.music.set_mixer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.set_pan"><code class="docutils literal notranslate"><span class="pre">renpy.music.set_pan()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.set_pause"><code class="docutils literal notranslate"><span class="pre">renpy.music.set_pause()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.set_queue_empty_callback"><code class="docutils literal notranslate"><span class="pre">renpy.music.set_queue_empty_callback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.set_volume"><code class="docutils literal notranslate"><span class="pre">renpy.music.set_volume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.music.stop"><code class="docutils literal notranslate"><span class="pre">renpy.music.stop()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sound-functions">音效函數</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../audio.html">English</a> <a lang="zh-CN" href="../zh-CN/audio.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/audio.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">音訊</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/audio.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../audio.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="audio">
+<span id="id1"></span><h1>音訊<a class="headerlink" href="#audio" title="Link to this heading"></a></h1>
+<p>Ren’Py支持在後台播放音樂和音效，支持的音訊檔案格式如下：</p>
+<ul class="simple">
+<li><p>Opus</p></li>
+<li><p>Ogg Vorbis</p></li>
+<li><p>MP3</p></li>
+<li><p>MP2</p></li>
+<li><p>FLAC</p></li>
+<li><p>WAV (未壓縮的有符號16bit型PCM編碼格式)</p></li>
+</ul>
+<p>在Web瀏覽器上，Ren’Py會檢查一個音訊格式列表，並根據瀏覽器支持的格式啟用一個更快更少卡頓的模式。
+如果你的遊戲只是用mp3，而且不考慮Safari瀏覽器，可以直接修改 <a class="reference internal" href="config.html#var-config.webaudio_required_types"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.webaudio_required_types</span></code></a> 的值。</p>
+<p>Ren’Py支持任意數量的音訊通道。
+默認預設的通用音訊通道有兩個：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">music</span></code> - 音樂播放通道。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sound</span></code> - 音效播放通道。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">voice</span></code> - 語音播放通道。</p></li>
+</ul>
+<p>通用通道支持音訊的播放和音訊隊列，但同一時間只能播放1個音訊檔案。可以使用
+<a class="reference internal" href="#renpy.music.register_channel" title="renpy.music.register_channel"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.register_channel()</span></code></a> 函數註冊新的通用通道。</p>
+<p>遊戲內自訂配置菜單中的“音樂音量”、“音效音量”和“語音音量”設置的值，會應用於以上對應的音訊通道。詳見 <a class="reference internal" href="#volume"><span class="std std-ref">音量</span></a> 。</p>
+<p>除了通用通道，還存在兩個特殊音訊通道：
+* <code class="docutils literal notranslate"><span class="pre">audio</span></code> - audio通道支持同時播放多個音訊檔案，但不支持隊列播放和中途停止。
+* <code class="docutils literal notranslate"><span class="pre">voice</span></code> - voice音訊通道使用Ren’Py的語音系統。當角色發言時，Ren’Py會自動停止前一句語音並播放新語音。voice通道也可以調整音量。</p>
+<p>音效的用途，包括按鈕(button)、菜單選項、圖片地圖(imagemap)的滑鼠懸停和啟用狀態。詳見
+<a class="reference internal" href="style_properties.html#button-style-properties"><span class="std std-ref">按鈕樣式屬性</span></a>. 兩個配置項， <a class="reference internal" href="config.html#var-config.main_menu_music"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.main_menu_music</span></code></a> 和 <a class="reference internal" href="config.html#var-config.game_menu_music"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.game_menu_music</span></code></a> ，分別對應主選單和遊戲菜單播放的音樂。</p>
+<p>遊戲內播放音樂和音效的常用辦法，是使用Ren’Py的三種music/sound語句。
+音訊檔案可以直接使用檔案名字串或者在audio命名空間中定義名稱。</p>
+<section id="audio-namespace">
+<span id="id2"></span><h2>音訊命名空間和目錄<a class="headerlink" href="#audio-namespace" title="Link to this heading"></a></h2>
+<p>當Ren’Py根據audio語句或函數搜索對應音訊檔案時，會從 <code class="docutils literal notranslate"><span class="pre">game</span></code> 目錄開始尋找。
+如果未找到對應文件，再在 <code class="docutils literal notranslate"><span class="pre">game/audio</span></code> 目錄尋找。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="s2">"opening.ogg"</span>
+</pre></div>
+</div>
+<p>會先尋找 <code class="file docutils literal notranslate"><span class="pre">game/opening.ogg</span></code>。未果，則尋找 <code class="file docutils literal notranslate"><span class="pre">game/audio/opening.ogg</span></code>。
+檔案名帶子目錄的情況也遵循同樣的邏輯。下列語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="s2">"my_music/opening.ogg"</span>
+</pre></div>
+</div>
+<p>會先尋找 <code class="file docutils literal notranslate"><span class="pre">game/my_music/opening.ogg</span></code>，未找到再尋找 <code class="file docutils literal notranslate"><span class="pre">game/audio/my_music/opening.ogg</span></code>。</p>
+<p>在 <code class="docutils literal notranslate"><span class="pre">game/audio</span></code> 目錄及其子目錄中的音訊檔案，如果副檔名是Ren’Py支持的類型(當前包含.wav、.mp2、.mp3、.ogg和.opus)，
+會把檔案名自動置入audio命名空間。例如 <code class="file docutils literal notranslate"><span class="pre">game/audio/Town_theme.ogg</span></code> 文件可以使用如下語句播放：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="n">town_theme</span>
+</pre></div>
+</div>
+<p>可以通過配置項 <a class="reference internal" href="config.html#var-config.audio_directories"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.audio_directories</span></code></a> 設置預設的音訊檔案搜索目錄。</p>
+<p>可以直接使用的音訊名稱，是檔案名去掉副檔名後全部字母轉小寫。這種情況只適用於檔案名正好符合Python變數的命名要求。
+例如， <code class="file docutils literal notranslate"><span class="pre">my</span> <span class="pre">song.mp3</span></code>， <code class="file docutils literal notranslate"><span class="pre">8track.opus</span></code> 或 <code class="file docutils literal notranslate"><span class="pre">this-is-a-song.ogg</span></code> 的檔案名不能用作Python變數名，不能直接使用。
+除此之外，存在兩個或兩個以上同名文件時，會在包含路徑和副檔名的前提下，根據字母排序選擇第一個匹配的同名文件用作為對應變數。</p>
+<p>如果某個文件未自動置入audio音訊空間，原因可能是檔案名或者所在目錄導致，還可以使用define語句手工設置。</p>
+<p>例如，可以這樣定義：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">audio</span><span class="o">.</span><span class="n">sunflower</span> <span class="o">=</span> <span class="s2">"my_music/sun-flower-slow-jam.ogg"</span>
+</pre></div>
+</div>
+<p>就可以使用play語句播放：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="n">sunflower</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">play</span></code> 和 <code class="docutils literal notranslate"><span class="pre">queue</span></code> 語句總是會在audio命名空間中計算入參。
+函數則不會自動添加命名空間，因此無法直接使用 <code class="docutils literal notranslate"><span class="pre">sunflower</span></code> 作為變數，而需要使用 <code class="docutils literal notranslate"><span class="pre">audio.sunflower</span></code>。</p>
+</section>
+<section id="play">
+<span id="play-statement"></span><h2>play語句<a class="headerlink" href="#play" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">play</span></code> 語句是最常用的播放音效和音樂的方式。如果某個文件正在通用通道播放，播放會被中斷，並開始播放新的文件。</p>
+<p>音訊通道名(通常就是“sound”、“music”、“voice”或者“audio”)需要跟在關鍵字 <code class="docutils literal notranslate"><span class="pre">play</span></code> 後面。通道名後面是音訊檔案。音訊檔案可以是單個文件，也可以是文件列表。如果是文件列表的話，列表內元素順序播放。</p>
+<p><code class="docutils literal notranslate"><span class="pre">fadein</span></code> 和 <code class="docutils literal notranslate"><span class="pre">fadeout</span></code> 分句是可選的。 fadeout指定了正在播放音樂需要停止時的淡出時間，單位為秒。fadein指定了播放新音樂的開頭淡入時間。如果沒有fadeout時間沒有指定，就使用 <a class="reference internal" href="config.html#var-config.fadeout_audio"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.fadeout_audio</span></code></a> 的配置值。</p>
+<p><code class="docutils literal notranslate"><span class="pre">loop</span></code> 和 <code class="docutils literal notranslate"><span class="pre">noloop</span></code> 分句也是可選的。 loop分句表示音樂循環播放，noloop分句表示音樂只播放一次。如果這兩個分句都沒有出現，根據通道的默認配置決定實際播放情況。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="s2">"mozart.ogg"</span>
+<span class="k">play</span> <span class="k">sound</span> <span class="s2">"woof.mp3"</span>
+<span class="k">play</span> <span class="n">myChannel</span> <span class="s2">"punch.wav"</span> <span class="c1"># 'myChannel'需要先使用renpy.music.register_channel()定義。</span>
+
+<span class="s2">"我們也可以播放一個音效或音樂的列表。"</span>
+<span class="k">play</span> <span class="k">music</span> <span class="p">[</span> <span class="s2">"a.ogg"</span><span class="p">,</span> <span class="s2">"b.ogg"</span> <span class="p">]</span> <span class="n">fadeout</span> <span class="mf">1.0</span> <span class="n">fadein</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>當提供了 <code class="docutils literal notranslate"><span class="pre">if_changed</span></code> 從句，並且對應的音訊通道正在播放，播放指令不會中斷當前播放的音訊。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">market_side</span><span class="p">:</span>
+    <span class="k">play</span> <span class="k">music</span> <span class="n">market</span>
+    <span class="s2">"我們正在進入市場。"</span>
+    <span class="k">jump</span> <span class="n">market_main</span>
+
+<span class="k">label</span> <span class="n">market_main</span><span class="p">:</span>
+    <span class="k">play</span> <span class="k">music</span> <span class="n">market</span> <span class="n">if_changed</span>
+    <span class="s2">"我們可能剛進入市場，也可能已經在市場裡一段時間了。"</span>
+    <span class="s2">"如果我們已經在市場裡一段時間了，音樂不會停止並重從播放，只是繼續播放。"</span>
+    <span class="k">jump</span> <span class="n">market_main</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">volume</span></code> 從句也是可選的。其可以指定音軌的相對幅度，範圍為0.0到1.0。
+這樣每次指定音訊檔案時，也可以同時設置音量。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">sound</span> <span class="s2">"woof.mp3"</span> <span class="n">volume</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>在audio通道上，同時播放多個音效文件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="n">audio</span> <span class="s2">"sfx1.opus"</span>
+<span class="k">play</span> <span class="n">audio</span> <span class="s2">"sfx2.opus"</span>
+</pre></div>
+</div>
+<p>此處可以使用變數替代字串。如果某個變數在 <a class="reference internal" href="#audio-namespace"><span class="std std-ref">音訊命名空間</span></a> 中存在，它就可以在預設的命名空間中直接引用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="n">illurock</span>
+</pre></div>
+</div>
+<p>放入audio命名空間的文件會根據檔案名自動定義變數並使用。</p>
+<p id="synchro-start">Ren’Py支持一種功能，可以確保多個音訊檔案同步播放。
+該功能預設在不斷循環的音訊通道(比如music)上啟用，
+但也可以通過 <cite>synchro_start</cite> 選項用於 <a class="reference internal" href="#renpy.music.register_channel" title="renpy.music.register_channel"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.register_channel()</span></code></a> 或 <a class="reference internal" href="#renpy.music.play" title="renpy.music.play"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.play()</span></code></a> 。</p>
+<p>啟用synchro start功能後，多個play語句會同時執行，多個音訊通道同步播放。
+滿足以下條件時，synchro就會開始：</p>
+<ul class="simple">
+<li><p>當各音訊通道的音訊檔案都已載入並且音訊採樣功能可用時。</p></li>
+<li><p>當所有音訊通道播放的內容都已淡出(fade out)時。</p></li>
+</ul>
+<p>兩個條件都滿足時，還可以加入新的音訊。</p>
+</section>
+<section id="stop">
+<span id="stop-statement"></span><h2>stop語句<a class="headerlink" href="#stop" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">stop</span></code> 語句以關鍵字 <code class="docutils literal notranslate"><span class="pre">stop</span></code> 開頭，後面跟需要靜音的音訊通道名。最後有一個可選的 <code class="docutils literal notranslate"><span class="pre">fadeout</span></code> 分句。
+如果沒有fadeout時間沒有指定，就使用 <a class="reference internal" href="config.html#var-config.fadeout_audio"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.fadeout_audio</span></code></a> 的配置值。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">stop</span> <span class="k">sound</span>
+<span class="k">stop</span> <span class="k">music</span> <span class="n">fadeout</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</section>
+<section id="queue">
+<span id="queue-statement"></span><h2>queue語句<a class="headerlink" href="#queue" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">queue</span></code> 語句用於組建音訊檔案隊列。當前播放的文件被播放完畢之後，queue語句組建的音訊檔案隊列就會開始播放。</p>
+<p>queue語句以關鍵字 <code class="docutils literal notranslate"><span class="pre">queue</span></code> 開頭，後面跟播放使用的音訊通道名。最後是否帶 <code class="docutils literal notranslate"><span class="pre">fadein</span></code> 、 <code class="docutils literal notranslate"><span class="pre">loop</span></code> 或 <code class="docutils literal notranslate"><span class="pre">noloop</span></code> 分句是可選的。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">queue</span> <span class="k">sound</span> <span class="s2">"woof.mp3"</span>
+<span class="k">queue</span> <span class="k">music</span> <span class="p">[</span> <span class="s2">"a.ogg"</span><span class="p">,</span> <span class="s2">"b.ogg"</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>queue語句也可以使用 <code class="docutils literal notranslate"><span class="pre">volume</span></code> 從句。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">sound</span> <span class="s2">"woof.mp3"</span> <span class="n">volume</span> <span class="mf">0.25</span>
+<span class="k">queue</span> <span class="k">sound</span> <span class="s2">"woof.mp3"</span> <span class="n">volume</span> <span class="mf">0.5</span>
+<span class="k">queue</span> <span class="k">sound</span> <span class="s2">"woof.mp3"</span> <span class="n">volume</span> <span class="mf">0.75</span>
+<span class="k">queue</span> <span class="k">sound</span> <span class="s2">"woof.mp3"</span> <span class="n">volume</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>當多個queue語句出現，且沒有給任何隊列指定互動行為情況下，所有的聲音文件都將加入到隊列中。
+在某個互動行為發生後，第一個queue語句對應的隊列將清空，除非其已經被某個play或stop語句清空過。</p>
+<p>此處可以使用變數替代字串。如果某個變數在 <a class="reference internal" href="#audio-namespace"><span class="std std-ref">音訊命名空間</span></a> 中存在，它就可以在預設的命名空間中直接引用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">audio</span><span class="o">.</span><span class="n">woof</span> <span class="o">=</span> <span class="s2">"woof.mp3"</span>
+
+<span class="c1"># ...</span>
+
+<span class="k">play</span> <span class="k">sound</span> <span class="n">woof</span>
+</pre></div>
+</div>
+<p>使用這些語句的優點是，當lint工具運行時，可以檢測出你程序中是否有遺失的音樂音效文件。後面的一些函數允許python接入和控制這些文件，並且會揭示一些高級(卻很少用到)的特性。</p>
+</section>
+<section id="partial-playback">
+<span id="id3"></span><h2>節選播放<a class="headerlink" href="#partial-playback" title="Link to this heading"></a></h2>
+<p>Ren’Py支持節選播放音訊檔案。節選播放的語法是，在play語句的檔案名之前，加上用英文角括號&lt;&gt;包含的播放起始點。節選播放規範應該包含成對屬性名和屬性值，並用空格分隔。</p>
+<p>屬性值以秒為單位，集成在檔案名前面的英文角括號&lt;&gt;內。三種屬性名分別為：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">from</span></code></dt><dd><p>指定播放文件的起始時間點。(預設值為0.0秒)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">to</span></code></dt><dd><p>指定播放文件的終止時間點。(預設值為文件結束。)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">loop</span></code></dt><dd><p>指定需要循環播放的文件起始和終止時間點。(預設的起始時間點為文件開頭或 <code class="docutils literal notranslate"><span class="pre">from</span></code> 指定的時間點。)</p>
+</dd>
+</dl>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="s2">"&lt;from 5 to 15.5&gt;waves.opus"</span>
+</pre></div>
+</div>
+<p>將從5秒的標記處開始，播放總計10.5秒waves.opus文件內容。下面這條語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="s2">"&lt;loop 6.333&gt;song.opus"</span>
+</pre></div>
+</div>
+<p>將會在完整播放完文件song.opus後，回到6.333秒標記處重新播放至結尾，並不斷循環重複。</p>
+</section>
+<section id="sync-start">
+<span id="id4"></span><h2>同步起始位置<a class="headerlink" href="#sync-start" title="Link to this heading"></a></h2>
+<p>某段音訊音訊的起始播放位置可以同步到另一個音訊通道，只需要使用特定的檔案名，比如“&lt;sync channelname&gt;track.opus”。
+其中channelname就是需要同步的通道名稱，可以是music、sound或其他任意註冊過的音訊通道。</p>
+<p>該功能可用於多個循環播放音軌的同步。比如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="n">music_2</span> <span class="p">[</span> <span class="s2">"&lt;sync music_1&gt;layer_2.opus"</span><span class="p">,</span> <span class="s2">"layer_2.opus"</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>會直接將 <code class="file docutils literal notranslate"><span class="pre">layer_2.opus</span></code> 從當前播放 music_1 的音軌時間點開始播放。
+music_1從頭開始播放時也跟隨從頭播放，而不再會播放完之後再循環。
+(默認情況下，<code class="file docutils literal notranslate"><span class="pre">layer_2.opus</span></code> 起始時間點的修改會永久生效。)</p>
+</section>
+<section id="volume">
+<span id="id5"></span><h2>音量<a class="headerlink" href="#volume" title="Link to this heading"></a></h2>
+<p>播放音訊時的音量與以下變數都有關：</p>
+<ul class="simple">
+<li><p>混音器“main”的音量值</p></li>
+<li><p>相關音訊通道的混音器音量值</p></li>
+<li><p>音訊通道的音量值</p></li>
+<li><p>音軌自身的相對幅度。</p></li>
+<li><p>音訊檔案的相對幅度。</p></li>
+</ul>
+<p>以上5項音量值都介於0與1之間，最終音量值是它們相乘後的結果。</p>
+<p>例如，main音量值80%(0.8)，混音器音量值100%，音訊通道音量值50%(0.5)，音軌相對幅度25%(0.25)，音訊檔案相對音量50%(0.5)。
+最終音量為 .8*1.*.5*.25*.5 = .0.5，即5% 。</p>
+<p>混音器音量可以使用 <a class="reference internal" href="preferences.html#preferences.set_mixer" title="preferences.set_mixer"><code class="xref py py-func docutils literal notranslate"><span class="pre">preferences.set_mixer()</span></code></a> 函數、<a class="reference internal" href="screen_actions.html#SetMixer" title="SetMixer"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetMixer()</span></code></a> 行為和 <a class="reference internal" href="screen_actions.html#Preference" title="Preference"><code class="xref py py-func docutils literal notranslate"><span class="pre">Preference()</span></code></a> 行為指定 <code class="docutils literal notranslate"><span class="pre">"mixer</span> <span class="pre">&lt;mixer&gt;</span> <span class="pre">volume"</span></code> 進行設置。
+audio和sound音訊通道相關的混音器為“sfx”，music音訊通道相關的混音器為“music”，而voice音訊通道相關的混音器為“voice”。
+每個音訊通道都與“main”混音器相關。</p>
+<p>使用 <a class="reference internal" href="#renpy.music.set_volume" title="renpy.music.set_volume"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.set_volume()</span></code></a> 函數可以設置某個音訊通道的音量。
+通常僅當多個音訊通道共用同一混音器時才需要用。
+<a class="reference internal" href="#renpy.music.register_channel" title="renpy.music.register_channel"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.register_channel()</span></code></a> 函數的 <code class="docutils literal notranslate"><span class="pre">mixer</span></code> 參數可以在註冊音訊通道時指定關聯的混音器，如果混音器不存在則直接創建一個。</p>
+<p>在 <a class="reference internal" href="#play-statement"><span class="std std-ref">play語句</span></a> 後面加 <code class="docutils literal notranslate"><span class="pre">volume</span></code> 從句可以直接設置音軌的相對音量。</p>
+<p>音訊檔案名前的角括號內可以使用volume從句設置音量，例如“&lt;volume 0.5&gt;track.opus”。</p>
+<p>除了音量值，各音訊通道關聯的混音器都有靜音標識。
+啟用靜音標識後，會將音量直接設置為0.
+可以使用 <a class="reference internal" href="screen_actions.html#SetMute" title="SetMute"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetMute()</span></code></a>、<a class="reference internal" href="screen_actions.html#ToggleMute" title="ToggleMute"><code class="xref py py-func docutils literal notranslate"><span class="pre">ToggleMute()</span></code></a>、<a class="reference internal" href="screen_actions.html#Preference" title="Preference"><code class="xref py py-func docutils literal notranslate"><span class="pre">Preference()</span></code></a> 或 <a class="reference internal" href="preferences.html#preferences.set_mute" title="preferences.set_mute"><code class="xref py py-func docutils literal notranslate"><span class="pre">preferences.set_mute()</span></code></a>，指定“mixer &lt;mixer&gt; mute”啟用對應混音器的靜音標識。</p>
+</section>
+<section id="playing-silence">
+<span id="silence"></span><span id="id6"></span><h2>播放靜音<a class="headerlink" href="#playing-silence" title="Link to this heading"></a></h2>
+<p>一段指定時間範圍播放靜音，格式類似“&lt;silence 3.0&gt;”，其中3.0表示需要的靜音持續時間，單位為秒。播放靜音用於延遲音效文件的播放點。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="n">audio</span> <span class="p">[</span> <span class="s2">"&lt;silence .5&gt;"</span><span class="p">,</span> <span class="s2">"boom.opus"</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>將播放半秒的靜音，然後出現一個爆炸音效。</p>
+</section>
+<section id="a-actions">
+<span id="id7"></span><h2>行為函數<a class="headerlink" href="#a-actions" title="Link to this heading"></a></h2>
+<p>詳見 <a class="reference internal" href="screen_actions.html#audio-actions"><span class="std std-ref">音訊行為</span></a>。</p>
+</section>
+<section id="functions">
+<span id="id8"></span><h2>相關函數<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="AudioData">
+<span class="sig-name descname"><span class="pre">AudioData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#AudioData" title="Link to this definition"></a></dt>
+<dd><p>該類會指向一個byte編碼對象，包含音訊數據。該對象可以傳入音訊播放系統。包含的音訊數據應該是Ren’Py支持的格式(例如RIFF、WAV格式)。</p>
+<dl class="simple">
+<dt><cite>data</cite></dt><dd><p>包含音訊檔案數據的byte編碼對象。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>與音訊數據相關的複合檔案名。它可以表示音訊數據格式，也可以用做報錯資訊。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.mark_audio_seen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">mark_audio_seen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.mark_audio_seen" title="Link to this definition"></a></dt>
+<dd><p>將指定檔案名的文件標記為當前用戶已播放過至少一次。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.mark_audio_unseen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">mark_audio_unseen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.mark_audio_unseen" title="Link to this definition"></a></dt>
+<dd><p>將指定檔案名的文件標記為當前用戶未播放過。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.play">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">play</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.play" title="Link to this definition"></a></dt>
+<dd><p>播放一個音效。如果channel為None，預設值為config.play_channel。該函數用在各種樣式(style)定義，滑鼠懸停聲(hover_sound)和啟用聲(activate_sound)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.seen_audio">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">seen_audio</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.seen_audio" title="Link to this definition"></a></dt>
+<dd><p>如果filename對應的音訊檔案在用戶系統中至少被播放過一次，則返回True。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.channel_defined">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">channel_defined</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.channel_defined" title="Link to this definition"></a></dt>
+<dd><p>頻道存在時傳回 True，否則傳回 False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.get_all_mixers">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">get_all_mixers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.get_all_mixers" title="Link to this definition"></a></dt>
+<dd><p>傳回目前使用的所有混音器。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.get_duration">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">get_duration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.get_duration" title="Link to this definition"></a></dt>
+<dd><p>返回目前 <em>channel</em> 通道上正在播放的音訊或影片檔案的全長。若 <em>channel</em> 通道上沒有正在播放的文件，則返回0.0。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.get_loop">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">get_loop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.get_loop" title="Link to this definition"></a></dt>
+<dd><p>返回音訊通道上正在循環播放的文件列表，如果沒有文件在循環播放則返回None。
+如果循環列表還在待播放隊列中排隊，並沒有播放，依然會返回循環列表，而不是正在播放的音樂。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.get_pause">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">get_pause</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.get_pause" title="Link to this definition"></a></dt>
+<dd><p>返回 <em>channel</em> 通道上的pause標記的值。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.get_playing">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">get_playing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.get_playing" title="Link to this definition"></a></dt>
+<dd><p>若入參channel上有音訊正在播放，返回檔案名。否則返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.get_pos">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">get_pos</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.get_pos" title="Link to this definition"></a></dt>
+<dd><p>返回入參channel通道上正在播放的音訊或者影片檔案的已播放進度，單位為秒。如果 <em>channel</em> 通道上沒有任何音訊或影片檔案正在播放，返回None。</p>
+<p>由於在某個通道開始播放前，總是會返回None；也可能對應的音訊通道已經被靜音(mute)。該函數的調用者應該能夠處理空值。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.get_state">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">get_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.get_state" title="Link to this definition"></a></dt>
+<dd><p>傳回該頻道目前的播放狀態，可能為 <code class="docutils literal notranslate"><span class="pre">idle</span></code>、<code class="docutils literal notranslate"><span class="pre">playing</span></code>、<code class="docutils literal notranslate"><span class="pre">paused</span></code> 或 <code class="docutils literal notranslate"><span class="pre">ended</span></code>。<code class="docutils literal notranslate"><span class="pre">ended</span></code> 表示媒體已自然播放至結尾，後端仍可能保留解碼器以供明確定位。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.is_playing">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">is_playing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.is_playing" title="Link to this definition"></a></dt>
+<dd><p>若入參channel上正在播放一個音訊則返回True，否則返回False。或者當聲音系統沒有工作的情況也返回False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.play">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">play</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filenames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fadeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">synchro_start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fadein</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">if_changed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.play" title="Link to this definition"></a></dt>
+<dd><p>該函數會立即停止入參channel上正在播放的聲音，解散音訊隊列，並開始播放入參filenames指定的文件。</p>
+<dl class="simple">
+<dt><cite>filenames</cite></dt><dd><p>該值可以是單個文件，也可以是待播放的文件列表。</p>
+</dd>
+<dt><cite>channel</cite></dt><dd><p>播放聲音使用的通道。</p>
+</dd>
+<dt><cite>loop</cite></dt><dd><p>若該值為True，音軌會循環播放，前提是其已經是播放隊列最後一個音訊。</p>
+</dd>
+<dt><cite>fadeout</cite></dt><dd><p>若不為空，這是一個淡出效果的持續時間，單位為秒。否則，淡出時間使用config.fade_music的值。</p>
+</dd>
+<dt><cite>synchro_start</cite></dt><dd><p>Ren’Py會確保所有synchro_start標誌為True的通道，能夠在幾乎同一時間一齊開始播放音訊。當我們需要兩個音訊檔案相互同步時，synchro_start就應該被設置為True。</p>
+</dd>
+<dt><cite>fadein</cite></dt><dd><p>音訊開始淡入效果持續時間，單位為秒，在循環播放時僅對第一遍播放有效。</p>
+</dd>
+<dt><cite>tight</cite></dt><dd><p>若該值為True，淡出效果將作用至同一個隊列中後面的聲音。若為空，當loop為True時tight也為True，否則為False。</p>
+</dd>
+<dt><cite>if_changed</cite></dt><dd><p>若該值為True，當前真在播放的音訊不會被立刻停止/淡出，而會繼續播放。</p>
+</dd>
+<dt><cite>relative_volume</cite></dt><dd><p>當前音訊通道播放音訊時的相對音量值。
+指定文件將以該音量值播放。
+如果沒有指定該音量值則預設為1.0，表示以音訊檔案原始音量播放，再乘以混音器、音訊通道和相關第二音量的值。</p>
+</dd>
+</dl>
+<p>該函數會清空對應通道上所有的pause標記。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.pump">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">pump</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.pump" title="Link to this definition"></a></dt>
+<dd><p>“pump”是指對音訊系統的操作。
+通常來說，使用 <code class="docutils literal notranslate"><span class="pre">play</span></code>、<code class="docutils literal notranslate"><span class="pre">queue</span></code> 和 <code class="docutils literal notranslate"><span class="pre">stop</span></code> 語句及等效函數後，會在下次互動時才正式生效。
+在某些情況下，多個語句之間會互相取消。例如，play語句後面跟隨一個stop從句，會使得音訊無法播放。</p>
+<p>如果在play和stop語句之間調用該函數，音訊會在該函數返回結果前繼續播放音訊，並隨後淡出。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">play</span> <span class="k">music</span> <span class="s2">"mytrack.opus"</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">music</span><span class="o">.</span><span class="n">pump</span><span class="p">()</span>
+<span class="k">stop</span> <span class="k">music</span> <span class="n">fadeout</span> <span class="mi">4</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.queue">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">queue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filenames</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clear_queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fadein</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.queue" title="Link to this definition"></a></dt>
+<dd><p>該函數將檔案名為filenames的文件加入指定通道channel的播放隊列。</p>
+<dl class="simple">
+<dt><cite>filenames</cite></dt><dd><p>該值可以是單個文件，也可以是待播放的文件列表。</p>
+</dd>
+<dt><cite>channel</cite></dt><dd><p>播放聲音使用的通道。</p>
+</dd>
+<dt><cite>loop</cite></dt><dd><p>若該值為True，音軌會循環播放，前提是其已經是播放隊列最後一個音訊。</p>
+</dd>
+<dt><cite>clear_queue</cite></dt><dd><p>若為True，當前播放文件結束後，播放隊列中原有文件將被清空。若為False，新增文件會被加在原有隊列結尾。無論實際哪種情況，如果當前沒有任何音訊正在播放，新隊列中的音訊都會立刻被播放。</p>
+</dd>
+<dt><cite>fadein</cite></dt><dd><p>音訊開始淡入效果持續時間，單位為秒，在循環播放時僅對第一遍播放有效。</p>
+</dd>
+<dt><cite>tight</cite></dt><dd><p>若該值為True，淡出效果將作用至同一個隊列中後面的聲音。若為空，當loop為True時tight也為True，否則為False。</p>
+</dd>
+<dt><cite>relative_volume</cite></dt><dd><p>當前音訊通道播放音訊時的相對音量值。
+指定文件將以該音量值播放。
+如果沒有指定該音量值則預設為1.0，表示以音訊檔案原始音量播放，再乘以混音器、音訊通道和相關第二音量的值。</p>
+</dd>
+</dl>
+<p>該函數會清空對應通道上所有的pause標記。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.register_channel">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">register_channel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_on_mute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_suffix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">buffer_queue</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">movie</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.register_channel" title="Link to this definition"></a></dt>
+<dd><p>該函數用於註冊新的名為入參name的音訊通道。之後就可以使用play或queue語句在name通道上播放音訊了。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>待註冊音訊通道名。</p>
+</dd>
+<dt><cite>mixer</cite></dt><dd><p>混合器(mixer)使用的通道名。默認情況下，Ren’Py能識別“music”、“sfx”和“voice”混合器。使用其他名稱也是可行的，不過可能要修改個性化界面。</p>
+</dd>
+<dt><cite>loop</cite></dt><dd><p>若為True，在新註冊通道上的音訊默認循環播放。</p>
+</dd>
+<dt><cite>stop_on_mute</cite></dt><dd><p>若為True，當新註冊通道被靜音(mute)時，通道上所有音訊都會停止播放。</p>
+</dd>
+<dt><cite>tight</cite></dt><dd><p>若為True，即使有淡出效果，依然可以循環播放。若要實現音效、音樂的無縫連接，就應該把這項設為True。若使用音樂的淡出效果則設置為False。</p>
+</dd>
+<dt><cite>file_prefix</cite></dt><dd><p>在該通道上播放的所有聲音文件都會添加的檔案名前綴。</p>
+</dd>
+<dt><cite>file_suffix</cite></dt><dd><p>在該通道上播放的所有聲音文件都會添加的檔案名後綴。</p>
+</dd>
+<dt><cite>buffer_queue</cite></dt><dd><p>我們是否應快取一兩個文件或者一個文件隊列？如果通道是播放音訊的話應該設置為True，如果播放影片的話應該設置為False。</p>
+</dd>
+<dt><cite>movie</cite></dt><dd><p>若值為True，該通道會被設為播放影片。</p>
+</dd>
+<dt><cite>framedrop</cite></dt><dd><p>該參數控制影片卡頓時的處理方式。若為True，則會跳幀以保持影音同步。若為False，Ren’Py會無視影片遲延。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.seek">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">seek</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.seek" title="Link to this definition"></a></dt>
+<dd><p>將頻道目前播放的媒體定位到 position 秒處。使用音訊 <code class="docutils literal notranslate"><span class="pre">&lt;from</span> <span class="pre">...&gt;</span></code> 重新播放會重設狀態，此函式則保留作用中的解碼器和等候播放的曲目。未播放媒體時，此函式無作用。負值會當作 0。</p>
+<dl class="simple">
+<dt><cite>position</cite></dt><dd><p>目前媒體中的絕對位置，以秒為單位。</p>
+</dd>
+<dt><cite>channel</cite></dt><dd><p>要定位的頻道，預設為 <code class="docutils literal notranslate"><span class="pre">"music"</span></code>。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.set_audio_filter">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">set_audio_filter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">audio_filter</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">replace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.016</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.set_audio_filter" title="Link to this definition"></a></dt>
+<dd><p>將指定的音訊濾波器加入到 <cite>audio_filter</cite> 隊列。</p>
+<dl class="simple">
+<dt><cite>audio_filter</cite></dt><dd><p>該項必須是一個 <a class="reference internal" href="audio_filters.html"><span class="doc">音訊濾波器</span></a> 對象或者音訊濾波器列表。
+該項也可以是None，表示移除當前所有音訊濾波器。</p>
+</dd>
+<dt><cite>replace</cite></dt><dd><p>若為True，音訊濾波器會立刻替換當前使用的音訊濾波器，修改當前正在播放或播放隊列中的聲音。
+若為False，新的音訊濾波器會在下次播放的聲音或播放隊列中的下一個聲音才生效。</p>
+</dd>
+<dt><cite>duration</cite></dt><dd><p>從當前音訊濾波器到新的濾波請生效的時長，單位為秒。
+該項可以防止突然更改濾波器時產生的爆音。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.set_mixer">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">set_mixer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.set_mixer" title="Link to this definition"></a></dt>
+<dd><p>該函數可以設置指定音訊通道的混音器。默認情況下，至少有兩個混音器，分別是“sfx”和“music”。
+“sfx”占用的音訊通道編號為0到3，“music”占用的音訊通道標號為3到7。
+voice模組調用該函數時，會將2號音訊通道用於語音。
+創作者可以創建自己的混音器，但也需要提供一個配置項，可以調整和設置該混音器。</p>
+<p>只能在初始化語句塊中調用該函數。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.set_pan">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">set_pan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pan</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.set_pan" title="Link to this definition"></a></dt>
+<dd><p>設置該通道的聲像(pan)。</p>
+<dl class="simple">
+<dt><cite>pan</cite></dt><dd><p>控制音訊的音源位置的一個值，位於-1至1的閉區間內。若該值為-1，所有音訊使用左聲道。若該值為0，左右聲道均衡發聲。若該值為1，所有音訊使用右聲道。</p>
+</dd>
+<dt><cite>delay</cite></dt><dd><p>為了形成聲像使用的延遲時間。</p>
+</dd>
+<dt><cite>channel</cite></dt><dd><p>應用聲像的通道名。可以是音樂或音效通道。通常使用通道7，也就是預設的音樂通道。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.set_pause">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">set_pause</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.set_pause" title="Link to this definition"></a></dt>
+<dd><p>將入參value賦值給通道名為channel的暫停標識。若value為True，通道會被暫停，否則正常播放。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.set_queue_empty_callback">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">set_queue_empty_callback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.set_queue_empty_callback" title="Link to this definition"></a></dt>
+<dd><p>該函數設置了一個callback函數，當播放隊列為空時，將會調用callback函數。播放隊列首次變空時callback函數將被調用，且每次會導致播放隊列清空的互動行為都會至少調用一次。</p>
+<p>callback函數被調用時不帶任何參數。其會使用合適的參數調用renpy.music.queue，將聲音組件成一個隊列。請注意，某個聲音在播放時callback就可能會被調用，因為當時待播放隊列已經空了。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.set_volume">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">set_volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.set_volume" title="Link to this definition"></a></dt>
+<dd><p>設置通道的音量volume。對於控制多個通道的混合器(mixer)，該值表示混合器的一個音量分量。</p>
+<dl class="simple">
+<dt><cite>volume</cite></dt><dd><p>該值位於0.0至1.0的閉合區間。對於控制多個通道的混合器(mixer)，該值表示混合器的一個音量分量。</p>
+</dd>
+<dt><cite>delay</cite></dt><dd><p>該值代表一個時間量，用於新舊音量值切換/平滑過渡時的時延，單位為秒。該值會保存在存檔中，並接受回滾操作。</p>
+</dd>
+<dt><cite>channel</cite></dt><dd><p>需要設置的通道名。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.music.stop">
+<span class="sig-prename descclassname"><span class="pre">renpy.music.</span></span><span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fadeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.music.stop" title="Link to this definition"></a></dt>
+<dd><p>該函數停止正在播放的音樂，並解散播放隊列。如果入參fadeout為None，使用config.fade_music配置值作為淡出效果時間，否則就是用fadeout入參值。</p>
+<p>該函數將最後組建的待播放文件列表設置為None。</p>
+<dl class="simple">
+<dt><cite>channel</cite></dt><dd><p>需要停止播放的通道名。</p>
+</dd>
+<dt><cite>fadeout</cite></dt><dd><p>若不為None，包含一個淡出效果時間，單位為秒。否則淡出時間取決於config.fade_music。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="sound-functions">
+<span id="id9"></span><h2>音效函數<a class="headerlink" href="#sound-functions" title="Link to this heading"></a></h2>
+<p>大多數 <code class="docutils literal notranslate"><span class="pre">renpy.music</span></code> 函數在 <code class="docutils literal notranslate"><span class="pre">renpy.sound</span></code> 有別名(alias)。這些函數功能類似，主要差別在於它們默認作用於音效(sound)通道而不是音樂(music)通道，且默認不循環播放。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="conditional.html" class="btn btn-neutral float-left" title="條件語句" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="audio_filters.html" class="btn btn-neutral float-right" title="音訊濾波器" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

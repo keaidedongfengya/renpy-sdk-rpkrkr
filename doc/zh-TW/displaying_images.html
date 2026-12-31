@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>顯示圖像 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/displaying_images.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="遊戲內菜單" href="menus.html">
+    <link rel="prev" title="對話(dialogue)和旁白(narration)" href="dialogue.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">顯示圖像</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#concepts">一些概念</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#image">圖像(image)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#layer">圖層(layer)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#defining-images">定義圖像(image)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#images">images目錄</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#oversampling">過採樣</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#image-statement">image語句</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#show">show語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#attribute">屬性(attribute)管理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-expression">show expression語句</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#show-layer">show layer</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#scene">scene語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hide">hide語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#with">with語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#with-none">With None</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sceneshowhidewith">scene、show和hide語句中的with分句</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#camerashow-layer">camera和show layer語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#hideshow">hide和show窗口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#image-functions">圖像(image)函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.add_layer"><code class="docutils literal notranslate"><span class="pre">renpy.add_layer()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.can_show"><code class="docutils literal notranslate"><span class="pre">renpy.can_show()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.change_zorder"><code class="docutils literal notranslate"><span class="pre">renpy.change_zorder()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.check_image_attributes"><code class="docutils literal notranslate"><span class="pre">renpy.check_image_attributes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.clear_attributes"><code class="docutils literal notranslate"><span class="pre">renpy.clear_attributes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.copy_images"><code class="docutils literal notranslate"><span class="pre">renpy.copy_images()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.flush_cache_file"><code class="docutils literal notranslate"><span class="pre">renpy.flush_cache_file()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_attributes"><code class="docutils literal notranslate"><span class="pre">renpy.get_attributes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_available_image_tags"><code class="docutils literal notranslate"><span class="pre">renpy.get_available_image_tags()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_ordered_image_attributes"><code class="docutils literal notranslate"><span class="pre">renpy.get_ordered_image_attributes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_placement"><code class="docutils literal notranslate"><span class="pre">renpy.get_placement()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_registered_image"><code class="docutils literal notranslate"><span class="pre">renpy.get_registered_image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_say_image_tag"><code class="docutils literal notranslate"><span class="pre">renpy.get_say_image_tag()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_showing_tags"><code class="docutils literal notranslate"><span class="pre">renpy.get_showing_tags()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_zorder_list"><code class="docutils literal notranslate"><span class="pre">renpy.get_zorder_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.has_image"><code class="docutils literal notranslate"><span class="pre">renpy.has_image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.mark_image_seen"><code class="docutils literal notranslate"><span class="pre">renpy.mark_image_seen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.mark_image_unseen"><code class="docutils literal notranslate"><span class="pre">renpy.mark_image_unseen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.seen_image"><code class="docutils literal notranslate"><span class="pre">renpy.seen_image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.showing"><code class="docutils literal notranslate"><span class="pre">renpy.showing()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.start_predict"><code class="docutils literal notranslate"><span class="pre">renpy.start_predict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.stop_predict"><code class="docutils literal notranslate"><span class="pre">renpy.stop_predict()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#di-see-also">其他參考</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../displaying_images.html">English</a> <a lang="zh-CN" href="../zh-CN/displaying_images.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/displaying_images.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">顯示圖像</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/displaying_images.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../displaying_images.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="displaying-images">
+<span id="id1"></span><h1>顯示圖像<a class="headerlink" href="#displaying-images" title="Link to this heading"></a></h1>
+<p>若要定義出視覺小說的重點，通過其名字就能得到，重點是“視覺”。Ren’Py中，提供了4種語句用於控制圖像顯示，並提供了一種模式用於控制圖像顯示順序。這些特性可以使視覺小說和敘事性遊戲中，合理展示圖像變得十分方便。</p>
+<p>與圖像相關的4種語句分別是：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">image</span></code> - 定義一個新的圖像(image)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">show</span></code> - 在圖層上(layer)顯示一個圖像。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scene</span></code> -清空圖層(layer)，並可選是否在那個圖層上顯示一個圖像。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hide</span></code> - 將圖層(layer)上的某個圖像移除。</p></li>
+</ul>
+<p>圖像的突然變化顯得很突兀，Ren’Py提供了 <code class="docutils literal notranslate"><span class="pre">with</span></code> 語句，可以在場景切換時提供各種效果。</p>
+<p>本頁中出現的大多數語句都會使用 <a class="reference internal" href="developer_tools.html#lint"><span class="std std-ref">Lint</span></a> 檢查，但他們的等效Python語句則不會檢查。</p>
+<section id="concepts">
+<span id="id2"></span><h2>一些概念<a class="headerlink" href="#concepts" title="Link to this heading"></a></h2>
+<section id="image">
+<span id="concept-image"></span><h3>圖像(image)<a class="headerlink" href="#image" title="Link to this heading"></a></h3>
+<p>圖像(image)是可以使用show語句顯示在界面上的一類東西的統稱。圖像(image)由一個名稱和一個可視組件構成。當某個圖像展示在某個圖層上時，也表示那個圖像關聯的可視組件顯示在圖層上。</p>
+<p>一個 <em class="dfn">圖像名稱</em> 可能包含一個或更多欄位，由空格分隔。圖像名稱的第一個欄位稱作 <em class="dfn">圖像標籤(tag)</em>。 後面的欄位被稱作 <em class="dfn">圖像屬性(attribute)</em>。</p>
+<p>舉例來說，假設圖像名稱為 <code class="docutils literal notranslate"><span class="pre">mary</span> <span class="pre">beach</span> <span class="pre">night</span> <span class="pre">happy</span></code> 。圖像標籤就是 <code class="docutils literal notranslate"><span class="pre">mary</span></code> ，而圖像屬性(attribute)就是 <code class="docutils literal notranslate"><span class="pre">beach</span></code> 、 <code class="docutils literal notranslate"><span class="pre">night</span></code> 和 <code class="docutils literal notranslate"><span class="pre">happy</span></code> 。</p>
+<p>可視組件是可以展現在界面上的一類東西的統稱。最常用來展現的是靜態圖像，只需要以字串形式給定圖片檔案名稱就可以使用了。在上面的樣例中，我們可以使用 <code class="file docutils literal notranslate"><span class="pre">mary_beach_night_happy.png</span></code> 這樣的檔案名
+除了靜態圖片之外，圖像(image)可以使用 <a class="reference internal" href="displayables.html"><span class="doc">Ren’Py支持的所有可視組件</span></a> 。 用於顯示圖像的語句也可以用來顯示動畫、純色和其他可視組件。</p>
+</section>
+<section id="layer">
+<span id="id3"></span><h3>圖層(layer)<a class="headerlink" href="#layer" title="Link to this heading"></a></h3>
+<p>圖層是一個可以顯示在界面上的可視組件列表。Ren’Py支持多圖層，包括使用自訂圖層。圖層(layer)的順序在遊戲內設置(被
+<a class="reference internal" href="config.html#var-config.layers"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.layers</span></code></a> 變數控制)， 而圖層內可視組件的順序由scene和show語句的順序及語句中的特性(property)共同決定。</p>
+<p>以下圖層由Ren’Py內部定義：</p>
+<dl class="simple">
+<dt>master</dt><dd><p>該圖層是在scene、show和hide語句中預設使用的圖層。master圖層主要用於背景和角色精靈(sprite)。</p>
+</dd>
+<dt>transient</dt><dd><p>UI函數使用的默認圖層。在每次互動結束後，該圖層都會被清空。</p>
+</dd>
+<dt>screens</dt><dd><p>該圖層用於界面系統。</p>
+</dd>
+<dt>overlay</dt><dd><p>當UI函數被覆蓋(overlay)函數調用時，預設使用的圖層。當一個互動行為重新啟動時，該圖層會被清空。</p>
+</dd>
+</dl>
+<p>若需要定義新的圖層，可以調用 <a class="reference internal" href="#renpy.add_layer" title="renpy.add_layer"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.add_layer()</span></code></a> 函數，並設置圖層相關 <a class="reference internal" href="config.html"><span class="doc">配置項</span></a>。
+使用 <a class="reference internal" href="3dstage.html#camera"><span class="std std-ref">camera statement</span></a>，時，一個圖層可以同時應該多個變換。</p>
+</section>
+</section>
+<section id="defining-images">
+<span id="id4"></span><h2>定義圖像(image)<a class="headerlink" href="#defining-images" title="Link to this heading"></a></h2>
+<p>有兩種定義圖像(image)的方式。你可以將圖片文件放在images目錄裡，或者使用image語句定義一個圖像(image)。圖像的定義格式比較簡單，只要放入目錄中的圖片文件命名符合轉換規則，就能直接轉換為圖像並使用，還允許使用非圖像文件定義圖像。</p>
+<p>使用image語句的優先度高於通過image目錄定義的圖像。</p>
+<section id="images">
+<span id="images-directory"></span><span id="image-directory"></span><h3>images目錄<a class="headerlink" href="#images" title="Link to this heading"></a></h3>
+<p>圖像目錄名為“images”，放置在game目錄下。當一個副檔名為.jpg、.jpeg、.png、.webp、.avif或.svg的文件被放入這個目錄時，文件的副檔名會被忽略，檔案名的其餘部分強制轉為小寫，最終生成的檔案名會被用作圖像(image)的名稱，前提是那個名稱沒有在之前其他地方被顯示定義過。</p>
+<p>這種設計會處理所有images目錄下的子目錄。例如，以下所有文件都會被定義為圖像(image) <code class="docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy</span></code> ：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">game</span><span class="o">/</span><span class="n">images</span><span class="o">/</span><span class="n">eileen</span> <span class="n">happy</span><span class="o">.</span><span class="n">png</span>
+<span class="n">game</span><span class="o">/</span><span class="n">images</span><span class="o">/</span><span class="n">Eileen</span> <span class="n">Happy</span><span class="o">.</span><span class="n">jpg</span>
+<span class="n">game</span><span class="o">/</span><span class="n">images</span><span class="o">/</span><span class="n">eileen</span><span class="o">/</span><span class="n">eileen</span> <span class="n">happy</span><span class="o">.</span><span class="n">png</span>
+</pre></div>
+</div>
+<p>如果指定圖片名後沒有在game目錄中找到，則會再次在images目錄搜索。</p>
+<p>通過配置項 <a class="reference internal" href="config.html#var-config.image_directories"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.image_directories</span></code></a> 和 <a class="reference internal" href="config.html#var-config.image_extensions"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.image_extensions</span></code></a> 可以自訂images目錄和文件副檔名。</p>
+</section>
+<section id="oversampling">
+<span id="id5"></span><h3>過採樣<a class="headerlink" href="#oversampling" title="Link to this heading"></a></h3>
+<p>默認情況下，圖片的尺寸決定了實際顯示時的大小。
+比如，一個1920×1080像素的圖片，使用 <a class="reference internal" href="gui_advanced.html#gui.init" title="gui.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.init()</span></code></a> 運行在1920×1080解析度下時，將填滿整個螢幕。</p>
+<p>啟用過採樣之後，圖片顯示時的尺寸會比實際的要小。
+例如，原圖片為3480×2160像素，過採樣係數為2。
+那麼兩個軸向的尺寸都會減半，最終圖像將顯示為1920×1080。</p>
+<p>在圖片需要縮放同時要求細節時，過採樣技術十分有用。
+當使用更高細節的圖形重製遊戲時，過採樣可以用來解決 <a class="reference internal" href="config.html#var-config.physical_width"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.physical_width</span></code></a> 和 <a class="reference internal" href="config.html#var-config.physical_height"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.physical_height</span></code></a> 與素材間的矛盾。</p>
+<p>圖片名去除副檔名，以一個 ‘@’ 符號加數字形式結尾時，將自動啟用過採樣。
+例如，<code class="file docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy@2.png</span></code> 表示2倍過採樣， <code class="file docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy@3.png</span></code> 表示3倍過採樣。
+使用 <a class="reference internal" href="displayables.html#Image" title="Image"><code class="xref py py-func docutils literal notranslate"><span class="pre">Image()</span></code></a> 函數時指定關鍵字參數 <cite>oversample</cite> 的值也可以啟用過採樣。</p>
+<p>目錄名稱也可以表示內部文件的過採樣倍率。例如 <code class="file docutils literal notranslate"><span class="pre">images/@2/eileen</span> <span class="pre">happy.png</span></code> 也會以2倍過採樣。</p>
+<p id="automatic-oversampling">如果某個圖片沒有設置過採樣係數，Ren’Py會嘗試自動匹配合適的過採樣圖像。
+例如，遊戲中某個圖片縮放比例大於1倍而又不到2倍，Ren’Py載入 <code class="file docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy.png</span></code> 時，會先尋找 <code class="file docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy@2.png</span></code>，
+若文件存在則使用2倍過採樣的圖片。如果縮放比例大於2倍，Ren’Py則會依次尋找 <code class="file docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy</span> <span class="pre">@4.png</span></code>，<code class="file docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy</span> <span class="pre">@3.png</span></code>
+和 <code class="file docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy</span> <span class="pre">@2.png</span></code> 並使用找到的第一項結果。如果以上搜索都未果，則使用 <code class="file docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy.png</span></code>。</p>
+</section>
+<section id="image-statement">
+<span id="id6"></span><h3>image語句<a class="headerlink" href="#image-statement" title="Link to this heading"></a></h3>
+<p>image語句用於定義圖像(image)。一條image語句由以下部分組成：以關鍵字 <code class="docutils literal notranslate"><span class="pre">image</span></code> 開頭的一條邏輯行，後接一個圖像名，一個等號(<code class="docutils literal notranslate"><span class="pre">=</span></code>)和一個可視組件。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="o">=</span> <span class="s2">"eileen_happy.png"</span>
+<span class="k">image</span> <span class="n">black</span> <span class="o">=</span> <span class="s2">"#000"</span>
+<span class="k">image</span> <span class="n">bg</span> <span class="n">tiled</span> <span class="o">=</span> <span class="n">Tile</span><span class="p">(</span><span class="s2">"tile.jpg"</span><span class="p">)</span>
+
+<span class="k">image</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="n">question</span> <span class="o">=</span> <span class="n">VBox</span><span class="p">(</span>
+    <span class="s2">"question.png"</span><span class="p">,</span>
+    <span class="s2">"eileen_happy.png"</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>如果某個圖片文件並不直接放在game目錄下，創作者需要給出文件路徑。例如，對圖片 <code class="file docutils literal notranslate"><span class="pre">game/eileen/happy.png</span></code>，需要這樣寫：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="o">=</span> <span class="s2">"eileen/happy.png"</span>
+</pre></div>
+</div>
+<p>image語句會在初始化階段(init block)中運行，即在開始標籤(label start)運行或者初始菜單展現之前。就算image語句不放在初始化語句塊(init block)中，它們依然會像在初始化語句塊中運行一樣，並且它們的優先度級別是500。</p>
+<p>其他資訊可以參考 <a class="reference internal" href="transforms.html#atl-image-statement"><span class="std std-ref">ATL的image語句變種</span></a> 。</p>
+</section>
+</section>
+<section id="show">
+<span id="show-statement"></span><h2>show語句<a class="headerlink" href="#show" title="Link to this heading"></a></h2>
+<p>show語句用於在某個圖層(layer)上顯示一個圖像(image)。一條show語句由以下部分組成：以關鍵字 <code class="docutils literal notranslate"><span class="pre">show</span></code> 開頭的一條邏輯行，後接一個圖像名，以及0個或多個特性(property)。</p>
+<p>如果show語句被給定了某個已存在的圖像(image)的準確名稱，對應的圖像就會被顯示。如果給定圖像名不存在，Ren’Py就會嘗試尋找符合以下條件的圖像：</p>
+<ul class="simple">
+<li><p>在show語句中擁有相同特定標籤(tag)。</p></li>
+<li><p>在show語句中擁有給定的所有屬性(attribute)。</p></li>
+<li><p>若擁有相同標籤(tag)的某個圖像正被顯示，與那個圖像共享最大數量的屬性(attribute)。</p></li>
+</ul>
+<p>若沒有任何一個符合條件的圖像(image)被找到，就會發生異常。</p>
+<p>若帶有相同圖像標籤(tag)的圖像已經在圖層上顯示了，新的圖像就會替換原來的圖像。否則，該圖像會覆蓋在同一圖層所有其他圖像之上。(對設計者來說)圖像的相互覆蓋順序可以通過調整zorder和behind特性(property)。</p>
+<p>show語句不會觸發互動行為。由於圖像實際上已經向用戶展示，後面必須執行一個能夠觸發互動行為的(say、menu、pause或with)語句。</p>
+<p>show語句可以使用以下特性(property)：</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">as</span></code></dt><dd><p>as特性(property)使用一個名稱。當某個圖像被顯示時，as特性(property)的名稱被用作該圖像的標籤(tag)的別名。這種設計可以讓同樣的圖像在界面上出現兩次。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">at</span></code></dt><dd><p>at特性(property)使用一個或多個英文逗號分隔的簡單表達式。每一個簡單表達式必須能換算成一個變換(transform)。變換(transform)被以從左到右的順序應用到圖像上。</p>
+<p>如果沒有給定at分句的情況下，Ren’Py會保持之前任何已經存在並應用到圖像上使用ATL或 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform</span></code></a> 創建的變換(transform)。如果沒有指定變換(transform)，圖像會使用默認 <a class="reference internal" href="transforms.html#var-default"><code class="xref std std-var docutils literal notranslate"><span class="pre">default</span></code></a>
+變換(transform)顯示。</p>
+<p>使用標籤(tag)進行變換特性的修改和替換的內容，詳見 <a class="reference internal" href="transforms.html#replacing-transforms"><span class="std std-ref">變換替換</span></a> 章節。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">behind</span></code></dt><dd><p>behind特性(property)使用一列英文逗號分隔的變數名。每個變數名都代表一個圖像標籤(tag)。分句開頭變數名指代的圖像，顯示在帶有指定標籤(tag)的所有圖像之後。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">onlayer</span></code></dt><dd><p>onlayer特性(property)使用一個變數名。在變數名對應的圖層(layer)上顯示圖像。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">zorder</span></code></dt><dd><p>zorder特性(property)使用一個整數值。該整數指定了同一個圖層(layer)內各個圖像在z軸上的位置。數值越大，圖像距離用戶越近。zorder主要不是用於Ren’Py遊戲中，而對從其他引擎移植過來的視覺小說可能有用。
+zorder還有個用處，可以將某些始終要顯示在最上層的圖像的zorder設置得很大，避免了設置圖層的麻煩。</p>
+</dd>
+</dl>
+<p>假設我們定義了如下的圖像：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">mary</span> <span class="n">night</span> <span class="n">happy</span> <span class="o">=</span> <span class="s2">"mary_night_happy.png"</span>
+<span class="k">image</span> <span class="n">mary</span> <span class="n">night</span> <span class="n">sad</span> <span class="o">=</span> <span class="s2">"mary_night_sad.png"</span>
+<span class="k">image</span> <span class="n">moon</span> <span class="o">=</span> <span class="s2">"moon.png"</span>
+</pre></div>
+</div>
+<p>show語句樣例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 最基礎的顯示</span>
+<span class="k">show</span> <span class="n">mary</span> <span class="n">night</span> <span class="n">sad</span>
+
+<span class="c1"># 由於‘mary night sad’已經顯示了，下個語句等價於：</span>
+<span class="c1"># show mary night happy</span>
+<span class="k">show</span> <span class="n">mary</span> <span class="n">happy</span>
+
+<span class="c1"># 在界面右邊顯示圖像</span>
+<span class="k">show</span> <span class="n">mary</span> <span class="n">night</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">right</span>
+
+<span class="c1"># 同樣的圖像顯示兩次</span>
+<span class="k">show</span> <span class="n">mary</span> <span class="n">night</span> <span class="n">sad</span> <span class="k">as</span> <span class="n">mary2</span> <span class="k">at</span> <span class="n">left</span>
+
+<span class="c1"># 在兩個圖像後面顯示圖像</span>
+<span class="k">show</span> <span class="n">moon</span> <span class="k">behind</span> <span class="n">mary</span><span class="p">,</span> <span class="n">mary2</span>
+
+<span class="c1"># 在用戶自訂的圖層上顯示圖像</span>
+<span class="k">show</span> <span class="n">moon</span> <span class="k">onlayer</span> <span class="n">user_layer</span>
+</pre></div>
+</div>
+<section id="attribute">
+<span id="attributes-management"></span><h3>屬性(attribute)管理<a class="headerlink" href="#attribute" title="Link to this heading"></a></h3>
+<p>綜上所述，屬性可以設置、添加和替換。</p>
+<p>還可以使用減號移除：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 顯示正常的蘇珊</span>
+<span class="k">show</span> <span class="n">susan</span>
+
+<span class="c1"># 顯示高興的蘇珊</span>
+<span class="k">show</span> <span class="n">susan</span> <span class="n">happy</span>
+
+<span class="c1"># 再次顯示正常的蘇珊</span>
+<span class="k">show</span> <span class="n">susan</span> <span class="o">-</span><span class="n">happy</span>
+</pre></div>
+</div>
+</section>
+<section id="show-expression">
+<span id="show-expression-statement"></span><h3>show expression語句<a class="headerlink" href="#show-expression" title="Link to this heading"></a></h3>
+<p>show語句的一個變種，使用關鍵字 <code class="docutils literal notranslate"><span class="pre">expression</span></code> 代替圖像名，後面跟一個簡單表達式。表達式必須能解析為一個可視組件，而該可視組件會在圖層上顯示。若要隱藏該可視組件，必須使用as語句指定一個圖像標籤(tag)。</p>
+<p>舉例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">expression</span> <span class="s2">"moon.png"</span> <span class="k">as</span> <span class="n">moon</span>
+</pre></div>
+</div>
+</section>
+<section id="show-layer">
+<span id="id7"></span><h3>show layer<a class="headerlink" href="#show-layer" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">layer</span></code> 語句將跟後面的 <a class="reference internal" href="3dstage.html#camera"><span class="std std-ref">camera 語句</span></a> 一起討論。</p>
+</section>
+</section>
+<section id="scene">
+<span id="scene-statement"></span><h2>scene語句<a class="headerlink" href="#scene" title="Link to this heading"></a></h2>
+<p>scene語句會移除圖層(layer)上所有的可視組件，並在該圖層上顯示一個圖像。場景語句開頭是關鍵字 <code class="docutils literal notranslate"><span class="pre">scene</span></code> ，後面跟一個圖像名，最後可能有若干個特性(property)。scene語句中，圖像的顯示方式和特性的使用效果與show語句一致。</p>
+<p>scene語句經常用於，在背景圖層上顯示一個圖像。例如:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">scene</span> <span class="n">bg</span> <span class="n">beach</span>
+</pre></div>
+</div>
+<p><strong>scene表達式。</strong>
+與show語句類似，場景語句也能使用表達式代替圖像名。</p>
+<p><strong>清空圖層。</strong>
+如果圖像名為空，scene語句會清空圖層上所有可視組件，並且不會顯示任何東西。</p>
+</section>
+<section id="hide">
+<span id="hide-statement"></span><h2>hide語句<a class="headerlink" href="#hide" title="Link to this heading"></a></h2>
+<p>hide語句將一個圖像從圖層中移除。該語句以關鍵字 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 開頭，後跟一個圖像名，再後面可能包含一個特性(property)。hide語句從圖片名中獲取圖片標籤(tag)，並將圖層上該標籤(tag)所對應的所有圖像都移除。</p>
+<p>hide語句很少用到。如果一個精靈(sprite)表示一個角色，那麼只有當角色離開場景時hide語句才會被用到。當角色改變表情時，使用show語句更好，因為顯示語句會自動替換帶有同名標籤(tag)的角色圖片。</p>
+<p>hide語句擁有以下特性(property):</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">onlayer</span></code></dt><dd><p>該特性擁有一個變數名。隱藏該變數名對應圖層(layer)上的圖像(iamge)。</p>
+</dd>
+</dl>
+<p>舉例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"我要離開這裡。"</span>
+
+<span class="k">hide</span> <span class="n">eileen</span>
+</pre></div>
+</div>
+<p>下面這段是反例，請勿模仿這種寫法:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">hide</span> <span class="n">eileen</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+</pre></div>
+</div>
+<p>正確的寫法是:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+</pre></div>
+</div>
+</section>
+<section id="with">
+<span id="with-statement"></span><h2>with語句<a class="headerlink" href="#with" title="Link to this heading"></a></h2>
+<p>with語句用於在場景切換時應用轉場(transition)效果，使得圖像的出現和隱去不顯得突兀。with語句以關鍵字 <code class="docutils literal notranslate"><span class="pre">with</span></code> 開頭，後跟一個簡單表達式，該簡單表達式可以轉換為一個轉場(transition)對象或者特殊值  <code class="docutils literal notranslate"><span class="pre">None</span></code> 。</p>
+<p>轉場(transition)效果會被應用於某次互動行為後上一個界面所有內容的消隱，跟show和hide語句執行後新界面的展現之間。</p>
+<p>with語句會觸發等待一個互動行為。該互動行為存在期間由用戶控制，用戶可以通過互動更快結束這個過程。</p>
+<p>所有可用的轉場(transition)效果列表，詳見 <a class="reference internal" href="transitions.html"><span class="doc">轉場</span></a>。</p>
+<p>with語句的樣例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">bg</span> <span class="n">washington</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">left</span>
+<span class="k">show</span> <span class="n">lucy</span> <span class="n">mad</span> <span class="k">at</span> <span class="n">right</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>這段腳本觸發了兩段過渡(transitions)效果。第一個with語句使用 <code class="docutils literal notranslate"><span class="pre">dissolve</span></code> 效果將界面場景切換至背景“washington”。( <code class="docutils literal notranslate"><span class="pre">dissolve</span></code> 預設為歷時0.5秒的溶解效果。)</p>
+<p>第二個with語句在Eileen和Lucy出場之後使用了轉場(transition)效果。這條語句使得原本只包含背景畫面的場景切換到包含三個圖像的場景——新登場的兩個角色圖像一齊使用溶解效果出現。</p>
+<section id="with-none">
+<span id="id8"></span><h3>with None 陳述式<a class="headerlink" href="#with-none" title="Link to this heading"></a></h3>
+<p>在上述的例子中，使用了兩次dissolve效果。但如果我們希望背景即刻出現，而角色登場使用dissolve效果的話，應該怎樣做？在第一個with語句中只是不帶任何值的話，3個圖像依然會使用dissolve效果顯示——我們需要一種方式聲明背景需要立刻出現。</p>
+<p>with語句使用特殊值 <code class="docutils literal notranslate"><span class="pre">None</span></code> ，就可以滿足我們的要求。 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">None</span></code> 語句會簡單地觸發一個互動行為，不改變用戶所看到的畫面。當下一個轉場(transition)發生時，這種效果會從with None語句定義的語句塊開始直到互動行為完成。</p>
+<p>例如，這段腳本:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">bg</span> <span class="n">washington</span>
+<span class="k">with</span> <span class="kc">None</span>
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">left</span>
+<span class="k">show</span> <span class="n">lucy</span> <span class="n">mad</span> <span class="k">at</span> <span class="n">right</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>只有一個轉場(transition)效果發生，發生在只有背景“washington”到背景加兩個角色的場景。</p>
+</section>
+<section id="sceneshowhidewith">
+<span id="with-clause-of-scene-show-and-hide-statements"></span><h3>scene、show和hide語句中的with分句<a class="headerlink" href="#sceneshowhidewith" title="Link to this heading"></a></h3>
+<p>scene、show和hide語句可以帶一個with分句，該分句使得圖片的顯示和隱藏可以直接關聯一個轉場(transition)效果。with分句跟在其他語句的同一個邏輯行結尾，以關鍵字 <code class="docutils literal notranslate"><span class="pre">with</span></code> 開頭，後接一個簡單表達式。</p>
+<p>with分句等效於在原有語句前面先加了一行 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">None</span></code> 語句，附加分句的過渡效果相當於原有語句後加了一行with語句 <a class="reference internal" href="#with-statement"><span class="std std-ref">with 語句</span></a>。舉例：:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">left</span> <span class="k">with</span> <span class="n">dissolve</span>
+<span class="k">show</span> <span class="n">lucy</span> <span class="n">mad</span> <span class="k">at</span> <span class="n">right</span> <span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>等效於:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="kc">None</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">left</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+
+<span class="k">with</span> <span class="kc">None</span>
+<span class="k">show</span> <span class="n">lucy</span> <span class="n">mad</span> <span class="k">at</span> <span class="n">right</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>注意，儘管這種用法可以對 <a class="reference internal" href="screens.html#show-screen-statement"><span class="std std-ref">show screen</span></a> 和 <a class="reference internal" href="screens.html#hide-screen-statement"><span class="std std-ref">hide screen</span></a> 語句生效，
+但 <a class="reference internal" href="screens.html#call-screen-statement"><span class="std std-ref">call screen</span></a> 語句則不行。</p>
+</section>
+</section>
+<section id="camerashow-layer">
+<span id="camera-and-show-layer-statements"></span><h2>camera和show layer語句<a class="headerlink" href="#camerashow-layer" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">camera</span></code> 語句允許我們將某個變換(transform)或者ATL變換(transform)應用於整個圖層(layer)，比如“master”圖層上。語法如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 至少定義一次flip變化這裡放在開頭。</span>
+<span class="k">transform</span> <span class="n">flip</span><span class="p">:</span>
+    <span class="na">xzoom</span> <span class="o">-</span><span class="mi">1</span> <span class="na">yzoom</span> <span class="o">-</span><span class="mi">1</span>
+
+<span class="k">camera</span> <span class="k">at</span> <span class="n">flip</span>
+</pre></div>
+</div>
+<p>或：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">camera</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.5</span> <span class="na">yalign</span> <span class="mf">0.5</span> <span class="na">rotate</span> <span class="mi">180</span>
+</pre></div>
+</div>
+<p>若要停用圖層上的格式，則使用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">camera</span>
+</pre></div>
+</div>
+<p>camera語句可以選擇指定圖層名稱，圖層名放在 <code class="docutils literal notranslate"><span class="pre">camera</span></code> 和 <code class="docutils literal notranslate"><span class="pre">at</span></code> 或 <code class="docutils literal notranslate"><span class="pre">:</span></code> 之間：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">camera</span> <span class="n">mylayer</span> <span class="k">at</span> <span class="n">flip</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">layer</span></code> 語句相當於一個舊版本的 <code class="docutils literal notranslate"><span class="pre">camera</span></code> 語句，有一些區別，也依然可以使用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="na">layer</span> <span class="n">master</span><span class="p">:</span>
+    <span class="na">blur</span> <span class="mi">10</span>
+</pre></div>
+</div>
+<p>兩者的區別是：</p>
+<ul class="simple">
+<li><p>camera語句會保持變換狀態，show layer語句會重設變換狀態。</p></li>
+<li><p>使用 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">layer</span></code> 應用的變換會在下一個 <code class="docutils literal notranslate"><span class="pre">scene</span></code> 語句後清除，而 <code class="docutils literal notranslate"><span class="pre">camera</span></code> 語句則需要顯式清除。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">layer</span></code> 語句需要指定圖層名稱，而 <code class="docutils literal notranslate"><span class="pre">camera</span></code> 默認應用到master圖層。</p></li>
+</ul>
+</section>
+<section id="hideshow">
+<span id="hide-and-show-window"></span><h2>hide和show窗口<a class="headerlink" href="#hideshow" title="Link to this heading"></a></h2>
+<p>當某個角色不處於發言狀態時，window語句用於控制窗口顯示。(例如，在過渡效果或者暫停狀態下。)window show語句顯示窗口，而window hide語句隱藏窗口。</p>
+<p>轉場(transition)效果是可選的，若指定了過渡效果，就會應用在窗口的顯示和隱藏。若沒有指定，預設使用 <a class="reference internal" href="config.html#var-config.window_show_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_show_transition</span></code></a> 和
+<a class="reference internal" href="config.html#var-config.window_hide_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_hide_transition</span></code></a> 的值。指定None則不使用任何過渡效果。</p>
+<p>窗口自身可以透過調用 <a class="reference internal" href="config.html#var-config.empty_window"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.empty_window</span></code></a> 顯示。 窗口默認旁白說了一句話，內容為空字串。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">bg</span> <span class="n">washington</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+
+<span class="k">window</span> <span class="k">show</span> <span class="n">dissolve</span>
+
+<span class="s2">"我可以說話……"</span>
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">right</span>
+<span class="k">with</span> <span class="n">move</span>
+
+<span class="s2">"……和移動，在窗口顯示的情況下。"</span>
+
+<span class="k">window</span> <span class="k">hide</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+</section>
+<section id="image-functions">
+<span id="id9"></span><h2>圖像(image)函數<a class="headerlink" href="#image-functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.add_layer">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">add_layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">above</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">below</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">menu_clear</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sticky</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.add_layer" title="Link to this definition"></a></dt>
+<dd><p>界面中添加一個新的圖層。如果已存在同名圖層，則該函數沒有任何效果。</p>
+<p><em>behind</em> 或 <em>above</em> 參數至少一項不能為None。</p>
+<dl class="simple">
+<dt><cite>layer</cite></dt><dd><p>一個字串，指定待添加圖層的名稱。</p>
+</dd>
+<dt><cite>above</cite></dt><dd><p>若不是None，應該是一個字串，表示待添加的新圖層需要在對應圖層的上層。</p>
+</dd>
+<dt><cite>below</cite></dt><dd><p>若不是None，應該是一個字串，表示待添加的新圖層需要在對應圖層的下層。</p>
+</dd>
+<dt><cite>menu_clear</cite></dt><dd><p>若為True，進入遊戲菜單上下文時該圖層將清空，離開遊戲菜單上下文時恢復圖層顯示內容。</p>
+</dd>
+<dt><cite>sticky</cite></dt><dd><p>若為True，所有實用tag標籤在該圖層顯示的內容都可將該圖層設置為默認圖層，直到該圖層隱藏。
+若為None，僅當其他粘滯圖層存在時，該圖層才會替換其他粘滯圖層並成為新的粘滯圖層。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.can_show">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">can_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.can_show" title="Link to this definition"></a></dt>
+<dd><p>該函數判斷入參 <em>name</em> 代表的圖像是否能顯示。函數把入參 <em>name</em> 看做一個圖像標籤(tag)和屬性(attribute)。該函數依據目前正顯示在 <em>圖層</em> 上的所有 <cite>tag</cite> 來嘗試確認唯一的圖像。若存在唯一可顯示圖像，則以元組形式返回圖像名。否則返回None。</p>
+<dl class="simple">
+<dt><cite>tag</cite></dt><dd><p>圖像標籤(tag)屬性。若為空，預設使用入參name的第一個組件。</p>
+</dd>
+<dt><cite>layer</cite></dt><dd><p>需要確認的圖層(layer)名。若為空，則預設使用 <cite>tag</cite> 所在圖層。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.change_zorder">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">change_zorder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zorder</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.change_zorder" title="Link to this definition"></a></dt>
+<dd><p>修改圖層 <cite>layer</cite> 上標籤為 <cite>tag</cite> 圖像的zorder值。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.check_image_attributes">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">check_image_attributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attributes</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.check_image_attributes" title="Link to this definition"></a></dt>
+<dd><p>根據給定的tag和attributes檢查是否存在唯一圖像。若存在，按順序返回圖像屬性(attribute)。否則返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.clear_attributes">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">clear_attributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.clear_attributes" title="Link to this definition"></a></dt>
+<dd><p>清楚帶有 <cite>tag</cite> 標籤的圖像屬性(attribute)。
+如果tag不帶任何圖像屬性，則無事發生。</p>
+<dl class="simple">
+<dt><cite>layer</cite></dt><dd><p>待檢查的圖層。若為None，則使用 <cite>tag</cite> 對應的默認圖層。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.copy_images">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">copy_images</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.copy_images" title="Link to this definition"></a></dt>
+<dd><p>複製圖像，並更換新圖像的前綴名。樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="n">copy_images</span><span class="p">(</span><span class="s2">"eileen"</span><span class="p">,</span> <span class="s2">"eileen2"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>將複製所有以“eileen”開頭的圖像並創建以“eileen2”開頭的新圖像。若“eileen happy”存在，則創建“eileen2 happy”。</p>
+<dl class="simple">
+<dt><cite>old</cite></dt><dd><p>原圖片名的字串，圖片名各部分以空格分隔。</p>
+</dd>
+<dt><cite>new</cite></dt><dd><p>新圖片名的字串，圖片名各部分以空格分隔。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.flush_cache_file">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">flush_cache_file</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.flush_cache_file" title="Link to this definition"></a></dt>
+<dd><p>該函數會將所以引用文件 <cite>fn</cite> 的圖像快取都清空。
+需要Ren’Py強制更新圖像文件時可以調用該函數。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_attributes">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_attributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_attributes" title="Link to this definition"></a></dt>
+<dd><p>根據入參圖片標籤 <cite>tag</cite> ，返回對應圖像屬性(attribute)的元組。
+若對應tag在上次隱藏時就不帶任何圖像書香，則返回 <cite>if_hidden</cite> 。</p>
+<dl class="simple">
+<dt><cite>layer</cite></dt><dd><p>待檢圖層(layer)。若為None，使用 <cite>tag</cite> 所在的默認圖層。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_available_image_tags">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_available_image_tags</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_available_image_tags" title="Link to this definition"></a></dt>
+<dd><p>返回一個列表，包含所有已定義的圖像標籤。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_hidden_tags">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_hidden_tags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'master'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_hidden_tags" title="Link to this definition"></a></dt>
+<dd><p>傳回指定圖層中當前隱藏但仍保留屬性資訊的圖像標籤集合。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_image_bounds">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_image_bounds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_image_bounds" title="Link to this definition"></a></dt>
+<dd><p>如果指定圖層存在帶此標籤的圖像，則傳回其邊界框。找不到時傳回 None。</p>
+<p>邊界框是 (x, y, width, height) 元組。各分量以像素為單位，可以是浮點數。</p>
+<dl class="simple">
+<dt><cite>width</cite>, <cite>height</cite></dt><dd><p>容納圖像的區域的寬度和高度。分別為 None 時使用螢幕寬度和高度。</p>
+</dd>
+<dt><cite>layer</cite></dt><dd><p>為 None 時使用此圖像標籤的預設圖層。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_ordered_image_attributes">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_ordered_image_attributes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attributes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sort</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_ordered_image_attributes" title="Link to this definition"></a></dt>
+<dd><p>返回圖像標籤(tag)列表，按照對用戶來說合理的方式排序。</p>
+<dl class="simple">
+<dt><cite>attributes</cite></dt><dd><p>若該值不為空，只尋找與給定屬性(attribute)相容的結果。(相容的意思是，各類屬性在同一時間裡能找到對應唯一圖像。)</p>
+</dd>
+<dt><cite>sort</cite></dt><dd><p>若不為None，返回的屬性(attribute)列表就是排序後的。該單入參函數應當用作中斷器(tiebreaker)。
+詳見 <a class="reference external" href="https://docs.python.org/3/howto/sorting.html#key-functions">這篇教學</a> 。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_placement">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_placement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_placement" title="Link to this definition"></a></dt>
+<dd><p>該函數獲取到可視組件d的位置。返回的位置資訊可信度很低，因為可視組件在渲染後可能被改變了，也可能可視組件在首次渲染之前根本不存在。</p>
+<p>該函數返回的對象包含以下欄位(field)，每一個都對應一項樣式特性(property)：</p>
+<p><strong>- pos</strong>
+<strong>- xpos</strong>
+<strong>- ypos</strong>
+<strong>- anchor</strong>
+<strong>- xanchor</strong>
+<strong>- yanchor</strong>
+<strong>- offset</strong>
+<strong>- xoffset</strong>
+<strong>- yoffset</strong>
+<strong>- subpixel</strong></p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_registered_image">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_registered_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_registered_image" title="Link to this definition"></a></dt>
+<dd><p>如果有 <a class="reference internal" href="#defining-images"><span class="std std-ref">已註冊</span></a> 的同名圖像則返回圖像對象。
+否則返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_say_image_tag">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_say_image_tag</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_say_image_tag" title="Link to this definition"></a></dt>
+<dd><p>返回當前發言角色對應的圖像標籤(tag)(角色獲得的圖像入參)。如果當前沒有角色發言或當前發言角色沒有對應的圖像標籤(tag)則返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_showing_tags">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_showing_tags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'master'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_showing_tags" title="Link to this definition"></a></dt>
+<dd><p>返回入參 <cite>layer</cite> 圖層上顯示的所有圖像標籤(tag)的集。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_zorder_list">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_zorder_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_zorder_list" title="Link to this definition"></a></dt>
+<dd><p>返回圖層 <cite>layer</cite> 的(tag, zorder)列表。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.has_image">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">has_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">exact</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.has_image" title="Link to this definition"></a></dt>
+<dd><p>若入參name為名的圖像存在返回真(true)，若不存在返回假(false)。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>一個圖像名的字串，或者圖像名各組件的元組。</p>
+</dd>
+<dt><cite>exact</cite></dt><dd><p>只有跟name全匹配的圖像名存在時才返回真(true)——部分匹配則返回假(false)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.list_images">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">list_images</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.list_images" title="Link to this definition"></a></dt>
+<dd><p>傳回已添加到 Ren'Py 的圖像名列表。每項為字符串，名稱的組成部分以空格分隔。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.mark_image_seen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">mark_image_seen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.mark_image_seen" title="Link to this definition"></a></dt>
+<dd><p>將對應名稱的圖像在當前用戶系統上標記為顯示過。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.mark_image_unseen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">mark_image_unseen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.mark_image_unseen" title="Link to this definition"></a></dt>
+<dd><p>將對應名稱的圖像在當前用戶系統上標記為未顯示過。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.seen_image">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">seen_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.seen_image" title="Link to this definition"></a></dt>
+<dd><p>若名為name的圖像在用戶系統中至少被看到過一次，就返回真(true)。圖像被看到的定義是，其在show、scene語句或者renpy.show()函數中出現過。(注意這裡的“被看到”並不意味著真的被用戶看見過，比如show語句後面馬上跟一個hide語句的情況也屬於“被看到”過。)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.showing">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">showing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'master'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.showing" title="Link to this definition"></a></dt>
+<dd><p>若與name同名標籤的圖像整在圖層 <cite>layer</cite> 上顯示，則返回真(true)。</p>
+<dl class="simple">
+<dt><cite>image</cite></dt><dd><p>可能是一個給定圖像名的字串，或者給定圖像名各組件的元組。還可以只是給定圖像標籤(tag)的字串。</p>
+</dd>
+<dt><cite>layer</cite></dt><dd><p>待檢圖層(layer)。若為None，使用 <cite>tag</cite> 所在默認圖層。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.start_predict">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">start_predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.start_predict" title="Link to this definition"></a></dt>
+<dd><p>該函數接受一個或多個可視組件作為入參。該函數觸發Ren’Py在每次交互行為中預載入入參中的可視組件，直到使用 func:<cite>renpy.stop_predict()</cite> 移除預載入的那些可視組件。
+如果可視組件名稱字串一個包含1個或多個 \* 字元，則視為一個通配表達式。
+如果字串中至少存在一個英文句號 . ，表達式將對整個檔案名進行匹配，否則將不匹配文件副檔名。
+例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">start_predict</span><span class="p">(</span><span class="s2">"eileen *"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>預載入所有名為eileen的所有圖片。而：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">start_predict</span><span class="p">(</span><span class="s2">"images/concert*.*"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>匹配images目錄下所有以concert開頭的文件。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.stop_predict">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">stop_predict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.stop_predict" title="Link to this definition"></a></dt>
+<dd><p>該函數接受一個或多個可視組件作為入參。該函數觸發Ren’Py停止在每次互動行為中預載入入參中的可視組件。</p>
+</dd></dl>
+
+</section>
+<section id="di-see-also">
+<span id="id11"></span><h2>其他參考<a class="headerlink" href="#di-see-also" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="statement_equivalents.html"><span class="doc">等效語句</span></a> ：關於如何在Python中使用本章節提到的大部分功能。</p>
+<p><a class="reference internal" href="displayables.html"><span class="doc">可視組件</span></a> ：其他可顯示對象，不限於基本的圖片。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dialogue.html" class="btn btn-neutral float-left" title="對話(dialogue)和旁白(narration)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="menus.html" class="btn btn-neutral float-right" title="遊戲內菜單" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

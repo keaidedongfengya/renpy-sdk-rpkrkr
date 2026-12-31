@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>セーブ、ロード、ロールバック — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../save_load_rollback.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="永続データ" href="persistent.html">
+    <link rel="prev" title="ステートメントに相当するもの" href="statement_equivalents.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">セーブ、ロード、ロールバック</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-saved">何がセーブされるか</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-isn-t-saved">何がセーブされないか</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-ren-py-saves">どこで Ren'Py はセーブされるか</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-ren-py-can-save">Ren'Py がセーブできるもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-ren-py-can-t-save">Ren'Py がセーブできないもの</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#save-file-structure">セーブファイルの構造</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#traceback-saves">トレースバック保存</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#save-functions-and-variables">セーブ関数と変数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.can_load"><code class="docutils literal notranslate"><span class="pre">renpy.can_load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.copy_save"><code class="docutils literal notranslate"><span class="pre">renpy.copy_save()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_save_data"><code class="docutils literal notranslate"><span class="pre">renpy.get_save_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.list_slots"><code class="docutils literal notranslate"><span class="pre">renpy.list_slots()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.load"><code class="docutils literal notranslate"><span class="pre">renpy.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.newest_slot"><code class="docutils literal notranslate"><span class="pre">renpy.newest_slot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.rename_save"><code class="docutils literal notranslate"><span class="pre">renpy.rename_save()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.save"><code class="docutils literal notranslate"><span class="pre">renpy.save()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.slot_json"><code class="docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.slot_mtime"><code class="docutils literal notranslate"><span class="pre">renpy.slot_mtime()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.slot_screenshot"><code class="docutils literal notranslate"><span class="pre">renpy.slot_screenshot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.take_screenshot"><code class="docutils literal notranslate"><span class="pre">renpy.take_screenshot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.unlink_save"><code class="docutils literal notranslate"><span class="pre">renpy.unlink_save()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#retaining-data-after-load">ロード後のデータ保持</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.retain_after_load"><code class="docutils literal notranslate"><span class="pre">renpy.retain_after_load()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rollback">ロールバック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-data-is-rolled-back">どのデータがロールバックされますか?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#supporting-rollback-and-roll-forward">ロールバックとロールフォワードのサポート</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.can_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.can_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.checkpoint"><code class="docutils literal notranslate"><span class="pre">renpy.checkpoint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_identifier_checkpoints"><code class="docutils literal notranslate"><span class="pre">renpy.get_identifier_checkpoints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.in_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.in_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.roll_forward_info"><code class="docutils literal notranslate"><span class="pre">renpy.roll_forward_info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.rollback"><code class="docutils literal notranslate"><span class="pre">renpy.rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.suspend_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.suspend_rollback()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#blocking-rollback">ロールバックの禁止</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fixing-rollback">固定ロールバック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#styling-fixed-rollback">固定ロールバックのスタイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fixed-rollback-and-custom-screens">固定ロールバックとスクリーンのカスタム</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rollback-blocking-and-fixing-functions">ロールバックの禁止と固定用関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.block_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.block_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.fix_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.fix_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.in_fixed_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.in_fixed_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.ChoiceJump"><code class="docutils literal notranslate"><span class="pre">ui.ChoiceJump()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.ChoiceReturn"><code class="docutils literal notranslate"><span class="pre">ui.ChoiceReturn()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#norollback">NoRollback</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#NoRollback"><code class="docutils literal notranslate"><span class="pre">NoRollback</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#SlottedNoRollback"><code class="docutils literal notranslate"><span class="pre">SlottedNoRollback</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rollback-supporting-classes">ロールバックサポートクラス</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#MultiRevertable"><code class="docutils literal notranslate"><span class="pre">MultiRevertable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defaultdict"><code class="docutils literal notranslate"><span class="pre">defaultdict</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../save_load_rollback.html">English</a> <a lang="zh-CN" href="../zh-CN/save_load_rollback.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/save_load_rollback.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">セーブ、ロード、ロールバック</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/save_load_rollback.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../save_load_rollback.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="saving-loading-and-rollback">
+<h1>セーブ、ロード、ロールバック<a class="headerlink" href="#saving-loading-and-rollback" title="Link to this heading"> link</a></h1>
+<p>Ren'Py はゲーム状態のセーブ、ゲーム状態のロード、そして以前のゲーム状態へのロールバックをサポートしています。少し流行とは違いますが、ロールバックはユーザーとのインタラクションを持つ各ステートメントの開始でセーブし、ユーザーがロールバックするとそのセーブをロードするものとして考えられます。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>通常リリース間でのセーブの互換性を保とうとはしますが、この互換性は保証されません。十分大きな利益があればセーブの互換性を破壊する決定をします。</p>
+</div>
+<section id="what-is-saved">
+<h2>何がセーブされるか<a class="headerlink" href="#what-is-saved" title="Link to this heading"> link</a></h2>
+<p>Ren'Py はゲーム状態のセーブを試みます。これは内部の状態と python の状態の両方を含みます。</p>
+<p>内部状態は一旦ゲームが開始されてから Ren'Py が変更を試みたすべての要素で構成され、以下を含みます :</p>
+<ul class="simple">
+<li><p>現在のステートメントと呼び出し先から戻るすべてのステートメント</p></li>
+<li><p>表示されている画像と displayable</p></li>
+<li><p>表示されているスクリーンとそれらのスクリーン内部の変数の値</p></li>
+<li><p>Ren'Py が再生している曲</p></li>
+<li><p>NVLモードのテキストブロックのリスト</p></li>
+</ul>
+<p>Python の状態は、store 内の変数のうちゲーム開始時から変更されたもの、及び、それらの変数から到達可能なすべてのオブジェクトから成ります。ここで、変数への変更という点が重要であり、オブジェクト内のフィールドへの変更は保存の対象にならないという点に注意してください。</p>
+<p><a class="reference internal" href="python.html#default-statement"><span class="std std-ref">default statement</span></a> を使用して設定した変数は常に保存されます。</p>
+<p>この例では</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">define</span> <span class="n">o</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+<span class="k">default</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">17</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">$</span> <span class="n">o</span><span class="o">.</span><span class="na">value</span> <span class="o">=</span> <span class="mi">42</span>
+</pre></div>
+</div>
+<p><cite>b</cite> と <cite>c</cite> だけがセーブされます。 <cite>A</cite> は一旦ゲームが開始されてからは変更されていないのでセーブされません。 <cite>O</cite> はそれが参照するオブジェクトは変更されましたが、変数自体は変更されていないのでセーブされません。</p>
+</section>
+<section id="what-isn-t-saved">
+<h2>何がセーブされないか<a class="headerlink" href="#what-isn-t-saved" title="Link to this heading"> link</a></h2>
+<p>Python 変数のうち、ゲーム開始時から変更されていないものは保存されません。これは、ある保存される変数が別の保存されないオブジェクトを参照(エイリアス)している場合に問題となりえます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">f</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+    <span class="k">$</span> <span class="n">b</span><span class="o">.</span><span class="n">f</span> <span class="o">=</span> <span class="mi">2</span>
+
+    <span class="s2">"a.f=[a.f] b.f=[b.f]"</span>
+</pre></div>
+</div>
+<p><cite>a</cite> と <cite>b</cite> はエイリアスです。セーブとロードはおそらくこのエイリアスを破壊し、 <cite>a</cite> と <cite>b</cite> に違うオブジェクトを参照させます。これはとても面倒なことになり得るので、保存された変数と保存されない変数のエイリアスは避けるべきです( これは直接的には滅多にないことですが、保存されない変数と保存されるフィールドのエイリアスで起こるかもしれません)。</p>
+<p>その他いくつかの種類の、セーブされない状態を示します:</p>
+<dl class="simple">
+<dt>制御フローのパス</dt><dd><p>Ren'Py がセーブするものは、現在のステートメントと、呼び出し先から戻るために必要なステートメントだけです。どうやってそこに到達したかは記憶しません。重要なことは、(変数の代入のような)コードがゲームに追加された場合、それは実行されないことです。</p>
+</dd>
+<dt>画像名から displayable へのマッピング</dt><dd><p>このマッピングはセーブされないので、画像はゲームをもう一度ロードするときに新しい画像に変わっているかもしれません。これにより画像はゲームの更新とともに新しいファイルに変更できるようになります。</p>
+</dd>
+<dt>設定変数、スタイル、スタイルプロパティー</dt><dd><p>設定変数とスタイルはゲームの一部としてはセーブされません。それ故、それらは <code class="docutils literal notranslate"><span class="pre">init</span></code> ブロックでのみ変更され、一旦ゲームが開始されたらそのままであるべきです。</p>
+</dd>
+</dl>
+</section>
+<section id="where-ren-py-saves">
+<h2>どこで Ren'Py はセーブされるか<a class="headerlink" href="#where-ren-py-saves" title="Link to this heading"> link</a></h2>
+<p>セーブは最も外側のインタラクションコンテキストにある Ren'Py のステートメント開始点で実行されます。</p>
+<p>ここで重要なことはセーブはステートメントの <strong>開始点</strong> で実行されることに気をつけることです。複数回実行されるステートメントの内部でロードやロールバックが起きると、ステートメント開始時にアクティブだった状態になります。</p>
+<p>このことは python で定義されたステートメントで問題になり得ます。 このようなコードでは</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span><span class="p">:</span>
+
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="n">narrator</span><span class="p">(</span><span class="s2">"The count is now [i]."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>ユーザーが内部でセーブし、ロードすると、ループは最初から始まります。 python ではなく Ren'Py で同一のコードを行えばこの問題は避けられます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+
+    <span class="k">$</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="s2">"The count is now [i]."</span>
+</pre></div>
+</div>
+</section>
+<section id="what-ren-py-can-save">
+<h2>Ren'Py がセーブできるもの<a class="headerlink" href="#what-ren-py-can-save" title="Link to this heading"> link</a></h2>
+<p>Ren'Py はゲーム状態をセーブするために python pickle システムを使用しています。 このモジュールは以下をセーブできます :</p>
+<ul class="simple">
+<li><p>True, False, None, int, str, float, complex, str, unicode オブジェクトのような基本的な型</p></li>
+<li><p>list, tuple, set, dict のようなコレクション型</p></li>
+<li><p>ユーザー定義オブジェクト、クラス、関数、メソッド、 bound method 。これらの関数の保存を成功させるためには、それらをオリジナルの名前で利用可能なままにしておく必要があります。</p></li>
+<li><p>Character, Displayable, Transform, Transition オブジェクト</p></li>
+</ul>
+</section>
+<section id="what-ren-py-can-t-save">
+<span id="cant-save"></span><h2>Ren'Py がセーブできないもの<a class="headerlink" href="#what-ren-py-can-t-save" title="Link to this heading"> link</a></h2>
+<p>ある特定の型は pickle できません :</p>
+<ul class="simple">
+<li><p>Render オブジェクト</p></li>
+<li><p>Iterator オブジェクト</p></li>
+<li><p>ジェネレーターオブジェクト</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">async</span></code> や <code class="docutils literal notranslate"><span class="pre">await</span></code> で作成されるようなコルーチンタスクやフューチャーのこと。</p></li>
+<li><p>File-like オブジェクト</p></li>
+<li><p>ネットワークソケット、およびそれを含むオブジェクト。</p></li>
+<li><p>内部関数とラムダ関数</p></li>
+</ul>
+<p>これは完全なリストではないかもしれません。</p>
+<p>pickle 化できないオブジェクトも、 Ren'Py が保存しない名前空間 (init 変数、関数内の名前空間、<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">hide</span></code> ブロックなど ) と組み合わせて使用すれば、使用できます。</p>
+<p>例えば、次のようにファイルオブジェクトを使用しても</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">monika_file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">gamedir</span> <span class="o">+</span> <span class="s2">"/monika.chr"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">monika_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Do not delete.</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">monika_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">f</span></code> は 3 つの Python ステートメントのどれかの間に保存される可能性があるため、うまくいきません。これを <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">hide</span></code> ブロックに入れるとうまくいきます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="k">hide</span><span class="p">:</span>
+
+    <span class="n">monika_file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">gamedir</span> <span class="o">+</span> <span class="s2">"/monika.chr"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+    <span class="n">monika_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Do not delete.</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">monika_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>(もちろん <code class="docutils literal notranslate"><span class="pre">with</span></code> ステートメントを使用したほうがすっきりします)</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="k">hide</span><span class="p">:</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">gamedir</span> <span class="o">+</span> <span class="s2">"/monika.chr"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">monika_file</span><span class="p">:</span>
+        <span class="n">monika_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Do not delete.</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">async</span></code> や <code class="docutils literal notranslate"><span class="pre">await</span></code>, <code class="docutils literal notranslate"><span class="pre">asyncio</span></code> で作られるようなコルーチンは、これに似ています。次のコードを書き</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="kn">import</span> <span class="nn">asyncio</span>
+
+    <span class="k">async</span> <span class="k">def</span> <span class="nf">sleep_func</span><span class="p">():</span>
+        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>さらに次のコードを記述すると</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">sleep_task</span> <span class="o">=</span> <span class="n">sleep_func</span><span class="p">()</span>
+<span class="k">$</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">sleep_task</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><cite>sleep_task</cite> が保存されないため問題が起きます。しかし次のようにそれが変数に代入されなければ</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">sleep_func</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>正常に動作します。</p>
+<section id="save-file-structure">
+<span id="id1"></span><h3>セーブファイルの構造<a class="headerlink" href="#save-file-structure" title="Link to this heading"> link</a></h3>
+<p>Ren'Pyのセーブファイル(例えば、''1-1.save'') は、以下を含む圧縮アーカイブです</p>
+<ul>
+<li><p><strong>ゲーム状態</strong>: ゲームの状態を表すシリアル化されたPythonオブジェクト。</p></li>
+<li><p><strong>メタデータ</strong>: セーブを説明するフィールドを含む辞書。使用可能なフィールドは、アクセス方法によって異なります :</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#renpy.slot_json" title="renpy.slot_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a>: は <code class="docutils literal notranslate"><span class="pre">_save_name</span></code>, <code class="docutils literal notranslate"><span class="pre">_renpy_version</span></code>, <code class="docutils literal notranslate"><span class="pre">_version</span></code>, <code class="docutils literal notranslate"><span class="pre">_game_runtime</span></code>, <code class="docutils literal notranslate"><span class="pre">_ctime</span></code>, via <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> により追加されたカスタム field を含む辞書を返します。</p></li>
+<li><p><a class="reference internal" href="screen_actions.html#FileJson" title="FileJson"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileJson()</span></code></a>: <code class="docutils literal notranslate"><span class="pre">key</span></code> パラメーターが <code class="docutils literal notranslate"><span class="pre">None</span></code> (default) ならば <a class="reference internal" href="#renpy.slot_json" title="renpy.slot_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a> と同じメタデータの辞書を返します。これはカスタムフィールドを含みます。 <code class="docutils literal notranslate"><span class="pre">key</span></code> パラメータが指定されていれば (e.g., <code class="docutils literal notranslate"><span class="pre">"_save_name"</span></code>) そのフィールドの値を返します。</p></li>
+<li><p><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.list_saved_games()</span></code>: <code class="docutils literal notranslate"><span class="pre">_save_name</span></code> (as <code class="docutils literal notranslate"><span class="pre">extra_info</span></code>), <code class="docutils literal notranslate"><span class="pre">mtime</span></code> (as <code class="docutils literal notranslate"><span class="pre">time</span></code>), <code class="docutils literal notranslate"><span class="pre">_screenshot</span></code> (as <code class="docutils literal notranslate"><span class="pre">screenshot</span></code>) のタプルを返しますが、他のメタデータのフィールドは返しません。</p></li>
+</ul>
+<p>標準的なメタデータフィールドは次のものを含みます :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">_save_name</span></code>: <code class="docutils literal notranslate"><span class="pre">extra_info</span></code> <a class="reference internal" href="#renpy.save" title="renpy.save"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.save()</span></code></a> の引数によって設定される文字列です。基本的にグローバル変数の <a class="reference internal" href="store_variables.html#var-save_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">save_name</span></code></a> (e.g., "Chapter 1")と共に使用されます。空なら空の文字列となります。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_renpy_version</span></code>: セーブの作成に使用される Ren'Py のバージョンで、整数のリストです(e.g. Ren'Py 8.3.7.25031702 なら <code class="docutils literal notranslate"><span class="pre">[8,</span> <span class="pre">3,</span> <span class="pre">7,</span> <span class="pre">25031702]</span></code> ).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_version</span></code>: 保存時に <a class="reference internal" href="config.html#var-config.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.version</span></code></a> に設定されるゲームのバージョンです (e.g., "1.0").</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_game_runtime</span></code>: 保存時に <a class="reference internal" href="other.html#renpy.get_game_runtime" title="renpy.get_game_runtime"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_game_runtime()</span></code></a> によって返される、ゲームがユーザー入力を待機している秒数。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_ctime</span></code> : セーブが作成されたときのUNIXタイムスタンプ(エポックからの秒)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_screenshot</span></code> : 保存したスクリーンショットの Displayable で、 <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.list_saved_games()</span></code> または <a class="reference internal" href="screen_actions.html#FileScreenshot" title="FileScreenshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileScreenshot()</span></code></a> からアクセスできます。</p></li>
+</ul>
+</li>
+</ul>
+<p>メタデータは JSON で保存されるため、文字列、数値、リスト、辞書など、JSON が表すことができる値に制限されます。( <a class="reference internal" href="store_variables.html#var-save_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">save_name</span></code></a> または <code class="docutils literal notranslate"><span class="pre">extra_info</span></code> から) <code class="docutils literal notranslate"><span class="pre">_save_name</span></code> を使用する場合、 <code class="docutils literal notranslate"><span class="pre">[]</span></code> や <code class="docutils literal notranslate"><span class="pre">{}</span></code> のような特殊文字は、セーブ/ロードUI で Ren'Py のテキストパーサーによって直接解釈されると問題を引き起こし、エラーや予期しないレンダリングを引き起こす可能性があります。複雑なメタデータを安全に保存するには <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> を使用するか、 <a class="reference internal" href="text.html#Text" title="Text"><code class="xref py py-class docutils literal notranslate"><span class="pre">Text</span></code></a> として表示するときに <code class="docutils literal notranslate"><span class="pre">substitute</span> <span class="pre">False</span></code> を使用します。</p>
+</section>
+<section id="traceback-saves">
+<h3>トレースバック保存<a class="headerlink" href="#traceback-saves" title="Link to this heading"> link</a></h3>
+<p>可能であれば、Ren'Pyは捕捉されない例外が発生したときに、ゲームの状態とトレースバックの両方を含むセーブを作成します。これらのセーブは、 <code class="file docutils literal notranslate"><span class="pre">_tracesave-1</span></code> から <code class="file docutils literal notranslate"><span class="pre">_tracesave-10</span></code> という名前のスロットに格納されます。これらのファイルでは、トレースバックはファイルにメタデータとして格納され、次のように取得できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">traceback</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">slot_json</span><span class="p">(</span><span class="s2">"_tracesave-1"</span><span class="p">)[</span><span class="s2">"_traceback"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>また、 <a class="reference internal" href="#renpy.get_save_data" title="renpy.get_save_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_save_data()</span></code></a> を使用して、トレースバック セーブの作成時にゲームが使用した変数を取得もできます。</p>
+<p>新しい <a class="reference internal" href="#renpy.get_save_data" title="renpy.get_save_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_save_data()</span></code></a> 関数によりセーブをロードせずに、特定の保存スロットのデータを取り出せます。これは、トレースバックの保存と併用して、エラー状態にロードせずにゲーム データを取得できます。</p>
+</section>
+</section>
+<section id="save-functions-and-variables">
+<span id="save-functions"></span><h2>セーブ関数と変数<a class="headerlink" href="#save-functions-and-variables" title="Link to this heading"> link</a></h2>
+<p>高度なセーブシステムによって使用される一つの変数があります。 <a class="reference internal" href="store_variables.html#var-save_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">save_name</span></code></a></p>
+<p>これは各セーブに保存される文字列です。セーブに名前を与えて、ユーザーがそれらを区別するのを助けます。</p>
+<p>さらなるセーブデートのカスタマイズが Json 補助データシステムにより可能です。 <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> を参照してください。</p>
+<p>高級なセーブ用のアクションが <a class="reference internal" href="screen_actions.html"><span class="doc">アクション</span></a> で説明されています。さらに以下の低級なセーブロード用の関数があります。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.can_load">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">can_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.can_load" title="Link to this definition"> link</a></dt>
+<dd><p><cite>filename</cite> (例: ページ3のスロット2なら '3-2')がセーブスロットに存在するときに True を返し、それ以外の時に False を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.copy_save">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">copy_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.copy_save" title="Link to this definition"> link</a></dt>
+<dd><p>セーブを <cite>old</cite> から <cite>new</cite> へコピーします( <cite>old</cite> が存在しなければ何もしません )。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_save_data">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_save_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_save_data" title="Link to this definition"> link</a></dt>
+<dd><p>これにより、ゲームの状態を実際に変更することなく、セーブスロットの <cite>filename</cite> (例: ページ3のスロット2なら '3-2')からゲームのデータを読み込みます。デフォルト store を基準とした変数名を含む辞書を返し、保存時のそれらの変数の値にマップされます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.list_slots">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">list_slots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">regexp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.list_slots" title="Link to this definition"> link</a></dt>
+<dd><p>空でないセーブスロットのリストが返されます。 <cite>regexp</cite> が存在すれば <cite>regexp</cite> で始まるスロットのみが返されます。スロットは文字列の順に並べられます。</p>
+<p>便利な正規表現のリストについては、 <code class="xref py py-func docutils literal notranslate"><span class="pre">list_saved_games()</span></code> を参照してください。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.load">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.load" title="Link to this definition"> link</a></dt>
+<dd><p>セーブスロット <cite>filename</cite> (例: ページ3のスロット2なら '3-2')からゲームの状態をロードします。ファイルが正しくロードされると、この関数は返りません。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.newest_slot">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">newest_slot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">regexp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.newest_slot" title="Link to this definition"> link</a></dt>
+<dd><p>最も新しいセーブスロットの名前 (セーブスロットとともに、最近の更新日時) を返すか、(マッチする)セーブがないときは None を返します。</p>
+<p><cite>regexp</cite> が存在すれば <cite>regexp</cite> で始まるスロットのみが返されます。</p>
+<p>便利な正規表現のリストについては、 <code class="xref py py-func docutils literal notranslate"><span class="pre">list_saved_games()</span></code> を参照してください。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.rename_save">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">rename_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.rename_save" title="Link to this definition"> link</a></dt>
+<dd><p>セーブを <cite>old</cite> から <cite>new</cite> へリネームします ( <cite>old</cite> が存在しなければ何もしません )。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.save">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_json</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.save" title="Link to this definition"> link</a></dt>
+<dd><p><cite>filename</cite> で識別されるスロットにゲームを保存します。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>セーブスロットの名前の文字列です。変数名にもかかわらず、ファイル名に大まかに対応するだけです (例: ページ3のスロット2なら '3-2')。</p>
+</dd>
+<dt><cite>extra_info</cite></dt><dd><p>セーブファイルのメタデータに <code class="docutils literal notranslate"><span class="pre">_save_name</span></code> フィールドとして保存される文字列です。これは <a class="reference internal" href="#renpy.slot_json" title="renpy.slot_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a> から "_savename" キーを使用して所得するか、 <a class="reference internal" href="screen_actions.html#FileJson" title="FileJson"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileJson()</span></code></a> の <code class="docutils literal notranslate"><span class="pre">key=None</span></code> または <code class="docutils literal notranslate"><span class="pre">key="_save_name"</span></code>, や <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.list_saved_games()</span></code> の <code class="docutils literal notranslate"><span class="pre">extra_info</span></code> フィールドとして所得できます。通常、グローバルな <a class="reference internal" href="store_variables.html#var-save_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">save_name</span></code></a> 変数 (e.g., <code class="docutils literal notranslate"><span class="pre">"Chapter</span> <span class="pre">1"</span></code>) と共に使用されます。空であれば <code class="docutils literal notranslate"><span class="pre">_save_name</span></code> は空の文字列になります。</p>
+</dd>
+<dt><cite>extra_json</cite></dt><dd><p>セーブファイルに保存れる追加のタデータの辞書です。これはデフォルトのメタデータと <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> によるメタデータに統合されます。</p>
+</dd>
+<dt>例</dt><dd><p>$ save_name = "Chapter 1"
+$ renpy.save("1-1", extra_info=save_name)</p>
+</dd>
+</dl>
+<p>追加の、または複雑なメタデータを保存するには、 <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> を使用してカスタムフィールドをメタデータ辞書に追加します。</p>
+<p><a class="reference internal" href="#renpy.take_screenshot" title="renpy.take_screenshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.take_screenshot()</span></code></a> がこの関数の前に呼び出されるべきです。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.slot_json">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">slot_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slotname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.slot_json" title="Link to this definition"> link</a></dt>
+<dd><p><cite>slotname</cite> のセーブファイルのメタデータを含む辞書を返し、これはは <code class="docutils literal notranslate"><span class="pre">_save_name</span></code>, <code class="docutils literal notranslate"><span class="pre">_renpy_version</span></code>, <code class="docutils literal notranslate"><span class="pre">_version</span></code>, <code class="docutils literal notranslate"><span class="pre">_game_runtime</span></code>, <code class="docutils literal notranslate"><span class="pre">_ctime</span></code>, <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> によって保存時に追加されるカスタムフィールドを含みます。スロットが空なら、 <cite>None</cite> が返されます。 save/load スクリーン actions に対して、 <a class="reference internal" href="screen_actions.html#FileJson" title="FileJson"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileJson()</span></code></a> はこれらのフィールドの(カスタムフィールドを除く)サブセットを提供します。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">show_game_runtime</span><span class="p">(</span><span class="n">slot</span><span class="p">):</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">slot_json</span><span class="p">(</span><span class="n">slot</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_save_name'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+    <span class="n">runtime</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_game_runtime'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">hours</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">runtime</span> <span class="o">//</span> <span class="mi">3600</span><span class="p">)</span>
+    <span class="n">minutes</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">runtime</span> <span class="o">%</span> <span class="mi">3600</span><span class="p">)</span> <span class="o">//</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="n">seconds</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">runtime</span> <span class="o">%</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="n">runtime_formatted</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hours</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">minutes</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="s2">"Save Name: [name], Game Runtime: [runtime_formatted]"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.slot_mtime">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">slot_mtime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slotname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.slot_mtime" title="Link to this definition"> link</a></dt>
+<dd><p><cite>slot</cite> の更新日時を返すか、スロットが空のときは None を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.slot_screenshot">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">slot_screenshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slotname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.slot_screenshot" title="Link to this definition"> link</a></dt>
+<dd><p><cite>slotname</cite> に対するスクリーンショットとして利用可能な Displayable を返すか、スロットが空のときは None を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.take_screenshot">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">take_screenshot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.take_screenshot" title="Link to this definition"> link</a></dt>
+<dd><p>スクリーンショットを撮ります。このスクリーンショットはセーブの一部として保存されます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.unlink_save">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">unlink_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.unlink_save" title="Link to this definition"> link</a></dt>
+<dd><p>与えられた名前のセーブスロット (例えばページ3のスロット2なら '3-2')を削除します。</p>
+</dd></dl>
+
+</section>
+<section id="retaining-data-after-load">
+<h2>ロード後のデータ保持<a class="headerlink" href="#retaining-data-after-load" title="Link to this heading"> link</a></h2>
+<p>ゲームがロードされると、ゲームの状態は現在のステートメントが処理を開始した時の状態まで ( 後述するロールバックシステムを用いて ) リセットされます。</p>
+<p>いくつかの場合では、これは不適切かもしれません。例えば値を変更出来るスクリーンがある時は、ゲームのロード後もその値を保持したいかもしれません。 renpy.retain_after_load を呼び出しておくと、次のチェックポイントとなるインタラクションの終了以前にゲームがセーブ・ロードされた場合でもデータは復元されません。</p>
+<p>データが変更されなくても、制御は現在のステートメントの開始位置までリセットされることに注意してください。そのステートメントは、ステートメント開始位置における新しいデータで再び実行されます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">edit_value</span><span class="p">:</span>
+    <span class="k">hbox</span><span class="p">:</span>
+        <span class="k">text</span> <span class="s2">"[value]"</span>
+        <span class="k">textbutton</span> <span class="s2">"+"</span> <span class="na">action</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="na">value</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"-"</span> <span class="na">action</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="na">value</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"+"</span> <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="na">value</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">retain_after_load</span><span class="p">()</span>
+    <span class="k">call</span> <span class="k">screen</span> <span class="n">edit_value</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.retain_after_load">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">retain_after_load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.retain_after_load" title="Link to this definition"> link</a></dt>
+<dd><p>現在のステートメントと次のチェックポイントを含むステートメントの間で変更されたデータを、ロード時に保持します。</p>
+</dd></dl>
+
+</section>
+<section id="rollback">
+<span id="id2"></span><h2>ロールバック<a class="headerlink" href="#rollback" title="Link to this heading"> link</a></h2>
+<p>ロールバックはユーザーがほとんどの現代的なアプリケーションで利用可能なアンドゥーやリドゥーとほとんど同様に、以前の状態にゲームを再現できるようにします。ロールバックの間システムは外見とゲーム変数の維持に注意していますが、ゲーム作成時にはいくつか配慮するべきところがあります。</p>
+</section>
+<section id="what-data-is-rolled-back">
+<h2>どのデータがロールバックされますか?<a class="headerlink" href="#what-data-is-rolled-back" title="Link to this heading"> link</a></h2>
+<p>ロールバックは、初期化後に変更された変数と、その変数から到達可能な revertable 型のオブジェクトに影響します。簡単に言うと、Ren'Pyスクリプトで作成されたリスト、辞書、セットは、Ren'Pyスクリプトで定義されたクラスのインスタンスと同様に、 revertable です。 Python内部や Ren'Py 内部で作成されたデータは、通常、 revertable ではありません。</p>
+<p>より詳細には、 Ren'Py スクリプトに埋め込まれた Python が実行される store 内で、 object, list, dict, set 型は revertable である同等の型に置き換えられます。これらの型を継承するオブジェクトもまた revertable です。 <a class="reference internal" href="cdd.html#renpy.Displayable" title="renpy.Displayable"><code class="xref py py-class docutils literal notranslate"><span class="pre">renpy.Displayable</span></code></a> 型は revertable オブジェクト型を継承しています。</p>
+<p>revertable オブジェクトの使用をより便利にするために、 Ren'Py は、 Ren'Py スクリプトファイル内の Python を以下のように変更します。</p>
+<ul class="simple">
+<li><p>literal なリスト、辞書、およびセットは自動的に revertable な同等物に変換されます。</p></li>
+<li><p>リスト、辞書、セットの内包表記も自動的に revertable な同等品に変換されます。</p></li>
+<li><p>リスト、辞書、セットを作成できる拡張アンパックのような他の Python 構文は、結果を revertable な同等のものに変換します。しかし、パフォーマンス上の理由から、関数やメソッドへの (追加のキーワード引数の辞書を作成する）二重アスタリスク付きのパラメーターは、 revertable オブジェクトへ変換されません。</p></li>
+<li><p>revertable オブジェクトを自動的に継承するどの型も継承しないその他のクラス</p></li>
+</ul>
+<p>さらに :</p>
+<ul class="simple">
+<li><p>revertable 型のメソッドと演算子は変更され、リスト、辞書、セットの生成時に、 revertable なオブジェクトを返すようになります。</p></li>
+<li><p>リスト、辞書、セットを返す組み込み関数は revertable　な同等のものを返します。</p></li>
+</ul>
+<p>Python のコードを呼び出しても一般的には revertable オブジェクトは生成されません。ロールバックに参加しない可能性のあるオブジェクトができる場合として次があります。 :</p>
+<ul class="simple">
+<li><p>str.split メソッドのような組み込み型のメソッドの呼び出し</p></li>
+<li><p>インポートされた python モジュールで作成され、 Ren'Py に返されたオブジェクト (例えば collections.defaultdict のインスタンスはロールバックに参加しません) 。</p></li>
+<li><p>Ren'Py の API から返されるオブジェクトで特に記載のないもの。</p></li>
+</ul>
+<p>そのようなデータをロールバックに参加させる必要があるなら、参加する型に変換すると良いです。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Calling list inside Python-in-Ren'Py converts a non-revertable list</span>
+<span class="c1"># into a revertable one.</span>
+<span class="k">$</span> <span class="n">attrs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">renpy</span><span class="o">.</span><span class="n">get_attributes</span><span class="p">(</span><span class="s2">"eileen"</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="supporting-rollback-and-roll-forward">
+<h2>ロールバックとロールフォワードのサポート<a class="headerlink" href="#supporting-rollback-and-roll-forward" title="Link to this heading"> link</a></h2>
+<p>ほとんどの Ren'Py ステートメントは自動的にロールバックとロールフォワードをサポートしていますが、直接 <a class="reference internal" href="screen_python.html#ui.interact" title="ui.interact"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.interact()</span></code></a> を呼び出すと、ロールバックとロールフォワードのサポートを自分で追加する必要があります</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># This is None if we're not rolling back, or else the value that was</span>
+<span class="c1"># passed to checkpoint last time if we're rolling forward.</span>
+<span class="na">roll_forward</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">roll_forward_info</span><span class="p">()</span>
+
+<span class="c1"># Set up the screen here...</span>
+
+<span class="c1"># Interact with the user.</span>
+<span class="n">rv</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">interact</span><span class="p">(</span><span class="na">roll_forward</span><span class="o">=</span><span class="na">roll_forward</span><span class="p">)</span>
+
+<span class="c1"># Store the result of the interaction.</span>
+<span class="n">renpy</span><span class="o">.</span><span class="n">checkpoint</span><span class="p">(</span><span class="n">rv</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>renpy.checkpoint が呼び出された後はゲームとユーザーとのインタラクションがないことが重要です ( もしあれば、ユーザーはロールバック出来なくなります )。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.can_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">can_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.can_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>ロールバック可能なら True を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.checkpoint">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">checkpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hard</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.checkpoint" title="Link to this definition"> link</a></dt>
+<dd><p>現在のステートメントをユーザーがロールバックできるチェックポイントにします。一旦この関数が呼ばれると、現在のステートメントではもうユーザーへのインタラクションはありません。</p>
+<p>ゲームの保存に使用するスクリーンショットも消去します。</p>
+<dl class="simple">
+<dt><cite>data</cite></dt><dd><p>この data はゲームがロールバック中に <a class="reference internal" href="#renpy.roll_forward_info" title="renpy.roll_forward_info"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.roll_forward_info()</span></code></a> によって返されます。</p>
+</dd>
+<dt><cite>hard</cite></dt><dd><p>True なら、これはロールバックが止まるハードチェックポイントです。 False なら、これはロールバックが止まらないソフトチェックポイントです。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_identifier_checkpoints">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_identifier_checkpoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_identifier_checkpoints" title="Link to this definition"> link</a></dt>
+<dd><p>HistoryEntry オブジェクトの rollback_identifier を指定して、その identifier に到達するのに <a class="reference internal" href="#renpy.rollback" title="renpy.rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.rollback()</span></code></a> が通過する必要のあるチェックポイントの数を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_rollback_identifier">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_rollback_identifier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_rollback_identifier" title="Link to this definition"></a></dt>
+<dd><p>現在実行中のステートメントのロールバック ID を返します。<a class="reference internal" href="history.html#HistoryEntry" title="HistoryEntry"><code class="xref py py-class docutils literal notranslate"><span class="pre">HistoryEntry</span></code></a> オブジェクトの rollback_identifier フィールドと同じ種類の ID で、<a class="reference internal" href="screen_actions.html#RollbackToIdentifier" title="RollbackToIdentifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">RollbackToIdentifier()</span></code></a> または <a class="reference internal" href="#renpy.get_identifier_checkpoints" title="renpy.get_identifier_checkpoints"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_identifier_checkpoints()</span></code></a> に渡せます。</p>
+<p>ID は、そのステートメントを含むロールバック記録を指します。記録がユーザーとインタラクションしない先行ステートメントから始まる場合、ロールバックによってそれらのステートメントも再実行されます。</p>
+<p>ID が <a class="reference internal" href="config.html#var-config.rollback_length"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.rollback_length</span></code></a> によって長さを制限されたロールバックログに残り、その ID へのロールバックも禁止されていない場合に限り、ロールバックできます。</p>
+<p>現在のコンテキストがロールバックに対応していない場合、ワープ中、または利用できる記録がなければ None を返します。</p>
+<p>この関数は <a class="reference internal" href="config.html#var-config.statement_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.statement_callbacks</span></code></a> に登録した関数から呼び出します。次の例では最後に表示したメニューを記憶します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">last_menu_identifier</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remember_menu</span><span class="p">(</span><span class="n">statement</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">statement</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"menu"</span><span class="p">):</span>
+            <span class="n">store</span><span class="o">.</span><span class="n">last_menu_identifier</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">get_rollback_identifier</span><span class="p">()</span>
+
+    <span class="n">config</span><span class="o">.</span><span class="n">statement_callbacks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">remember_menu</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>クイックメニューなどのスクリーンに、そのメニューに戻るボタンを追加できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Last Choice"</span><span class="p">)</span> <span class="na">action</span> <span class="n">RollbackToIdentifier</span><span class="p">(</span><span class="n">last_menu_identifier</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.in_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">in_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.in_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>ゲームがロールバック中なら True を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.roll_forward_info">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">roll_forward_info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.roll_forward_info" title="Link to this definition"> link</a></dt>
+<dd><p>ロールバック時は最後にこのステートメントを実行したときに <a class="reference internal" href="#renpy.checkpoint" title="renpy.checkpoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.checkpoint()</span></code></a> に渡されたデータが返されます。ロールバックの外では None を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">rollback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkpoints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">greedy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abnormal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.rollback" title="Link to this definition"> link</a></dt>
+<dd><p>ゲームの状態を最後のチェックポイントまで巻き戻します。</p>
+<dl class="simple">
+<dt><cite>force</cite></dt><dd><p>True の場合、いかなる状況であってもロールバックが発生します。それ以外の場合は、store、context、config で有効化されている場合のみ発生します。</p>
+</dd>
+<dt><cite>checkpoints</cite></dt><dd><p>Ren'Py は、ここで指定された renpy.checkpoint の数だけロールバックします。この条件を満たす範囲で、可能な限りロールバックします。</p>
+</dd>
+<dt><cite>defer</cite></dt><dd><p>True の場合、呼び出しはメインコンテキストのコードが実行されるまで遅延されます。</p>
+</dd>
+<dt><cite>greedy</cite></dt><dd><p>True ならロールバッグは以前のチェックポイントの直後まで実行され、 False なら現在のチェックポイントの直前まで実行されます。</p>
+</dd>
+<dt><cite>label</cite></dt><dd><p>None を指定するか、ロールバックが完了した時に呼び出されるラベルを指定します。</p>
+</dd>
+<dt><cite>abnormal</cite></dt><dd><p>デファルトは True で、トランジション後に実行されるスクリプトはそれ以外の発生するトランジションをスキップするアブノーマルなモードで実行されます。アブノーマルモードはインタラクションが始まると終了します。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.suspend_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">suspend_rollback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flag</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.suspend_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>ロールバックはそれが停止している間の区間をスキップします。</p>
+<dl class="simple">
+<dt><cite>flag</cite>:</dt><dd><p><cite>flag</cite> が True なら、ロールバックは停止されます。 False ならロールバックは再開されます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="blocking-rollback">
+<h2>ロールバックの禁止<a class="headerlink" href="#blocking-rollback" title="Link to this heading"> link</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>ロールバックの禁止はユーザーフレンドリーではありません。ユーザーが間違えて意図しない選択肢をクリックしたら、そのミスを訂正できなくなります。ロールバックはセーブとロードに等しいので、ユーザーはさらにセーブを強要されてゲームの印象が悪くなります。</p>
+</div>
+<p>一部またはすべての場面でロールバックを無効化可能です。ロールバックが全く望まれていないなら、 <a class="reference internal" href="config.html#var-config.rollback_enabled"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.rollback_enabled</span></code></a> を利用して簡単に無効化できます。</p>
+<p>より一般的なのはロールバックの一時的な禁止です。これは <a class="reference internal" href="#renpy.block_rollback" title="renpy.block_rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.block_rollback()</span></code></a> 関数によって行われます。呼び出されると Ren'Py がその位置より前にロールバック出来ないようにします。例えば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">final_answer</span><span class="p">:</span>
+    <span class="s2">"Is that your final answer?"</span>
+
+<span class="k">menu</span><span class="p">:</span>
+    <span class="s2">"Yes"</span><span class="p">:</span>
+        <span class="k">jump</span> <span class="n">no_return</span>
+    <span class="s2">"No"</span><span class="p">:</span>
+        <span class="s2">"We have ways of making you talk."</span>
+        <span class="s2">"You should contemplate them."</span>
+        <span class="s2">"I'll ask you one more time..."</span>
+        <span class="k">jump</span> <span class="n">final_answer</span>
+
+<span class="k">label</span> <span class="n">no_return</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">block_rollback</span><span class="p">()</span>
+
+    <span class="s2">"So be it. There's no turning back now."</span>
+</pre></div>
+</div>
+<p>ラベル no_return に着いたら、 Ren'Py は選択肢へのロールバックを許可しなくなります。</p>
+</section>
+<section id="fixing-rollback">
+<h2>固定ロールバック<a class="headerlink" href="#fixing-rollback" title="Link to this heading"> link</a></h2>
+<p>固定ロールバックは自由なロールバックとロールバックの完全な禁止の中間に当たります。ロールバックは可能ですが、ユーザーは決定を変更出来ません。固定ロールバックは以下の例で示すように、<a class="reference internal" href="#renpy.fix_rollback" title="renpy.fix_rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.fix_rollback()</span></code></a>  関数で実行されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">final_answer</span><span class="p">:</span>
+    <span class="s2">"Is that your final answer?"</span>
+<span class="k">menu</span><span class="p">:</span>
+    <span class="s2">"Yes"</span><span class="p">:</span>
+        <span class="k">jump</span> <span class="n">no_return</span>
+    <span class="s2">"No"</span><span class="p">:</span>
+        <span class="s2">"We have ways of making you talk."</span>
+        <span class="s2">"You should contemplate them."</span>
+        <span class="s2">"I'll ask you one more time..."</span>
+        <span class="k">jump</span> <span class="n">final_answer</span>
+
+<span class="k">label</span> <span class="n">no_return</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">fix_rollback</span><span class="p">()</span>
+
+    <span class="s2">"So be it. There's no turning back now."</span>
+</pre></div>
+</div>
+<p>fix_rollback 関数が呼び出された後もユーザーが選択肢へロールバックすることはまだ出来ます。しかし、違った選択をすることは出来ません。</p>
+<p>fix_rollback についてゲームデザイン時にいくつか配慮すべき点があります。Ren'Py は自動的に <code class="xref py py-func docutils literal notranslate"><span class="pre">checkpoint()</span></code> に与えられたすべてのデータをロックするよう気をつけますが、 Ren'Py の性質上、突破しして予測出来ない結果にする python コードを書くことは可能です。最も注目すべきは <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> は固定ロールバックでは上手く動作しないことです。プログラムを使用する場所でロールバックを禁止するか、これをうまく扱うために追加のコードを書くかはゲームデザイナー次第です。</p>
+<p>選択肢や <a class="reference internal" href="input.html#renpy.input" title="renpy.input"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.input()</span></code></a>, <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.imagemap()</span></code> のような、組込みのユーザーに対するインタラクションは固定ロールバックでも十分に動作するようにデザインされています。</p>
+</section>
+<section id="styling-fixed-rollback">
+<h2>固定ロールバックのスタイル<a class="headerlink" href="#styling-fixed-rollback" title="Link to this heading"> link</a></h2>
+<p>fix_rollback は menu や imagemap の機能を変更するので、外見にこのことを反映するのが賢明です。このためにはmenu button のウィジェットの状態がどうやって変更されるのかを理解することが重要です。 <a class="reference internal" href="config.html#var-config.fix_rollback_without_choice"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.fix_rollback_without_choice</span></code></a> を通して選択される2つのモードがあります。</p>
+<p>デフォルトでは選択された選択肢を「選択状態」にします。つまり「 selected_ 」を接頭辞に持つスタイルプロパティーを有効化します。それ以外のすべてのボタンは無効化され、「 insensitive_ 」を接頭辞に持つプロパティーを有効化して表示されます。結果としてこれは選択肢にただ一つの選択可能な選択肢を残します。</p>
+<p><a class="reference internal" href="config.html#var-config.fix_rollback_without_choice"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.fix_rollback_without_choice</span></code></a> が False に設定されると、すべてのボタンが無効化されます。つまり選択された選択肢はスタイルプロパティーに「 selected_insensitive_ 」の接頭辞を使用する一方、その他のボタンには「 insensitive_ 」を接頭辞に持つプロパティーを使用します。</p>
+</section>
+<section id="fixed-rollback-and-custom-screens">
+<h2>固定ロールバックとスクリーンのカスタム<a class="headerlink" href="#fixed-rollback-and-custom-screens" title="Link to this heading"> link</a></h2>
+<p>カスタムスクリーンの作成を簡単にするために、ほとんど共通して使用される2つのアクションが提供されます。 <a class="reference internal" href="#ui.ChoiceReturn" title="ui.ChoiceReturn"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.ChoiceReturn()</span></code></a> アクションはそれが関連づけられたボタンがクリックされると値を返し、 <a class="reference internal" href="#ui.ChoiceJump" title="ui.ChoiceJump"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.ChoiceJump()</span></code></a> アクションはスクリプトのラベルにジャンプするために使用できますが、このアクションはそのスクリーンが <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> ステートメントで呼び出されているときのみ適切に動作します。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">demo_imagemap</span><span class="p">():</span>
+    <span class="na">roll_forward</span> <span class="kc">True</span>
+
+    <span class="k">imagemap</span><span class="p">:</span>
+        <span class="na">ground</span> <span class="s2">"imagemap_ground.jpg"</span>
+        <span class="na">hover</span> <span class="s2">"imagemap_hover.jpg"</span>
+        <span class="na">selected_idle</span> <span class="s2">"imagemap_selected_idle.jpg"</span>
+        <span class="na">selected_hover</span> <span class="s2">"imagemap_hover.jpg"</span>
+
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">78</span><span class="p">)</span> <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceJump</span><span class="p">(</span><span class="s2">"swimming"</span><span class="p">,</span> <span class="s2">"go_swimming"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">204</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">78</span><span class="p">)</span> <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceJump</span><span class="p">(</span><span class="s2">"science"</span><span class="p">,</span> <span class="s2">"go_science_club"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">452</span><span class="p">,</span> <span class="mi">79</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">78</span><span class="p">)</span> <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceJump</span><span class="p">(</span><span class="s2">"art"</span><span class="p">,</span> <span class="s2">"go_art_lessons"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">602</span><span class="p">,</span> <span class="mi">316</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">78</span><span class="p">)</span> <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceJump</span><span class="p">(</span><span class="s2">"home"</span><span class="p">,</span> <span class="s2">"go_home"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">rps</span><span class="p">():</span>
+    <span class="na">roll_forward</span> <span class="kc">True</span>
+
+    <span class="k">hbox</span><span class="p">:</span>
+        <span class="k">imagebutton</span><span class="p">:</span>
+            <span class="na">idle</span> <span class="s2">"rock.png"</span>
+            <span class="na">hover</span> <span class="s2">"rock_hover.png"</span>
+            <span class="na">selected_insensitive</span> <span class="s2">"rock_hover.png"</span>
+            <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceReturn</span><span class="p">(</span><span class="s2">"rock"</span><span class="p">,</span> <span class="s2">"Rock"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">imagebutton</span><span class="p">:</span>
+            <span class="na">idle</span> <span class="s2">"paper.png"</span>
+            <span class="na">hover</span> <span class="s2">"paper_hover.png"</span>
+            <span class="na">selected_insensitive</span> <span class="s2">"paper_hover.png"</span>
+            <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceReturn</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">,</span> <span class="s2">"Paper"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+        <span class="k">imagebutton</span><span class="p">:</span>
+            <span class="na">idle</span> <span class="s2">"scissors.png"</span>
+            <span class="na">hover</span> <span class="s2">"scissors_hover.png"</span>
+            <span class="na">selected_insensitive</span> <span class="s2">"scissors_hover.png"</span>
+            <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceReturn</span><span class="p">(</span><span class="s2">"scissors"</span><span class="p">,</span> <span class="s2">"Scissors"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">renpy</span><span class="o">.</span><span class="n">in_fixed_rollback</span><span class="p">():</span>
+            <span class="k">textbutton</span> <span class="s2">"Advance"</span><span class="p">:</span>
+                <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="n">renpy</span><span class="o">.</span><span class="n">roll_forward_info</span><span class="p">())</span>
+                <span class="c1"># required because of the block_all=True in all the other buttons</span>
+
+<span class="k">label</span> <span class="n">dough</span><span class="p">:</span>
+    <span class="k">call</span> <span class="k">screen</span> <span class="n">rps</span>
+    <span class="k">$</span> <span class="n">chosen</span> <span class="o">=</span> <span class="n">_return</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">fix_rollback</span><span class="p">()</span>
+    <span class="n">m</span> <span class="s2">"[chosen]!"</span>
+</pre></div>
+</div>
+<p>固定ロールバックでも正常に動作する python の作業を書くためには、知っておくべきことが少しあります。まず最初に、  <a class="reference internal" href="#renpy.in_fixed_rollback" title="renpy.in_fixed_rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.in_fixed_rollback()</span></code></a> 関数を使用してゲームが現在固定ロールバック中かどうかを判断できます。第二に固定ロールバック中は <a class="reference internal" href="screen_python.html#ui.interact" title="ui.interact"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.interact()</span></code></a> はどんなアクションが処理されても、常に与えられた roll_forward データを返します。これはつまり <a class="reference internal" href="screen_python.html#ui.interact" title="ui.interact"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.interact()</span></code></a>/<a class="reference internal" href="#renpy.checkpoint" title="renpy.checkpoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.checkpoint()</span></code></a> 関数が使用されると、動作のほとんどが決定されるということです。</p>
+</section>
+<section id="rollback-blocking-and-fixing-functions">
+<h2>ロールバックの禁止と固定用関数<a class="headerlink" href="#rollback-blocking-and-fixing-functions" title="Link to this heading"> link</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.block_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">block_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.block_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>ゲームが現在のステートメントより前にロールバックすることを防ぎます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.fix_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">fix_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.fix_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>ユーザーが現在のステートメントより前にした決定を変更できなくします。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.in_fixed_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">in_fixed_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.in_fixed_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>現在ロールバックが実行され、現在のコンテキストが renpy.fix_rollback() ステートメントが実行されるより前なら True を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ui.ChoiceJump">
+<span class="sig-prename descclassname"><span class="pre">ui.</span></span><span class="sig-name descname"><span class="pre">ChoiceJump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensitive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.ChoiceJump" title="Link to this definition"> link</a></dt>
+<dd><p><cite>value</cite> を返す選択肢用のアクションで、固定ロールバックを考慮した方法でボタンを管理します ( 動作の詳細は block_all を参照 )。</p>
+<dl>
+<dt><cite>label</cite></dt><dd><p>ボタンのラベルとなるテキストです。 imagebutton や hotspot にもこれは与えられます。このラベルは現在のスクリーン内の選択肢のユニークな識別子として使用されます。また、 <cite>location</cite> と共に、この選択肢が選択されたことがあるかどうかを保存するために使用されます。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>ジャンプする場所</p>
+</dd>
+<dt><cite>location</cite></dt><dd><p>現在のスクリーンに対してユニークな場所の識別子です。</p>
+</dd>
+<dt><cite>block_all</cite></dt><dd><p>False なら、そのボタンは選択されていたなら選択状態で、選択されていなかったら無効になります。</p>
+<p>True なら固定ロールバック中ボタンは常に無効です。</p>
+<p>None なら <a class="reference internal" href="config.html#var-config.fix_rollback_without_choice"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.fix_rollback_without_choice</span></code></a> 変数から値はとられます。</p>
+<p>スクリーンのすべての要素に True が与えられると、 クリックが出来なくなります ( ロールフォワードはまだ動作します ) 。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ui.ChoiceReturn">
+<span class="sig-prename descclassname"><span class="pre">ui.</span></span><span class="sig-name descname"><span class="pre">ChoiceReturn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensitive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.ChoiceReturn" title="Link to this definition"> link</a></dt>
+<dd><p><cite>value</cite> を返す選択肢用のアクションで、固定ロールバックを考慮した方法でボタンを管理します ( 動作の詳細は block_all を参照 )。</p>
+<dl>
+<dt><cite>label</cite></dt><dd><p>ボタンのラベルとなるテキストです。 imagebutton や hotspot にもこれは与えられます。このラベルは現在のスクリーン内の選択肢のユニークな識別子として使用されます。また、 <cite>location</cite> と共に、この選択肢が選択されたことがあるかどうかを保存するために使用されます。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>その選択肢が選択されると返される値</p>
+</dd>
+<dt><cite>location</cite></dt><dd><p>現在のスクリーンに対してユニークな場所の識別子です。</p>
+</dd>
+<dt><cite>block_all</cite></dt><dd><p>False なら、そのボタンは選択されていたなら選択状態で、選択されていなかったら無効になります。</p>
+<p>True なら固定ロールバック中ボタンは常に無効です。</p>
+<p>None なら <a class="reference internal" href="config.html#var-config.fix_rollback_without_choice"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.fix_rollback_without_choice</span></code></a> 変数から値はとられます。</p>
+<p>スクリーンのすべての要素に True が与えられると、 クリックが出来なくなります ( ロールフォワードはまだ動作します ) 。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="norollback">
+<h2>NoRollback<a class="headerlink" href="#norollback" title="Link to this heading"> link</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="NoRollback">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">NoRollback</span></span><a class="headerlink" href="#NoRollback" title="Link to this definition"> link</a></dt>
+<dd><p>このクラスおよびこのクラスを継承したクラスのインスタンスはロールバックに参加しません。 NoRollback クラスのインスタンスからアクセス可能なオブジェクトはそれが他のルートからもアクセス可能な場合のみロールバックに参加します。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="SlottedNoRollback">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SlottedNoRollback</span></span><a class="headerlink" href="#SlottedNoRollback" title="Link to this definition"> link</a></dt>
+<dd><p>このクラスおよびこのクラスを継承したクラスのインスタンスはロールバックに参加しません。このクラスは <a class="reference internal" href="#NoRollback" title="NoRollback"><code class="xref py py-class docutils literal notranslate"><span class="pre">NoRollback</span></code></a> と違い関連づけられた辞書を持たないため、 <code class="docutils literal notranslate"><span class="pre">__slots__</span></code> を使用してメモリー使用量を削減できます。</p>
+<p>NoRollback クラスのインスタンスからアクセス可能なオブジェクトはそれが他のルートからもアクセス可能な場合のみロールバックに参加します。</p>
+</dd></dl>
+
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">class</span> <span class="nc">MyClass</span><span class="p">(</span><span class="n">NoRollback</span><span class="p">):</span>
+        <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="na">value</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">o</span> <span class="o">=</span> <span class="n">MyClass</span><span class="p">()</span>
+
+    <span class="s2">"Welcome!"</span>
+
+    <span class="k">$</span> <span class="n">o</span><span class="o">.</span><span class="na">value</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="s2">"o.value is [o.value]. It will increase each time you rollback and then click ahead."</span>
+</pre></div>
+</div>
+</section>
+<section id="rollback-supporting-classes">
+<h2>ロールバックサポートクラス<a class="headerlink" href="#rollback-supporting-classes" title="Link to this heading"> link</a></h2>
+<p>次のクラスはあなたのゲームでのロールバックのサポートを補助するためにあります。いくつかの状況で有用でしょう。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="MultiRevertable">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">MultiRevertable</span></span><a class="headerlink" href="#MultiRevertable" title="Link to this definition"> link</a></dt>
+<dd><p>MultiRevertable はオブジェクトが一つ以上のロールバック可能ななオブジェクトを継承できるようにする Mixin クラスです。 これを使うにはまず MultiRevertable, 次に継承したいロールバック可能なクラスの順に継承します。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyDict</span><span class="p">(</span><span class="n">MultiRevertable</span><span class="p">,</span> <span class="nb">dict</span><span class="p">,</span> <span class="nb">object</span><span class="p">):</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<p>この例はその辞書の内容とオブジェクトのフィールドの両方をロールバックさせるクラスを作成します。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="defaultdict">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">defaultdict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">default_factory</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#defaultdict" title="Link to this definition"> link</a></dt>
+<dd><p>これは collections.defaultdict のロールバック可能なバージョンです。これはファクトリ関数を受け取ります。存在しないキーを受け取ると <cite>default_factory</cite> 関数がそのキーを引数として呼び出され、結果を返します。</p>
+<p>このオブジェクトに default_factory 属性がある間は、ロールバックに参加しないため、変更するべきではありません。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="statement_equivalents.html" class="btn btn-neutral float-left" title="ステートメントに相当するもの" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="persistent.html" class="btn btn-neutral float-right" title="永続データ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

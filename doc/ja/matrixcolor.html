@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrixcolor — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../matrixcolor.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="レイヤー画像" href="layeredimage.html">
+    <link rel="prev" title="トランジション" href="transitions.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Matrixcolor</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#premultiplied-alpha-color">Premultiplied Alpha Color</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#using-a-matrix-to-change-colors">マトリックスを使用した色の変更</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#colormatrix">ColorMatrix</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#structural-similarity">構造的同一性</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#built-in-colormatrix-subclasses">組み込み ColorMatrix サブクラス</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#BrightnessMatrix"><code class="docutils literal notranslate"><span class="pre">BrightnessMatrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ColorizeMatrix"><code class="docutils literal notranslate"><span class="pre">ColorizeMatrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ContrastMatrix"><code class="docutils literal notranslate"><span class="pre">ContrastMatrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#HueMatrix"><code class="docutils literal notranslate"><span class="pre">HueMatrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#IdentityMatrix"><code class="docutils literal notranslate"><span class="pre">IdentityMatrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#InvertMatrix"><code class="docutils literal notranslate"><span class="pre">InvertMatrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#OpacityMatrix"><code class="docutils literal notranslate"><span class="pre">OpacityMatrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#SaturationMatrix"><code class="docutils literal notranslate"><span class="pre">SaturationMatrix</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#SepiaMatrix"><code class="docutils literal notranslate"><span class="pre">SepiaMatrix()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#TintMatrix"><code class="docutils literal notranslate"><span class="pre">TintMatrix</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../matrixcolor.html">English</a> <a lang="zh-CN" href="../zh-CN/matrixcolor.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/matrixcolor.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Matrixcolor</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/matrixcolor.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../matrixcolor.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="matrixcolor">
+<h1>Matrixcolor<a class="headerlink" href="#matrixcolor" title="Link to this heading"> link</a></h1>
+<p>Ren'Py は <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> transform プロパティーを使用した画像の再着色をサポートします。このプロパティーは <a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> または ColorMatrix オブジェクトを受け取ります。</p>
+<section id="premultiplied-alpha-color">
+<h2>乗算済みアルファの色<a class="headerlink" href="#premultiplied-alpha-color" title="Link to this heading"> link</a></h2>
+<p>画像がロードされると、Ren'Pyは画像を解凍し、コンピュータまたはモバイルデバイスのGPU にコピーします。コピーの一環として4つのカラーチャンネル(red, green, blue そして不透明度を表現する alpha)のそれぞれは0.0から1.0にスケールされます。このシステムでは1.0が色または透明度の最大値で、0.0はその色がないまたはピクセルが完全に透明であることを表します。</p>
+<p>Ren'Py はそれだけにとどまりません。一旦その値がスケールされると、 red, green, blue チャンネルはアルファチャンネルで乗算されます。つまり不透明な白いピクセルは (1.0, 1.0, 1.0, 1.0) となり、50%の透明度の赤いピクセルは(0.5, 0.0, 0.0, 0.5)になり、透明なピクセルは(0.0, 0.0, 0.0, 0.0)になります。</p>
+<p>Premultiplied alpha は Ren'Py が直接色を扱うと発生する暗くなる副作用なしで画像をスケーリングできるようにします。画像のスケーリングは2つのピクセルの平均化と同じです。直接扱うと、それぞれ (1.0, 1.0, 1.0, 1.0) と (0.0, 0.0, 0.0, 0.0) である完全な白と透明なピクセルはそれらを平均するとき (0.5, 0.5, 0.5, 0.5) の 50%不透明な灰色になります。</p>
+<p>しかし、完全に透明なピクセルは実際には色を持たず、結果の色には影響せず、透明度のみに影響するべきです。 Premultiplied alpha システムでは、最初の値は同じで、結果も同じですが、(0.5, 0.5, 0.5, 0.5)が50%不透明度の白としてあらかじめ定義されています。色をこの方法で貯めることで Ren'Py はそれらをスクリーンに正確に描画でき、スケーリング時のひどい副作用がありません。</p>
+</section>
+<section id="using-a-matrix-to-change-colors">
+<h2>マトリックスを使用した色の変更<a class="headerlink" href="#using-a-matrix-to-change-colors" title="Link to this heading"> link</a></h2>
+<p>色の変更に使用される <a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> オブジェクトは16の数値で構成され、4x4のグリッドで表せます。文字を各数値に代入してこれを作成方法をここに表します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">mymatrix</span> <span class="o">=</span> <span class="n">Matrix</span><span class="p">([</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span>
+                           <span class="n">e</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span>
+                           <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span>
+                           <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="p">])</span>
+</pre></div>
+</div>
+<p>ここでは文字で表現されていますが、これらは実際には直接与えられるまたは算出される数値です。</p>
+<p>これらの値はオリジナルカラーのred (R), green (G), blue (B), alpha (A) チャンネルに適用され、新しいカラー (R', G', B', A') を作ります。これは次の形式で実行されます。:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>R' = R * a + G * b + B * c + A * d
+G' = R * e + G * f + B * g + A * h
+B' = R * i + G * j + B * k + A * l
+A' = R * m + G * n + B * o + A * p
+</pre></div>
+</div>
+<p>これは複雑に見えますが、かなり単純な構成で、最初の行が新しい red チャンネルを作成し、2番目が新しい green チャンネルと続きます。赤と緑を入れ替えるマトリックスを作りたいなら、次のように記述します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">swap_red_and</span> <span class="n">green</span><span class="p">:</span>
+    <span class="na">matrixcolor</span> <span class="n">Matrix</span><span class="p">([</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>
+                         <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>
+                         <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span>
+                         <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="p">])</span>
+</pre></div>
+</div>
+<p>これは単純な式ですが、このように表現されるたくさんの色の理論があります。マトリックスは複数組み合わせでき、そのときは右から左に組み合わされます。</p>
+</section>
+<section id="colormatrix">
+<span id="id1"></span><h2>ColorMatrix<a class="headerlink" href="#colormatrix" title="Link to this heading"> link</a></h2>
+<p>Matrix オブジェクトは静的なカラーチャンネルに最適ですが、アニメーションする色の変化には不向きです。共通のマトリックスを受け取ってマトリックスの引数が媒介変数になるようにカプセル化する方法があると便利です。</p>
+<p>ColorMatrix はMatrix を作成するいくつかのクラスによって拡張される基本クラスです。 ColorMatrix のインスタンスは Ren'Py に呼び出され、 Matrix を返します。 ColorMatrix はよく ATL に組み込まれ、matrixcolor アニメーションを可能にします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">red_blue_tint</span><span class="p">:</span>
+    <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#f00"</span><span class="p">)</span>
+    <span class="n">linear</span> <span class="mf">3.0</span> <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#00f"</span><span class="p">)</span>
+    <span class="n">linear</span> <span class="mf">3.0</span> <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#f00"</span><span class="p">)</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+<p>ColorMatrix クラスはその <code class="docutils literal notranslate"><span class="pre">__call__</span></code> メソッドを置き換えるサブクラスによって継承されえます。このメソッドは次を引数に受け取ります。 :</p>
+<ul class="simple">
+<li><p>補間する以前のオブジェクトです。このオブジェクトは任意のクラスである可能性があり、以前のオブジェクトがなければ None です。</p></li>
+<li><p>0.0 から 1.0の間の値で、補間の進行度を表します。0.0が完全な old オブジェクトで、1.0が完全な new オブジェクトです。</p></li>
+</ul>
+<p><a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> を返します。</p>
+<p>ColorMatrix の例として、こちらが Ren'Py の TintMatrix クラスの実装となります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TintMatrix</span><span class="p">(</span><span class="n">ColorMatrix</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="na">color</span><span class="p">):</span>
+
+        <span class="c1"># Store the color given as a parameter.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="na">color</span> <span class="o">=</span> <span class="n">Color</span><span class="p">(</span><span class="na">color</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">,</span> <span class="n">done</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="k">is</span> <span class="k">not</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+
+            <span class="c1"># When not using an old color, we can take</span>
+            <span class="c1"># r, g, b, and a from self.color.</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="na">color</span><span class="o">.</span><span class="n">rgb</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="na">color</span><span class="o">.</span><span class="na">alpha</span>
+
+        <span class="k">else</span><span class="p">:</span>
+
+            <span class="c1"># Otherwise, we have to extract from self.color</span>
+            <span class="c1"># and other.color, and interpolate the results.</span>
+            <span class="n">oldr</span><span class="p">,</span> <span class="n">oldg</span><span class="p">,</span> <span class="n">oldb</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="na">color</span><span class="o">.</span><span class="n">rgb</span>
+            <span class="n">olda</span> <span class="o">=</span> <span class="n">other</span><span class="o">.</span><span class="na">color</span><span class="o">.</span><span class="na">alpha</span>
+            <span class="n">r</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="na">color</span><span class="o">.</span><span class="n">rgb</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="na">color</span><span class="o">.</span><span class="na">alpha</span>
+
+            <span class="n">r</span> <span class="o">=</span> <span class="n">oldr</span> <span class="o">+</span> <span class="p">(</span><span class="n">r</span> <span class="o">-</span> <span class="n">oldr</span><span class="p">)</span> <span class="o">*</span> <span class="n">done</span>
+            <span class="n">g</span> <span class="o">=</span> <span class="n">oldg</span> <span class="o">+</span> <span class="p">(</span><span class="n">g</span> <span class="o">-</span> <span class="n">oldg</span><span class="p">)</span> <span class="o">*</span> <span class="n">done</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">oldb</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">oldb</span><span class="p">)</span> <span class="o">*</span> <span class="n">done</span>
+            <span class="n">a</span> <span class="o">=</span> <span class="n">olda</span> <span class="o">+</span> <span class="p">(</span><span class="n">a</span> <span class="o">-</span> <span class="n">olda</span><span class="p">)</span> <span class="o">*</span> <span class="n">done</span>
+
+        <span class="c1"># To properly handle premultiplied alpha, the color channels</span>
+        <span class="c1"># have to be multiplied by the alpha channel.</span>
+        <span class="n">r</span> <span class="o">*=</span> <span class="n">a</span>
+        <span class="n">g</span> <span class="o">*=</span> <span class="n">a</span>
+        <span class="n">b</span> <span class="o">*=</span> <span class="n">a</span>
+
+        <span class="c1"># Return a Matrix.</span>
+        <span class="k">return</span> <span class="n">Matrix</span><span class="p">([</span> <span class="n">r</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>
+                        <span class="mi">0</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>
+                        <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span>
+                        <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">a</span> <span class="p">])</span>
+</pre></div>
+</div>
+<section id="structural-similarity">
+<h3>構造的同一性<a class="headerlink" href="#structural-similarity" title="Link to this heading"> link</a></h3>
+<p>ATLでは <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> プロパティーを補間するために、構造的に同一の ColorMatrix を使用する必要があります。つまり、同じタイプの ColorMatrix を、同じ順番で掛け合わせるということです。</p>
+<p>例として、以下は、通常状態から脱色された青味に、その後通常状態に戻るという補間です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">center</span><span class="p">:</span>
+    <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#ffffff"</span><span class="p">)</span> <span class="o">*</span> <span class="n">SaturationMatrix</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#ccccff"</span><span class="p">)</span> <span class="o">*</span> <span class="n">SaturationMatrix</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#ffffff"</span><span class="p">)</span> <span class="o">*</span> <span class="n">SaturationMatrix</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>matrixcolor の最初の設定は不要に思えるかもしれませんが、最初の線形補間に開始状態を提供するために必要です。もしこれがなければ、その補間はスキップされます。</p>
+</section>
+</section>
+<section id="built-in-colormatrix-subclasses">
+<h2>組み込み ColorMatrix サブクラス<a class="headerlink" href="#built-in-colormatrix-subclasses" title="Link to this heading"> link</a></h2>
+<p>以下は Ren'Py に組み込まれた ColorMatrix サブクラスのリストです。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="BrightnessMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">BrightnessMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#BrightnessMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> でアルファチャンネルを変えずに画像の明るさを変えるのに使用される ColorMatrix です。</p>
+<dl class="simple">
+<dt><cite>value</cite></dt><dd><p>画像明度の変更量です。これは-1 から 1 の間の数値で、－1は最も暗く、1が最も明るいです。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ColorizeMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ColorizeMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">black_color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">white_color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ColorizeMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> で黒と白のDisplayableを着色するのに使用される ColorMatrix です。黒と白の各ピクセルの色を使用してblack_colorとwhite_colorの間で補間します。</p>
+<p>アルファチャンネルには触れられません。</p>
+<p>これは白黒画像( または <a class="reference internal" href="#SaturationMatrix" title="SaturationMatrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">SaturationMatrix()</span></code></a> で彩度をなくされたもの) )への使用を意図しており、白黒以外の画像に使用するとかなり奇妙な結果になるでしょう。</p>
+<dl class="simple">
+<dt><cite>black_color</cite>, <cite>white_color</cite></dt><dd><p>補間に使用される色です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ContrastMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ContrastMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ContrastMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> でアルファチャンネルを変えずに画像の明るさを変えるのに使用される ColorMatrix です。</p>
+<dl class="simple">
+<dt><cite>value</cite></dt><dd><p>コントラストの値で、 0.0 から 1.0 の間でコントラストを再生成し、 1.0 以上ではコントラストを増加させます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="HueMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">HueMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#HueMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> で色調を <cite>value</cite> 度回転するのに使用される ColorMatrix です。 <cite>value</cite> は正負どの数でもよく、360度で1周します。アルファチャンネルはそのままです。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="IdentityMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">IdentityMatrix</span></span><a class="headerlink" href="#IdentityMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> で色もアルファチャンネルも変更しないのに使用される ColorMatrix です。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="InvertMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">InvertMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#InvertMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> で各カラーチャンネルを反転するのに使用される ColorMatrix です。アルファチャンネルはそのままです。</p>
+<dl class="simple">
+<dt><cite>value</cite></dt><dd><p>反転する量で、 0.0 は反転せず、 1.0 は完全に反転します。反転のアニメーションに使用されます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="OpacityMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">OpacityMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#OpacityMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> で画像の不透明度を変更するのに使用される ColorMatrix です。カラーチャンネルはそのままです。</p>
+<dl class="simple">
+<dt><cite>value</cite></dt><dd><p>アルファチャンネルに乗算される量で、0.0 から 1.0 の数値です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="SaturationMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">SaturationMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">desat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.2126,</span> <span class="pre">0.7152,</span> <span class="pre">0.0722)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SaturationMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> で画像の彩度を変えるのに使用される ColorMatrix です。アルファチャンネルはそのままです。</p>
+<dl class="simple">
+<dt><cite>value</cite></dt><dd><p>彩度量で、 1.0 は画像が変化せず、 0.0 はグレースケールになります。</p>
+</dd>
+<dt><cite>desat</cite></dt><dd><p>これは 3 要素のタプルで、red、green、blueチャンネルが完全に彩度を無くした 3 つのチャンネルにどれだけ残るかを制御します。デフォルトはNTSC テレビジョン信号の輝度チャンネルに使われる定数に基づきます。人間の目は緑に最も敏感なので、緑チャンネルは他の 2 つのチャンネルよりも残されます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="SepiaMatrix">
+<span class="sig-name descname"><span class="pre">SepiaMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'#ffeec2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">desat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.2126,</span> <span class="pre">0.7152,</span> <span class="pre">0.0722)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SepiaMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> でDisplayableをセピア調にするのに使用される ColorMatrix です。これは次と等価です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">TintMatrix</span><span class="p">(</span><span class="n">tint</span><span class="p">)</span> <span class="o">*</span> <span class="n">SaturationMatrix</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">desat</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="SplineMatrix">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SplineMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">matrix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spline</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SplineMatrix" title="Link to this definition"></a></dt>
+<dd><p>スプラインで二つの行列を補間する Matrix のラッパーです。スプラインで各行列の割合を制御します。</p>
+<dl class="simple">
+<dt><cite>matrix</cite></dt><dd><p>補間先の行列です。</p>
+</dd>
+<dt><cite>spline</cite></dt><dd><p>補間に使うスプラインです。3 個以上の浮動小数点数のリストを指定します。先頭は開始値（通常 0.0）、末尾は終了値（通常 1.0）で、その間の値が節点です。</p>
+<ul class="simple">
+<li><p>節点が一つ（値が 3 個）の場合は二次曲線を使用します。</p></li>
+<li><p>節点が二つ（値が 4 個）の場合はベジェスプラインを使用します。</p></li>
+<li><p>節点が三つ以上の場合は Catmull-Rom スプラインを使います。最初と最後の節点（リストの 2 番目と末尾から 2 番目）は制御点で、ほかの節点はスプラインが通る値です。</p></li>
+</ul>
+</dd>
+</dl>
+<p>次の例では二次曲線に沿って開始値から終了値に近づき、再び開始値へ戻ります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span><span class="p">:</span>
+    <span class="n">center</span>
+    <span class="na">matrixcolor</span> <span class="n">BrightnessMatrix</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">matrixcolor</span> <span class="n">SplineMatrix</span><span class="p">(</span><span class="n">BrightnessMatrix</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span> <span class="p">[</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span> <span class="p">])</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="TintMatrix">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">TintMatrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#TintMatrix" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> で画像を染めるのに使用される ColorMatrix です。アルファチャンネルはそのままです。</p>
+<dl class="simple">
+<dt><cite>color</cite></dt><dd><p>matrix が染める色です。これは <a class="reference internal" href="color_class.html#Color" title="Color"><code class="xref py py-func docutils literal notranslate"><span class="pre">Color()</span></code></a> に渡されるので Color が第一引数にサポートするすべてであり得ます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="transitions.html" class="btn btn-neutral float-left" title="トランジション" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="layeredimage.html" class="btn btn-neutral float-right" title="レイヤー画像" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

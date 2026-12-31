@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>言語の基本 — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../language_basics.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="ラベルと制御フロー" href="label.html">
+    <link rel="prev" title="GUI カスタマイズガイド" href="gui.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">言語の基本</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#files">ファイル</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#base-directory">ベースディレクトリー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game-directory">ゲームディレクトリー</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#comments">コメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#logical-lines">論理行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#indentation-and-blocks">インデントとブロック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#elements-of-statements">ステートメントの要素</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#common-statement-syntax">共通の構文</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-expression-syntax">Python 式の構文</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Sample"><code class="docutils literal notranslate"><span class="pre">Sample()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../language_basics.html">English</a> <a lang="zh-CN" href="../zh-CN/language_basics.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/language_basics.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">言語の基本</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/language_basics.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../language_basics.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="language-basics">
+<h1>言語の基本<a class="headerlink" href="#language-basics" title="Link to this heading"> link</a></h1>
+<p>Ren'Py 言語について解説する前に、まず Ren'Py のスクリプトの構造を解説しなければなりません。ここでは、行がブロックを構成し、ブロックがファイル全体を構成する仕組みや、行がステートメントを構成する要素の集まりであることについて説明します。</p>
+<section id="files">
+<h2>ファイル<a class="headerlink" href="#files" title="Link to this heading"> link</a></h2>
+<p>Ren'Py ゲームのスクリプトは、 <code class="file docutils literal notranslate"><span class="pre">game/</span></code> ディレクトリー以下の <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> 拡張子で終わるすべてのファイルで構成されています。Ren'Py はそれらの各ファイルを考慮し、そのファイルの内容をスクリプトとして扱います。</p>
+<p>基本的に複数ファイルに分割したスクリプトと単一の大きなファイルでできたスクリプトに違いはありません。 <a class="reference internal" href="label.html"><span class="doc">label</span></a> に対する jump や呼び出しにより(ファイル間を含め)スクリプト内で制御を移動できます。これにより、自分のやり方に合わせてスクリプトをファイルに分けられます。(イベントごとや、一日ごとの)小さなファイルを好む人もいれば、大きなスクリプトを好む人もいるでしょう。</p>
+<p>ロード時間を速くするために、Ren'Py は起動時に <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> ファイルを <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> ファイルにコンパイルします。 <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> ファイルが変更されると、 <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> ファイルは Ren'Py の起動時に更新されます。しかし、対応する <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> がないような <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> ファイルが存在すると、その <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> ファイルが使われます。このため、 <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> ファイルが削除またはリネームや移動されると <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> ファイルも削除しないとそれが含めるスクリプトがまだ処理されるため問題が起こるかもしれません。</p>
+<p>ファイル名は "00" 以外の数字または文字で始まる必要があります。"00" で始まるファイルは Ren'Py 自身が内部で使用しています。</p>
+<section id="base-directory">
+<h3>ベースディレクトリー<a class="headerlink" href="#base-directory" title="Link to this heading"> link</a></h3>
+<p>ベースディレクトリーはゲームで配布される全てのファイルがあるディレクトリーです ( 多分ゲームで配布されないファイルもいくつか含みます )。 <a class="reference internal" href="build.html"><span class="doc">配布物のビルド</span></a> も参照してください。README のようなファイルはベースディレクトリーに置かれるべきです。</p>
+<p>ベースディレクトリーはゲーム作成時にランチャーで設定される "Projects Directory" 内部に作成されます。例えば、プロジェクトディレクトリーが <code class="file docutils literal notranslate"><span class="pre">renpygames</span></code> でゲーム名が「 HelloWorld 」なら、あなたのゲームのベースディレクトリーは <code class="file docutils literal notranslate"><span class="pre">renpygames/HelloWorld</span></code> になるでしょう。</p>
+</section>
+<section id="game-directory">
+<h3>ゲームディレクトリー<a class="headerlink" href="#game-directory" title="Link to this heading"> link</a></h3>
+<p>ゲームディレクトリーは「 game 」と名付けられたベースディレクトリー下のディレクトリーです。例えばベースディレクトリーが <code class="file docutils literal notranslate"><span class="pre">renpygames/HelloWorld</span></code> の場合、ゲームディレクトリーは <code class="file docutils literal notranslate"><span class="pre">renpygames/HelloWorld/game</span></code> です。</p>
+<p>ゲームディレクトリーにはゲームで使用される全てのファイルが有ります。すべてのサブディレクトリーを含め、ゲームディレクトリーでは <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> と <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> ファイルが検索され、ゲームスクリプトを構成します。 <code class="file docutils literal notranslate"><span class="pre">.rpa</span></code> アーカイブもゲームディレクトリーで検索され、自動的にゲームで使用されます。最後に Ren'Py がファイルへのパスを受け取るまたは含めるときは、そのパスは (ごく僅かな例外を除き) ゲームディレクトリーからの相対パスです(しかし <code class="xref std std-var docutils literal notranslate"><span class="pre">config.searchpath</span></code> でこれは変更可能です)。</p>
+</section>
+</section>
+<section id="comments">
+<h2>コメント<a class="headerlink" href="#comments" title="Link to this heading"> link</a></h2>
+<p>Ren'Py スクリプトファイルには、コメントを含められます。コメントは、ハッシュ記号 (<code class="docutils literal notranslate"><span class="pre">#</span></code>) で始まり、コメントを含む行の終端で終わります。例のように、コメントは文字列の一部にはできません。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># This is a comment.</span>
+<span class="k">show</span> <span class="n">black</span> <span class="c1"># this is also a comment.</span>
+
+<span class="s2">"# This isn't a comment, since it's part of a string."</span>
+</pre></div>
+</div>
+<p>Ren'Py はコメントを無視するので、スクリプトはコメントが無いかのように扱われます。</p>
+</section>
+<section id="logical-lines">
+<h2>論理行<a class="headerlink" href="#logical-lines" title="Link to this heading"> link</a></h2>
+<p>スクリプトは、 複数の <em class="dfn">論理行</em> に分けられます。論理行は必ずファイル内の行の最初から始まります。論理行は、以下に当てはまらない限り、その行の最後で終わります:</p>
+<ul class="simple">
+<li><p>行がバックスラッシュ (<code class="docutils literal notranslate"><span class="pre">\</span></code>) で終わるとき。</p></li>
+<li><p>行に開き括弧文字 (<code class="docutils literal notranslate"><span class="pre">(</span></code>, <code class="docutils literal notranslate"><span class="pre">{</span></code>, <code class="docutils literal notranslate"><span class="pre">[</span></code>) があり、かつ対応する閉じ括弧文字 (それぞれ <code class="docutils literal notranslate"><span class="pre">)</span></code>, <code class="docutils literal notranslate"><span class="pre">}</span></code>, <code class="docutils literal notranslate"><span class="pre">]</span></code>) がないとき。</p></li>
+<li><p>Python のルールとは異なり、シングルクオート含め <em>どのような文字列</em> であっても文字列中で行の終わりが発生します。</p></li>
+</ul>
+<p>論理行が終わると、次の行の初めから次の論理行が始まります。</p>
+<p>Ren'Py 言語のほとんどのステートメントは一つの論理行でできています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"This is one logical line"</span>
+
+<span class="s2">"Since this line contains a string, it continues</span>
+ <span class="n">even</span> <span class="n">when</span> <span class="n">the</span> <span class="n">line</span> <span class="n">ends</span><span class="o">.</span><span class="s2">"</span>
+
+<span class="k">$</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"Because of parenthesis, this line also"</span><span class="p">,</span>
+        <span class="s2">"spans more than one line."</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>空の行は無視されて、論理行としてはカウントされません。</p>
+</section>
+<section id="indentation-and-blocks">
+<h2>インデントとブロック<a class="headerlink" href="#indentation-and-blocks" title="Link to this heading"> link</a></h2>
+<p><em class="dfn">インデント</em> とは、各論理行の始めにある(訳注 4つ連続の)スペースのことで、Ren'Py のステートメントを整列するのに使われます。Ren'Py では、インデントにはスペースのみを使わなければなりません。</p>
+<p>インデントは、ステートメントを <em class="dfn">ブロック</em> にまとめるのに使われます。ブロックは行のまとまりで、多くはステートメントのまとまりでもあります。ファイルをブロックに分ける規則は:</p>
+<ul class="simple">
+<li><p>ファイルの先頭で、ブロックが一つ始まります。</p></li>
+<li><p>前の論理行より深くインデントされるごとに、新しいブロックが始まります。</p></li>
+<li><p>一つのブロック内のインデントは、すべて同じでなければなりません。</p></li>
+<li><p>ブロックは、ブロックの各行よりも少ないインデントの空ではない論理行があるときに終わります。</p></li>
+</ul>
+<p>Ren'Py では Python 同様インデントが非常に重要で、正しくないと構文または論理エラーを起こします。同時に、インデントでブロック構造を伝えるので他の区切りを使用する言語よりずっと簡単にできます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"This statement, and the if statement that follows, are part of a block."</span>
+
+<span class="k">if</span> <span class="kc">True</span><span class="p">:</span>
+
+    <span class="s2">"But this statement is part of a new block."</span>
+
+    <span class="s2">"This is also part of that new block."</span>
+
+<span class="s2">"This is part of the first block, again."</span>
+</pre></div>
+</div>
+</section>
+<section id="elements-of-statements">
+<span id="id1"></span><h2>ステートメントの要素<a class="headerlink" href="#elements-of-statements" title="Link to this heading"> link</a></h2>
+<p>Ren'Py のステートメントは、いくつかの基本的な部品でできています。</p>
+<dl>
+<dt><em class="dfn">予約語</em></dt><dd><p>予約語は、ソースコードに正確に書かなければならない単語です。予約語は主にステートメントやプロパティーを導入するのに使われます。</p>
+</dd>
+<dt><em class="dfn">名前</em></dt><dd><p>名前は、文字またはアンダースコアで始まり、それにゼロ個以上の文字、数字、アンダースコアが続きます。ここでは、U+00a0 から U+fffd までの Unicode 文字が文字とみなされます。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>アンダースコア(_)で始まる名前はドキュメントに記載がなければRen'Py内部で扱われます。</p>
+<p>二つのアンダースコア(__)で始まるが、二つのアンダースコアで終わらない名前はその名前のファイル特有のバージョンに変更されます。</p>
+</div>
+</dd>
+<dt><em class="dfn">画像名</em></dt><dd><p><em class="dfn">画像名</em> は、スペースで分けられた1つ以上の名前でできています。画像名を構成する最初の部分を <em class="dfn">画像タグ</em> と言います。それ以降の部分は <em class="dfn">画像属性</em> です。画像の要素はアルファベット、数字、アンダースコアで構成されます。</p>
+<p>例えば、 <code class="docutils literal notranslate"><span class="pre">mary</span> <span class="pre">beach</span> <span class="pre">night</span> <span class="pre">happy</span></code> という画像名があるとします。この画像タグは <code class="docutils literal notranslate"><span class="pre">mary</span></code> で、画像属性は <code class="docutils literal notranslate"><span class="pre">beach</span></code> 、 <code class="docutils literal notranslate"><span class="pre">night</span></code> 、  <code class="docutils literal notranslate"><span class="pre">happy</span></code> です。</p>
+<p><code class="docutils literal notranslate"><span class="pre">at</span></code>, <code class="docutils literal notranslate"><span class="pre">as</span></code>, <code class="docutils literal notranslate"><span class="pre">behind</span></code>, <code class="docutils literal notranslate"><span class="pre">onlayer</span></code>, <code class="docutils literal notranslate"><span class="pre">with</span></code>, <code class="docutils literal notranslate"><span class="pre">zorder</span></code> という単語は画像名として使用出来ません。</p>
+</dd>
+<dt><em class="dfn">文字列</em></dt><dd><p>クォート文字 (", ', ` のいずれか) で始まる文字列は、文字の並びを含み、同じクォート文字で終わります。</p>
+<p>バックスラッシュ文字 (\) は、クォートや、特別な文字の% (\% と書く) および { (\{ と書く) 等をエスケープするのに使います。また、\n と並べて改行を含めるのにも使います。</p>
+<p>Ren'Py の文字列中にある連続する空白と改行は、そのスペースにバックスラッシュを前置しない限り、一つの空白文字にまとめられます:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s1">'Strings can</span><span class="se">\'</span><span class="s1">t contain their delimiter, unless you escape it.'</span>
+
+<span class="s2">"There will be a space between the two following</span>
+ <span class="n">words</span><span class="o">.</span><span class="s2">"</span>
+
+<span class="s2">"There will be a line break between</span><span class="se">\n</span><span class="s2">these."</span>
+
+<span class="s2">"And there will be three spaces between\ \ \ these."</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">r</span></code> 接頭辞はサポートされており、多かれ少なかれ Python のルールに従います。 <code class="docutils literal notranslate"><span class="pre">u</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">f</span></code> のような他の接頭辞はサポートされません。トリプルクオートの文字列は一般的には通常の文字列が期待されるところでは受け入れられず、通常異なる結果になります。例の <a class="reference internal" href="dialogue.html#monologue-mode"><span class="std std-ref">モノローグモード</span></a> を参照してください。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>これは <a class="reference internal" href="dialogue.html#say-statement"><span class="std std-ref">say ステートメント</span></a> や <a class="reference internal" href="menus.html"><span class="doc">選択肢</span></a> のような Ren'Py のスクリプトの <em>ディレクトリー</em> にある文字列に適用されます。 <a class="reference internal" href="python.html#python-statement"><span class="std std-ref">python ステートメント</span></a> や(後述の)式にある文字列は通常の python のルールに従います。</p>
+</div>
+</dd>
+<dt><em class="dfn">単純式</em></dt><dd><p>単純式は Python 式で、Python を Ren'Py スクリプトの部品として含めるのに使います。単純式は以下のもので始まります:</p>
+<ul class="simple">
+<li><p>名前</p></li>
+<li><p>文字列</p></li>
+<li><p>数</p></li>
+<li><p>括弧内のあらゆる Python 式</p></li>
+</ul>
+<p>そしてこれらを任意の数だけ続けられます:</p>
+<ul class="simple">
+<li><p>ドットとそれに続く名前</p></li>
+<li><p>括弧内の Python 式。</p></li>
+</ul>
+<p>例えば、 <code class="docutils literal notranslate"><span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">(3</span> <span class="pre">+</span> <span class="pre">4)</span></code>, <code class="docutils literal notranslate"><span class="pre">foo.bar</span></code> および <code class="docutils literal notranslate"><span class="pre">foo(42)</span></code> はすべて単純式です。しかし、文字列の終わりで式は途切れるので、 <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">+</span> <span class="pre">4</span></code> は単純式ではありません。</p>
+</dd>
+<dt><em class="dfn">Python 式</em></dt><dd><p>Python 式はコロンを含まない任意の Python の式です。これらは、 <a class="reference internal" href="conditional.html#if-statement"><span class="std std-ref">if</span></a> や <a class="reference internal" href="conditional.html#while-statement"><span class="std std-ref">while</span></a> ステートメントの条件に使われます。</p>
+</dd>
+</dl>
+</section>
+<section id="common-statement-syntax">
+<h2>共通の構文<a class="headerlink" href="#common-statement-syntax" title="Link to this heading"> link</a></h2>
+<p>ほとんどの Ren'Py ステートメントは構文が同じです。 <a class="reference internal" href="dialogue.html#say-statement"><span class="std std-ref">say ステートメント</span></a> を除き、ステートメントを導入する予約語で始まります。ステートメントがパラメーターを受け取るなら、予約語の次に続きます。</p>
+<p>パラメーターの後には、一つ以上のプロパティーが続きます。プロパティーは好きな順序で与えられますが、それぞれのプロパティーは一度しか与えられません。プロパティーは予約語で始まります。ほとんどのプロパティーでは、プロパティー名に上述の構文要素を続けます。</p>
+<p>ブロックを受け取るステートメントでは、行はコロン (:) で終わります。そうでなければ、行は普通に終わります。</p>
+</section>
+<section id="python-expression-syntax">
+<span id="python-basics"></span><h2>Python 式の構文<a class="headerlink" href="#python-expression-syntax" title="Link to this heading"> link</a></h2>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>この節を今すぐ読み通す必要はないかもしれません。飛ばして先に進み、例を理解できなかったり、実際にどのように動いているかを理解したくなったりしたら、ここに戻ってきて見直すことができます。</p>
+</div>
+<p>Ren'Py は多くの部分で Python 式を受け取ります。例えば、新しいキャラクターを定義するときには、<a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 関数を呼び出しています。Python 式は非常に強力ですが、普通の Ren'Py ゲームを書くのに必要なのはその力のほんの一部だけです。</p>
+<p>Python 式の概要はこちらです。</p>
+<dl>
+<dt><em class="dfn">整数</em></dt><dd><p>整数は、小数点を持たない数です。3 や 42 は整数です。</p>
+</dd>
+<dt><em class="dfn">浮動小数点数</em></dt><dd><p>浮動小数点数は、小数点を持つ数です。 <code class="docutils literal notranslate"><span class="pre">.5</span></code> 、 <code class="docutils literal notranslate"><span class="pre">7.</span></code> 、 <code class="docutils literal notranslate"><span class="pre">9.0</span></code> はすべて浮動小数点数です。</p>
+</dd>
+<dt><em class="dfn">文字列</em></dt><dd><p>Python 文字列は、" または ' で始まり、同じ文字で終わります。終わりの文字をエスケープしたり、改行 (\n) などの特殊文字を導入するのに \ が使われます。 Ren'Py の文字列と違い、 Python の文字列は複数の行や ` での区切りを跨げません。</p>
+</dd>
+<dt><em class="dfn">True, False, None</em></dt><dd><p>特殊な値が 3 つあります。<code class="docutils literal notranslate"><span class="pre">True</span></code> は真値、<code class="docutils literal notranslate"><span class="pre">False</span></code> は偽値です。<code class="docutils literal notranslate"><span class="pre">None</span></code> は値がないことを表します。</p>
+</dd>
+<dt><em class="dfn">タプル</em></dt><dd><p>タプルは、要素の数が重要なコンテナを表すのに使います。例えば、2-タプル (対とも呼ばれます) で幅と高さを表したり、4-タプル (x, y, width, height) で長方形を表したりできます。</p>
+<p>タプルは左丸括弧 <code class="docutils literal notranslate"><span class="pre">(</span></code> で始まり、カンマで分けられたゼロ個以上の Python 式からなり、右丸括弧 <code class="docutils literal notranslate"><span class="pre">)</span></code> で終わります。1-タプルは特殊で、要素の次にカンマを置かなければなりません。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="p">()</span>
+<span class="p">(</span><span class="mi">1</span><span class="p">,)</span>
+<span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#555"</span><span class="p">)</span>
+<span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt><em class="dfn">リスト</em></dt><dd><p>リストは、要素の数が変わるコンテナを表すのに使います。リストは <code class="docutils literal notranslate"><span class="pre">[</span></code> で始まり、カンマで分けられた一連の式を含み、 <code class="docutils literal notranslate"><span class="pre">]</span></code> で終わります。例 :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="p">[]</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+<span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+</pre></div>
+</div>
+</dd>
+<dt><em class="dfn">変数</em></dt><dd><p>Python 式では <a class="reference internal" href="python.html#define-statement"><span class="std std-ref">define ステートメント</span></a> ステートメントや <a class="reference internal" href="python.html#default-statement"><span class="std std-ref">default ステートメント</span></a> を使って定義された値を保存する変数を扱えます。変数名は <a class="reference internal" href="#elements-of-statements"><span class="std std-ref">ステートメントの要素</span></a> で説明された通りに、 <em class="dfn">name</em> のルールに従います。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">playername</span>
+<span class="n">love_love_points</span>
+<span class="n">trebuchet2_range</span>
+</pre></div>
+</div>
+</dd>
+<dt><em class="dfn">フィールドアクセス</em></dt><dd><p>Python のモジュールとオブジェクトはフィールドを持ち、式にドットとフィールド名を続けてアクセスできます。例えば:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">config</span><span class="o">.</span><span class="n">screen_width</span>
+</pre></div>
+</div>
+<p>は、変数  (config) にフィールドアクセス (screen_width) を続けています。</p>
+</dd>
+<dt><em class="dfn">呼び出し</em></dt><dd><p>Python の式は、値を返す関数を呼び出せます。式 (通常は変数) で始まり、括弧で括られてカンマで分けられた引数リストが続きます。引数リストは、Python 式である位置引数で始まります。その後に、「引数名=式」という形式のキーワード引数が続きます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">adv</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#0f0"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 関数を呼んでいます。1 つの位置引数、文字列 "Eileen" が指定されています。2 つのキーワード引数、 <code class="docutils literal notranslate"><span class="pre">type</span></code> に値 <code class="docutils literal notranslate"><span class="pre">adv</span></code> が、 <code class="docutils literal notranslate"><span class="pre">color</span></code> に文字列値 "#0f0" が与えられています。</p>
+<p>関数以外のオブジェクトも呼び出せ、 <em class="dfn">callables</em> として広く知られています。</p>
+</dd>
+</dl>
+<p>このドキュメントを読むときは、このような定義で関数を見てください。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Sample">
+<span class="sig-name descname"><span class="pre">Sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0,</span> <span class="pre">0)</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Sample" title="Link to this definition"> link</a></dt>
+<dd><p>ドキュメントにのみ使われていて、Ren'Py には実在しないサンプル関数です。</p>
+</dd></dl>
+
+<p>この関数は:</p>
+<ul class="simple">
+<li><p>"Sample" という名前です。</p></li>
+<li><p>2 つの位置パラメーター、name と delay を持ちます。実際の関数では、このパラメーターの意味はドキュメントで解説されます。</p></li>
+<li><p>1 つのキーワード引数 position を持ち、そのデフォルト値は (0, 0) です。</p></li>
+</ul>
+<p>この関数は <code class="docutils literal notranslate"><span class="pre">**properties</span></code> で終わっているので、追加のキーワード引数として <a class="reference internal" href="style_properties.html"><span class="doc">スタイルプロパティー</span></a> を受け取れます。その他の特別な項目として、任意の数の位置パラメーターを受け取ることを表す <code class="docutils literal notranslate"><span class="pre">*args</span></code> や、通常その関数のドキュメントで解説されている広い範囲のキーワード引数を受け取る <code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> があります。</p>
+<p>関数の構文でみられる <code class="docutils literal notranslate"><span class="pre">/</span></code> シンボルはそれ以前のパラメーターは位置引数のみでキーワード引数を渡すべきで無いことを意味しています。 <code class="docutils literal notranslate"><span class="pre">*</span></code> シンボルは逆に <em>その後は</em> キーワード引数のみ、つまり <code class="docutils literal notranslate"><span class="pre">name=value</span></code> 構文でであることを表しています。</p>
+<p>Python はこのマニュアルで記述されているよりずっとパワフルです。 Python についてより詳しく学ぶなら、以下のサイトの Python tutorial を始めることを勧めます。 <a class="reference external" href="https://docs.python.org/tutorial/index.html">python.org</a> Ren'Py の使用には Python の深い知識は必要ないと思われますが、Python ステートメントと式の基本知識はしばしば有効です。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="gui.html" class="btn btn-neutral float-left" title="GUI カスタマイズガイド" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="label.html" class="btn btn-neutral float-right" title="ラベルと制御フロー" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

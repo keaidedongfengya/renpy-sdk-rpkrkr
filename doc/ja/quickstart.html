@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>クイックスタート — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../quickstart.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="GUI カスタマイズガイド" href="gui.html">
+    <link rel="prev" title="Ren'Py のドキュメントにようこそ！" href="index.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">クイックスタート</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#the-ren-py-launcher">Ren'Py ランチャー</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-simple-game">簡単なゲーム</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#characters">キャラクター</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#images">画像</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transitions">トランジション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#positions">位置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#music-and-sound">音楽と効果音</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pause-statement">Pause ステートメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ending-the-game">ゲームの終了</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#menus-labels-and-jumps">選択肢、ラベル、ジャンプ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#supporting-flags-using-the-default-python-and-if-statements">default, Python, if ステートメントによるフラグサポート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#files-in-template">テンプレート内のファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#releasing-your-game">ゲームの公開</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#script-of-the-question">The Question のスクリプト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-do-we-go-from-here">これから何をする？</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../quickstart.html">English</a> <a lang="zh-CN" href="../zh-CN/quickstart.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/quickstart.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">クイックスタート</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/quickstart.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../quickstart.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="quickstart">
+<h1>クイックスタート<a class="headerlink" href="#quickstart" title="Link to this heading"> link</a></h1>
+<p>Ren'Py クイックスタートマニュアルにようこそ。このマニュアルでは、Ren'Py のゲームを簡単な手順でゼロから作る方法を説明します。そのために簡単なゲーム <em>The Question</em> の作り方をお見せします。</p>
+<section id="the-ren-py-launcher">
+<h2>Ren'Py ランチャー<a class="headerlink" href="#the-ren-py-launcher" title="Link to this heading"> link</a></h2>
+<p>ゲームの制作を始める前に、まず少し Ren'Py ランチャーの動作を見ていきましょう。ランチャーを使って Ren'Py のプロジェクトの作成、管理、編集、実行ができます。</p>
+<p><strong>始めましょう。</strong> まず、 <a class="reference external" href="http://www.renpy.org/latest.html">Ren'Py をダウンロード</a> します。</p>
+<p>Ren'Py をダウンロードしたら、展開して実行してみましょう。</p>
+<ul class="simple">
+<li><p>Windows ではダウンローダしたファイルをダブルクリックすると、 Ren'Py は <code class="file docutils literal notranslate"><span class="pre">renpy-&lt;version&gt;</span></code> というフォルダーに解凍されます。そのフォルダーに入り、 <code class="file docutils literal notranslate"><span class="pre">renpy.exe</span></code> を実行します (拡張子が隠されていると、 renpy.exe ファイルは <code class="file docutils literal notranslate"><span class="pre">renpy</span></code> として表示されるかもしれません)。</p></li>
+<li><p>Mac OS X ではダウンローダしたドライブイメージをダブルクリックしてドライブにマウントします。ドライブが開かれると、 <code class="file docutils literal notranslate"><span class="pre">renpy-</span><em><span class="pre">&lt;version&gt;</span></em></code> という名のフォルダーをどこかにコピーしてください(どこでもよいですが、読み込み専用のドライブイメージ外に移動するべきです。フォルダ内の renpy app はフォルダから移動させないでください。他の場所で動作しません)。 そこに移動し、 <code class="file docutils literal notranslate"><span class="pre">renpy</span></code> アプリケーションを実行します。</p></li>
+<li><p>Linux では、 tarball を解凍し、<code class="file docutils literal notranslate"><span class="pre">renpy-</span><em><span class="pre">&lt;version&gt;</span></em></code> ディレクトリに入って <code class="file docutils literal notranslate"><span class="pre">renpy.sh</span></code> を実行してください。</p></li>
+</ul>
+<p>実行すると、Ren'Py ランチャーが起動するはずです。</p>
+<p>Ren'Py ランチャーは複数の言語に翻訳されています。言語を変更するには、「preferences(設定)」選択後、希望の言語を選んで下さい。</p>
+<p><strong>プロジェクトの選択と起動</strong> 先ず <em>The Question</em> のような完成されたゲームを見てみましょう。これには Ren'Py ランチャーを起動し、最初の画面から <em>The Question</em> を選択します。 <em>Launch Project (プロジェクトの起動)</em> を選んで <em>The Question</em> を起動しましょう。</p>
+<p>「The Question」の代わりに 「Tutorial」 を選択しても、同様の手順で Ren'Py のデモンストレーションが見れます。</p>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="_images/launcher.png"><img alt="_images/launcher.png" src="_images/launcher.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">Ren'Py ランチャーのメインスクリーン</span><a class="headerlink" href="#id2" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="_images/project_name.png"><img alt="_images/project_name.png" src="_images/project_name.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">新しいプロジェクトを名付けます。</span><a class="headerlink" href="#id3" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="_images/resolution.png"><img alt="_images/resolution.png" src="_images/resolution.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">プロジェクトの設定を選択します。</span><a class="headerlink" href="#id4" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="_images/color.png"><img alt="_images/color.png" src="_images/color.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">デフォルトのテーマに対して、アクセントと背景の色を選択します。</span><a class="headerlink" href="#id5" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<p><strong>Creating a new Project.</strong> ランチャーから "Create New Project(新規プロジェクトの作成)" を選択して新しいプロジェクトを作成します。</p>
+<p>これが最初のプロジェクト作成なら、 Ren'Py はプロジェクトディレクトリを選択するよう求めます。これは新しいプロジェクトが作成されるディレクトリ(フォルダー)で、既存のプロジェクトはスキャンされます。</p>
+<p>ランチャーはプロジェクト名を求めます。  "The Question" は既にあるので、 "My Question" のように違うなにかをタイプして入力してください。</p>
+<p>その後、ランチャーはプロジェクトの解像度を選ぶよう求めます。 1280x720 は、ゲームサイズと画像クオリティーでよくバランスがとれています。このチュートリアルでは "The Question" のゲーム画像に一致する 1280X720 を選択し、 "Continue" をクリックします。</p>
+<p>ランチャーはカラースキーム(新しい GUI に対するアクセントとバックグラウンドの色)を選択するよう求めます。ここでは何を選ぶかは問題ではありませんので、好きなものを選んで  "Continue" をクリックしてください。</p>
+<p>ここで Ren'Py は少しの処理をして、簡単なゲームのテンプレートを分離します。テンプレートには placeholder の絵とテキストが使用さていますが、実行可能でロールバックやロード、セーブのような期待される機能がサポートされています。 "Launch Project(プロジェクトの起動)" を選択して起動してください。</p>
+</section>
+<section id="a-simple-game">
+<h2>簡単なゲーム<a class="headerlink" href="#a-simple-game" title="Link to this heading"> link</a></h2>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="s2">"Sylvie"</span> <span class="s2">"Hi there! How was class?"</span>
+
+    <span class="s2">"Me"</span> <span class="s2">"Good..."</span>
+
+    <span class="s2">"I can't bring myself to admit that it all went in one ear and out the other."</span>
+
+    <span class="s2">"Me"</span> <span class="s2">"Are you going home now? Wanna walk back with me?"</span>
+
+    <span class="s2">"Sylvie"</span> <span class="s2">"Sure!"</span>
+</pre></div>
+</div>
+<p>これは、Ren'Py のゲームの中で最も簡単なもののひとつでしょう。絵などは一切無く、二人のキャラクターの会話とナレーションだけを表示します。</p>
+<p>これを試すためにはランチャーを開いて「 My Question Project 」を選択し「 Edit File(ファイルの編集)」から「 script.rpy 」を選択します。これが最初なら、 Ren'Py はテキストエディター(最初の開発者には Visual Studio Code を勧めます)を選択するよう求め、選んだエディターをダウンロードします。それが完了すると script.rpy はそのエディターで開かれます。</p>
+<p>エディターを開いたら、 <code class="file docutils literal notranslate"><span class="pre">script.rpy</span></code> のすべてを削除してください。スクラッチからスタートするので、何も必要ありません。上述の例を <code class="file docutils literal notranslate"><span class="pre">script.rpy</span></code> にコピーして保存してください。</p>
+<p>さあ、このゲームを実行してみましょう。ランチャーに戻って、 「Launch Project(プロジェクトの起動)」 を選択してください。その他のどんな作業をしなくとも、 Ren'Py が起動し、ゲームのロード、セーブ、複数の設定の変更をするメニューが表示されると気づくでしょう。準備が出来たら、「 Start Game 」をクリックして、このゲームをひと通りプレイしてみてください。</p>
+<p>この例では Ren'Py でよく使われるステートメントをいくつか使用しています。</p>
+<p>1行目は label ステートメントです。 <a class="reference internal" href="label.html#label-statement"><span class="std std-ref">label ステートメント</span></a> は、プログラム内のある場所に名前を与えるのに使います。この例では、 <code class="docutils literal notranslate"><span class="pre">start</span></code> という名前のラベルを作ります。start ラベルは、ユーザーがメインメニューで「Start Game」をクリックしたときに Ren'Py のスクリプトが始まる場所となる、特別なラベルです。</p>
+<p>残りの行は <a class="reference internal" href="dialogue.html#say-statement"><span class="std std-ref">say statements</span></a> です。say ステートメントには2つの形式があります。第1の形式はある行に文字列 (ダブルクオートで始まり、文字を含み、ダブルクオートで終わるもの) だけがあるものです。これはナレーションやメインキャラクターの思考に使われます。第2の形式は2つの文字列で構成され、前半の文字列はキャラクターの名前で、後半の文字列はそのキャラクターの台詞です。これは会話に使われます。</p>
+<p>なお、ここの say ステートメントはすべて4つのスペースでインデントされています。このステートメントは label ステートメントの下にあるブロックだからです。Ren'Py では、ブロックは先行するステートメントに対してインデントされていなければならず、ブロック内のすべてのステートメントは同じ量だけインデントされている必要があります。</p>
+<p>文字列がダブルクォーテーションを含むときはそのダブルクォーテーションの前にバックスラッシュを置かなければなりません。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="s2">"Sylvie"</span> <span class="s2">"Did you ever hear Lincon's famous saying, </span><span class="se">\"</span><span class="s2">The problem with Internet quotations is that many of them are not genuine.</span><span class="se">\"</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>この簡単なゲームは見栄えはしませんが、Ren'Py で動くものを作ることがいかに簡単か、という一例です。少ししたら画像を追加しますが、その前に、キャラクターを定義する方法を見てみましょう。</p>
+</section>
+<section id="characters">
+<h2>キャラクター<a class="headerlink" href="#characters" title="Link to this heading"> link</a></h2>
+<p><em>詳細:</em> <a class="reference internal" href="dialogue.html#defining-character-objects"><span class="std std-ref">Character オブジェクトの定義</span></a></p>
+<p>最初の例ではキャラクターがしゃべる度にそのキャラクター名を繰り返し打ち込まなければならない問題があります。台詞の多いゲームだとタイプ量が多くなります。また、どちらのキャラクターの名前も同じように表示され、ゲーム開始時に選択された色になります。これを解決するために、Ren'Py ではキャラクターを先に定義しておけます。これにより、短い名前をキャラクターに関連付け、さらにキャラクター名の色を変えられます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Sylvie'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">m</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Me'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8c8ff"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="n">s</span> <span class="s2">"Hi there! How was class?"</span>
+
+    <span class="n">m</span> <span class="s2">"Good..."</span>
+
+    <span class="s2">"I can't bring myself to admit that it all went in one ear and out the other."</span>
+
+    <span class="n">s</span> <span class="s2">"Are you going home now? Wanna walk back with me?"</span>
+
+    <span class="n">m</span> <span class="s2">"Sure!"</span>
+</pre></div>
+</div>
+<p>1行目と2行目はキャラクターを定義しています。1行目は短い名前が「s」、長い名前が「Sylvie」で、名前が緑色で表示されるキャラクターを定義しています(色はウェブページで使われているようなRGBの16進数です)。</p>
+<p>2行目は、短い名前が「m」、長い名前が「Me」で、名前が赤色で表示されるキャラクターを作成しています。Character の行をコピーし、短い名前、長い名前、色を変えて、他のキャラクターも定義できます。</p>
+<p>また、say ステートメントでもキャラクター名の文字列の代わりに Character オブジェクトを使うように変更しました。これにより、定義したキャラクターを使うように Ren'Py に指示します。</p>
+</section>
+<section id="images">
+<h2>画像<a class="headerlink" href="#images" title="Link to this heading"> link</a></h2>
+<p><em>:doc:</em> <a class="reference internal" href="displaying_images.html#displaying-images"><span class="std std-ref">画像の表示</span></a></p>
+<p>絵がなければビジュアルノベルとはいえません。ここに "The Question" からのもう一つのシーンがあります。これにはプレイヤーに画像を表示するステートメントも含まれます。試したければ、前回のスクリプト部分を置き換えだけでよいです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Sylvie'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">m</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Me'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8c8ff"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+
+    <span class="s2">"After a short while, we reach the meadows just outside the neighborhood where we both live."</span>
+
+    <span class="s2">"It's a scenic view I've grown used to. Autumn is especially beautiful here."</span>
+
+    <span class="s2">"When we were children, we played in these meadows a lot, so they're full of memories."</span>
+
+    <span class="n">m</span> <span class="s2">"Hey... Umm..."</span>
+
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span>
+
+    <span class="s2">"She turns to me and smiles. She looks so welcoming that I feel my nervousness melt away."</span>
+
+    <span class="s2">"I'll ask her...!"</span>
+
+    <span class="n">m</span> <span class="s2">"Ummm... Will you..."</span>
+
+    <span class="n">m</span> <span class="s2">"Will you be my artist for a visual novel?"</span>
+
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">surprised</span>
+
+    <span class="s2">"Silence."</span>
+</pre></div>
+</div>
+<p>スクリプトのこの部分では二つの新しいステートメントを導入します。6行目の <code class="docutils literal notranslate"><span class="pre">scene</span></code> ステートメントはすべての画像を除去し、バックグラウンド画像を表示します。16と26行目の <code class="docutils literal notranslate"><span class="pre">show</span></code> ステートメントはそれぞれ背景の上に立ち絵を表示し、表示している立ち絵を変更します。</p>
+<p>Ren'Py では各画像に名前があります。その名前はタグと任意の一つ以上の属性から成ります。タグと属性は共にアルファベットで始まり、アルファベット、数字、アンダースコアで構成されます。例 :</p>
+<ul class="simple">
+<li><p>6行目の scene ステートメントで、タグは "bg", 属性は "meadow" です。慣例的に、背景画像は bg タグを使用するべきです。</p></li>
+<li><p>16行目の最初の show ステートメントで、タグは "sylve", 属性は "green" と "smile" です。</p></li>
+<li><p>26行目の show ステートメントで、タグ "sylvie", 属性は "green" と "surprised" です。</p></li>
+</ul>
+<p>指定されたタグをもつ画像は同時に一つだけ表示できます。同じタグを持つ別の画像が表示されると、最初のタグの画像が26行目のように置き換えられます。</p>
+<p>ランチャーの "Open Directory(ディレクトリーを開く)" にある "images" を選択すると表示される images ディレクトリ内で、Ren'Py は画像ファイルを検索します。Ren'Py はキャラクター画像は PNG か WEBP, AVIF 背景画像を JPGかJPEG, PNG, WEBP, AVIF ファイルであると期待します。 SVG ファイルもサポートされますが、もっぱらインターフェースのカスタマイズに使用されています。ファイル名はとても重要で、拡張子は除去され、小文字に変換されて、画像名として使用されます。</p>
+<p>例えば images ディレクトリに配置された以下のファイルは以下の画像を定義します。</p>
+<ul class="simple">
+<li><p>"bg meadow.jpg" -&gt; <code class="docutils literal notranslate"><span class="pre">bg</span> <span class="pre">meadow</span></code></p></li>
+<li><p>"sylvie green smile.png" -&gt; <code class="docutils literal notranslate"><span class="pre">sylvie</span> <span class="pre">green</span> <span class="pre">smile</span></code></p></li>
+<li><p>"sylvie green surprised.png" -&gt; <code class="docutils literal notranslate"><span class="pre">sylvie</span> <span class="pre">green</span> <span class="pre">surprised</span></code></p></li>
+</ul>
+<p>ファイル名は小文字になるので、以下も同じです。</p>
+<ul class="simple">
+<li><p>"Sylvie Green Surprised.png" -&gt; <code class="docutils literal notranslate"><span class="pre">sylvie</span> <span class="pre">green</span> <span class="pre">surprised</span></code></p></li>
+</ul>
+<p>画像は images ディレクトリ下のサブディレクトリにも配置できます。そのディレクトリ名は無視され、ファイル名は画像名を定義するのに使われます。</p>
+<p><strong>hide ステートメント</strong> Ren'Py は、与えられた画像を非表示にする <code class="docutils literal notranslate"><span class="pre">hide</span></code> ステートメントもサポートしています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">leaving</span><span class="p">:</span>
+
+    <span class="n">s</span> <span class="s2">"I'll get right on it!"</span>
+
+    <span class="k">hide</span> <span class="n">sylvie</span>
+
+    <span class="s2">"..."</span>
+
+    <span class="n">m</span> <span class="s2">"That wasn't what I meant!"</span>
+</pre></div>
+</div>
+<p>実際には hide はあまり使わないでしょう。キャラクターの表情が変わるときには show が使えますし、全員がいなくなるときは scene が使われます。hide が必要なのは、あるキャラクターがいなくなり、場面は変わらない時だけです。</p>
+<p><strong>Image ステートメント</strong> 開発者は、 Ren'Py に自動定義をして欲しくないときがあります。このため、 <code class="docutils literal notranslate"><span class="pre">image</span></code> ステートメントがあります。これは(インデントなしで、 start ラベルの前の)ファイルの最初にあるべきで、画像名を画像ファイルに対応付けるために使用されます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">logo</span> <span class="o">=</span> <span class="s2">"renpy logo.png"</span>
+<span class="k">image</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="o">=</span> <span class="s2">"eileen_happy_blue_dress.png"</span>
+</pre></div>
+</div>
+<p>image ステートメントは start ラベルやプレイヤーとのインタラクションがあるその他のゲームスクリプトの前、初期化時に実行されます。</p>
+<p>image ステートメントはさらに複雑な処理にも使用できますが、それは <a class="reference internal" href="displaying_images.html"><span class="doc">他の場所</span></a> で語られます。</p>
+</section>
+<section id="transitions">
+<h2>トランジション<a class="headerlink" href="#transitions" title="Link to this heading"> link</a></h2>
+<p><em>詳細:</em> <a class="reference internal" href="transitions.html"><span class="doc">トランジション</span></a></p>
+<p>上述のスクリプトでは、画像は即座に表示、非表示されます。場所の変更や、キャラクターの入退場は重要なため、表示の変更時にエフェクトを適用するトランジションを Ren'Py はサポートします。</p>
+<p>トランジションは前のインタラクション(台詞やメニュー、トランジション) が終わった時点の表示から、scene、show、hide ステートメントが実行された後の表示に画面を変えます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">with</span> <span class="n">fade</span>
+
+    <span class="s2">"After a short while, we reach the meadows just outside the neighborhood where we both live."</span>
+
+    <span class="s2">"It's a scenic view I've grown used to. Autumn is especially beautiful here."</span>
+
+    <span class="s2">"When we were children, we played in these meadows a lot, so they're full of memories."</span>
+
+    <span class="n">m</span> <span class="s2">"Hey... Umm..."</span>
+
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+
+    <span class="s2">"She turns to me and smiles. She looks so welcoming that I feel my nervousness melt away."</span>
+
+    <span class="s2">"I'll ask her...!"</span>
+
+    <span class="n">m</span> <span class="s2">"Ummm... Will you..."</span>
+
+    <span class="n">m</span> <span class="s2">"Will you be my artist for a visual novel?"</span>
+</pre></div>
+</div>
+<p>with ステートメントは、使用するトランジションの名前を受け取ります。よく使うものの一つは <code class="docutils literal notranslate"><span class="pre">dissolve</span></code> で、ある画面から次の画面に徐々に移行します。便利なトランジションには他に <code class="docutils literal notranslate"><span class="pre">fade</span></code> があり、真っ黒な画面にフェードアウトし、それから新しい画面にフェードインします。</p>
+<p>トランジションが複数の scene、show、hide ステートメントの後に置かれたとき、トランジションはそれらすべてに同時に適用されます。次のように書くとします:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>「bg meadow」と「sylvie smiles」の両方が同時にディゾルブします。一人ずつディゾルブさせたいときは、2つの with ステートメントを書く必要があります</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>これは、まず meadow をディゾルブし、それから sylvie をディゾルブします。meadow を即座に表示し、それから sylvie をディゾルブさせたい場合は、次のように書けます:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">with</span> <span class="kc">None</span>
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>ここで、特殊なトランジションを指定する None が使われていますが、これは実際にはユーザーに何も表示せずに Ren'Pyの 先頭スクリーンの内部状態を更新します。</p>
+</section>
+<section id="positions">
+<h2>位置<a class="headerlink" href="#positions" title="Link to this heading"> link</a></h2>
+<p><em>詳細:</em> <a class="reference internal" href="transforms.html"><span class="doc">Transform</span></a></p>
+<p>デフォルトでは、画像は水平方向には中央に、そして画像の下端が画面の下端に重なるように表示されます。これは背景と1人のキャラクターでは十分ですが、画面に2人以上のキャラクターがいるときは別の位置にするべきです。また、ストーリーによってはキャラクターを移動させたい時もあります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+     <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span> <span class="k">at</span> <span class="n">right</span>
+</pre></div>
+</div>
+<p>この移動を行うには、show ステートメントに at 節を加えます。at 節は表示位置を受け取り、画像をその位置に表示します。Ren'Py では表示位置を前もっていくつか定義しており、 <code class="docutils literal notranslate"><span class="pre">left</span></code> はスクリーンの左側に、 <code class="docutils literal notranslate"><span class="pre">right</span></code> は右側に、 <code class="docutils literal notranslate"><span class="pre">center</span></code> は水平方向の中央 (デフォルト) に、そして <code class="docutils literal notranslate"><span class="pre">truecenter</span></code> は水平方向にも垂直方向にも中央に、それぞれ表示します。</p>
+<p>ユーザーは独自の表示位置や複雑な動きを定義できますが、それはクイックスタートの範囲外になります。</p>
+</section>
+<section id="music-and-sound">
+<h2>音楽と効果音<a class="headerlink" href="#music-and-sound" title="Link to this heading"> link</a></h2>
+<p><em>詳細:</em> <a class="reference internal" href="audio.html"><span class="doc">オーディオ</span></a></p>
+<p>ほとんどのゲームではバックグラウンドで曲を再生します。曲は <code class="docutils literal notranslate"><span class="pre">play</span> <span class="pre">music</span></code> ステートメントで再生されます。これは再生するオーディオファイルとして解釈されるファイル名を受け取ります。オーディオファイル名はゲームディレクトリに対する相対パスと解釈されます。オーディオファイルは opus または ogg vorbis, mp3 フォーマットであるべきです。</p>
+<p>例 :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">play</span> <span class="k">music</span> <span class="s2">"audio/illurock.ogg"</span>
+</pre></div>
+</div>
+<p>曲を変更するときは <code class="docutils literal notranslate"><span class="pre">fadeout</span></code>, <code class="docutils literal notranslate"><span class="pre">fadein</span></code> 節が使用可能で、それらを使用して以前の曲をフェードアウトし、新しい曲をフェードインします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">play</span> <span class="k">music</span> <span class="s2">"audio/illurock.ogg"</span> <span class="n">fadeout</span> <span class="mf">1.0</span> <span class="n">fadein</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">queue</span> <span class="pre">music</span></code> ステートメントは現在のファイルの再生終了後にファイルを再生します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">queue</span> <span class="k">music</span> <span class="s2">"audio/next_track.opus"</span>
+</pre></div>
+</div>
+<p>音楽は <code class="docutils literal notranslate"><span class="pre">stop</span> <span class="pre">music</span></code> ステートメントで停止できます。これもオプションで fadeout 節を受け取れます:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">stop</span> <span class="k">music</span>
+</pre></div>
+</div>
+<p>効果音は <code class="docutils literal notranslate"><span class="pre">play</span> <span class="pre">sound</span></code> ステートメントで再生され、music とは違いループしません。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">play</span> <span class="k">sound</span> <span class="s2">"audio/effect.ogg"</span>
+</pre></div>
+</div>
+<p>ファイル名が <code class="file docutils literal notranslate"><span class="pre">game/audio</span></code> ディレクトリにあり、拡張子を除く名前が Python 変数として利用可能(文字で始まり、文字、数値、アンダースコアのみを含む)であればそのファイルを引用府で囲わないでも再生できます。</p>
+<p>例えば <code class="file docutils literal notranslate"><span class="pre">game/audio/illurock.ogg</span></code> が存在すれば、次のように書けます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">play</span> <span class="k">music</span> <span class="n">illurock</span>
+</pre></div>
+</div>
+<p>詳細は <a class="reference internal" href="audio.html#audio-namespace"><span class="std std-ref">the audio namespace</span></a> を参照してください。</p>
+</section>
+<section id="pause-statement">
+<span id="id1"></span><h2>Pause ステートメント<a class="headerlink" href="#pause-statement" title="Link to this heading"> link</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">pause</span></code> ステートメントは Ren'Py をマウスがクリックされるまで停止します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>数字が指定されると、その秒数が経過後ポーズが終わります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">pause</span> <span class="mf">3.0</span>
+</pre></div>
+</div>
+</section>
+<section id="ending-the-game">
+<h2>ゲームの終了<a class="headerlink" href="#ending-the-game" title="Link to this heading"> link</a></h2>
+<p>何も呼び出していない状態で <code class="docutils literal notranslate"><span class="pre">return</span></code> ステートメントを実行するとゲームを終了できます。その前に、ゲームの終了を表す何か、例えばエンディング番号やエンディング名を伝えるのがよいでしょう:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="s2">".:. Good Ending."</span>
+
+    <span class="k">return</span>
+</pre></div>
+</div>
+<p>選択肢のないゲーム、キネティックノベルを作るのに必要なことは以上です。それでは、ユーザーに選択肢を提示するために必要なことを見てみましょう。</p>
+</section>
+<section id="menus-labels-and-jumps">
+<h2>選択肢、ラベル、ジャンプ<a class="headerlink" href="#menus-labels-and-jumps" title="Link to this heading"> link</a></h2>
+<p><em>詳細:</em> <a class="reference internal" href="menus.html"><span class="doc">選択肢</span></a> <em>と</em> <a class="reference internal" href="label.html"><span class="doc">ラベルと制御フロー</span></a></p>
+<p><code class="docutils literal notranslate"><span class="pre">menu</span></code> ステートメントを使うと、ユーザーに選択肢を提示できます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="n">s</span> <span class="s2">"Sure, but what's a </span><span class="se">\"</span><span class="s2">visual novel?</span><span class="se">\"</span><span class="s2">"</span>
+
+<span class="k">menu</span><span class="p">:</span>
+
+    <span class="s2">"It's a videogame."</span><span class="p">:</span>
+        <span class="k">jump</span> <span class="n">game</span>
+
+    <span class="s2">"It's an interactive book."</span><span class="p">:</span>
+        <span class="k">jump</span> <span class="n">book</span>
+
+<span class="k">label</span> <span class="n">game</span><span class="p">:</span>
+
+    <span class="n">m</span> <span class="s2">"It's a kind of videogame you can play on your computer or a console."</span>
+
+    <span class="k">jump</span> <span class="n">marry</span>
+
+<span class="k">label</span> <span class="n">book</span><span class="p">:</span>
+
+    <span class="n">m</span> <span class="s2">"It's like an interactive book that you can read on a computer or a console."</span>
+
+    <span class="k">jump</span> <span class="n">marry</span>
+
+<span class="k">label</span> <span class="n">marry</span><span class="p">:</span>
+
+    <span class="s2">"And so, we become a visual novel creating duo."</span>
+</pre></div>
+</div>
+<p>この例は、Ren'Py で選択肢がどのように使われているかを表しています。menu ステートメントは選択肢を導入します。menu ステートメントは文字列の後にコロンを付けた行からなるブロックを受け取ります。この文字列はユーザーに提示されるそれぞれの選択肢になります。それぞれの選択肢に続けて 1 行以上の Ren'Py ステートメントのブロックを書かなければなりません。ある選択肢が選ばれると、それに続くステートメントが実行されます。</p>
+<p>上の例ではそれぞれの選択肢で <code class="docutils literal notranslate"><span class="pre">jump</span></code> ステートメントを実行します。jump ステートメントは、label ステートメントで定義されたラベルに制御を移し、ジャンプ後はそのラベルに続くコードが実行されます。</p>
+<p>上の例では、Sylvie が質問した後、ユーザーに2択の選択肢を提示します。ユーザーが「It's a videogame.」を選ぶと最初の  jump ステートメントが実行され、<code class="docutils literal notranslate"><span class="pre">game</span></code> ラベルに制御が移ります。これにより、POV キャラクターは「It's a story with pictures and music.」と言い、それから制御が <code class="docutils literal notranslate"><span class="pre">marry</span></code> ラベルに移ります。</p>
+<p>ラベルに対応するブロックの終端に jump ステートメントがないと、 Ren'Py は次のステートメントに進みます。ここにある最後の jump ステートメントは技術的には不要ですが、ゲームの流れを明確にします。</p>
+<p>ラベルは、ゲームディレクトリーの .rpy で終わるどのファイルにも定義できます。Ren'Py にとって重要なのはファイル名ではなく、その中に含まれているラベルだけです。すべての .rpy ファイルは、制御を移すジャンプによって一つの大きな .rpy ファイルとして考えられます。これにより、巨大なゲームのスクリプトを柔軟に整理できます。</p>
+</section>
+<section id="supporting-flags-using-the-default-python-and-if-statements">
+<h2>default, Python, if ステートメントによるフラグサポート<a class="headerlink" href="#supporting-flags-using-the-default-python-and-if-statements" title="Link to this heading"> link</a></h2>
+<p><em>詳細:</em> <a class="reference internal" href="python.html"><span class="doc">Python ステートメント</span></a> <em>と</em> <a class="reference internal" href="conditional.html"><span class="doc">条件分岐用ステートメント</span></a></p>
+<p>上記のステートメントだけで作れるゲームもありますが、他のゲームはデータを保存し、後で呼び出す必要があります。例えば、ゲームがプレイヤーの選択を覚えておいて、後で反応するというのができるでしょう。これが Ren'Py が Python をサポートする理由の一つです。</p>
+<p>ここで、プレイヤーの選択の情報を含むフラグを保持する方法を示します。フラグを初期化するために、start ラベルの前に default ステートメントを使用します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># True if the player has decided to compare a VN to a book.</span>
+<span class="k">default</span> <span class="n">book</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="n">s</span> <span class="s2">"Hi there! How was class?"</span>
+</pre></div>
+</div>
+<p>設定されていなければ、 book フラグは <code class="docutils literal notranslate"><span class="pre">False</span></code> で初期化されます。ラベル book への道が選択されると、Python 代入式で以下のように True にできます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">book</span><span class="p">:</span>
+
+    <span class="k">$</span> <span class="n">book</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="n">m</span> <span class="s2">"It's like an interactive book that you can read on a computer or a console."</span>
+
+    <span class="k">jump</span> <span class="n">marry</span>
+</pre></div>
+</div>
+<p>ドルマークで始まる行は Python ステートメントとして解釈されます。ここの代入ステートメントは変数に値を代入します。Ren'Py は複数行の Python ステートメントのような、 Python を含む他の方法もサポートしていますが、それは他のセクションで語られます。Ren'Py は Python2.7 をサポートしていますが、 python 2 と 3 両方で動くように書くことを強く勧めます。</p>
+<p>フラグをチェックするため、 <code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントが使用されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">book</span><span class="p">:</span>
+
+    <span class="s2">"Our first game is based on one of Sylvie's ideas, but afterwards I get to come up with stories of my own, too."</span>
+</pre></div>
+</div>
+<p>条件が True なら、スクリプトのブロックが実行され,そうでなければスキップされます。 <code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントは条件が False なら実行されるスクリプトのブロックを導入する <code class="docutils literal notranslate"><span class="pre">else</span></code> 節も受け取れます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">book</span><span class="p">:</span>
+
+    <span class="s2">"Our first game is based on one of Sylvie's ideas, but afterwards I get to come up with stories of my own, too."</span>
+
+<span class="k">else</span><span class="p">:</span>
+
+    <span class="s2">"Sylvie helped with the script on our first video game."</span>
+</pre></div>
+</div>
+<p>もちろん Python の変数は単なる True/False に限定されず、任意の Python の値にできます。変数はプレイヤー名の保存、得点の保存、その他のあらゆる目的に使えます。Ren'Py では Python プログラミング言語を完全に自由に使えるので、いろいろなことができます。</p>
+</section>
+<section id="files-in-template">
+<h2>テンプレート内のファイル<a class="headerlink" href="#files-in-template" title="Link to this heading"> link</a></h2>
+<p>作成したプロジェクトのゲームフォルダには、以下のフォルダとファイルが含まれています。</p>
+<dl class="simple">
+<dt><strong>audio/</strong></dt><dd><p>このフォルダは、オーディオファイルの配置を意図しています。詳細は <a class="reference internal" href="audio.html"><span class="doc">オーディオ</span></a> を参照してください。</p>
+</dd>
+<dt><strong>cache/</strong></dt><dd><p>このフォルダにはキャッシュファイルが含まれています。開発者がこれらのファイルを編集する必要はありません。</p>
+</dd>
+<dt><strong>gui/</strong></dt><dd><p>このフォルダには、GUIで使用される画像が含まれています。詳細は <a class="reference internal" href="gui.html#gui"><span class="std std-ref">GUI カスタマイズガイド</span></a> を参照してください。</p>
+</dd>
+<dt><strong>images/</strong></dt><dd><p>このフォルダは、画像ファイルの配置を意図しています。詳細は <a class="reference internal" href="displaying_images.html"><span class="doc">画像の表示</span></a> を参照してください。</p>
+</dd>
+<dt><strong>tl/</strong></dt><dd><p>このフォルダには、翻訳ファイルが含まれています。詳細は <a class="reference internal" href="translation.html"><span class="doc">翻訳</span></a> を参照してください。</p>
+</dd>
+<dt><strong>gui.rpy</strong></dt><dd><p>GUI 変数は、このファイルで定義されています。詳細は <a class="reference internal" href="gui.html#gui"><span class="std std-ref">GUI カスタマイズガイド</span></a> を参照してください。</p>
+</dd>
+<dt><strong>options.rpy</strong></dt><dd><p>このファイルでは、設定変数とビルド変数、設定の一部、GUI変数の一部が定義されています。詳細は、<a class="reference internal" href="config.html"><span class="doc">Config 変数</span></a>、<a class="reference internal" href="preferences.html"><span class="doc">Preference 変数</span></a>、<a class="reference internal" href="build.html"><span class="doc">配布物のビルド</span></a>、および <a class="reference internal" href="gui.html#gui"><span class="std std-ref">GUI カスタマイズガイド</span></a> を参照してください。</p>
+</dd>
+<dt><strong>screens.rpy</strong></dt><dd><p>このファイルではスクリーンが定義されており、 <a class="reference internal" href="gui.html#more-advanced-gui"><span class="std std-ref">より高度なGUIカスタマイズ</span></a> で編集する必要があります。詳細については、<a class="reference internal" href="style.html"><span class="doc">スタイル</span></a>、<a class="reference internal" href="style_properties.html"><span class="doc">スタイルのプロパティー</span></a>、<a class="reference internal" href="screens.html"><span class="doc">スクリーンとスクリーン言語</span></a>、<a class="reference internal" href="screen_actions.html"><span class="doc">Screen Actions, Values および Functions</span></a>、<a class="reference internal" href="screen_special.html"><span class="doc">特別な名前のスクリーン</span></a>、<a class="reference internal" href="screen_optimization.html"><span class="doc">スクリーン言語の最適化</span></a> も参照してください。</p>
+</dd>
+<dt><strong>script.rpy</strong></dt><dd><p>このファイルは、シナリオを含むその他のスクリプトを記述するためのものです。任意の <code class="file docutils literal notranslate"><span class="pre">rpy</span></code> を追加または削除することもできます。詳細は <a class="reference internal" href="language_basics.html"><span class="doc">言語の基本</span></a> を参照してください。</p>
+</dd>
+<dt><strong>*.rpyc</strong></dt><dd><p>これらのファイルは、読み込み時間を短縮するために各 <code class="file docutils literal notranslate"><span class="pre">rpy</span></code> ファイルをコンパイルしたものです。対応する <code class="file docutils literal notranslate"><span class="pre">rpy</span></code> ファイルの削除を除いて、開発者がこれらのファイルを編集する必要はありません。詳細は <a class="reference internal" href="language_basics.html"><span class="doc">言語の基本</span></a> を参照してください。</p>
+</dd>
+</dl>
+</section>
+<section id="releasing-your-game">
+<h2>ゲームの公開<a class="headerlink" href="#releasing-your-game" title="Link to this heading"> link</a></h2>
+<p>ゲームを作ったら、公開する前にいくつかやるべきことがあります:</p>
+<dl>
+<dt><strong>Ren'Py の新しいバージョンをチェックする</strong></dt><dd><p>Ren'Py の新しいバージョンでは基本的にバグの修正と新機能の追加が行われます。リリース前にランチャーのアップデートボタンを押して Ren'Py を最新バージョンに更新してください。 <a class="reference external" href="http://www.renpy.org/latest.html">http://www.renpy.org/latest.html</a> でも新バージョンのダウンロードと更新履歴の確認が出来ます。</p>
+<p>Ren'Py の変更がゲームスクリプトの変更を要求するのことは滅多にありませんが、 <a class="reference internal" href="incompatible.html"><span class="doc">非互換の変更</span></a> では非互換な変更がリストされています。</p>
+</dd>
+<dt><strong>スクリプトのチェック</strong></dt><dd><p>ランチャーの先頭ページから、 「Check Script (Lint) 」を選びましょう。これは様々なユーザーに影響する潜在的エラーがないかをチェックします。これらのエラーのいくつかは他のプラットフォームのユーザーにのみ影響する可能性があるので、あなたのコンピューターで問題が起こらなくてもそれらすべてを修正することは重要です。</p>
+</dd>
+<dt><strong>配布物の生成</strong></dt><dd><p>ランチャーの先頭ページから、「 Build Distributions 」を選びましょう。options.rpy に含まれる情報に基づき、ランチャーはひとつ以上のあなたのゲームのアーカイブを作ります。</p>
+</dd>
+<dt><strong>テスト</strong></dt><dd><p>Lint はテストの代わりにはなりません。ゲームを配布する前にテストするのはあなたの責任です。自分では見つけられなかった問題を発見することが多いので、友人にベータテストの手伝いを頼むとよいでしょう。</p>
+</dd>
+<dt><strong>配布</strong></dt><dd><p>開発とテストが終了したら、生成されたアーカイブファイルを人が見れるweb上にアップするべきです (あなた自身のウェブサイトがないならば、  <a class="reference external" href="https://itch.io">https://itch.io</a> は多くのビジュアルノベルをホストします)。 おめでとう、あなたは最初のビジュアルノベルをリリースしました。</p>
+<p>ゲームをアナウンスできる場所はいくつかあります。 :</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://games.renpy.org">Ren'Py Games List</a> は開発された Ren'Py ゲームの記録を保持する役に立ちます。</p></li>
+<li><p><a class="reference external" href="https://lemmasoft.renai.us/forums/viewforum.php?f=11">Completed Games section of the Lemma Soft Forums</a> はゲームを開発者同士で報せ合えるよい場所です。</p></li>
+</ul>
+</dd>
+</dl>
+<p>あなたのゲームの配布物のビルドをカスタマイズするより高度な方法は <a class="reference internal" href="build.html"><span class="doc">配布物のビルド</span></a> のページにあります。</p>
+</section>
+<section id="script-of-the-question">
+<h2>The Question のスクリプト<a class="headerlink" href="#script-of-the-question" title="Link to this heading"> link</a></h2>
+<p><span class="xref std std-ref">ここで</span> 「 The Question 」のすべてのスクリプトを見ることが出来ます。</p>
+</section>
+<section id="where-do-we-go-from-here">
+<h2>これから何をする？<a class="headerlink" href="#where-do-we-go-from-here" title="Link to this heading"> link</a></h2>
+<p>このクイックスタートは、Ren'Py でできることのほんの一部にしか触れていません。簡単のため、ビジュアルノベルを作成する最小機能にフォーカスし、Ren'Py の多くの機能を省略、単純化しました。</p>
+<p>Ren'Pyにできることを知るには、 Tutorial や <a class="reference external" href="https://www.renpy.org">Ren'Py website</a> で特集されている他のゲームをプレイしてください。恐らくこのマニュアルの残りの部分も読みたいでしょう。まずは <a class="reference internal" href="gui.html#gui"><span class="std std-ref">GUI カスタマイズガイド</span></a> を参照してください。</p>
+<p>上記の他に、  <a class="reference external" href="https://lemmasoft.renai.us/forums">Lemma Soft Forums</a> の Ren'Py もチェックするとよいでしょう。そこには再使用できるライブラリーやサンプルのクックブックや質問のセクションがあります。 Lemma Soft Forum は Ren'Py コミュニティーの中心で、新しい開発者とその疑問を歓迎します。</p>
+<p>Ren'Py ビジュアルノベルエンジンを選んでいただき、ありがとうございます。どんなゲームができるか、楽しみにしています！</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Ren'Py のドキュメントにようこそ！" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gui.html" class="btn btn-neutral float-right" title="GUI カスタマイズガイド" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

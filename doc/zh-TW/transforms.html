@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>變換 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/transforms.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="變換特性" href="transform_properties.html">
+    <link rel="prev" title="可視組件" href="displayables.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">變換</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#transform-quickstart">快速入門</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#built-in-transforms">內建變換</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#atl">動畫和變換語言</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ren-py">Ren’Py腳本語句</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#transform">transform語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#atlimage">帶ATL語句塊的image語句</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#atlsceneshow">帶ATL語句塊的scene和show語句</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#atl-syntax-and-semantics">ATL語法和語義</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#properties-statement">特性值語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#number-statement">數值語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interpolation-statement">插值語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pass">pass語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repeat">repeat語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#block">block語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#parallel">parallel語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choice">choice語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#animation">animation語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#on">on語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#displayable-atl-statement">可視組件語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#transform-expression-atl-statement">變換表達式語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#contains">單行contains語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#contains-block-statement">contains語句塊</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#function">function語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#time">time語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#event">event語句</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#external-atl-events">外部事件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#atl-partial">ATL的柯里化和部分入參傳遞</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#child">特殊child參數</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#warpers">warpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#replacing-transforms">替換變換</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#atl-timebases">時間軸</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-transform-class">Transform類</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Transform"><code class="docutils literal notranslate"><span class="pre">Transform</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.function"><code class="docutils literal notranslate"><span class="pre">Transform.function()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.hide_request"><code class="docutils literal notranslate"><span class="pre">Transform.hide_request</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.hide_response"><code class="docutils literal notranslate"><span class="pre">Transform.hide_response</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.original_child"><code class="docutils literal notranslate"><span class="pre">Transform.original_child</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.set_child"><code class="docutils literal notranslate"><span class="pre">Transform.set_child()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.update"><code class="docutils literal notranslate"><span class="pre">Transform.update()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#python">在Python中對可視組件應用變換</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#callables-as-transforms">可調用對象用作變換</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../transforms.html">English</a> <a lang="zh-CN" href="../zh-CN/transforms.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/transforms.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">變換</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/transforms.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../transforms.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="transforms">
+<span id="id1"></span><h1>變換<a class="headerlink" href="#transforms" title="Link to this heading"></a></h1>
+<p>變換(transform)可以按順序依次使用，將一個 <a class="reference internal" href="displayables.html"><span class="doc">可視組件</span></a> 變為另一個可視組件。
+總共有多種類型的變換，也有多種方式創建變換。
+內建的變換常用於控制界面上某個對象的位置，而用戶自訂的變換可以觸發更複雜的效果，比如移動、縮放和旋轉，甚至複雜的色彩效果。</p>
+<section id="transform-quickstart">
+<span id="id2"></span><h2>快速入門<a class="headerlink" href="#transform-quickstart" title="Link to this heading"></a></h2>
+<p>在scene和 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a> 語句後使用at分句就能應用各種變換。
+下面樣例中對圖像 <code class="docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy</span></code> 應用了 <code class="docutils literal notranslate"><span class="pre">right</span></code> 變換：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">right</span>
+</pre></div>
+</div>
+<p>可以同時應用多個變換，不同變換之間用英文逗號分隔。這些變換從左到右依次應用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">halfsize</span><span class="p">,</span> <span class="n">right</span>
+</pre></div>
+</div>
+<p>簡單ATL變換：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">slide_right</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">slide_right</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>使用Python顯示變換：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"eileen happy"</span><span class="p">,</span> <span class="n">at_list</span><span class="o">=</span><span class="n">right</span><span class="p">)</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">At()</span></code> 的簡單Python變換：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">show_eileen_rotated</span><span class="p">():</span>
+        <span class="n">rotated</span> <span class="o">=</span> <span class="n">Transform</span><span class="p">(</span><span class="na">rotate</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+        <span class="n">show_stmt</span> <span class="o">=</span> <span class="n">At</span><span class="p">(</span><span class="s2">"eileen happy"</span><span class="p">,</span> <span class="n">rotated</span><span class="p">)</span>
+        <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"eileen"</span><span class="p">,</span> <span class="n">what</span><span class="o">=</span><span class="n">show_stmt</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">show_eileen_rotated</span><span class="p">()</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+</section>
+<section id="built-in-transforms">
+<span id="id3"></span><h2>內建變換<a class="headerlink" href="#built-in-transforms" title="Link to this heading"></a></h2>
+<p>Ren’Py附帶了一些默認定義好的變換。這些變換定義了界面上的位置資訊。這裡有一個默認變換一下圖像位置的描述：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>             +-----------------------------------------------------------+
+             |topleft, reset               top                   topright|
+             |                                                           |
+             |                                                           |
+             |                                                           |
+             |                                                           |
+             |                          truecenter                       |
+             |                                                           |
+             |                                                           |
+             |                                                           |
+             |                                                           |
+offscreenleft|left                   center, default                right|offscreenright
+             +-----------------------------------------------------------+
+</pre></div>
+</div>
+<p><a class="reference internal" href="#var-offscreenleft"><code class="xref std std-var docutils literal notranslate"><span class="pre">offscreenleft</span></code></a> 和 <a class="reference internal" href="#var-offscreenright"><code class="xref std std-var docutils literal notranslate"><span class="pre">offscreenright</span></code></a> 變換會讓圖像顯示在界面之外。這兩個變換可以用於將物體從界面移除(記得之後隱藏這些物體，並確認他們不再消耗系統資源)。</p>
+<p>這些變換(transform)的詳細資訊如下：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-center">
+<span class="sig-name descname"><span class="pre">center</span></span><a class="headerlink" href="#var-center" title="Link to this definition"></a></dt>
+<dd><p>水平居中，並與界面底部對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-default">
+<span class="sig-name descname"><span class="pre">default</span></span><a class="headerlink" href="#var-default" title="Link to this definition"></a></dt>
+<dd><p>水平居中，並與界面底部對齊。default可以通過 <a class="reference internal" href="config.html#var-config.default_transform"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_transform</span></code></a> 重定義，這樣show和scene語句顯示的圖片默認位置也會改變</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-left">
+<span class="sig-name descname"><span class="pre">left</span></span><a class="headerlink" href="#var-left" title="Link to this definition"></a></dt>
+<dd><p>與界面左下角對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-offscreenleft">
+<span class="sig-name descname"><span class="pre">offscreenleft</span></span><a class="headerlink" href="#var-offscreenleft" title="Link to this definition"></a></dt>
+<dd><p>將可視組件置於界面左外側，與界面底部對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-offscreenright">
+<span class="sig-name descname"><span class="pre">offscreenright</span></span><a class="headerlink" href="#var-offscreenright" title="Link to this definition"></a></dt>
+<dd><p>將可視組件置於界面右外側，與界面底部對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><a class="headerlink" href="#var-reset" title="Link to this definition"></a></dt>
+<dd><p>將所有變換特性的值都重設為預設值。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-right">
+<span class="sig-name descname"><span class="pre">right</span></span><a class="headerlink" href="#var-right" title="Link to this definition"></a></dt>
+<dd><p>與界面右下角對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-top">
+<span class="sig-name descname"><span class="pre">top</span></span><a class="headerlink" href="#var-top" title="Link to this definition"></a></dt>
+<dd><p>水平居中，與界面頂部對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-topleft">
+<span class="sig-name descname"><span class="pre">topleft</span></span><a class="headerlink" href="#var-topleft" title="Link to this definition"></a></dt>
+<dd><p>與界面左上角對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-topright">
+<span class="sig-name descname"><span class="pre">topright</span></span><a class="headerlink" href="#var-topright" title="Link to this definition"></a></dt>
+<dd><p>與界面右上角對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-truecenter">
+<span class="sig-name descname"><span class="pre">truecenter</span></span><a class="headerlink" href="#var-truecenter" title="Link to this definition"></a></dt>
+<dd><p>水平和垂直都居中。</p>
+</dd></dl>
+
+</section>
+<section id="atl">
+<span id="id4"></span><h2>動畫和變換語言<a class="headerlink" href="#atl" title="Link to this heading"></a></h2>
+<p>動畫和變換語言(簡稱ATL)提供了一種高級方式，便於創建動畫、界面內移動可視組件、設置組件位置、應用各種變換(等。
+ATL語言可以根據時間變化實現效果，也可以根據事件類消息做出響應。</p>
+<p>在Python中，與ATL變換等效的是 <a class="reference internal" href="#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a>
+類組件。目前沒有辦法通過編程創建一個ATL變換效果。</p>
+<p>可以使用 <a class="reference internal" href="#transform-statement"><span class="std std-ref">transform語句</span></a> 創建ATL變換對象。創建結果可用作可視組件(可能沒有能被看到的子組件所以透明)。
+ATL變換對象可以使用 <a class="reference internal" href="screens.html#sl-add"><span class="std std-ref">add</span></a> 傳入某個界面，或者使用 <a class="reference internal" href="displaying_images.html#show-expression-statement"><span class="std std-ref">show expression語句</span></a> 或 <a class="reference internal" href="statement_equivalents.html#renpy.show" title="renpy.show"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.show()</span></code></a> 函數直接顯示。</p>
+<section id="ren-py">
+<span id="ren-py-script-statements"></span><h3>Ren’Py腳本語句<a class="headerlink" href="#ren-py" title="Link to this heading"></a></h3>
+<p>ATL可以包含在Ren’Py腳本語句中。</p>
+<section id="transform">
+<span id="transform-statement"></span><h4>transform語句<a class="headerlink" href="#transform" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">transform</span></code> 語句會創建一個新的變換，可以在遊戲中用於可視組件設置坐標和動畫。
+變換是可以復用的，使用 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a> 或 <a class="reference internal" href="displaying_images.html#scene-statement"><span class="std std-ref">scene</span></a> 加上 <code class="docutils literal notranslate"><span class="pre">at</span></code> 從句就能將變換應用在圖像和其他可視組件上。</p>
+<p>變換也可以像 <a class="reference internal" href="displayables.html"><span class="doc">可視組件</span></a> 一樣直接顯示。與可視組件儲存在全局image命名空間(詳見 <a class="reference internal" href="displaying_images.html#defining-images"><span class="std std-ref">定義圖像(image)</span></a>)中不同，變換會以變數的形式儲存在各合適的 <a class="reference internal" href="python.html#named-stores"><span class="std std-ref">命名儲存區</span></a> 中(或默認儲存區)。</p>
+<p>遊戲啟動時在 <a class="reference internal" href="lifecycle.html#init-phase"><span class="std std-ref">初始化階段</span></a> 創建變換。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><p>基本格式：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="o">&lt;</span><span class="n">transform_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>帶參數的格式：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="o">&lt;</span><span class="n">transform_name</span><span class="o">&gt;</span><span class="p">(</span> <span class="o">&lt;</span><span class="n">parameters</span><span class="o">&gt;</span> <span class="p">):</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transform_name</p></td>
+<td><p>word</p></td>
+<td><p>變換的名稱。</p>
+<p>必須是合法Python名，可使用英文符號“.”分隔。</p>
+<p>(例如，<code class="docutils literal notranslate"><span class="pre">my_transform</span></code> 或 <code class="docutils literal notranslate"><span class="pre">sprites.bounce</span></code>)</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>parameters</p></td>
+<td><p>–</p></td>
+<td><p>(可選)變換的參數。</p></td>
+</tr>
+<tr class="row-even"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>ATL代碼塊，定義變換。</p></td>
+</tr>
+</tbody>
+</table>
+<p>創作者可以給變換添加參數，提高其靈活性和可復用性。參數的用法與Python中函數的參數類似。</p>
+<p>目前不支持的參數用法如下：</p>
+<ul class="simple">
+<li><p>只有固定位置參數 (使用 <code class="docutils literal notranslate"><span class="pre">/</span></code>)。</p></li>
+<li><p>只有關鍵字參數(位於 * 之後且無預設值)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">*args</span></code> (可變的固定位置參數)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">**kwargs</span></code> (可變的關鍵字參數)。</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<ul class="simple">
+<li><p>如果創建的變換中有一些參數沒有預設值，那在使用該變換的每一處地方都需要指定參數的值。</p></li>
+<li><p>See also: <a class="reference internal" href="#atl-partial"><span class="std std-ref">ATL的柯里化和部分入參傳遞</span></a> 。</p></li>
+</ul>
+</div>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">left_to_right</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.</span>
+    <span class="n">linear</span> <span class="mi">2</span> <span class="na">xalign</span> <span class="mf">1.</span>
+    <span class="k">repeat</span>
+
+<span class="k">transform</span> <span class="n">ariana</span><span class="o">.</span><span class="n">left</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">.3</span>
+
+<span class="k">transform</span> <span class="n">animated_ariana_disp</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+    <span class="s2">"ariana"</span>
+    <span class="k">pause</span> <span class="n">duration</span>
+    <span class="s2">"ariana_reverse"</span>
+    <span class="k">pause</span> <span class="n">duration</span>
+    <span class="k">repeat</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">left_to_right</span>
+    <span class="k">pause</span>
+    <span class="k">show</span> <span class="n">animated_ariana_disp</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="atlimage">
+<span id="atl-image-statement"></span><h4>帶ATL語句塊的image語句<a class="headerlink" href="#atlimage" title="Link to this heading"></a></h4>
+<p>使用ATL的另一種方法是，在 <a class="reference internal" href="displaying_images.html#image-statement"><span class="std std-ref">images</span></a> 語句中包含ATL語句塊。這將某個圖像與給定的transform綁定。由於沒有辦法向該transform傳入參數，所以只在transform自身定義了某個動畫的情況下才有用。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="o">&lt;</span><span class="n">image_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>image_name</p></td>
+<td><p>word(s)</p></td>
+<td><p>圖像名稱</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>ATL代碼塊，定義變換。</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">animated_ariana_img</span><span class="p">:</span>
+    <span class="s2">"ariana"</span>
+    <span class="k">pause</span> <span class="mf">1.</span>
+    <span class="s2">"ariana_reverse"</span>
+    <span class="k">pause</span> <span class="mf">1.</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="atlsceneshow">
+<span id="scene-and-show-statements-with-atl-block"></span><h3>帶ATL語句塊的scene和show語句<a class="headerlink" href="#atlsceneshow" title="Link to this heading"></a></h3>
+<p>最後一種使用ATL的方法是，包含在 <a class="reference internal" href="displaying_images.html#scene-statement"><span class="std std-ref">scene</span></a> 或者 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a> 語句中。這種方法可以通過ATL改變圖像。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="o">&lt;</span><span class="n">image_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+
+<span class="k">scene</span> <span class="o">&lt;</span><span class="n">image_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>image_name</p></td>
+<td><p>word(s)</p></td>
+<td><p>圖像名稱</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>ATL代碼塊，定義變換。</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">1.</span>
+
+<span class="k">scene</span> <span class="n">bg</span> <span class="n">washington</span><span class="p">:</span>
+    <span class="na">zoom</span> <span class="mf">2.</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="atl-syntax-and-semantics">
+<span id="id5"></span><h3>ATL語法和語義<a class="headerlink" href="#atl-syntax-and-semantics" title="Link to this heading"></a></h3>
+<p>ATL語句可能是單行的，也可能是多行組成的語句塊(block)。
+除了後面會提到的少數例外，ATL語句塊中的語句按從上到下的順序執行。</p>
+<p>如果某個ATL語句需要計算某個表達式，那麼對應的整個變換首次執行時(例如使用 <code class="docutils literal notranslate"><span class="pre">show</span></code> 語句或將該變換顯示為某個界面的一部分時)將計算該表達式，
+而不是執行某部分ATL語句時才計算。</p>
+<p>下面列出各種ATL語句。</p>
+<section id="properties-statement">
+<span id="atl-properties-statement"></span><span id="id6"></span><h4>特性值語句<a class="headerlink" href="#properties-statement" title="Link to this heading"></a></h4>
+<p>該語句可以將設置變換特性的值。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">property_name</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">property_value</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>property_name</p></td>
+<td><p>word</p></td>
+<td><p>變換特性的名稱(例如 <a class="reference internal" href="transform_properties.html#transform-property-xalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xalign</span></code></a>，<a class="reference internal" href="transform_properties.html#transform-property-alpha"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">alpha</span></code></a> 等)。</p></td>
+</tr>
+<tr class="row-odd"><td><p>property_value</p></td>
+<td><p>Varies</p></td>
+<td><p>特性的值</p></td>
+</tr>
+</tbody>
+</table>
+<p>“特性名”+“新的特性值”是該語句的用法。詳見 <a class="reference internal" href="transform_properties.html#transform-properties"><span class="std std-ref">變換特性</span></a> 中使用列表形式同時給多個特性複製的方法。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">rightoid</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">.9</span>
+
+<span class="k">transform</span> <span class="n">ariana</span><span class="o">.</span><span class="n">left</span><span class="p">:</span>
+    <span class="na">xanchor</span> <span class="mf">.3</span> <span class="na">xpos</span> <span class="mi">100</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="number-statement">
+<span id="id7"></span><h4>數值語句<a class="headerlink" href="#number-statement" title="Link to this heading"></a></h4>
+<p>數值語句可以暫停ATL語句塊的執行一段時間，具體時間由給定的數值決定。關鍵字“pause”可以省略。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">pause</span> <span class="o">&lt;</span><span class="n">duration</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“pause”</p></td>
+<td><p>keyword</p></td>
+<td><p>(可省略)關鍵字，提示此處暫停。</p></td>
+</tr>
+<tr class="row-odd"><td><p>duration</p></td>
+<td><p>float, int (expr)</p></td>
+<td><p>暫停時間，單位為秒。</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">pause_example</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># 暫停2秒。</span>
+    <span class="k">pause</span> <span class="mf">2.0</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span>
+
+    <span class="c1"># 暫停 `duration` 秒。</span>
+    <span class="k">pause</span> <span class="n">duration</span>
+    <span class="na">xalign</span> <span class="mf">0.5</span>
+
+    <span class="c1"># 暫停3秒。</span>
+    <span class="mf">3.0</span>
+
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="interpolation-statement">
+<span id="id8"></span><h4>插值語句<a class="headerlink" href="#interpolation-statement" title="Link to this heading"></a></h4>
+<p>插值語句主要用於獲取平滑的動畫效果。數值將隨著時間從初始值變化為指定值。</p>
+<p><a class="reference internal" href="#warpers"><span class="std std-ref">warp函數</span></a> 用於控制插值結果與時間的關係。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><p>基本格式：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">warper_name</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">duration</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="p">[</span><span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>使用warp函數：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">warp</span> <span class="o">&lt;</span><span class="n">warper_function</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">duration</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="p">[</span><span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>語句塊格式：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">warper_name</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">duration</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>warper_name</p></td>
+<td><p>word</p></td>
+<td><p><a class="reference internal" href="#warpers"><span class="std std-ref">內建warper</span></a> 名稱。</p></td>
+</tr>
+<tr class="row-odd"><td><p>warper_function</p></td>
+<td><p>str, function (expr)</p></td>
+<td><p>warp函數和簽名 <code class="docutils literal notranslate"><span class="pre">(t:</span> <span class="pre">float)</span> <span class="pre">-&gt;</span> <span class="pre">float</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>duration</p></td>
+<td><p>float, int (expr)</p></td>
+<td><p>整個插值過程總時長，單位為秒。</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_property</p></td>
+<td><p><a class="reference internal" href="#atl-properties-statement"><span class="std std-ref">特性值語句</span></a></p></td>
+<td><p>待插值的特性。</p></td>
+</tr>
+</tbody>
+</table>
+<p>整個插值語句的持續時長由給定的時間決定，至少為1幀。</p>
+<p>指定的 <a class="reference internal" href="transform_properties.html"><span class="doc">變換特性</span></a> 會逐漸逼近終值，並在插值語句結尾達到該終值。</p>
+<p>如果某個 <a class="reference internal" href="#transform-expression-atl-statement"><span class="std std-ref">變換表達式語句</span></a> 中只有一條特性(property)語句，也可以進行插值計算。
+起始值就是ATL變換中對應特性的值，跟直接設置起點的值效果相同。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><p>基本用法：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># 耗時2秒，讓logo移動到左下角。</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">yalign</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>使用warp函數：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">(</span><span class="n">warper_expr</span><span class="o">=</span><span class="s2">"easein"</span><span class="p">):</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># 耗時1秒，使用作為參數傳入的warp函數將logo移動到界面最右側。</span>
+    <span class="k">warp</span> <span class="n">warper_expr</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>處理多個特性：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># 同時改變xalign和yalign</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">xalign</span> <span class="mf">0.5</span> <span class="na">yalign</span> <span class="mf">0.5</span>
+
+    <span class="c1"># 使用語句塊實現相同效果。</span>
+    <span class="n">linear</span> <span class="mf">2.0</span><span class="p">:</span>
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+        <span class="na">yalign</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>使用創作者自訂的warp函數：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">my_warper</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">t</span><span class="o">**</span><span class="mf">4.4</span>
+
+    <span class="n">my_warpers</span> <span class="o">=</span> <span class="p">[</span><span class="n">my_warper</span><span class="p">]</span>
+
+<span class="k">transform</span> <span class="n">custom_warper_example</span><span class="p">:</span>
+    <span class="na">xpos</span> <span class="mi">0</span>
+    <span class="k">warp</span> <span class="n">my_warper</span> <span class="mi">3</span> <span class="na">xpos</span> <span class="mi">100</span>
+    <span class="k">warp</span> <span class="n">my_warpers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="mi">5</span> <span class="na">xpos</span> <span class="mi">520</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>特性插值</strong></p>
+<p>使用樣條運動(曲線路徑)：</p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="k">knot</span> <span class="o">&lt;</span><span class="n">knot_value</span><span class="o">&gt;</span> <span class="p">[</span><span class="k">knot</span> <span class="o">&lt;</span><span class="n">knot_value</span><span class="o">&gt;</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>knot_value</p></td>
+<td><p>Varies (expr)</p></td>
+<td><p>控制節點上對應特性的值</p></td>
+</tr>
+</tbody>
+</table>
+<p>起始點就是插值開始時對應特性的值，結束點表示指定 <code class="docutils literal notranslate"><span class="pre">&lt;atl_property&gt;</span></code> 的終值。中間的節點(knot)用於控制樣條(spline)。</p>
+<p>二階 <a class="reference external" href="https://en.wikipedia.org/wiki/B%C3%A9zier_curve">貝茲曲線</a> 只使用1個控制節點(knot)，三階貝茲曲線使用2個控制節點。
+貝茲曲線中間的knot是純粹的控制節點，通常不在曲線路徑上。
+Catmull-Rom樣條使用3個或更多控制節點，只有首尾兩個knot是控制節點(通常不在曲線路徑上)，其他knot則都在曲線路徑上。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">spline_motion_single_property</span><span class="p">:</span>
+    <span class="c1"># 右下角略微放大一點。線性變換。</span>
+    <span class="na">zoom</span> <span class="mf">0.5</span> <span class="na">xalign</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">1.0</span>
+
+    <span class="c1"># 逐漸移動到底部中央，略微超過一點再彈回來。使用二階貝茲曲線。</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">xalign</span> <span class="mf">0.5</span> <span class="k">knot</span> <span class="mf">0.0</span>
+
+    <span class="c1"># 移動到頂部，在緩慢回到中心。使用三階貝茲曲線。</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">yalign</span> <span class="mf">0.0</span> <span class="k">knot</span> <span class="mf">0.2</span> <span class="k">knot</span> <span class="mf">0.8</span>
+
+    <span class="c1"># 移動到左端，往復擺動。使用Catmull-Rom樣條。</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">xalign</span> <span class="mf">0.0</span> <span class="k">knot</span> <span class="mf">1.0</span> <span class="k">knot</span> <span class="mf">0.5</span> <span class="k">knot</span> <span class="mf">0.0</span>
+
+<span class="k">transform</span> <span class="n">spline_motion_multi_property</span><span class="p">:</span>
+    <span class="c1"># 右下角略微放大一點。線性變換。</span>
+    <span class="na">zoom</span> <span class="mf">0.5</span> <span class="na">align</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+    <span class="c1"># 使用樣條運動，讓坐標(x, y)沿輕微的S形軌跡同時移動。</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">align</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="k">knot</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">.33</span><span class="p">)</span> <span class="k">knot</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">.66</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>使用圓周運動：</p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="k">clockwise</span>
+<span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="k">counterclockwise</span>
+<span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="k">circles</span> <span class="o">&lt;</span><span class="n">number_of_circles</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>number_of_circles</p></td>
+<td><p>int (expr)</p></td>
+<td><p>圓周運動的圈數(一圈等於360度)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Ren’Py處理圓周運動時，首先比較起點與終點位置(通常使用 <a class="reference internal" href="transform_properties.html#transform-property-pos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">pos</span></code></a>、<a class="reference internal" href="transform_properties.html#transform-property-align"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">align</span></code></a>、<a class="reference internal" href="transform_properties.html#transform-property-angle"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">angle</span></code></a> 和 <a class="reference internal" href="transform_properties.html#transform-property-radius"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">radius</span></code></a> 設置)，
+然後找到極坐標原點(通常使用 <a class="reference internal" href="transform_properties.html#transform-property-around"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">around</span></code></a> 設置)。接著計算指定方向需要旋轉的角度值，單位為度。
+如果出現了“circle”從句，Ren’Py則會加上對應數量的整圈。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># 設置旋轉中心。</span>
+    <span class="na">anchor</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="c1"># 使用圓周運動將logo螺旋轉到螢幕頂部。耗時2秒。</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">yalign</span> <span class="mf">0.0</span> <span class="k">clockwise</span> <span class="k">circles</span> <span class="mi">3</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>使用transform表達式：</p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">transform_expression</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transform_expression</p></td>
+<td><p><a class="reference internal" href="#transform-statement"><span class="std std-ref">Transform</span></a>
+(expr)</p></td>
+<td><p>待插值的變換</p></td>
+</tr>
+</tbody>
+</table>
+<p>如果插值目標是一個表達式，則該表達式應是一個ATL變換且只含有單一特性。
+計算時，變換中的單一特性會與直接將該特性寫在插值語句中的效果一樣。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># 耗時1秒，將logo從當前坐標移動到畫面中心。</span>
+    <span class="n">ease</span> <span class="mf">1.0</span> <span class="n">truecenter</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="pass">
+<span id="pass-statement"></span><h4>pass語句<a class="headerlink" href="#pass" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">pass</span></code> 語句不會觸發任何效果：一種 no-op 。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">pass</span>
+</pre></div>
+</div>
+<p>pass語句可以用於分隔其他語句。比如出現兩套choice語句的時候(後面會提到)，如果不用pass語句，選項會混在一起。
+pass語句還可以用在一些語法層面需要出現語句塊，但創作者只想要空著的地方，比如某些選項語句後面必須寫點什麼。</p>
+</div></blockquote>
+<p>(譯者註：pass就是腳本中的占位符。空著不寫會報錯，寫個pass就能運行了。)</p>
+</section>
+<section id="repeat">
+<span id="repeat-statement"></span><h4>repeat語句<a class="headerlink" href="#repeat" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">repeat</span></code> 語句會跳轉到包含repeat的語句塊的開頭，並重新開始執行。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><p>基本格式：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">repeat</span>
+</pre></div>
+</div>
+<p>使用count參數：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">repeat</span> <span class="o">&lt;</span><span class="n">count</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>count</p></td>
+<td><p>int (expr)</p></td>
+<td><p>(可選參數)語句塊重複執行次數</p></td>
+</tr>
+</tbody>
+</table>
+<p>以 <code class="docutils literal notranslate"><span class="pre">repeat</span> <span class="pre">2</span></code> 結尾的語句塊至多執行2次，以 <code class="docutils literal notranslate"><span class="pre">repeat</span> <span class="pre">1</span></code> 結尾則不會重複執行。</p>
+<p>repeat語句必須是一段語句塊的最後一條語句。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="block">
+<span id="block-statement"></span><h4>block語句<a class="headerlink" href="#block" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">block</span></code> 語句可以將一些語句組織為一個ATL語句塊。用於對需要重複運行的語句分組。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">block</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">alpha</span> <span class="mf">0.0</span> <span class="na">xalign</span> <span class="mf">0.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+
+    <span class="k">block</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="parallel">
+<span id="parallel-statement"></span><h4>parallel語句<a class="headerlink" href="#parallel" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">parallel</span></code> 語句用於定義一個可以並行執行的ATL語句塊的集合。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">parallel</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“parallel”</p></td>
+<td><p>keyword</p></td>
+<td><p>一個或更多並行語句塊</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>該並行分支內的ATL語句塊</p></td>
+</tr>
+</tbody>
+</table>
+<p>使用多個並行語句塊時，所有語句塊將同時執行。所有並行語句塊都運行結束後，parallel語句才算運行結束。</p>
+<p>語句塊中的所有並行語句都應各自獨立，並修改不同的 <a class="reference internal" href="transform_properties.html"><span class="doc">變換特性</span></a>。例如，一個語句塊控制水平方向的移動(<a class="reference internal" href="transform_properties.html#transform-property-xalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xalign</span></code></a>)，另一個語句塊控制垂直方向的移動(<a class="reference internal" href="transform_properties.html#transform-property-yalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">yalign</span></code></a>)。當兩個並行分支修改了同一項特性(property)，會產生無法預料的結果。</p>
+<p>parallel語句會盡可能多得將同一個語句塊中的並行語句塊加入到同一個並行集合中。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="k">parallel</span><span class="p">:</span>
+        <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="n">linear</span> <span class="mf">1.3</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="mf">1.3</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="k">repeat</span>
+    <span class="k">parallel</span><span class="p">:</span>
+        <span class="na">yalign</span> <span class="mf">0.0</span>
+        <span class="n">linear</span> <span class="mf">1.6</span> <span class="na">yalign</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="mf">1.6</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+        <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="choice">
+<span id="choice-statement"></span><h4>choice語句<a class="headerlink" href="#choice" title="Link to this heading"></a></h4>
+<p>語句定義了一個所有可能選項的集合。Ren’Py會挑選其中一個選項，執行對應選項相關的ATL語句塊(block)，之後跳轉到choice語句塊結束處。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><p>基礎格式：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">choice</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>選項帶權重：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">choice</span> <span class="o">&lt;</span><span class="n">weight</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>“choice”</p></td>
+<td><p>keyword</p></td>
+<td><p>一個或多個選項</p></td>
+</tr>
+<tr class="row-odd"><td><p>weight</p></td>
+<td><p>float (expr)</p></td>
+<td><p>(可選)選項權重，預設值1.0.</p></td>
+</tr>
+<tr class="row-even"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>選項對應的ATL語句塊</p></td>
+</tr>
+</tbody>
+</table>
+<p>出現多個choice語句時，會盡可能多得將同一個語句塊中的choice語句加入到同一個選項集合中。
+如果使用 <cite>simple_expression</cite> 指定選項權重，該表達式結果必須是浮點數值，否則會變成預設值1.0。</p>
+<p><code class="docutils literal notranslate"><span class="pre">pass</span></code> 語句可以用於按順序將幾個選項語句塊分割為幾個choice語句，或產生一個空的選項語句塊。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">random</span><span class="p">:</span>
+    <span class="k">choice</span><span class="p">:</span>
+        <span class="s2">"eileen happy"</span>
+    <span class="k">choice</span><span class="p">:</span>
+        <span class="s2">"eileen vhappy"</span>
+    <span class="k">choice</span> <span class="mf">2.0</span><span class="p">:</span>
+        <span class="c1"># 更高機率被選用。</span>
+        <span class="s2">"eileen concerned"</span>
+
+    <span class="k">pause</span> <span class="mf">1.0</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="animation">
+<span id="animation-statement"></span><span id="animation-atl-statement"></span><h4>animation語句<a class="headerlink" href="#animation" title="Link to this heading"></a></h4>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">animation</span></code> 語句時，必須將其放在整個ATL語句塊的開頭，告訴Ren’Py該語句塊要使用動畫時間軸(<code class="docutils literal notranslate"><span class="pre">at</span></code>)而不是顯示時間軸(<code class="docutils literal notranslate"><span class="pre">st</span></code>)。詳見 <a class="reference internal" href="#atl-timebases"><span class="std std-ref">時間軸</span></a></p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">animation</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><p>帶有相同標籤(tag)的圖像或界面開始顯示的那一刻，animation時間軸就將進行計時並被所有相同標籤(tag)的圖像和界面共享。
+animation時間軸常用於動畫過程中的圖像替換。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="n">moving</span><span class="p">:</span>
+    <span class="k">animation</span>
+    <span class="s2">"eileen happy"</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">5.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+    <span class="k">repeat</span>
+
+<span class="k">image</span> <span class="n">eileen</span> <span class="n">vhappy</span> <span class="n">moving</span><span class="p">:</span>
+    <span class="k">animation</span>
+    <span class="s2">"eileen vhappy"</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">5.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+    <span class="k">repeat</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="n">moving</span>
+    <span class="k">pause</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">vhappy</span> <span class="n">moving</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>這個例子中，艾琳的立繪表情將在第一個 pause 語句處改變，但她的位置不會改變。因為兩個動畫使用相同的animation時間軸，避免了更換立繪後出現圖像位置不連續。不使用 animation 語句的話，用戶通過點擊滑鼠或螢幕後，角色的立繪位置將發生一次重設。</p>
+</div></blockquote>
+</section>
+<section id="on">
+<span id="on-statement"></span><h4>on語句<a class="headerlink" href="#on" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">on</span></code> 語句會定義一個事件處理器(handler)。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><p>單一事件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">on</span> <span class="o">&lt;</span><span class="n">event_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>多個事件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">on</span> <span class="o">&lt;</span><span class="n">event_name</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">&lt;</span><span class="n">event_name</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">...</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>event_name</p></td>
+<td><p>word</p></td>
+<td><p>一個或多個 <a class="reference internal" href="#external-atl-events"><span class="std std-ref">事件</span></a> 名。</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>獲得事件後執行的ATL代碼塊。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">on</span></code> 語句會將語句塊(block)中連續出現的多個on項都放入一個事件集之中。on語句可以只處理某一個事件名，或者使用逗號分隔的事件名列表。</p>
+<p>on語句用於處理各種事件(event)。當某個事件被處理後，其他的事件處理就會停止，並且會立即進入新事件的處理流程。當某個事件處理器沒有新的待處理事件，就會產生 <code class="docutils literal notranslate"><span class="pre">default</span></code> 事件(已經處理 <code class="docutils literal notranslate"><span class="pre">default</span></code> 事件的情況除外)。</p>
+<p>on語句的執行不會自然終止。(但是其可以被time語句，或者關聯的事件處理器終止。)</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="k">on</span> <span class="k">show</span><span class="p">:</span>
+        <span class="na">alpha</span> <span class="mf">0.0</span>
+        <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+    <span class="k">on</span> <span class="k">hide</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+
+<span class="k">transform</span> <span class="n">pulse_button</span><span class="p">:</span>
+    <span class="k">on</span> <span class="na">hover</span><span class="p">,</span> <span class="na">idle</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mf">.25</span> <span class="na">zoom</span> <span class="mf">1.25</span>
+        <span class="n">linear</span> <span class="mf">.25</span> <span class="na">zoom</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="displayable-atl-statement">
+<span id="id10"></span><h4>可視組件語句<a class="headerlink" href="#displayable-atl-statement" title="Link to this heading"></a></h4>
+<p>執行可視組件語句會設置或替換某個變換的 <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> 型子組件。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><p>基本格式：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">displayable</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>帶轉場：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">displayable</span><span class="o">&gt;</span> <span class="k">with</span> <span class="o">&lt;</span><span class="n">transition</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>displayable</p></td>
+<td><p><a class="reference internal" href="displayables.html"><span class="doc">Displayable</span></a> (expr)</p></td>
+<td><p>需要顯示的子組件：圖像或可視元素。</p></td>
+</tr>
+<tr class="row-odd"><td><p>transition</p></td>
+<td><p><a class="reference internal" href="transitions.html"><span class="doc">Transition</span></a> (expr)</p></td>
+<td><p>(可選)轉場(例如， <code class="docutils literal notranslate"><span class="pre">dissolve</span></code>，<code class="docutils literal notranslate"><span class="pre">fade</span></code>)。</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>需要注意的是，並非所有轉場都能在此處正常使用。特別是 <a class="reference internal" href="transitions.html#dict-transitions"><span class="std std-ref">字典轉場(Dict Transitions)</span></a> 、 <a class="reference internal" href="transitions.html#var-move"><code class="xref std std-var docutils literal notranslate"><span class="pre">move-</span></code></a> 和 <a class="reference internal" href="transitions.html#var-ease"><code class="xref std std-var docutils literal notranslate"><span class="pre">ease-</span></code></a> 類轉場都不能在這裡使用。</p>
+</div>
+<p><strong>將變換用作可視組件：</strong> 如果使用需要顯示的元素是ATL變換且變換中使用可視組件作為子組件，那當前ATL語句塊會暫停執行並等待ATL變換中的動畫跑完，再繼續執行。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>如果要顯示的元素是一個不帶子組件的變換，顯示為透明內容，最終將看不到任何東西。
+傳入無子組件的ATL變換可能會被當作 <a class="reference internal" href="#transform-expression-atl-statement"><span class="std std-ref">變換表達式語句</span></a>，產生與預期不同的效果。</p>
+<p><strong>對初學者的建議：</strong> 總是讓可視組件中有點東西能被看到，比如圖片文件(<code class="docutils literal notranslate"><span class="pre">"logo.png"</span></code>)或有實際內容的可視組件。</p>
+</div>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">atl</span> <span class="n">example</span><span class="p">:</span>
+
+    <span class="s2">"logo_base.png"</span>
+
+    <span class="k">pause</span> <span class="mf">1.0</span>
+
+    <span class="s2">"logo_bw.png"</span> <span class="k">with</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="transform-expression-atl-statement">
+<span id="id11"></span><h4>變換表達式語句<a class="headerlink" href="#transform-expression-atl-statement" title="Link to this heading"></a></h4>
+<p>變換表達式語句可以包含另一個ATL變換，並用作自身ATL語句塊的一部分。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">transform_expression</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transform_expression</p></td>
+<td><p><a class="reference internal" href="#transform-statement"><span class="std std-ref">Transform</span></a>
+(expr)</p></td>
+<td><p>插入的變換</p></td>
+</tr>
+</tbody>
+</table>
+<p>該語句只有在ATL變換自身 <strong>沒有</strong> 子組件時才有效。否則，同樣的語句會被當作 <a class="reference internal" href="#displayable-atl-statement"><span class="std std-ref">可視組件語句</span></a> 處理。變換表達式語句中的內容會替換變換名，並執行對應的變換。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">move_right</span><span class="p">:</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+
+<span class="k">image</span> <span class="n">atl</span> <span class="n">example</span><span class="p">:</span>
+    <span class="c1"># 顯示logo_base.png。</span>
+    <span class="s2">"logo_base.png"</span>
+
+    <span class="c1"># 運行move_right變換。</span>
+    <span class="n">move_right</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="contains">
+<span id="inline-contains-atl-statement"></span><h4>單行contains語句<a class="headerlink" href="#contains" title="Link to this heading"></a></h4>
+<p>該語句會把當前ATL變換的某個子組件設置(或替換)成表達式計算結果，用作動畫。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">contains</span> <span class="o">&lt;</span><span class="n">displayable</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>displayable</p></td>
+<td><p><a class="reference internal" href="displayables.html"><span class="doc">Displayable</span></a>,
+<a class="reference internal" href="#transform-statement"><span class="std std-ref">Transform</span></a> (expr)</p></td>
+<td><p>用作子組件的可視組件或變換</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#displayable-atl-statement"><span class="std std-ref">可視組件語句</span></a> 不夠直觀，且容易與變換表達式語句混淆，但它允許使用 <a class="reference internal" href="transitions.html"><span class="doc">transition</span></a> 替換子組件。當某個ATL變換希望將另一個ATL變換用作自身顯示內容的一部分(而不是完全替換所有顯示內容)時，該語句尤其有用。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>想要ATL變換將另一個ATL變換作為其子組件時，請使用此語句。當子項需要作為獨立的變換對象，而不是直接引用代碼時，這一點尤其有用。</p>
+<p>否則，<cite>:ref:displayable-atl-statement</cite> 是更簡單的設置子顯示對象的方式，其優勢在於可指定播放 <a class="reference internal" href="transitions.html"><span class="doc">轉場</span></a> 將舊子對象替換為新子對象時。</p>
+</div>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">an_animation</span><span class="p">:</span>
+    <span class="s2">"1.png"</span>
+    <span class="k">pause</span> <span class="mi">2</span>
+    <span class="s2">"2.png"</span>
+    <span class="k">pause</span> <span class="mi">2</span>
+    <span class="k">repeat</span>
+
+<span class="k">image</span> <span class="n">move_an_animation</span><span class="p">:</span>
+    <span class="k">contains</span> <span class="n">an_animation</span>
+
+    <span class="c1"># 如果不使用contains語句，就無法跳出循環並執行後續代碼。</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>與變換表達式語句相比，<a class="reference internal" href="#displayable-atl-statement"><span class="std std-ref">可視組件語句</span></a> 定義更明晰，但其可以使用
+<a class="reference internal" href="transitions.html"><span class="doc">transition</span></a> 來替換子組件。
+contains語句適合用在某個ATL語句塊中容納另一個變換效果，而不是單純復用某個變換的代碼塊。</p>
+</section>
+<section id="contains-block-statement">
+<span id="id12"></span><h4>contains語句塊<a class="headerlink" href="#contains-block-statement" title="Link to this heading"></a></h4>
+<p>contains語句塊，類似於 <a class="reference internal" href="#inline-contains-atl-statement"><span class="std std-ref">單行contains語句</span></a>，可以設置變換的子組件，但方式不同。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">contains</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><p>一個或多個contains語句塊會被盡可能多得組成單個contains語句，並放在一個 <a class="reference internal" href="displayables.html#Fixed" title="Fixed"><code class="xref py py-func docutils literal notranslate"><span class="pre">Fixed()</span></code></a> 組件中，設置為該變換的子組件。</p>
+<p>每個語句塊都必須定義一個可用的可視組件，否則會報錯。
+所有contains語句會立刻並行執行，並不會等待所有子組件內的代碼都執行完畢才執行下一條contains。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">test</span> <span class="n">double</span><span class="p">:</span>
+    <span class="k">contains</span><span class="p">:</span>
+        <span class="s2">"logo.png"</span>
+        <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="k">repeat</span>
+
+    <span class="k">contains</span><span class="p">:</span>
+        <span class="s2">"logo.png"</span>
+        <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="function">
+<span id="function-statement"></span><h4>function語句<a class="headerlink" href="#function" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">function</span></code> 語句允許ATL使用Python代碼。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">function</span> <span class="o">&lt;</span><span class="n">func</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>func</p></td>
+<td><p>function (expr)</p></td>
+<td><p>調用的函數，簽名為 <code class="docutils literal notranslate"><span class="pre">(trans:</span> <span class="pre">Transform,</span> <span class="pre">st:</span> <span class="pre">float,</span> <span class="pre">at:</span> <span class="pre">float)</span> <span class="pre">-&gt;</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>這些函數與 <a class="reference internal" href="#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> 具有相同的入參和返回結果：</p>
+<ul class="simple">
+<li><p>第一個入參是一個transform對象。可以設置該對象的 <a class="reference internal" href="transform_properties.html"><span class="doc">變換特性</span></a>。</p></li>
+<li><p>第二個入參是顯示 <a class="reference internal" href="#atl-timebases"><span class="std std-ref">時間軸</span></a>，表示函數開始執行到現在經過的秒數。</p></li>
+<li><p>第三個入參是動畫 <a class="reference internal" href="#atl-timebases"><span class="std std-ref">時間軸</span></a>，表示具有相同標籤(tag)的對象在整個界面上已存在的秒數。</p></li>
+<li><p>如果函數返回一個數值，其會在數值對應的時間(秒)後再次被調用。(0秒表示盡可能快地調用該函數。)如果函數返回None，主控流程會跳到下一個ATL語句。</p></li>
+</ul>
+<p>除了修改第一個入參中的Transform對象之外，該函數不應產生副作用。
+並可以在任意時間傳入任意值並調用，能配合預載入功能。</p>
+<p>注意，<code class="docutils literal notranslate"><span class="pre">function</span></code> 不是一個變換特性，並且其跟 <a class="reference internal" href="#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> 的 <cite>function</cite> 參數也不完全一致。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">slide_vibrate</span><span class="p">(</span><span class="n">trans</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="k">at</span><span class="p">,</span> <span class="o">/</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">st</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="n">trans</span><span class="o">.</span><span class="na">xalign</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">trans</span><span class="o">.</span><span class="na">yoffset</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">trans</span><span class="o">.</span><span class="na">xalign</span> <span class="o">=</span> <span class="n">st</span>
+            <span class="n">trans</span><span class="o">.</span><span class="na">yoffset</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+            <span class="k">return</span> <span class="mi">0</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+        <span class="k">function</span> <span class="n">slide_vibrate</span>
+        <span class="k">pause</span> <span class="mf">1.0</span>
+        <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="time">
+<span id="time-statement"></span><h4>time語句<a class="headerlink" href="#time" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">time</span></code> 語句是一種控制語句。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">time</span> <span class="o">&lt;</span><span class="na">value</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>value</p></td>
+<td><p>float/int (expr)</p></td>
+<td><p>開始執行這段代碼塊的時間點，單位為秒。</p></td>
+</tr>
+</tbody>
+</table>
+<p>當time語句中給定的“time”結束後，後面的語句才會開始執行。在上一個語句還在執行的情況下，這種控制轉換依然會執行，也能強行終止任意優先度的語句。</p>
+<p>表示如果主控流程提前執行到time語句處，它就會暫停並等到time語句獲取流程控制權。</p>
+<p>當一個語句塊中存在多個time語句時，它們各自的結束時間點必須按順序嚴格遞增。</p>
+</div></blockquote>
+<p><strong>樣例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">backgrounds</span><span class="p">:</span>
+    <span class="s2">"bg band"</span>
+    <span class="na">xoffset</span> <span class="mi">0</span>
+    <span class="k">block</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mi">1</span> <span class="na">xoffset</span> <span class="mi">10</span>
+        <span class="n">linear</span> <span class="mi">1</span> <span class="na">xoffset</span> <span class="mi">0</span>
+        <span class="k">repeat</span> <span class="c1"># control would never exit this block</span>
+
+    <span class="k">time</span> <span class="mf">2.0</span>
+    <span class="na">xoffset</span> <span class="mi">0</span>
+    <span class="s2">"bg whitehouse"</span>
+
+    <span class="k">time</span> <span class="mf">4.0</span>
+    <span class="s2">"bg washington"</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="event">
+<span id="event-statement"></span><h4>event語句<a class="headerlink" href="#event" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">event</span></code> 語句會使用給定的名稱產生一個事件(event)。</p>
+<p><strong>語法</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">event</span> <span class="o">&lt;</span><span class="n">event_name</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用方法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名稱</p></th>
+<th class="head"><p>類型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>event_name</p></td>
+<td><p>word</p></td>
+<td><p>待生成的事件名</p></td>
+</tr>
+</tbody>
+</table>
+<p>當在某個語句塊(block)運行過程中出現某個事件(event)時，語句塊會檢查自身是否存在對應事件名的處理器(handler)。如果處理器存在，主控流程會切換到對應的事件處理器。否則，事件會廣播至所有事件處理器。</p>
+</div></blockquote>
+</section>
+</section>
+<section id="external-atl-events">
+<span id="id13"></span><h3>外部事件<a class="headerlink" href="#external-atl-events" title="Link to this heading"></a></h3>
+<p>下列事件會在ATL變換中自動觸發：</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">start</span></code></dt><dd><p>一種偽事件，進入 <code class="docutils literal notranslate"><span class="pre">on</span></code> 語句時觸發，前提是沒有更高優先度的事件出現。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">show</span></code></dt><dd><p>使用 <code class="docutils literal notranslate"><span class="pre">show</span></code> 或者 <code class="docutils literal notranslate"><span class="pre">scene</span></code> 語句顯示transform，並且給定標籤(tag)沒有對應已顯示的圖像時觸發。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">replace</span></code></dt><dd><p>使用 <code class="docutils literal notranslate"><span class="pre">show</span></code> 語句中的transform根據給定標籤(tag)替換某個圖像時觸發。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hide</span></code></dt><dd><p>使用 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 語句或等效的python語句中的transform時觸發。</p>
+<p>需要注意的是，transform被 <a class="reference internal" href="displaying_images.html#scene-statement"><span class="std std-ref">scene語句</span></a> 清除，或者退出其所在的 <a class="reference internal" href="label.html#context"><span class="std std-ref">上下文</span></a> 時，hide事件是不會觸發的。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">replaced</span></code></dt><dd><p>transform被另一個transform替換時觸發。原transform的圖像實際上並不會隱藏或移除，直到整個ATL語句塊(block)執行完。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hover</span></code>、<code class="docutils literal notranslate"><span class="pre">idle</span></code>、<code class="docutils literal notranslate"><span class="pre">selected_hover</span></code>、<code class="docutils literal notranslate"><span class="pre">selected_idle</span></code>、<code class="docutils literal notranslate"><span class="pre">insensitive</span></code>、<code class="docutils literal notranslate"><span class="pre">selected_insensitive</span></code></dt><dd><p>當包含此transform的按鈕或者被此transform包含的按鈕，出現對應的狀態名稱時觸發。</p>
+</dd>
+</dl>
+</section>
+<section id="atl-partial">
+<span id="id14"></span><h3>ATL的柯里化和部分入參傳遞<a class="headerlink" href="#atl-partial" title="Link to this heading"></a></h3>
+<p>使用 <a class="reference internal" href="#transform-statement"><span class="std std-ref">transform語句</span></a> 定義的ATL變換可以設置多種不同的入參列表。
+如同調用函數一樣調用ATL變換時，返回結果依然是一個transform，入參則可以改變原transform中同名參數的值。</p>
+<p>例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">screamer</span><span class="p">(</span><span class="na">child</span><span class="p">,</span> <span class="n">screamee</span><span class="p">,</span> <span class="n">wait_time</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">flash_time</span><span class="o">=</span><span class="mf">.1</span><span class="p">):</span>
+    <span class="na">child</span>
+    <span class="k">pause</span> <span class="n">wait_time</span>
+    <span class="n">screamee</span>
+    <span class="k">pause</span> <span class="n">flash_time</span>
+    <span class="na">child</span>
+
+<span class="c1"># 這樣寫不會報錯(類似於引用Python函數返回結果)。</span>
+<span class="k">define</span> <span class="n">shorter_screamer</span> <span class="o">=</span> <span class="n">screamer</span><span class="p">(</span><span class="n">wait_time</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">eileen_excited_screamer</span> <span class="o">=</span> <span class="n">screamer</span><span class="p">(</span><span class="n">screamee</span><span class="o">=</span><span class="s2">"eileen excited"</span><span class="p">,</span> <span class="n">flash_time</span><span class="o">=</span><span class="mf">.2</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">hhannahh</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">screamer</span><span class="p">(</span><span class="n">screamee</span><span class="o">=</span><span class="s2">"hhannahh surprised"</span><span class="p">,</span> <span class="n">wait_time</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="s2">"這是一種方法。"</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">vhappy</span> <span class="k">at</span> <span class="n">eileen_excited_screamer</span>
+    <span class="s2">"這是另一種方法。"</span>
+
+    <span class="k">show</span> <span class="n">patricia</span> <span class="n">sad</span> <span class="k">at</span> <span class="n">eileen_excited_screamer</span><span class="p">(</span><span class="n">screamee</span><span class="o">=</span><span class="s2">"patricia wow"</span><span class="p">)</span>
+    <span class="s2">"並且你也可以這樣做。"</span>
+</pre></div>
+</div>
+<p>需要注意，變換 <code class="docutils literal notranslate"><span class="pre">shorter_screamer</span></code> 雖然源自 <code class="docutils literal notranslate"><span class="pre">screamer</span></code>，但不能直接像 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">at</span> <span class="pre">screamer</span></code> 這樣直接用。
+因為其 <code class="docutils literal notranslate"><span class="pre">screamee</span></code> 參數未賦值。</p>
+<p>還要注意，類似腳本標籤(label)和界面(screen)定義，使用 <a class="reference internal" href="#transform-statement"><span class="std std-ref">transform語句</span></a> 定義的transform的入參預設值，
+是在transform <em>被調用</em> 時才計算的，而不是 <em>被定義</em> 時就計算好的。</p>
+<p>總之，transform只有在調用另一個變換(例如上例中的 <code class="docutils literal notranslate"><span class="pre">shorter_screamer</span></code> 或部分入參傳遞)時，才會計算所有入參的預設值。
+無論預設值來自原始的transform(比如 <code class="docutils literal notranslate"><span class="pre">shorter_screamer</span></code> 的 <cite>flash_time</cite> 參數或部分入參傳遞的 <cite>wait_time</cite> 參數)，
+還是來自更早執行的腳本中的調用(比如 <cite>shorter_screamer`</cite> 中的 <cite>wait_time</cite> 參數或部分入參傳遞的 <cite>screamee</cite> 和`flash_time` 參數)。</p>
+</section>
+<section id="child">
+<span id="atl-child-param"></span><h3>特殊child參數<a class="headerlink" href="#child" title="Link to this heading"></a></h3>
+<p>如果某個ATL變換有一個入參名為“child”，並且該入參獲得了一個值，那麼將 <strong>無視該入參值的類型和賦值方式</strong> ，
+該變換的子組件將被設置為child參數的值。
+(無視入參值類型和賦值方式是指，不需要考慮參數是固定位置入參是還是關鍵字入參，也不需要考慮該參數有預設值還是要求必須重新賦值。)</p>
+<p>需要注意，child入參的預設值不會生效，還是需要從外部傳入一個新的值。</p>
+<p>另外，ATL變換用作一個transform時，默認不會將 <code class="docutils literal notranslate"><span class="pre">child=</span></code> 作為關鍵字參數傳遞並設置目標的child，除非目標有個同名的child入參。</p>
+<p>例如，下面的腳本能在child與另一個可視組件之間來回切換：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">lucy_jump_scare</span><span class="p">(</span><span class="na">child</span><span class="p">):</span>
+    <span class="c1"># child的值會隱式設置為transform的子組件。</span>
+    <span class="k">pause</span> <span class="mi">5</span>
+
+    <span class="c1"># “jump scare”式驚嚇。</span>
+    <span class="s2">"lucy mad"</span>
+    <span class="k">pause</span> <span class="mf">.2</span>
+
+    <span class="c1"># 再顯示原來的子組件。</span>
+    <span class="na">child</span>
+</pre></div>
+</div>
+<p>還可以在 <code class="docutils literal notranslate"><span class="pre">contains</span></code> 語句塊中放置原來的子組件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">marquee</span><span class="p">(</span><span class="na">width</span><span class="p">,</span> <span class="na">height</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="na">child</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="na">xcenter</span> <span class="mf">0.5</span>
+    <span class="na">ycenter</span> <span class="mf">0.5</span>
+
+    <span class="na">crop</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+
+    <span class="k">contains</span><span class="p">:</span>
+        <span class="na">child</span>
+        <span class="na">xanchor</span> <span class="mf">0.0</span> <span class="na">xpos</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="n">duration</span> <span class="na">xanchor</span> <span class="mf">1.0</span> <span class="na">xpos</span> <span class="mf">0.0</span>
+</pre></div>
+</div>
+<p><cite>old_widget</cite> 和 <cite>new_widget</cite> 兩個“關鍵字限定”入參(即不能用於固定位置入參)在 <a class="reference internal" href="transitions.html#atl-transitions"><span class="std std-ref">ATL轉場</span></a> 中有特殊用法。</p>
+</section>
+</section>
+<section id="warpers">
+<span id="id15"></span><h2>warpers<a class="headerlink" href="#warpers" title="Link to this heading"></a></h2>
+<p>warper是一類函數，其可以改變插值語句中用到的時間值。他們將時間t轉換為t’，t和t’都是浮點數，t會將給定的時間值歸一化為0.0到1.0。
+(如果該語句給定的原時長是0，那運行時t就是1.0。)
+t’的初始取值範圍也是0.0到1.0，不過可以超出這個範圍。
+以下warper都是默認定義好的。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">pause</span></code></dt><dd><p>暫停，然後跳變成新值。如果 <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">==</span> <span class="pre">1.0</span></code>，則 <code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">1.0</span></code>；否則 <code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">0.0</span></code>。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">linear</span></code></dt><dd><p>線性插值。<code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">t</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ease</span></code></dt><dd><p>開頭慢，中間加速，之後又減速。<code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">.5</span> <span class="pre">-</span> <span class="pre">math.cos(math.pi</span> <span class="pre">*</span> <span class="pre">t)</span> <span class="pre">/</span> <span class="pre">2.0</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">easein</span></code></dt><dd><p>開頭快，然後減速。<code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">math.cos((1.0</span> <span class="pre">-</span> <span class="pre">t)</span> <span class="pre">*</span> <span class="pre">math.pi</span> <span class="pre">/</span> <span class="pre">2.0</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">easeout</span></code></dt><dd><p>開頭慢，然後加速。<code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">1.0</span> <span class="pre">-</span> <span class="pre">math.cos(t</span> <span class="pre">*</span> <span class="pre">math.pi</span> <span class="pre">/</span> <span class="pre">2.0)</span></code></p>
+</dd>
+</dl>
+<p>除此之外，Robert Penner的easing函數都是支持的。為了避免與上面的幾個函數名重複，有些函數名字修改過。這些標準函數的圖像可以在這個網站上查看 <a class="reference external" href="http://www.easings.net/">http://www.easings.net/</a></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Ren’Py 函數名</p></th>
+<th class="head"><p>easings.net 函數名</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ease_back</p></td>
+<td><p>easeInOut_back</p></td>
+</tr>
+<tr class="row-odd"><td><p>ease_bounce</p></td>
+<td><p>easeInOut_bounce</p></td>
+</tr>
+<tr class="row-even"><td><p>ease_circ</p></td>
+<td><p>easeInOut_circ</p></td>
+</tr>
+<tr class="row-odd"><td><p>ease_cubic</p></td>
+<td><p>easeInOut_cubic</p></td>
+</tr>
+<tr class="row-even"><td><p>ease_elastic</p></td>
+<td><p>easeInOut_elastic</p></td>
+</tr>
+<tr class="row-odd"><td><p>ease_expo</p></td>
+<td><p>easeInOut_expo</p></td>
+</tr>
+<tr class="row-even"><td><p>ease_quad</p></td>
+<td><p>easeInOut_quad</p></td>
+</tr>
+<tr class="row-odd"><td><p>ease_quart</p></td>
+<td><p>easeInOut_quart</p></td>
+</tr>
+<tr class="row-even"><td><p>ease_quint</p></td>
+<td><p>easeInOut_quint</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_back</p></td>
+<td><p>easeOut_back</p></td>
+</tr>
+<tr class="row-even"><td><p>easein_bounce</p></td>
+<td><p>easeOut_bounce</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_circ</p></td>
+<td><p>easeOut_circ</p></td>
+</tr>
+<tr class="row-even"><td><p>easein_cubic</p></td>
+<td><p>easeOut_cubic</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_elastic</p></td>
+<td><p>easeOut_elastic</p></td>
+</tr>
+<tr class="row-even"><td><p>easein_expo</p></td>
+<td><p>easeOut_expo</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_quad</p></td>
+<td><p>easeOut_quad</p></td>
+</tr>
+<tr class="row-even"><td><p>easein_quart</p></td>
+<td><p>easeOut_quart</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_quint</p></td>
+<td><p>easeOut_quint</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_back</p></td>
+<td><p>easeIn_back</p></td>
+</tr>
+<tr class="row-odd"><td><p>easeout_bounce</p></td>
+<td><p>easeIn_bounce</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_circ</p></td>
+<td><p>easeIn_circ</p></td>
+</tr>
+<tr class="row-odd"><td><p>easeout_cubic</p></td>
+<td><p>easeIn_cubic</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_elastic</p></td>
+<td><p>easeIn_elastic</p></td>
+</tr>
+<tr class="row-odd"><td><p>easeout_expo</p></td>
+<td><p>easeIn_expo</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_quad</p></td>
+<td><p>easeIn_quad</p></td>
+</tr>
+<tr class="row-odd"><td><p>easeout_quart</p></td>
+<td><p>easeIn_quart</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_quint</p></td>
+<td><p>easeIn_quint</p></td>
+</tr>
+</tbody>
+</table>
+<p>可以通過只讀模組 <code class="docutils literal notranslate"><span class="pre">_warper</span></code> 訪問這些warper效果。該模組包含了上述所有函數。
+在Ren’Py內建效果中使用時間warp函數很有用，比如可以這樣用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">time_warp</span><span class="o">=</span><span class="n">_warper</span><span class="o">.</span><span class="n">easein_quad</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>我們可以在一個 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">early</span></code> 語句塊中，使用 <code class="docutils literal notranslate"><span class="pre">renpy.atl_warper</span></code> 裝飾器定義新的warper函數。定義warper函數文件需要在使用那個函數的其他任何文件之前被處理。定義的代碼如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="n">early</span> <span class="k">hide</span><span class="p">:</span>
+
+    <span class="nd">@renpy</span><span class="o">.</span><span class="n">atl_warper</span>
+    <span class="k">def</span> <span class="nf">linear</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">t</span>
+</pre></div>
+</div>
+</section>
+<section id="replacing-transforms">
+<span id="id16"></span><h2>替換變換<a class="headerlink" href="#replacing-transforms" title="Link to this heading"></a></h2>
+<p>某個ATL變換、內建變換或使用 <a class="reference internal" href="#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform</span></code></a> 定義的變換對象被同類變換替換時，
+同名特性的值會從前一個變換繼承到新的變換。不同類型的變換無法繼承。</p>
+<p>如果 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show語句</span></a> 中的at關鍵字後列出了多個變換待替換，則新變換列表從後往前依次替換，直到新替換變換列表全部換完。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span>
+<span class="s2">"我們稍等一下。"</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">e</span></code> 變換替換了 <code class="docutils literal notranslate"><span class="pre">c</span></code>， <code class="docutils literal notranslate"><span class="pre">d</span></code> 變換替換了 <code class="docutils literal notranslate"><span class="pre">b</span></code>，而沒有變換會替換 <code class="docutils literal notranslate"><span class="pre">a</span></code>。</p>
+<p>替換時，舊變換的特性值由新變換繼承。如果舊變換正處於動畫中，則新變換繼承的可能是中間的某個值。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">bounce</span><span class="p">:</span>
+    <span class="n">linear</span> <span class="mf">3.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+    <span class="n">linear</span> <span class="mf">3.0</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="k">repeat</span>
+
+<span class="k">transform</span> <span class="n">headright</span><span class="p">:</span>
+    <span class="n">linear</span> <span class="mi">15</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+
+<span class="k">label</span> <span class="n">example</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">bounce</span>
+    <span class="k">pause</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">headright</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>這個例子中，圖像會左右彈跳，直到用戶點擊滑鼠。
+當用戶點擊滑鼠後， <code class="docutils literal notranslate"><span class="pre">bounce</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">xalign</span></code> 特性值將被 <code class="docutils literal notranslate"><span class="pre">headright</span></code> 繼承。
+精靈在x軸方向坐標移動的初始值，即是用戶點擊滑鼠時的值。</p>
+<p>位置相關特性(包括 <a class="reference internal" href="transform_properties.html#transform-property-xpos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xpos</span></code></a>、<a class="reference internal" href="transform_properties.html#transform-property-ypos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">ypos</span></code></a>、<a class="reference internal" href="transform_properties.html#transform-property-xanchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xanchor</span></code></a> 和 <a class="reference internal" href="transform_properties.html#transform-property-yanchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">yanchor</span></code></a>，以及等效的:tpref:<cite>xalign</cite>、<a class="reference internal" href="transform_properties.html#transform-property-radius"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">radius</span></code></a> 和 <a class="reference internal" href="transform_properties.html#transform-property-angle"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">angle</span></code></a>))繼承時有一項特殊規則：
+子組件設置的值會覆蓋父組件的值。這樣設計是考慮到可視組件往往只有一項位置資訊，需要優先保證設置的值不受影響。
+對位置特性的設置有多種方式，例如，<a class="reference internal" href="transform_properties.html#transform-property-xalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xalign</span></code></a> 會同時設置xpos和xanchor。</p>
+<p>最後，如果某個 <code class="docutils literal notranslate"><span class="pre">show</span></code> 語句不包含 <code class="docutils literal notranslate"><span class="pre">at</span></code> 從句，則不需要搞特性值繼承問題。若要重設所有變換特性，可以先隱藏再顯示對應的可視組件。
+若要中斷動畫效果，可以這樣：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">some_animation</span>
+<span class="s2">"Wow, so this is what antigravity feels like !"</span>
+
+<span class="k">show</span> <span class="n">eileen</span><span class="p">:</span>
+    <span class="k">pass</span>
+<span class="s2">"But I'm happy when it settles down."</span>
+</pre></div>
+</div>
+</section>
+<section id="atl-timebases">
+<span id="id17"></span><h2>時間軸<a class="headerlink" href="#atl-timebases" title="Link to this heading"></a></h2>
+<p>Ren’Py中有兩個時間軸，很容易混淆：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">st</span></code> (顯示時間軸)：可視組件第一次顯示在界面上就開始計時。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">at</span></code> (animation timebase): 具有相同tag的圖像顯示後開始計時，不算圖像隱藏的時間。</p></li>
+</ul>
+<p>可視組件不帶任何tag顯示時，<code class="docutils literal notranslate"><span class="pre">st</span></code> 和 <code class="docutils literal notranslate"><span class="pre">at</span></code> 的值是一樣的。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>默認情況下，變換使用 <code class="docutils literal notranslate"><span class="pre">st</span></code>。
+可以使用 <a class="reference internal" href="#animation-atl-statement"><span class="std std-ref">animation語句</span></a> 切換為 <code class="docutils literal notranslate"><span class="pre">at</span></code>。</p>
+</div>
+</section>
+<section id="the-transform-class">
+<span id="id18"></span><h2>Transform類<a class="headerlink" href="#the-transform-class" title="Link to this heading"></a></h2>
+<p>ATL變換在Python中等效於一個Transform對象。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Transform">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Transform" title="Link to this definition"></a></dt>
+<dd><p>創建一個Transform對象，並將各種操作應用到其子組件，操作包括：剪裁、旋轉、縮放和alpha混合等。
+一個Transform對象的欄位一一對應 <a class="reference internal" href="transform_properties.html#transform-properties"><span class="std std-ref">變換特性</span></a> ，並都將應用到子組件。</p>
+<dl class="simple">
+<dt><cite>child</cite></dt><dd><p>應用變換的子組件。</p>
+</dd>
+<dt><cite>reset</cite></dt><dd><p>若為True，顯示時會重設所有變化特性為預設值，而不是繼承其替代的那個變換。</p>
+</dd>
+</dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="Transform.function">
+<span class="sig-name descname"><span class="pre">function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#Transform" title="Transform"><span class="pre">Transform</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">st</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#Transform.function" title="Link to this definition"></a></dt>
+<dd><p>若不是None，這是渲染變換效果時調用的函數。調用這個函數時使用3個固定位置入參：</p>
+<ul class="simple">
+<li><p>Transform對象。</p></li>
+<li><p>顯示時間軸，單位為秒。</p></li>
+<li><p>動畫時間軸，單位為秒。</p></li>
+</ul>
+<p>函數會返回一個延遲時間，單位為秒。在運行延遲時間之後這個函數會被再次調用。如果延遲時間是None，則會在下次互動之後立刻調用。</p>
+<p>該函數除了修改第一個入參的變換對象之外不應有其他副作用，並且要求可以在任何時間點使用任何值調用以配合預載入。</p>
+</dd></dl>
+
+<p>其他關鍵字入參都會作為對應變換特性的值。
+繪製變換效果時，對應的變換特性都會根據入參設置值，但在變換對象創建後不再更改。
+使用 <code class="docutils literal notranslate"><span class="pre">function</span></code> 參數傳入的函數或調用 <a class="reference internal" href="#Transform.update" title="Transform.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> 方法，可以改變對應的變換特性。</p>
+<p>其他參數被視為設置變換特性的值。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Transform.hide_request">
+<span class="sig-name descname"><span class="pre">hide_request</span></span><a class="headerlink" href="#Transform.hide_request" title="Link to this definition"></a></dt>
+<dd><p>當function函數被調用時，這項會被設置為True，標識變換效果被隱藏。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Transform.hide_response">
+<span class="sig-name descname"><span class="pre">hide_response</span></span><a class="headerlink" href="#Transform.hide_response" title="Link to this definition"></a></dt>
+<dd><p>如果hide_request為True，這項會被設置為False，防止變換效果被隱藏。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Transform.original_child">
+<span class="sig-name descname"><span class="pre">original_child</span></span><a class="headerlink" href="#Transform.original_child" title="Link to this definition"></a></dt>
+<dd><p>創建變換對象時就設置的子可視組件，早於調用set_child。
+如果創建時沒有子組件，可以設置為None.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Transform.set_child">
+<span class="sig-name descname"><span class="pre">set_child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Transform.set_child" title="Link to this definition"></a></dt>
+<dd><p>使用一個新的 <cite>child</cite> 調用這個方法，<cite>child</cite> 成為變換的子組件。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Transform.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Transform.update" title="Link to this definition"></a></dt>
+<dd><p>當變換特性(property)欄位在 <cite>function</cite> 參數指定的回調方法之外被更新時，這個方法會被調用，確保修改生效。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">unique():</span></span></dt>
+<dd><p>新創建的transform對象可以調用該方法將自身標記為唯一。通常transform對象被添加到某個可視組件時會複製自身，並重設自身狀態。調用該方法後可以避免出現這種情況。還可以在需要創建的transform對象用在多處而不發生改變，或從外部獲取 <cite>function</cite> 參數的情況。</p>
+<p>該方法返回結果是transform對象自身。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="python">
+<span id="applying-transforms-to-displayables-in-python"></span><h2>在Python中對可視組件應用變換<a class="headerlink" href="#python" title="Link to this heading"></a></h2>
+<p>若要在Python中對可視組件 <code class="docutils literal notranslate"><span class="pre">d</span></code> 引用變換 <code class="docutils literal notranslate"><span class="pre">t</span></code> 有好幾種方法：</p>
+<ol class="arabic simple">
+<li><p>最為通用也最推薦的方法是，使用 <code class="docutils literal notranslate"><span class="pre">At(d,</span> <span class="pre">t)</span></code> (下面有樣例)。這種方法適用於所有變換。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">d(child=t)</span></code> 適用於所有 <a class="reference internal" href="#atl"><span class="std std-ref">ATL變換</span></a>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t(d)</span></code> 適用於 <a class="reference internal" href="#transforms-python"><span class="std std-ref">Python變換</span></a>，以及不需要坐標作為參數的ATL變換。</p></li>
+</ol>
+<dl class="py function">
+<dt class="sig sig-object py" id="At">
+<span class="sig-name descname"><span class="pre">At</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#At" title="Link to this definition"></a></dt>
+<dd><p>對指定的源可視組件 <cite>d</cite> ，將 <cite>args</cite> 中所有變換應用於該組件。變換的應用順序是從左到右，所以最外層的變換效果是最右邊的入參。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">birds_transform</span><span class="p">:</span>
+    <span class="na">xpos</span> <span class="o">-</span><span class="mi">200</span>
+    <span class="n">linear</span> <span class="mi">10</span> <span class="na">xpos</span> <span class="mi">800</span>
+    <span class="k">pause</span> <span class="mi">20</span>
+    <span class="k">repeat</span>
+
+<span class="k">image</span> <span class="n">birds</span> <span class="o">=</span> <span class="n">At</span><span class="p">(</span><span class="s2">"birds.png"</span><span class="p">,</span> <span class="n">birds_transform</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>如果某些變換沒有傳入需要的參數，變換結果可能會導致無法正常顯示。
+這種情況下需要檢查使用 <a class="reference internal" href="#transform-statement"><span class="std std-ref">transform語句</span></a> 定義的變換到底需要什麼參數。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>變換結果可能還是一個變換，可以進一步應用於另一個可視組件(及其子組件)；
+這種情況下ATL變換依然可以如其他變換一樣使用，不影響其子組件。</p>
+</div>
+</section>
+<section id="callables-as-transforms">
+<span id="transforms-python"></span><span id="id19"></span><h2>可調用對象用作變換<a class="headerlink" href="#callables-as-transforms" title="Link to this heading"></a></h2>
+<p>最後，Python中的可調用對象可以用作變換。這些可調用對象必須能使用 <a class="reference internal" href="displayables.html"><span class="doc">可視組件</span></a> 作為入參，
+並且能返回一個新的可視組件。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="c1"># 這是一個使用right和left兩個默認變換的自訂變換。</span>
+    <span class="k">def</span> <span class="nf">right_or_left</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">switch</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">At</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">At</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">left</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>某些內建對象可以也符合入參為可視組件並返回可視組件的要求，例如 <a class="reference internal" href="displayables.html#Flatten" title="Flatten"><code class="xref py py-func docutils literal notranslate"><span class="pre">Flatten()</span></code></a>，也可以直接用作變換。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="displayables.html" class="btn btn-neutral float-left" title="可視組件" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transform_properties.html" class="btn btn-neutral float-right" title="變換特性" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ren’Py遊戲的生命週期(lifecycle) — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/lifecycle.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="等效語句" href="statement_equivalents.html">
+    <link rel="prev" title="啟動界面和載入等待" href="splashscreen_presplash.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Ren’Py遊戲的生命週期(lifecycle)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#boot-time">啟動階段</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#script-parsing-phase">腳本處理階段</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#init-phase">初始化階段</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#init-offset">init offset語句</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#script-execution">腳本執行</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#before-splashscreen">啟動界面之前</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#splashscreen">啟動界面</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#main-menu">主選單</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#in-game-phase">遊戲階段</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../lifecycle.html">English</a> <a lang="zh-CN" href="../zh-CN/lifecycle.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/lifecycle.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Ren’Py遊戲的生命週期(lifecycle)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/lifecycle.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../lifecycle.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="ren-py-lifecycle">
+<span id="lifecycle-of-a-renpy-game"></span><h1>Ren’Py遊戲的生命週期(lifecycle)<a class="headerlink" href="#ren-py-lifecycle" title="Link to this heading"></a></h1>
+<p>無論是直接運行可執行程序或使用啟動器，運行一個Ren’Py時整個程序會執行一系列預訂的步驟，直到遊戲進程關閉。
+本頁旨在揭示整個生命週期(lifecycle)的各個步驟，以及相關的各語句。</p>
+<section id="boot-time">
+<span id="id1"></span><h2>啟動階段<a class="headerlink" href="#boot-time" title="Link to this heading"></a></h2>
+<p>在遊戲窗口顯示出來前，就已經處理了很多工作，即啟動階段。
+啟動階段唯一能看到的內容只有 <a class="reference internal" href="splashscreen_presplash.html#presplash"><span class="std std-ref">presplash</span></a>。</p>
+<section id="script-parsing-phase">
+<span id="early-phase"></span><span id="id2"></span><h3>腳本處理階段<a class="headerlink" href="#script-parsing-phase" title="Link to this heading"></a></h3>
+<p>Ren’Py會讀取遊戲中的每個 <code class="docutils literal notranslate"><span class="pre">.rpy</span></code> 文件(以及 <code class="docutils literal notranslate"><span class="pre">_ren.py</span></code> 文件)。這就是腳本處理(parsing)階段，或者說“early”階段。
+文件讀取順序如下：</p>
+<ol class="arabic simple">
+<li><p><code class="file docutils literal notranslate"><span class="pre">renpy/common</span></code> 目錄中的文件使用完整路徑，按unicode順序載入。這步由Ren’Py處理。</p></li>
+<li><p>僅當存在 <code class="file docutils literal notranslate"><span class="pre">game/libs/libs.txt</span></code> 文件時，<code class="file docutils literal notranslate"><span class="pre">game/libs</span></code> 目錄中的文件去掉目錄名，按unicode順序載入。
+例如，<code class="file docutils literal notranslate"><span class="pre">game/libs/plants/aloe.rpy</span></code> 會早於 <code class="file docutils literal notranslate"><span class="pre">game/libs/animals/zebra.rpy</span></code> 載入。</p></li>
+</ol>
+<ol class="arabic simple" start="5">
+<li><p><code class="file docutils literal notranslate"><span class="pre">game</span></code> 目錄中的文件使用完整路徑，按unicode順序載入。
+例如，<code class="file docutils literal notranslate"><span class="pre">game/animals/zebra.rpy</span></code> 會早於 <code class="file docutils literal notranslate"><span class="pre">game/plants/aloe.rpy</span></code> 載入。</p></li>
+<li><p>僅當存在 <code class="file docutils literal notranslate"><span class="pre">game/mods/mods.txt</span></code> 文件時，<code class="file docutils literal notranslate"><span class="pre">game/mods</span></code> 目錄中的文件去掉目錄名，按unicode順序載入。
+例如，<code class="file docutils literal notranslate"><span class="pre">game/mods/plants/aloe.rpy</span></code> 會早於 <code class="file docutils literal notranslate"><span class="pre">game/mods/animals/zebra.rpy</span></code> 載入。</p></li>
+</ol>
+<p>(譯者註：原文僅有1、2、5、6，不存在3和4。)</p>
+<p>創作者寫的腳本中，最早被執行的代碼是寫在 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">early</span></code> 代碼塊的內容。
+執行這些程式碼的前提是，代碼所在的腳本文件已被讀取和處理。
+這就是修改處理機制的語句需要寫在 <code class="docutils literal notranslate"><span class="pre">python</span></code> 中的原因，比如 <a class="reference internal" href="cds.html"><span class="doc">創作者定義的語句</span></a>、<a class="reference internal" href="screen_python.html#creator-defined-sl"><span class="std std-ref">創作者定義的界面語言語句</span></a> 和自訂的 <a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">warpers</span></a>.</p>
+<p>有時候可能會看到 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span> <span class="pre">early</span></code>，語法是正確的但多餘。不會影響代碼實際運行的順序和結果。</p>
+</section>
+<section id="init-phase">
+<span id="id3"></span><h3>初始化階段<a class="headerlink" href="#init-phase" title="Link to this heading"></a></h3>
+<p>在腳本處理階段之後，就輪到“init”階段。某些語句在該階段運行，包括 <a class="reference internal" href="python.html#init-python-statement"><span class="std std-ref">init python語句</span></a>、<a class="reference internal" href="python.html#define-statement"><span class="std std-ref">define語句</span></a>、
+<a class="reference internal" href="transforms.html#transform-statement"><span class="std std-ref">transform語句</span></a>、<a class="reference internal" href="displaying_images.html#image-statement"><span class="std std-ref">image語句</span></a>、<a class="reference internal" href="screens.html#screen-statement"><span class="std std-ref">screen語句</span></a> 和 <a class="reference internal" href="style.html"><span class="doc">style</span></a>。</p>
+<p>初始化階段又可以細分為多個連續時間段，或者說初始化優先度，分別使用-999到999間的整數作為標記。
+標記數值越小，對應的時間段越早執行，即優先度越高。
+建議遊戲主體使用的init優先度範圍從-99到99。
+庫文件優先度範圍從-999到-100，Mod優先度範圍從100到999。
+超出-999到999範圍的優先度僅限Ren’Py內部使用。</p>
+<p>默認情況下，以上語句會以“init優先度偏移量(offset)0”執行。
+不過，也可以使用 <a class="reference internal" href="#init-offset-statement"><span class="std std-ref">init offset語句</span></a> 等方式修改執行優先度偏移量。
+<a class="reference internal" href="displaying_images.html#image-statement"><span class="std std-ref">image語句</span></a> 語句不遵循以上規則，其預設值在優先度500時間段執行。
+<code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">offset</span></code> 語句修改優先度都會自動避開500這個值，而不是替換這個時間段執行的內容。</p>
+<p>使用 <a class="reference internal" href="displaying_images.html#image-directory"><span class="std std-ref">images目錄</span></a> 根據圖片檔案名稱自動生成圖像定義的過程，發生在優先度0時間段。</p>
+<p>注意，<a class="reference internal" href="python.html#default-statement"><span class="std std-ref">default語句</span></a> 不在初始化階段執行，與變數相關的過程可能會相互影響。</p>
+<section id="init-offset">
+<span id="init-offset-statement"></span><h4>init offset語句<a class="headerlink" href="#init-offset" title="Link to this heading"></a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">offset</span></code> 語句為所有在初始化階段運行的語句設置了優先度偏移量(offset)。
+該語句應該寫在腳本文件開頭，指定的偏移量(offset)對之後同一個語句塊(block)及其子語句塊的所有語句均生效，
+除非期間出現一個init priority語句。下面這條語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">offset</span> <span class="o">=</span> <span class="mi">42</span>
+</pre></div>
+</div>
+<p>將優先度偏移量(offset)設置為42。而在下面段腳本中：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">offset</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="k">define</span> <span class="n">foo</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="k">init</span> <span class="k">offset</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">define</span> <span class="n">foo</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">init</span> <span class="k">offset</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>第一條define語句運行在優先度2，這意味著其會在第二條define語句後運行，因此變數 <code class="docutils literal notranslate"><span class="pre">foo</span></code> 的最終值為2。</p>
+</section>
+</section>
+</section>
+<section id="script-execution">
+<span id="id4"></span><h2>腳本執行<a class="headerlink" href="#script-execution" title="Link to this heading"></a></h2>
+<p>當遊戲窗口顯示後，就進入了腳本執行階段。
+普通的Ren’Py語句在此階段執行，<a class="reference internal" href="label.html"><span class="doc">腳本標籤(label)和主控流程</span></a> 中描述的各類規則開始生效。</p>
+<p>在此階段發生變化的變數也會在遊戲存檔時保存，在讀檔時根據存檔數據重新載入。</p>
+<p>遊戲正常啟動後，配置項變數的值就不該再發生改變，因為Ren’Py可能快取配置項。</p>
+<section id="before-splashscreen">
+<span id="id5"></span><h3>啟動界面之前<a class="headerlink" href="#before-splashscreen" title="Link to this heading"></a></h3>
+<p>此階段的內容在Ren’Py啟動後，或在返回主選單並顯示主選單之前運行。
+注意，即使跳過了啟動界面這部分依然會運行。</p>
+<p>顯示啟動界面之前，會執行 <a class="reference internal" href="python.html#default-statement"><span class="std std-ref">default語句</span></a> ，然後運行 <a class="reference internal" href="config.html#var-config.start_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.start_callbacks</span></code></a>。</p>
+</section>
+<section id="splashscreen">
+<span id="id6"></span><h3>啟動界面<a class="headerlink" href="#splashscreen" title="Link to this heading"></a></h3>
+<p>若設置了啟動界面，則執行 <a class="reference internal" href="splashscreen_presplash.html#adding-a-splashscreen"><span class="std std-ref">splashscreen</span></a> 標籤直到返回。</p>
+<p>啟動界面僅在Ren’Py運行時顯示一次，之後重新運行腳本時會自動跳過。</p>
+</section>
+<section id="main-menu">
+<span id="id7"></span><h3>主選單<a class="headerlink" href="#main-menu" title="Link to this heading"></a></h3>
+<p>若設置了主選單，則先執行 <code class="docutils literal notranslate"><span class="pre">before_main_menu</span></code> 腳本標籤。
+該標籤返回後，如果腳本中存在 <code class="docutils literal notranslate"><span class="pre">main_menu</span></code> 腳本標籤則執行標籤內容，否則直接顯示 <a class="reference internal" href="screen_special.html#main-menu-screen"><span class="std std-ref">主選單</span></a> 界面。
+詳見 <a class="reference internal" href="label.html#special-labels"><span class="std std-ref">特殊腳本標籤(label)</span></a> 部分。</p>
+<p>主選單運行在其自己的 <a class="reference internal" href="label.html#context"><span class="std std-ref">context</span></a> 中。
+Ren’Py可以透過調用 <a class="reference internal" href="screen_actions.html#Start" title="Start"><code class="xref py py-class docutils literal notranslate"><span class="pre">Start</span></code></a> 行為函數跳轉到指定標籤或默認 <code class="docutils literal notranslate"><span class="pre">start</span></code> 標籤，同時保留主選單的上下文。
+從 <code class="docutils literal notranslate"><span class="pre">main_menu</span></code> 標籤返回後，依然會進入遊戲階段的 <code class="docutils literal notranslate"><span class="pre">start</span></code> 標籤。
+遊戲讀檔後也會直接跳轉到遊戲階段的對應標籤位置。</p>
+</section>
+<section id="in-game-phase">
+<span id="id8"></span><h3>遊戲階段<a class="headerlink" href="#in-game-phase" title="Link to this heading"></a></h3>
+<p>遊戲階段是實際可以進行遊戲內容。用戶花時間也主要是運行這部分內容。
+該階段在退出遊戲、重啟遊戲或返回主選單後結束。</p>
+<p>在遊戲階段中，<a class="reference internal" href="screen_actions.html#ShowMenu" title="ShowMenu"><code class="xref py py-class docutils literal notranslate"><span class="pre">ShowMenu</span></code></a> 行為可用於在一個新的上下文(context)中顯示某個界面。</p>
+<p>遊戲階段將一直持續，知道玩家主動退出遊戲或選擇返回主選單。
+腳本標籤調用棧為空時，遊戲將返回到開頭並重新開始，具體解釋在 <a class="reference internal" href="label.html"><span class="doc">腳本標籤(label)和主控流程</span></a> 章節。
+<a class="reference internal" href="screen_actions.html#MainMenu" title="MainMenu"><code class="xref py py-class docutils literal notranslate"><span class="pre">MainMenu</span></code></a> 行為和 <a class="reference internal" href="other.html#renpy.full_restart" title="renpy.full_restart"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.full_restart()</span></code></a> 函數也都可以用於重啟遊戲。</p>
+<p>遊戲從頭開始時，所有非持久化數據都會重設為腳本處理階段最後設置的值，然後腳本從頭開始執行，跳過啟動界面。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="splashscreen_presplash.html" class="btn btn-neutral float-left" title="啟動界面和載入等待" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="statement_equivalents.html" class="btn btn-neutral float-right" title="等效語句" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

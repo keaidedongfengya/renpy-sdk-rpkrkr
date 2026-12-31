@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>腳本標籤(label)和主控流程 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/label.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="對話(dialogue)和旁白(narration)" href="dialogue.html">
+    <link rel="prev" title="程式語言基礎" href="language_basics.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">腳本標籤(label)和主控流程</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#label-statement">label語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#jump">jump語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#call">call語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#return">return語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#special-labels">特殊腳本標籤(label)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#labels-control-flow-functions">腳本標籤(label)和主控流程函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.call_stack_depth"><code class="docutils literal notranslate"><span class="pre">renpy.call_stack_depth()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dynamic"><code class="docutils literal notranslate"><span class="pre">dynamic()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_all_labels"><code class="docutils literal notranslate"><span class="pre">renpy.get_all_labels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_return_stack"><code class="docutils literal notranslate"><span class="pre">renpy.get_return_stack()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.has_label"><code class="docutils literal notranslate"><span class="pre">renpy.has_label()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.mark_label_seen"><code class="docutils literal notranslate"><span class="pre">renpy.mark_label_seen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.mark_label_unseen"><code class="docutils literal notranslate"><span class="pre">renpy.mark_label_unseen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.pop_call"><code class="docutils literal notranslate"><span class="pre">renpy.pop_call()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.seen_label"><code class="docutils literal notranslate"><span class="pre">renpy.seen_label()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.set_return_stack"><code class="docutils literal notranslate"><span class="pre">renpy.set_return_stack()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#context">上下文</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.call_in_new_context"><code class="docutils literal notranslate"><span class="pre">renpy.call_in_new_context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.context"><code class="docutils literal notranslate"><span class="pre">renpy.context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#context_dynamic"><code class="docutils literal notranslate"><span class="pre">context_dynamic()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.context_nesting_level"><code class="docutils literal notranslate"><span class="pre">renpy.context_nesting_level()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.invoke_in_new_context"><code class="docutils literal notranslate"><span class="pre">renpy.invoke_in_new_context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.jump_out_of_context"><code class="docutils literal notranslate"><span class="pre">renpy.jump_out_of_context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.reset_all_contexts"><code class="docutils literal notranslate"><span class="pre">renpy.reset_all_contexts()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../label.html">English</a> <a lang="zh-CN" href="../zh-CN/label.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/label.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">腳本標籤(label)和主控流程</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/label.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../label.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="label">
+<span id="labels-control-flow"></span><h1>腳本標籤(label)和主控流程<a class="headerlink" href="#label" title="Link to this heading"></a></h1>
+<section id="label-statement">
+<span id="id1"></span><h2>label語句<a class="headerlink" href="#label-statement" title="Link to this heading"></a></h2>
+<p>label語句允許使用自訂的標籤名聲明一個程序點位。這些標籤僅僅用來被調用或者跳轉，可以使用在Ren’Py腳本、python函數及各類界面中。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">sample1</span><span class="p">:</span>
+    <span class="s2">"這是一個'sample1'腳本標籤。"</span>
+
+<span class="k">label</span> <span class="n">sample2</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="s2">"default"</span><span class="p">):</span>
+    <span class="s2">"這是一個'sample2'腳本標籤。"</span>
+    <span class="s2">"a = [a]"</span>
+</pre></div>
+</div>
+<p>一個label語句可能只跟某一個語句塊(block)關聯。
+這種情況下，主控流程遇到label語句就會進入語句塊，並順序執行之後的語句，直到運行到結尾：
+下面的樣例代碼，在跳轉到“origin”標籤之後，會依次產生“a、b、c”。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">origin</span><span class="p">:</span>
+<span class="s2">"a"</span>
+<span class="k">label</span> <span class="n">hasblock</span><span class="p">:</span>
+    <span class="s2">"b"</span>
+<span class="s2">"c"</span>
+<span class="k">return</span>
+</pre></div>
+</div>
+<p>總共有兩種腳本標籤(label)：<em>global</em> 和 <em>local</em> 。global標籤儲存在global命名空間中，整個項目中應該具有唯一性。
+local標籤可以同名，但需要與不同的global標籤做關聯。
+需要聲明一個local標籤的話，在標籤名前綴一個英文句號“.”即可。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">global_label</span><span class="p">:</span>
+    <span class="s2">"這在一個global腳本標籤裡。"</span>
+<span class="k">label</span> <span class="o">.</span><span class="n">local_label</span><span class="p">:</span>
+    <span class="s2">".這裡屬於local腳本標籤。"</span>
+    <span class="k">jump</span> <span class="o">.</span><span class="n">another_local</span>
+<span class="k">label</span> <span class="o">.</span><span class="n">another_local</span><span class="p">:</span>
+    <span class="s2">"另一個local腳本標籤"</span>
+    <span class="k">jump</span> <span class="o">.</span><span class="n">local_label</span>
+</pre></div>
+</div>
+<p>使用全名也可以直接定義一個local標籤，全名由global標籤名加local標籤名組成，使用英文句號分隔。
+使用這種方法不能定義全局標籤：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">global_label</span><span class="o">.</span><span class="n">yet_another_local</span><span class="p">:</span>
+    <span class="s2">"還有一個！"</span>
+    <span class="k">jump</span> <span class="o">.</span><span class="n">local_label</span>
+</pre></div>
+</div>
+<p>local腳本標籤在關聯的global標籤內部可以直接引用。其他地方則需要使用標籤全名，由關聯的globle標籤和local標籤組成。
+一個關於global標籤和local標籤的例子如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">another_global</span><span class="p">:</span>
+    <span class="s2">"現在讓我們跳轉進入其他地方的local腳本標籤。"</span>
+    <span class="k">jump</span> <span class="n">global_label</span><span class="o">.</span><span class="n">local_name</span>
+</pre></div>
+</div>
+<p>lable語句可以帶一些可選參數。這些參數的處理機制在 <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-0570/"><strong>PEP 570</strong></a> 中有詳細說明，這裡僅說兩種例外:</p>
+<p>第一，默認參數的值會在調用時才進行計算。</p>
+<p>第二，變數具有動態聲明週期。某個變數從標籤參數獲取值後，若出現return語句則會恢復原值。
+使用某個變數指定語句後，該變數可能會也可能不會從標籤參數獲取值，具體取決於腳本中的語句。
+這與純Python代碼不同。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">menu</span><span class="p">:</span>
+        <span class="s2">"調用"</span><span class="p">:</span>
+            <span class="k">call</span> <span class="n">label_with_params</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+        <span class="s2">"跳轉"</span><span class="p">:</span>
+            <span class="k">jump</span> <span class="n">label_without_params</span>
+    <span class="k">jump</span> <span class="n">start</span>
+
+<span class="k">label</span> <span class="n">label_with_params</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+<span class="k">label</span> <span class="n">label_without_params</span><span class="p">:</span>
+    <span class="n">e</span> <span class="s2">"a = [a]"</span> <span class="c1"># 顯示5還是3，取決於通過何種路徑執行到這裡</span>
+    <span class="k">return</span>
+</pre></div>
+</div>
+<p>僅僅通過jump語句還是從上一條語句順序執行這點資訊，往往並不能完全判斷出標籤中變數的值。
+對於標籤變數的樣例，請參考 <a class="reference internal" href="#call-statement"><span class="std std-ref">call語句</span></a>。</p>
+<p>如果某個變數具有動態生命週期，它的值會持續到其所屬的label標籤中出現一個return語句為止。
+嘗試使用jump或previous語句傳遞該變數的值都是不明智的。
+帶有參數的label樣例，詳見 <a class="reference internal" href="#call-statement"><span class="std std-ref">call語句</span></a> 。</p>
+</section>
+<section id="jump">
+<span id="jump-statement"></span><h2>jump語句<a class="headerlink" href="#jump" title="Link to this heading"></a></h2>
+<p>jump語句用於將主控流程轉入指定的腳本標籤(label)處。</p>
+<p>若出現了 <code class="docutils literal notranslate"><span class="pre">expression</span></code> (表達式)關鍵字，關鍵字後面的表達式將被賦值，而被計算後的對應字串則會被用作跳轉目標的標籤語句。若未出現 <code class="docutils literal notranslate"><span class="pre">expression</span></code> (表達式)關鍵字，跳轉目標的標籤名字就必須精確指定。</p>
+<p>與call語句不同，jump語句不會將下一個語句放入棧(stack)中。因此，執行完跳轉標籤對應的語句塊之後，主控流程不會回到跳轉前的腳本位置。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">loop_start</span><span class="p">:</span>
+
+    <span class="n">e</span> <span class="s2">"哦，不！看起來我們陷入了一個無限循環之中。"</span>
+
+    <span class="k">jump</span> <span class="n">loop_start</span>
+</pre></div>
+</div>
+</section>
+<section id="call">
+<span id="call-statement"></span><h2>call語句<a class="headerlink" href="#call" title="Link to this heading"></a></h2>
+<p>call語句用於將主控流程轉入給定的腳本標籤(label)處。call語句會將下一條語句壓入到調用棧(stack)中，並允許主控流程在執行完這次調用後，回到調用發生的腳本位置。</p>
+<p>若出現了 <code class="docutils literal notranslate"><span class="pre">expression</span></code> 關鍵字，將計算關鍵字後面的表達式，而計算得到的字串則會被用作跳轉目標的標籤語句。若未出現 <code class="docutils literal notranslate"><span class="pre">expression</span></code> 關鍵字，跳轉目標的標籤名字就必須顯式指定。</p>
+<p><code class="docutils literal notranslate"><span class="pre">from</span></code> 分句是可選的，在label語句後面直接添加入參名和值，並直接在該label下直接使用。一個命名直接的標籤(lable)有助於我們能利用棧(stack)回到腳本裡合適的地方，就算載入的是修改過的腳本。</p>
+<p>call語句可以使用參數，詳見 <span class="target" id="index-1"></span><a class="pep reference external" href="https://peps.python.org/pep-0448/"><strong>PEP 448</strong></a>。</p>
+<p>當我們使用一個帶入參列表的調用表達式時，必須在表達式和入參列表之間插入關鍵字 <code class="docutils literal notranslate"><span class="pre">pass</span></code> 。
+否則，入參列表會被當作表達式的一部分，而不是call語句的一部分。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="n">e</span> <span class="s2">"首先，我們調用一個支線。"</span>
+
+    <span class="k">call</span> <span class="n">subroutine</span>
+
+    <span class="k">call</span> <span class="n">subroutine</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="k">call</span> <span class="k">expression</span> <span class="s2">"sub"</span> <span class="o">+</span> <span class="s2">"routine"</span> <span class="k">pass</span> <span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+    <span class="k">return</span>
+
+<span class="k">label</span> <span class="n">subroutine</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+
+    <span class="n">e</span> <span class="s2">"我來過這裡 [count] 次了。"</span>
+    <span class="n">e</span> <span class="s2">"接著，我們會從支線返回。"</span>
+
+    <span class="k">return</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>每條 <code class="docutils literal notranslate"><span class="pre">call</span></code> 語句後面都不加上 <code class="docutils literal notranslate"><span class="pre">from</span></code> 從句就發布遊戲是危險的。當然也可以通過發布更新補丁解決。
+在沒有 <code class="docutils literal notranslate"><span class="pre">from</span></code> 從句的情況下，編輯 <code class="docutils literal notranslate"><span class="pre">call</span></code> 相關的腳本，可能會有存檔損壞的風險。</p>
+<p>構建發行版時，將選項“向call語句添加from從句”勾選上就能解決以上問題。</p>
+</div>
+</section>
+<section id="return">
+<span id="return-statement"></span><h2>return語句<a class="headerlink" href="#return" title="Link to this heading"></a></h2>
+<p>return語句會在調用棧中彈出最頂層的那條語句，並將主控流程轉到那條語句。若調用棧為空，返回語句將重啟Ren’Py，將主控流程切換至主選單。</p>
+<p>若返回語句帶有可選項表達式，表達式會被計算求值，並且結果會被儲存在_return變數中。_return變數依賴於各種場景動態變化。</p>
+</section>
+<section id="special-labels">
+<span id="id2"></span><h2>特殊腳本標籤(label)<a class="headerlink" href="#special-labels" title="Link to this heading"></a></h2>
+<p>以下腳本標籤(label)會在Ren’Py中使用：</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">start</span></code></dt><dd><p>默認情況下，Ren’Py在遊戲啟動後會跳轉至這個標籤。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">quit</span></code></dt><dd><p>若該標籤存在，當用戶退出遊戲時該標籤內容會被調用。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">after_load</span></code></dt><dd><p>若該標籤存在，當遊戲讀檔後會調用這個標籤內容。其可能被用於遊戲內容更新後的數據修復。
+如果數據從此標籤後發生變化，應該調用 <a class="reference internal" href="save_load_rollback.html#renpy.block_rollback" title="renpy.block_rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.block_rollback()</span></code></a> 函數防止用戶從該存檔點回滾。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">before_load</span></code></dt><dd><p>若該標籤存在，在遊戲讀檔前會在新的上下文中調用該標籤。該標籤可用於讀檔前的一些準備工作，比如更改音樂或播放動畫。
+從該標籤返回後，Ren’Py會載入存檔。直到存檔和遊戲都載入完成前，畫面都不會更新，一直顯示載入動畫。當讀檔或載入完成後，遊戲狀態會被載入後的數據替換，所有在該標籤裡的變化都會遺失。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">splashscreen</span></code></dt><dd><p>若該標籤存在，遊戲首次運行時，在主選單出現前，該標籤內容會被調用。
+詳見 <a class="reference internal" href="splashscreen_presplash.html#adding-a-splashscreen"><span class="std std-ref">添加啟動畫面</span></a> 。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">before_main_menu</span></code></dt><dd><p>若該標籤存在，在主選單出現前，該標籤內容會被調用。在少數情況下，其用來設置主選單，例如背景播放一段影片。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">main_menu</span></code></dt><dd><p>若該標籤存在，標籤內容會被調用，用來替代預設的主選單。若其內容中包含return語句，Ren’Py將從start標籤處開始遊戲。例如，下面這段腳本在不顯示主選單的情況下開始遊戲。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">main_menu</span><span class="p">:</span>
+    <span class="k">return</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">after_warp</span></code></dt><dd><p>若該標籤存在，則調用warp語句時，此標籤至傳送(warp)點前的語句都將被執行。詳見 <a class="reference internal" href="developer_tools.html#warping-to-a-line"><span class="std std-ref">傳送至某行</span></a></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hide_windows</span></code></dt><dd><p>若該標籤存在，當玩家使用滑鼠右鍵或鍵盤H鍵隱藏對話窗口時，將調用此標籤。
+若標籤返回值為True，隱藏對話窗口行為將取消(依然當作隱藏已經發生)。否則，繼續隱藏對話窗口。</p>
+</dd>
+</dl>
+<p>Ren’Py also uses the following labels to show some of the <a class="reference internal" href="screen_special.html"><span class="doc">special screens</span></a>:
+Ren’Py還是用下列標籤顯示某些 <a class="reference internal" href="screen_special.html"><span class="doc">特殊界面</span></a> ：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">main_menu_screen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">load_screen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">save_screen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferences_screen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">joystick_preferences_screen</span></code></p></li>
+</ul>
+</section>
+<section id="labels-control-flow-functions">
+<span id="id3"></span><h2>腳本標籤(label)和主控流程函數<a class="headerlink" href="#labels-control-flow-functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.call_stack_depth">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">call_stack_depth</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.call_stack_depth" title="Link to this definition"></a></dt>
+<dd><p>返回當前上下文(context)中調用棧的深度——即調用棧中還沒有返回或彈出(pop)的call語句數量。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.dynamic">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">dynamic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">variables</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.dynamic" title="Link to this definition"></a></dt>
+<dd><p>接受一個或多個變數名，將這些變數的動態作用域限定為當前呼叫。呼叫傳回時，變數會恢復本函式被呼叫時的值。</p>
+<p>支持 <a class="reference internal" href="python.html#named-stores"><span class="std std-ref">named stores</span></a> 中的變數。</p>
+<p>如果用關鍵字參數傳入變數，參數值會賦給同名變數。</p>
+<p>以下是呼叫示例。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="s2">"mystore.serial_number"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="n">players</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">score</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="dynamic">
+<span class="sig-name descname"><span class="pre">dynamic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">variables</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dynamic" title="Link to this definition"></a></dt>
+<dd><p>該函數可以將若干個變數名作為入參，並根據當前調用動態調整這些變數。當調用返回後，變數的值會恢復為該函數調用之前的值。</p>
+<p><a class="reference internal" href="python.html#named-stores"><span class="std std-ref">命名儲存空間</span></a> 中的變數都可以支持。</p>
+<p>如果變數以關鍵字入參形式傳入，入參的值等於其關聯的變數名對應的值。</p>
+<p>調用樣例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="s2">"mystore.serial_number"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="n">players</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">score</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_all_labels">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_all_labels</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_all_labels" title="Link to this definition"></a></dt>
+<dd><p>返回程序中定義所有標籤(lable)的集合，包括在庫(library)中定義為僅限內部引用的標籤。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_return_stack">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_return_stack</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_return_stack" title="Link to this definition"></a></dt>
+<dd><p>返回一個當前返回(return)棧(stack)的列表。返回棧是一個語句名組成的列表。</p>
+<p>該語句名應是字串(針對標籤)，或者非空元組(針對非標籤型語句)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.has_label">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">has_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.has_label" title="Link to this definition"></a></dt>
+<dd><p>若參數name是一個程序內的合法腳本標籤(label)就返回True，否則返回False。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>name應該是一個字串，用於檢查某個腳本標籤(label)是否存在。name也可以是一個非空元組，給定非標籤型語句名。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.mark_label_seen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">mark_label_seen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.mark_label_seen" title="Link to this definition"></a></dt>
+<dd><p>在當前用戶系統內，將名為label的標籤語句設置為已執行過。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.mark_label_unseen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">mark_label_unseen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.mark_label_unseen" title="Link to this definition"></a></dt>
+<dd><p>在當前用戶系統內，將名為label的標籤語句設置為未執行過。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.pop_call">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">pop_call</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.pop_call" title="Link to this definition"></a></dt>
+<dd><p>從調用棧頂部彈出(pop)當前call，但不返回到對應call的位置。
+該函數與Ren’Py的return語句一樣，都會恢復 <code class="xref py py-func docutils literal notranslate"><span class="pre">dynamic</span></code> 函數用到的參數。</p>
+<p>當確信某個腳本標籤(label)不會返回到其調用點時，可以使用此函數。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.seen_label">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">seen_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.seen_label" title="Link to this definition"></a></dt>
+<dd><p>在當前用戶系統內，名為label的標籤語句至少被執行了一次，則返回True，否則返回False。該概述常用於解鎖場景畫廊(gallery)等。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.set_return_stack">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">set_return_stack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stack</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.set_return_stack" title="Link to this definition"></a></dt>
+<dd><p>設置當前返回(return)棧(stack)。返回棧是一個語句名組成的列表。</p>
+<p>語句名可能是字串(針對標籤)或者非空元組(針對非標籤語句)。</p>
+<p>常用方法為：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="n">set_return_stack</span><span class="p">([])</span>
+</pre></div>
+</div>
+<p>可以清空返回棧。</p>
+</dd></dl>
+
+</section>
+<section id="context">
+<span id="id4"></span><h2>上下文<a class="headerlink" href="#context" title="Link to this heading"></a></h2>
+<p>上下文(context)是Ren’Py用於管理遊戲中可以修改並且可以存檔的各種狀態值，具體包括：</p>
+<ul class="simple">
+<li><p>當前Ren’Py運行狀態</p></li>
+<li><p>調用棧，已經上面提到的 <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.dynamic()</span></code> 使用的各種動態變數名和變數值。</p></li>
+<li><p>當前顯示的所有圖像資訊(包括圖像屬性和用到的各種變換等)</p></li>
+<li><p>當前顯示的界面和界面中的各種變數</p></li>
+<li><p>正在播放或在播放隊列中的音訊</p></li>
+</ul>
+<p>大多數時候遊戲中僅有一個上下文，上下文中的各項也僅存在一個實例。
+進入主選單或遊戲內菜單時，上下文中的各項可能會改變，但在離開菜單後各項會恢復。
+其中一些改變是自動處理的，比如screen圖層在上下文內容變化時會清空。</p>
+<p>使用 <a class="reference internal" href="rooms.html#replay"><span class="std std-ref">重播</span></a> 功能和 <a class="reference internal" href="screen_actions.html#HideInterface" title="HideInterface"><code class="xref py py-func docutils literal notranslate"><span class="pre">隱藏UI</span></code></a> 函數時，Ren’Py會創建新的上下文。</p>
+<p><a class="reference internal" href="screens.html#screens"><span class="std std-ref">界面語言</span></a> 的創立，很大程度上就是為了減少頻繁創建上下文。</p>
+<p>僅在基本上下文(即僅有一個上下文時的那個)中才能使用回滾(rollback)。也只有基本上下文才可以存檔，這是遊戲菜單會用到上下文。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.call_in_new_context">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">call_in_new_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.call_in_new_context" title="Link to this definition"></a></dt>
+<dd><p>該函數創建一個新的上下文(context)，並從這個上下文(context)中給定的腳本標籤(label)處開始執行Ren’Py腳本。新的上下文(context)中禁用了回滾功能，並且存檔/讀檔會發生在頂層的上下文(context)中。</p>
+<p>使用該函數可以在原有交互中啟動第二層交互。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.context">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.context" title="Link to this definition"></a></dt>
+<dd><p>返回一個唯一對象，指向當前上下文。進入某個新的上下文時，該對象也將被賦值為新的上下文。但對該對象的修改不會影響其指向的原上下文內容。</p>
+<p>該對象可以存檔，並參與回滾操作。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.context_dynamic">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">context_dynamic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">variables</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.context_dynamic" title="Link to this definition"></a></dt>
+<dd><p>接受一個或多個變數名，將這些變數的動態作用域限定為當前上下文。回到前一個上下文時，變數會恢復呼叫本函式時的值。</p>
+<p>支持 <a class="reference internal" href="python.html#named-stores"><span class="std std-ref">named stores</span></a> 中的變數。</p>
+<p>以下是呼叫示例。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">context_dynamic</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">context_dynamic</span><span class="p">(</span><span class="s2">"mystore.serial_number"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="context_dynamic">
+<span class="sig-name descname"><span class="pre">context_dynamic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">variables</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#context_dynamic" title="Link to this definition"></a></dt>
+<dd><p>該函數可以將若干個變數名作為入參，並根據當前上下文調整這些變數。當返回前一個上下文後，變數的值會恢復為該函數調用之前的值。</p>
+<p><a class="reference internal" href="python.html#named-stores"><span class="std std-ref">命名儲存空間</span></a> 中的變數都可以支持。</p>
+<p>調用樣例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">context_dynamic</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">context_dynamic</span><span class="p">(</span><span class="s2">"mystore.serial_number"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.context_nesting_level">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">context_nesting_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.context_nesting_level" title="Link to this definition"></a></dt>
+<dd><p>返回當前上下文的嵌套層級(nesting level)。
+最外層的上下文的層級為0(該層上下文可以存檔、讀檔和回滾)。其他上下文的嵌套曾經都不是0，比如菜單和重播的上下文。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.invoke_in_new_context">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">invoke_in_new_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callable</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.invoke_in_new_context" title="Link to this definition"></a></dt>
+<dd><p>該函數創建了一個新的上下文(context)，並在上下文(context)中顯示調用時指定的python可調用內容(通常是函數)。當函數返回值或者拋出異常時，主控流程會返回到原來的上下文(context)。當我們在同一個句柄(handle)中向玩家展示一些資訊(比如確認提示)，就可以調用這個函數。</p>
+<p>其他額外入參都將傳給callable處理。</p>
+<p>該函數創建的上下文無法執行Ren’Py腳本。能改變Ren’Py腳本執行流程的函數，比如 <a class="reference internal" href="statement_equivalents.html#renpy.jump" title="renpy.jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.jump()</span></code></a> 都會由外層的上下文處理。
+如果想要調用Ren’Py腳本而不是Python函數，需要改用 <a class="reference internal" href="#renpy.call_in_new_context" title="renpy.call_in_new_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.call_in_new_context()</span></code></a> 。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.jump_out_of_context">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">jump_out_of_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.jump_out_of_context" title="Link to this definition"></a></dt>
+<dd><p>調用該函數會使主控流程離開當前上下文(context)，並轉換到父層上下文(context)中指定的腳本標籤(label)處。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.reset_all_contexts">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">reset_all_contexts</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.reset_all_contexts" title="Link to this definition"></a></dt>
+<dd><p>該函數會上下文棧中的所有元素都彈出(pop off)，恢復所有動態變數的值。完成以上內容後，再創建一個新的上下文。
+當前語句結束，遊戲從下一條語句繼續執行。遇到異常的數據或起始點時，這樣做能將Ren’Py設置為初始狀態。</p>
+<p>該函數可用於重設遊戲內的一切——包括顯示的圖像、播放的音樂等，就像遊戲剛開始運行。</p>
+<p>由於該函數會重設Ren’Py，當前語句會立刻結束。</p>
+<p>該函數設計用在after_load腳本標籤後面，可以將遊戲的狀態數據重設為初始值。接著遊戲可以重新繪製場景、播放音樂等，最後跳轉到目標腳本標籤並繼續。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="language_basics.html" class="btn btn-neutral float-left" title="程式語言基礎" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dialogue.html" class="btn btn-neutral float-right" title="對話(dialogue)和旁白(narration)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

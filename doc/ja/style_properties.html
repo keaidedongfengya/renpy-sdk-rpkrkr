@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スタイルのプロパティー — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../style_properties.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="スクリーンとスクリーン言語" href="screens.html">
+    <link rel="prev" title="スタイル" href="style.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">スタイルのプロパティー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#style-property-prefixes">スタイルプロパティーの接頭辞</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#style-property-values">スタイルプロパティーの値</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#absolute"><code class="docutils literal notranslate"><span class="pre">absolute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#position"><code class="docutils literal notranslate"><span class="pre">position()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#style-prefix-search">スタイル接頭辞検索</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#list-of-all-style-properties">すべてのスタイルプロパティーの一覧</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#position-style-properties">位置スタイルプロパティー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text-style-properties">テキストスタイルプロパティー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#window-style-properties">ウィンドウスタイルプロパティー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#button-style-properties">ボタンスタイルプロパティー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bar-style-properties">バースタイルプロパティー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#box-style-properties">ボックススタイルプロパティー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#grid-style-properties">Grid スタイルプロパティー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fixed-style-properties">Fixed スタイルプロパティー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#margin-style-properties">マージンスタイルプロパティー</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../style_properties.html">English</a> <a lang="zh-CN" href="../zh-CN/style_properties.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/style_properties.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">スタイルのプロパティー</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/style_properties.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../style_properties.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="style-properties">
+<h1>スタイルのプロパティー<a class="headerlink" href="#style-properties" title="Link to this heading"> link</a></h1>
+<p>スタイルプロパティーは、 <a class="reference internal" href="style.html"><span class="doc">styles</span></a> による displayable 表示方法の制御に関係しています。スタイルプロパティーは、接頭辞を付けずに displayable のすべての状態に対しても、接頭辞を付けて特定の状態だけに対してもプロパティーを適用できます。</p>
+<section id="style-property-prefixes">
+<h2>スタイルプロパティーの接頭辞<a class="headerlink" href="#style-property-prefixes" title="Link to this heading"> link</a></h2>
+<p>スタイルプロパティーに接頭辞を使うとフォーカスや選択肢の状態に応じて displayable が見た目を変更できるようになります。例えばボタンの上にマウスがある時に色を変更したり、ボタンの状態によって現在選択されているものを表せます。</p>
+<p>displayable が取り得る状態は5つあります。</p>
+<dl class="simple">
+<dt><em class="dfn">insensitive</em></dt><dd><p>ユーザーが displayable を操作できない時に使用されます。</p>
+</dd>
+<dt><em class="dfn">idle</em></dt><dd><p>displayable がフォーカスも選択もされていない時に使用されます。</p>
+</dd>
+<dt><em class="dfn">hover</em></dt><dd><p>displayable がフォーカスされて選択されていない時に使用されます。</p>
+</dd>
+<dt><em class="dfn">selected_idle</em></dt><dd><p>displayable がフォーカスされずに選択されている時に使用されます。</p>
+</dd>
+<dt><em class="dfn">selected_hover</em></dt><dd><p>displayable がフォーカスされ、かつ選択されている時に使用されます。</p>
+</dd>
+</dl>
+<p>ボタンとバーの displayable (及びその類のもの) は、自身の状態と子要素の状態をイベントに応じて更新します。例えばユーザーが選択されていないボタンの上でマウスを通過させた時、ボタンとその子要素は hover 状態になります。</p>
+<p>スタイルプロパティーの接頭辞により、異なる状態に対してそれぞれのスタイルプロパティーを設定できます。包含セットアップのシステムがあるため、接頭辞によって1つ以上の状態に対してプロパティーをまとめて設定できます。</p>
+<p>包含関係は:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>接頭辞</p></th>
+<th class="head"><p>接頭辞に含まれる状態</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(接頭辞なし)</p></td>
+<td><p>insensitive, idle, hover, selected_idle, selected_hover</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">idle_</span></code></p></td>
+<td><p>idle, selected_idle</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hover_</span></code></p></td>
+<td><p>hover, selected_hover</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selected_</span></code></p></td>
+<td><p>selected_idle, selected_hover</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">insensitive_</span></code></p></td>
+<td><p>insensitive</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selected_idle_</span></code></p></td>
+<td><p>selected_idle</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selected_hover_</span></code></p></td>
+<td><p>selected_hover</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selected_insensitive_</span></code></p></td>
+<td><p>selected_insensitive</p></td>
+</tr>
+</tbody>
+</table>
+<p>テキストボタンを使ってこれを実演します。テキストボタンには2つのスタイルがあり、 <code class="docutils literal notranslate"><span class="pre">button</span></code> がボタン本体に、 <code class="docutils literal notranslate"><span class="pre">button_text</span></code> がボタン中のテキストに対応します。 <a class="reference internal" href="#style-property-background"><code class="xref std std-propref docutils literal notranslate"><span class="pre">background</span></code></a> スタイルプロパティーによってボタンの背景を設定するとともに、 <a class="reference internal" href="#style-property-color"><code class="xref std std-propref docutils literal notranslate"><span class="pre">color</span></code></a> プロパティーによってテキストの色を設定します。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># The button background is gray when insensitive, light</span>
+<span class="c1"># blue when hovered, and dark blue otherwise.</span>
+<span class="k">style</span> <span class="k">button</span><span class="p">:</span>
+    <span class="na">background</span> <span class="s2">"#006"</span>
+    <span class="na">insensitive_background</span> <span class="s2">"#444"</span>
+    <span class="na">hover_background</span> <span class="s2">"#00a"</span>
+
+<span class="c1"># The button text is yellow when selected, and white</span>
+<span class="c1"># otherwise.</span>
+<span class="k">style</span> <span class="n">button_text</span><span class="p">:</span>
+    <span class="na">color</span> <span class="s2">"#fff"</span>
+    <span class="na">selected_color</span> <span class="s2">"#ff0"</span>
+</pre></div>
+</div>
+</section>
+<section id="style-property-values">
+<h2>スタイルプロパティーの値<a class="headerlink" href="#style-property-values" title="Link to this heading"> link</a></h2>
+<p>それぞれのスタイルプロパティーには特定の種類のデータを設定する必要があります。これらの多くは Python の標準的な型ですが、一部は独自のものです。スタイルプロパティーに設定できる独自の値について説明します。</p>
+<dl class="glossary">
+<dt id="term-position">position<a class="headerlink" href="#term-position" title="Link to this term"> link</a></dt><dd><p>position はそれを含む領域 (場所とサイズでは領域は、その displayable を含むレイアウトがあればそのレイアウトによって、そうでなければ画面によって指定されます。 anchor では領域は displayable そのものの大きさとなります) の左上端からの相対的な位置を指定するために使用されます。</p>
+<p>position の値は値の型によって解釈のされ方が異なります:</p>
+<dl class="simple">
+<dt>int (例 0, 1, 37, 42)</dt><dd><p>整数は、領域の左端または上端からのピクセル数として解釈されます。</p>
+</dd>
+<dt>float (例 0.0, 0.5, 1.0)</dt><dd><p>浮動小数点数は、領域に対する割合として解釈されます。例えば 0.5 は領域の両端に対する半分の点となり、また 1.0 は右端または下端となります。</p>
+</dd>
+</dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="absolute">
+<span class="sig-name descname"><span class="pre">absolute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#absolute" title="Link to this definition"> link</a></dt>
+<dd><p>例えば <code class="docutils literal notranslate"><span class="pre">absolute(100.25)</span></code> や <code class="docutils literal notranslate"><span class="pre">a</span></code> と <code class="docutils literal notranslate"><span class="pre">b</span></code> の両方が float または int のときの <code class="docutils literal notranslate"><span class="pre">absolute(a+b)</span></code> です。</p>
+<p><code class="docutils literal notranslate"><span class="pre">absolute</span></code> はスクリーンの左端または上端からのピクセル数として解釈され、サブピクセルの正確なレンダリングに使用します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="position">
+<span class="sig-name descname"><span class="pre">position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">absolute</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#position" title="Link to this definition"> link</a></dt>
+<dd><p>例えば <code class="docutils literal notranslate"><span class="pre">position(-10,</span> <span class="pre">.5)</span></code> です。</p>
+<p>上述のように絶対位置として扱われる <cite>absolute</cite> と相対位置として扱われる <cite>relative</cite> の組み合わせです。二つの要素が一緒に足されて最終的な座標に成ります。</p>
+<p>両方のパラメーターが常に渡されるべきであり、そうでなければ未定義の結果に成ります。</p>
+</dd></dl>
+
+</dd>
+<dt id="term-displayable">displayable<a class="headerlink" href="#term-displayable" title="Link to this term"> link</a></dt><dd><p>どのような displayable でもかまいません。 displayable に "[prefix_]" 置換文が含まれていれば後述するように接頭辞検索が処理されます。</p>
+</dd>
+<dt id="term-color">color<a class="headerlink" href="#term-color" title="Link to this term"> link</a></dt><dd><p>Ren'Pyにおける色は、先頭のハッシュマーク(#)と、それに続く3つか4つの16進数の文字列によって表現され、3つか4つの要素のそれぞれは、1桁か2桁の16進数の色コードとなっています。</p>
+<p>16進数が3つの場合、それぞれの成分は赤、緑、青を意味します。16進数が4つの場合、それぞれの成分は赤、緑、青、アルファを意味します。例 :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">"#f00"</span></code> と <code class="docutils literal notranslate"><span class="pre">"#ff0000"</span></code> は不透明の赤色を意味します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"#0f08"</span></code> と <code class="docutils literal notranslate"><span class="pre">#00ff0080"</span></code> は半透明の緑色を意味します。</p></li>
+</ul>
+<p>3つの16進数で表される色は、HTMLで使われているものと同じです。</p>
+<p>色は4つの要素のタプルとして表すこともでき、4つの要素は0から255までの整数となります。それぞれの要素は、赤、緑、青、アルファの順です。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255,</span> <span class="pre">255)</span></code> は不透明の青色を意味します。</p></li>
+</ul>
+<p>最後にカラーは <a class="reference internal" href="color_class.html#Color" title="Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a> クラスのインスタンスにもできます。</p>
+</dd>
+</dl>
+<section id="style-prefix-search">
+<span id="id1"></span><h3>スタイル接頭辞検索<a class="headerlink" href="#style-prefix-search" title="Link to this heading"> link</a></h3>
+<p>displayable に "[prefix_]" 置換文が含まれていれば接頭辞検索が処理されます。接頭辞検索は関連づけられた元のプロパティーに暗黙に含まれる状態も含め、各状態に対して独立して処理されます。</p>
+<p>例, 次のコードがあれば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">button</span><span class="p">:</span>
+    <span class="na">hover_background</span> <span class="s2">"[prefix_]background.png"</span>
+</pre></div>
+</div>
+<p>hover 、 selected_hover 状態に対して個別に検索されます。検索された接頭辞は状態に応じて変ります。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>状態</p></th>
+<th class="head"><p>検索順</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>idle</p></td>
+<td><p>"idle_", ""</p></td>
+</tr>
+<tr class="row-odd"><td><p>hover</p></td>
+<td><p>"hover_", "",</p></td>
+</tr>
+<tr class="row-even"><td><p>insensitive</p></td>
+<td><p>"insensitive_", "", "idle_"</p></td>
+</tr>
+<tr class="row-odd"><td><p>selected_idle</p></td>
+<td><p>"selected_idle_", "idle_", "selected_", ""</p></td>
+</tr>
+<tr class="row-even"><td><p>selected_hover</p></td>
+<td><p>"selected_hover_", "hover_", "selected_", ""</p></td>
+</tr>
+<tr class="row-odd"><td><p>selected_insensitive</p></td>
+<td><p>"selected_insensitive_", "hover_", "selected_", "", "selected_idle_", "idle_"</p></td>
+</tr>
+</tbody>
+</table>
+<p>検索が処理されると、各接頭辞は指定された順番で試されます。 "[prefix_]" のある文字列はその接頭辞で置き換えられ、Ren'Py はその名前でロード可能なファイルまたは画像が存在するか確認します。ファイルや画像があれば、検索は停止され、その displayable が使用されます。そうでなければ次の接頭辞に進みます。</p>
+<p>スタイル接頭辞はコンテナ、 transform 、フレームを含むユーザーからの入力を受け取らない displayable を通して渡されます。</p>
+<p>例えば、 <code class="file docutils literal notranslate"><span class="pre">idle_button.png</span></code> と <code class="file docutils literal notranslate"><span class="pre">hover_button.png</span></code> ファイルがある (そして他の <code class="file docutils literal notranslate"><span class="pre">button.png</span></code> で終わるファイルがない ) とすると、以下のコードは</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">button</span><span class="p">:</span>
+    <span class="na">background</span> <span class="s2">"[prefix_]button.png"</span>
+</pre></div>
+</div>
+<p>次と等しいです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">button</span><span class="p">:</span>
+    <span class="na">idle_background</span> <span class="s2">"idle_button.png"</span>
+    <span class="na">hover_background</span> <span class="s2">"hover_button.png"</span>
+    <span class="na">insensitive_background</span> <span class="s2">"idle_button.png"</span>
+
+    <span class="na">selected_idle_background</span> <span class="s2">"idle_button.png"</span>
+    <span class="na">selected_hover_background</span> <span class="s2">"hover_button.png"</span>
+    <span class="na">selected_insensitive_background</span> <span class="s2">"idle_button.png"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="list-of-all-style-properties">
+<h2>すべてのスタイルプロパティーの一覧<a class="headerlink" href="#list-of-all-style-properties" title="Link to this heading"> link</a></h2>
+<p>スタイルプロパティーによって様々な displayable の外観を制御できます。すべてのスタイルプロパティーがすべての displayable に適用できるわけではないため、これらを分類しました。</p>
+<section id="position-style-properties">
+<span id="id2"></span><h3>位置スタイルプロパティー<a class="headerlink" href="#position-style-properties" title="Link to this heading"> link</a></h3>
+<p>これらのプロパティーはすべての displayable に適用され、多くは layout によって確保される領域の内部、または layout の内部でない場合は screen 上で displayable の位置を制御します。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-alt">
+<span class="sig-name descname"><span class="pre">alt</span></span> <span class="pre">-</span>  <span class="pre">string</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-alt" title="Link to this definition"> link</a></dt>
+<dd><p>セルフボイシングが有効なときに displayable に使用される代替テキスト。詳細は <a class="reference internal" href="self_voicing.html"><span class="doc">セルフボイシング</span></a> の節を参照してください。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xpos">
+<span class="sig-name descname"><span class="pre">xpos</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-xpos" title="Link to this definition"> link</a></dt>
+<dd><p>displayable が含まれている領域の左端からの相対的な位置。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ypos">
+<span class="sig-name descname"><span class="pre">ypos</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-ypos" title="Link to this definition"> link</a></dt>
+<dd><p>displayable が含まれている領域の左端からの相対的な位置。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-pos">
+<span class="sig-name descname"><span class="pre">pos</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(position,</span> <span class="pre">position)</span><a class="headerlink" href="#style-property-pos" title="Link to this definition"> link</a></dt>
+<dd><p>タプルの第1要素に xpos を設定し、タプルの第2要素に ypos を設定するのに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xanchor">
+<span class="sig-name descname"><span class="pre">xanchor</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-xanchor" title="Link to this definition"> link</a></dt>
+<dd><p>displayable の左端からの、アンカーの相対的な位置。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yanchor">
+<span class="sig-name descname"><span class="pre">yanchor</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-yanchor" title="Link to this definition"> link</a></dt>
+<dd><p>displayable の右端からの、アンカーの相対的な位置。</p>
+<p>displayable が <a class="reference internal" href="text.html#Text" title="Text"><code class="xref py py-func docutils literal notranslate"><span class="pre">Text()</span></code></a> であるとき、このプロパティーは特殊な値を受け取ります。 renpy.BASELINE に設定されると、アンカーはテキストの最初の行のベースラインに設定されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-anchor">
+<span class="sig-name descname"><span class="pre">anchor</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(position,</span> <span class="pre">position)</span><a class="headerlink" href="#style-property-anchor" title="Link to this definition"> link</a></dt>
+<dd><p>タプルの第1要素に xanchor を設定し、タプルの第2要素に yanchor を設定するのに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xalign">
+<span class="sig-name descname"><span class="pre">xalign</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-xalign" title="Link to this definition"> link</a></dt>
+<dd><p>xpos と xanchor に同じ値を設定するのに等しいです。これはスクリーン上の相対的な位置に displayable を設置するときに効果があり、0.0 で左端、0.5 で中央、1.0 で右端となります。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yalign">
+<span class="sig-name descname"><span class="pre">yalign</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-yalign" title="Link to this definition"> link</a></dt>
+<dd><p>ypos と yanchor に同じ値を設定するのに等しいです。これはスクリーン上の相対的な位置に displayable を設置するときに効果があり、0.0 で上端、0.5 で中央、1.0 で下端となります。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-align">
+<span class="sig-name descname"><span class="pre">align</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(float,</span> <span class="pre">float)</span><a class="headerlink" href="#style-property-align" title="Link to this definition"> link</a></dt>
+<dd><p>タプルの第1要素に xalign を設定し、タプルの第2要素に yalign を設定するのに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xcenter">
+<span class="sig-name descname"><span class="pre">xcenter</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-xcenter" title="Link to this definition"> link</a></dt>
+<dd><p>xpos をこのプロパティーの値に、xanchor を 0.5 に設定するに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ycenter">
+<span class="sig-name descname"><span class="pre">ycenter</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-ycenter" title="Link to this definition"> link</a></dt>
+<dd><p>ypos にこのプロパティーの値を、yanchor に 0.5 を設定するに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xycenter">
+<span class="sig-name descname"><span class="pre">xycenter</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(position,</span> <span class="pre">position)</span><a class="headerlink" href="#style-property-xycenter" title="Link to this definition"> link</a></dt>
+<dd><p>タプルの第1要素に xcenter を設定し、タプルの第2要素に ycenter を設定するのに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xoffset">
+<span class="sig-name descname"><span class="pre">xoffset</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xoffset" title="Link to this definition"> link</a></dt>
+<dd><p>xpos と xalign から計算される水平方向の位置に追加されるピクセル数を返します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yoffset">
+<span class="sig-name descname"><span class="pre">yoffset</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-yoffset" title="Link to this definition"> link</a></dt>
+<dd><p>ypos と yalign から計算される垂直方向の位置に追加されるピクセル数を返します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-offset">
+<span class="sig-name descname"><span class="pre">offset</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-offset" title="Link to this definition"> link</a></dt>
+<dd><p>xpos をタプルの第1要素に、 yos を第2要素に設定するに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xmaximum">
+<span class="sig-name descname"><span class="pre">xmaximum</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xmaximum" title="Link to this definition"> link</a></dt>
+<dd><p>displayable の水平方向の大きさの最大値をピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ymaximum">
+<span class="sig-name descname"><span class="pre">ymaximum</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ymaximum" title="Link to this definition"> link</a></dt>
+<dd><p>displayable の垂直方向の大きさの最大値をピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-maximum">
+<span class="sig-name descname"><span class="pre">maximum</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-maximum" title="Link to this definition"> link</a></dt>
+<dd><p>タプルの第1要素に xmaximum を設定し、第2要素に ymaximum を設定するのに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xminimum">
+<span class="sig-name descname"><span class="pre">xminimum</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xminimum" title="Link to this definition"> link</a></dt>
+<dd><p>displayable の幅の最小値をピクセル数で設定します。displayable の大きさが変更可能なときのみ動作します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yminimum">
+<span class="sig-name descname"><span class="pre">yminimum</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-yminimum" title="Link to this definition"> link</a></dt>
+<dd><p>displayable の高さの最小値をピクセル数で設定します。displayable の大きさが変更可能なときのみ動作します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-minimum">
+<span class="sig-name descname"><span class="pre">minimum</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-minimum" title="Link to this definition"> link</a></dt>
+<dd><p>タプルの第1要素に xminimum を設定し、第2要素に yminimum を設定するのに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xsize">
+<span class="sig-name descname"><span class="pre">xsize</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">float</span><a class="headerlink" href="#style-property-xsize" title="Link to this definition"> link</a></dt>
+<dd><p>xminimum と xmaximum に同じ値を設定するに等しいです。この結果として、displayable の幅が設定されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ysize">
+<span class="sig-name descname"><span class="pre">ysize</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">float</span><a class="headerlink" href="#style-property-ysize" title="Link to this definition"> link</a></dt>
+<dd><p>yminimum と ymaximum に同じ値を設定するに等しいです。この結果として、displayable の高さが設定されます。値が浮動小数なら内包する領域に対して相対的なものです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xysize">
+<span class="sig-name descname"><span class="pre">xysize</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int</span> <span class="pre">or</span> <span class="pre">float,</span> <span class="pre">int</span> <span class="pre">or</span> <span class="pre">float)</span><a class="headerlink" href="#style-property-xysize" title="Link to this definition"> link</a></dt>
+<dd><p>タプルの第1要素に xsize を設定し、タプルの第2要素に ysize を設定するのに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xfill">
+<span class="sig-name descname"><span class="pre">xfill</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-xfill" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、displayable が水平方向の利用可能なすべての空きスペースに拡張されます。True でない場合は、子要素を含むのに必要十分な大きさになります。</p>
+<p>displayable の大きさが変更可能なときのみ動作します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yfill">
+<span class="sig-name descname"><span class="pre">yfill</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-yfill" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、displayable が垂直方向の利用可能なすべての空きスペースに拡張されます。True でない場合は、子要素を含むのに必要十分な大きさになります。</p>
+<p>displayable の大きさが変更可能なときのみ動作します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-area">
+<span class="sig-name descname"><span class="pre">area</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int,</span> <span class="pre">int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-area" title="Link to this definition"> link</a></dt>
+<dd><p>タプルは (<cite>xpos</cite>, <cite>ypos</cite>, <cite>width</cite>, <cite>height</cite>) と解釈されます。displayable の左上角の位置が <cite>xpos</cite> と <cite>ypos</cite> に、大きさが <cite>width</cite> と <cite>height</cite> になるように設定を試みます。</p>
+<p>xpos、ypos、xanchor、yanchor、xmaximum、ymaximum、xminimum、yminimum、xfill、yfill プロパティーを適切な値に設定してこれを行います。</p>
+<p>これはすべての displayable や layout で動作するわけではありません。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-mipmap">
+<span class="sig-name descname"><span class="pre">mipmap</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-mipmap" title="Link to this definition"> link</a></dt>
+<dd><p>この displayable に作成されたテクスチャがミップマップされるか制御します。 <a class="reference internal" href="text.html#Text" title="Text"><code class="xref py py-func docutils literal notranslate"><span class="pre">Text()</span></code></a> および <a class="reference internal" href="movie.html#Movie" title="Movie"><code class="xref py py-func docutils literal notranslate"><span class="pre">Movie()</span></code></a>, ディゾルブを含む特定の Displayable にのみ適用されます。</p>
+<p>None ならデフォルト値は <a class="reference internal" href="config.html#var-config.mipmap_text"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mipmap_text</span></code></a> や <a class="reference internal" href="config.html#var-config.mipmap_movies"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mipmap_movies</span></code></a>, <a class="reference internal" href="config.html#var-config.mipmap_dissolves"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mipmap_dissolves</span></code></a> のような設定変数から所得されます。</p>
+</dd></dl>
+
+</section>
+<section id="text-style-properties">
+<span id="id3"></span><h3>テキストスタイルプロパティー<a class="headerlink" href="#text-style-properties" title="Link to this heading"> link</a></h3>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-antialias">
+<span class="sig-name descname"><span class="pre">antialias</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-antialias" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき(既定値)、TrueType フォントのテキストがアンチエイリアスされてレンダリングされます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-adjust_spacing">
+<span class="sig-name descname"><span class="pre">adjust_spacing</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">str</span><a class="headerlink" href="#style-property-adjust_spacing" title="Link to this definition"> link</a></dt>
+<dd><p>True なら Ren'Py は描画するテキストの解像度サイズを仮想解像度で描画されるテキストのスペースに合せて、フレームとテキストを含むコンテナのサイズが変更されないことを保証します。</p>
+<p>False ならテキストはサイズに応じて変更されませんが、どんなウィンドウサイズに対してもテキストをレイアウトするのに十分なスペースを確保することはクリエーターの責任です。</p>
+<p>文字列 "horizontal" に設定されると、テキストは水平方向のみで調節されます。文字列 "verticall" に設定されると、テキストは垂直方向のみで調節されます。</p>
+<p>デフォルトでほとんどのテキストに対して True になりますが、 <code class="docutils literal notranslate"><span class="pre">input</span></code> のテキストに対しては False です。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-altruby_style">
+<span class="sig-name descname"><span class="pre">altruby_style</span></span> <span class="pre">-</span>  <span class="pre">style</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-altruby_style" title="Link to this definition"> link</a></dt>
+<dd><p>None を設定するか、ルビテキストに使用されるスタイルオブジェクトを設定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-axis">
+<span class="sig-name descname"><span class="pre">axis</span></span> <span class="pre">-</span>  <span class="pre">dict</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-axis" title="Link to this definition"> link</a></dt>
+<dd><p>これにより、 <a class="reference internal" href="text.html#variable-fonts"><span class="std std-ref">variable font</span></a> の軸を設定できます。None でない場合、これは軸名に対する値の辞書でなければなりません。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">font</span> <span class="s2">"VariableFont.ttf"</span>
+    <span class="na">axis</span> <span class="p">{</span> <span class="s2">"weight"</span> <span class="p">:</span> <span class="mi">500</span><span class="p">,</span> <span class="s2">"width"</span> <span class="p">:</span> <span class="mi">95</span> <span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-black_color">
+<span class="sig-name descname"><span class="pre">black_color</span></span> <span class="pre">-</span>  <span class="pre">color</span><a class="headerlink" href="#style-property-black_color" title="Link to this definition"> link</a></dt>
+<dd><p>画像ベースのフォントをレンダリングする際、黒がこの色にマッピングされます。TrueType フォントには影響しません。</p>
+<p>これはルビ/ふりがなのテキストでは、親テキストと同じ色を使用するために None にするでしょう。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bold">
+<span class="sig-name descname"><span class="pre">bold</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-bold" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、フォントを太字でレンダリングします。TrueType フォントでは、通常はフォントの太さが全体的に増えるようになります。このプロパティーと <a class="reference internal" href="config.html#var-config.font_replacement_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_replacement_map</span></code></a> を使ってフォントを再マップすることもできます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-caret">
+<span class="sig-name descname"><span class="pre">caret</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-caret" title="Link to this definition"> link</a></dt>
+<dd><p>None を設定するか、displayable を設定します。これは入力ウィジェットでテキスト末尾のカーソルとして使用されます。None の場合は1ピクセルの幅の線がカーソルとして使用されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-color">
+<span class="sig-name descname"><span class="pre">color</span></span> <span class="pre">-</span>  <span class="pre">color</span><a class="headerlink" href="#style-property-color" title="Link to this definition"> link</a></dt>
+<dd><p>テキストをレンダリングするときの色です。TrueType フォントを使用するときは、フォントはこの色で描画されます。画像ベースのフォントを使用するときは、白色がこの色にマッピングされます。</p>
+<p>これはルビ/ふりがなのテキストでは、親テキストと同じ色を使用するために None にするでしょう。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-emoji_font">
+<span class="sig-name descname"><span class="pre">emoji_font</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-emoji_font" title="Link to this definition"> link</a></dt>
+<dd><p>絵文字のレンダリングに使用されるフォントです。 1 つ以上の絵文字に対して、 font テキストタグが使用されていない場合に自動的に使用されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-first_indent">
+<span class="sig-name descname"><span class="pre">first_indent</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-first_indent" title="Link to this definition"> link</a></dt>
+<dd><p>段落のテキストの1行目のインデント量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-font">
+<span class="sig-name descname"><span class="pre">font</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-font" title="Link to this definition"> link</a></dt>
+<dd><p>テキストのレンダリングに使用されるフォントの名前の文字列です。</p>
+<p>TrueType フォントでは、これは通常フォントが含まれたファイルの名前となります (例: <code class="docutils literal notranslate"><span class="pre">"DejaVuSans.ttf"</span></code>)。フォント集合の2つ目以降を選択するには、数字と記号を頭に付けます (例: <code class="docutils literal notranslate"><span class="pre">"0@font.ttc"</span></code> もしくは <code class="docutils literal notranslate"><span class="pre">"1@font.ttc"</span></code>)。画像ベースのフォントでは、フォント登録時に使用された名前にする必要があります。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-font_features">
+<span class="sig-name descname"><span class="pre">font_features</span></span> <span class="pre">-</span>  <span class="pre">dict</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-font_features" title="Link to this definition"> link</a></dt>
+<dd><p>None または OpenType layout feature を値にマッピングする辞書であるべきです。辞書のキーは 4 文字の OpenType feature タグで、値は真偽値にする必要があります。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">font</span> <span class="s2">"SomeFont.ttf"</span>
+    <span class="na">font_features</span> <span class="p">{</span> <span class="s2">"liga"</span> <span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"smcp"</span> <span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"calt"</span> <span class="p">:</span> <span class="kc">False</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>layout feature のリストは <a class="reference external" href="https://learn.microsoft.com/en-us/typography/opentype/spec/featuretags">こちら</a> にあります。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-hinting">
+<span class="sig-name descname"><span class="pre">hinting</span></span> <span class="pre">-</span>  <span class="pre">str</span><a class="headerlink" href="#style-property-hinting" title="Link to this definition"> link</a></dt>
+<dd><p>フォントのヒンティングを制御します。これは以下の文字列の一つであるべきです。 :</p>
+<dl class="simple">
+<dt>"auto"</dt><dd><p>デフォルトで、フリータイプのオートヒンティングを強制的に使用します。</p>
+</dd>
+<dt>"auto-light"</dt><dd><p>垂直方向のヒンティングのみ使用される light モードのフリータイプのオートヒンティングを強制的に使用します。</p>
+</dd>
+<dt>"bytecode"</dt><dd><p>フォントのバイトコードのヒンティング情報を使用します。</p>
+</dd>
+<dt>"none"</dt><dd><p>フォントのヒンティングしません。</p>
+</dd>
+</dl>
+<p>これは True になる場合もあり、その場合値は <a class="reference internal" href="config.html#var-config.font_hinting"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_hinting</span></code></a> から検索されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-hyperlink_functions">
+<span class="sig-name descname"><span class="pre">hyperlink_functions</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(function,</span> <span class="pre">function,</span> <span class="pre">function)</span><a class="headerlink" href="#style-property-hyperlink_functions" title="Link to this definition"> link</a></dt>
+<dd><p>これは、テキスト中のハイパーリンクに関連する3つの関数のタプルです。</p>
+<p>1つ目のアイテムはハイパーリンクのスタイルの関数です。単一のハイパーリンクの引数で呼び出されたとき、例えば <code class="docutils literal notranslate"><span class="pre">style.hyperlink_text</span></code> のようなハイパーリンクで使用するスタイルを返す必要があります。スタイルオブジェクトは文字列でないことに注意して下さい。</p>
+<p>2つ目の引数はハイパーリンクがクリックされた時の関数です。この関数はハイパーリンクがユーザーにクリックされた時に呼び出されます。これが None 以外の値を返した場合、処理全体がその値を返します。</p>
+<p>3つ目のアイテムはハイパーリンクのフォーカスの関数です。これはハイパーリンクにフォーカスが当てらてた時にハイパーリンクの引数とともに呼び出され、フォーカスを失った時は None を引数にして呼び出されます。これが None 以外の値を返した場合、インタラクションはその値を返します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-instance">
+<span class="sig-name descname"><span class="pre">instance</span></span> <span class="pre">-</span>  <span class="pre">string</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-instance" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="text.html#variable-fonts"><span class="std std-ref">variable font</span></a> を使用する場合、使用するフォントのインスタンスの文字列にできます。例えば、フォントに "Bold" インスタンスがある場合、これを "Bold" に設定してそのインスタンスを使用できます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-italic">
+<span class="sig-name descname"><span class="pre">italic</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-italic" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、フォントを斜字でレンダリングします。TrueType フォントでは、通常はフォントが全体的の傾くようになります。このプロパティーと <a class="reference internal" href="config.html#var-config.font_replacement_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_replacement_map</span></code></a> を使ってフォントを再マップすることもできます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-justify">
+<span class="sig-name descname"><span class="pre">justify</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-justify" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、単語間に空白が追加で挿入され、各行の左右の余白が等しくなります。これは段落の最終行には適用されません。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-kerning">
+<span class="sig-name descname"><span class="pre">kerning</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-kerning" title="Link to this definition"> link</a></dt>
+<dd><p>カーニングの調整で、各文字の間に追加されるスペースのピクセル数です(これを負の値にしてスペースを削除することもできます)。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-language">
+<span class="sig-name descname"><span class="pre">language</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-language" title="Link to this definition"> link</a></dt>
+<dd><p>テキストを行へ分割したり、その他のテキスト変換に対して使用する言語ファミリーを制御します。設定可能な値は次の通りです :</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">"unicode"</span></code> (既定値)</dt><dd><p>Unicode の改行アルゴリズムを用い、ほとんどの言語に適しています。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"japanese-strict"</span></code></dt><dd><p>日本語テキストの「厳密な」書き方です。小さい仮名文字と長音符の前では改行をしません。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"japanese-normal"</span></code></dt><dd><p>日本語テキストの「一般的な」書き方です。小さい仮名文字、長音符、いくつかのハイフンの前での改行を許可します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"japanese-loose"</span></code></dt><dd><p>日本語テキストの「ゆるい」書き方です。小さい仮名文字、長音符、反復記号、分割できない文字、リーダー、接頭辞、接尾辞の前での改行を許可します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"korean-with-spaces"</span></code></dt><dd><p>空白で区切られたハングル文字に使用します。隣接するハングルで改行されることを防ぎます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"thaic90"</span></code></dt><dd><p>C90エンコーディングに対応したフォントで表示される <a class="reference external" href="http://www.bakoma-tex.com/doc/fonts/enc/c90/c90.pdf">タイ語テキスト</a> に使用します。これは、文字のグループを1つのグリフにまとめるて母音やトーンマークをよりよく表示できるようにします。改行はユニコードアルゴリズムを使用します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"western"</span></code></dt><dd><p>空白以外の場所では改行をしません。ほとんどの言語に適しています。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"anywhere"</span></code></dt><dd><p>ルビ以外のどこででも改行します。</p>
+</dd>
+</dl>
+<p>3つの日本語の改行モードは <a class="reference external" href="http://www.w3.org/TR/css3-text/#line-break">CSS3 text module</a> から引用しました。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-layout">
+<span class="sig-name descname"><span class="pre">layout</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-layout" title="Link to this definition"> link</a></dt>
+<dd><p>単語が行にどのように割り当てられるかを制御します。設定可能な値は:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">"tex"</span></code> (既定値)</dt><dd><p>Knuth-Plass の改行アルゴリズムを使用し、最後の行以外のすべての行の長さの違いを最小限に抑えるようにします。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"subtitle"</span></code></dt><dd><p>Knuth-Plass の改行アルゴリズムを使用しますが、すべての行の長さを揃えるようにします。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"greedy"</span></code></dt><dd><p>単語が入るスペースが無いときだけ改行されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"nobreak"</span></code></dt><dd><p>改行されません。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-line_leading">
+<span class="sig-name descname"><span class="pre">line_leading</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-line_leading" title="Link to this definition"> link</a></dt>
+<dd><p>各行の上に含められるスペースのピクセル数。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-line_overlap_split">
+<span class="sig-name descname"><span class="pre">line_overlap_split</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-line_overlap_split" title="Link to this definition"> link</a></dt>
+<dd><p>低速テキストモードで2つの行が重なるとき、重なったピクセルのうちこの数の分が一行目に割り当てられます。一行目の文字の下が欠ける場合に増やしてください。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-line_spacing">
+<span class="sig-name descname"><span class="pre">line_spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-line_spacing" title="Link to this definition"> link</a></dt>
+<dd><p>各行の下に含められるスペースのピクセル数。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-min_width">
+<span class="sig-name descname"><span class="pre">min_width</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-min_width" title="Link to this definition"> link</a></dt>
+<dd><p>各行の最小幅を設定します。行がこの値よりも短い場合は、 <code class="docutils literal notranslate"><span class="pre">textalign</span></code> によって指定された位置に余白を作り、この長さに調整されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-newline_indent">
+<span class="sig-name descname"><span class="pre">newline_indent</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-newline_indent" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、文字列の最初の行が <a class="reference internal" href="#style-property-first_indent"><code class="xref std std-propref docutils literal notranslate"><span class="pre">first_indent</span></code></a> で設定された分だけインデントされます。それ以外の場合は <a class="reference internal" href="#style-property-rest_indent"><code class="xref std std-propref docutils literal notranslate"><span class="pre">rest_indent</span></code></a> が使用されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-outlines">
+<span class="sig-name descname"><span class="pre">outlines</span></span> <span class="pre">-</span>  <span class="pre">list</span> <span class="pre">of</span> <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">color,</span> <span class="pre">int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-outlines" title="Link to this definition"> link</a></dt>
+<dd><p>これはテキストの後ろに描画される輪郭のリストです。それぞれのタプルで輪郭を指定すると、輪郭が後ろから前にかけて描画されます。</p>
+<p>リストには (<cite>size</cite>, <cite>color</cite>, <cite>xoffset</cite>, <cite>yoffset</cite>) というタプルを含めます。 <cite>size</cite> にはフォントを広げる量をピクセル数で、 <cite>color</cite> には輪郭の色を、 <cite>xoffset</cite> と <cite>yoffset</cite> には輪郭をずらす量をピクセル数で指定します。</p>
+<p>外枠は機能的にはフォントに影を落とすためにも使用できます。これを行うには、サイズを0にしてオフセットを0以外にします。</p>
+<p>デフォルトでは、 <cite>size</cite> や <cite>xoffset</cite>, <cite>yoffset</cite> はテキストと共に拡大縮小されます。 absolute 型が指定されると、拡大縮小されません。以下のようなコードは</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">outlines</span> <span class="p">[</span> <span class="p">(</span><span class="n">absolute</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"#000"</span><span class="p">,</span> <span class="n">absolute</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">absolute</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>常に 1 ピクセルの幅を生成します。</p>
+<p>アウトラインは TrueType フォントでのみ動作します。アウトラインはテキスト displayable 全体に適用されるとき動作します。ハイパーリンクやテキストタグ、その他のテキストの一部にのみ適用される物に適用されても動作しません。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-outline_scaling">
+<span class="sig-name descname"><span class="pre">outline_scaling</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-outline_scaling" title="Link to this definition"> link</a></dt>
+<dd><p>アウトラインのサイズやオフセットがウィンドウのスケーリング時にどうスケーリングされるかを決めます。</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">"linear"</span></code></dt><dd><p>デフォルトは厚いアウトラインのテキストに最適です。ウィンドウのスケーリング係数がアウトラインサイズに適用されてから整数に丸められます。これにより厚いアウトラインはよりよく見えますが、同じような厚みの同心円状のアウトラインは判別できなくなることがあります。</p>
+<p>結果の幅は常に最低1 pixelはあります。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"step"</span></code></dt><dd><p>薄いアウトラインとテキストには複数のアウトラインの使用が最適です。ウィンドウスケーリング係数は整数に丸められてからアウトラインサイズとオフセットに適用されます。これは複数のアウトラインが同様にスケーリングされるようにして互いを覆い隠すリスクをなくしますが、ゲームウィンドウのサイズによって外観が異なることになります。</p>
+<p>windowのスケーリング係数は、常に1以上です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-prefer_emoji">
+<span class="sig-name descname"><span class="pre">prefer_emoji</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-prefer_emoji" title="Link to this definition"> link</a></dt>
+<dd><p>ユニコード文字の中には、絵文字表示と非絵文字表示の両方を持つものがあります。このスタイル プロパティーは、そのような文字を絵文字表示するかを選択します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-reading_order">
+<span class="sig-name descname"><span class="pre">reading_order</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-reading_order" title="Link to this definition"> link</a></dt>
+<dd><p>これは RTL サポートが有効なときにテキストの示され方を制御します。この主な用途は、記号のみで構成された行など、方向性のない行に影響を与えることです。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">None</span></code></dt><dd><p>デフォルトでは、テキストに基づいて読む方向が決定されます。ほとんどの方向性のない行は左から右に扱われます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"ltr"</span></code></dt><dd><p>行が主に RTL 文字で構成されている場合でも左から右への表示を強制します</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"rtl"</span></code></dt><dd><p>行が主に LTR 文字で構成されている場合でも右から左への表示を強制します</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"wltr"</span></code></dt><dd><p>左から右への表示を好みますが、現在のテキストにとってより意味がある場合は、右から左への表示に切り替えます。 <cite>"..!"`</cite> のような記号のみの行に影響を与えるのに便利です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"wrtl"</span></code></dt><dd><p>左から右への表示を好みますが、現在のテキストにとってより意味がある場合は、右から左への表示に切り替えます。 <cite>"..!"`</cite> のような記号のみの行に影響を与えるのに便利です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-rest_indent">
+<span class="sig-name descname"><span class="pre">rest_indent</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-rest_indent" title="Link to this definition"> link</a></dt>
+<dd><p>段落の2行目以降のインデント量をピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ruby_line_leading">
+<span class="sig-name descname"><span class="pre">ruby_line_leading</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ruby_line_leading" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="text.html#ruby-text"><span class="std std-ref">ルビテキスト</span></a> を含む各行の上に含める間隔のピクセル数です。これは <a class="reference internal" href="#style-property-line_leading"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_leading</span></code></a> に追加されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ruby_style">
+<span class="sig-name descname"><span class="pre">ruby_style</span></span> <span class="pre">-</span>  <span class="pre">style</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-ruby_style" title="Link to this definition"> link</a></dt>
+<dd><p>None を設定するか、スタイルオブジェクトを設定します。これはルビテキストに使用されるスタイルです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-shaper">
+<span class="sig-name descname"><span class="pre">shaper</span></span> <span class="pre">-</span>  <span class="pre">"harfbuzz"</span> <span class="pre">or</span> <span class="pre">"freetype".</span><a class="headerlink" href="#style-property-shaper" title="Link to this definition"> link</a></dt>
+<dd><p>テキストに使用するシェイパーです。これは "harfbuzz" か "freetype" のどちらかでなければなりません。harfbuzz シェイプは "freetype" に対してより高機能ですが、 Ren'Py 8 でのみ動作します。</p>
+<p>シェイパーは一連の文字を受け取ると、一連の配置されたグリフに変換します。これは合字, インド/ブラーフミー言語, 絵文字の結合などに使われます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-size">
+<span class="sig-name descname"><span class="pre">size</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-size" title="Link to this definition"> link</a></dt>
+<dd><p>スクリーン上のフォントの大きさです。ピクセル数として指定しますが、フォントファイルではこの値について別の解釈をするかもしれません。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-slow_abortable">
+<span class="sig-name descname"><span class="pre">slow_abortable</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-slow_abortable" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、テキストオブジェクトへのクリックで表示中のテキストは停止し、テキストの残りが瞬時に表示されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-slow_cps">
+<span class="sig-name descname"><span class="pre">slow_cps</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">True</span><a class="headerlink" href="#style-property-slow_cps" title="Link to this definition"> link</a></dt>
+<dd><p>数値の場合、ここで指定された文字数を1秒間に表示します。True のときは、"Text Speed" preference の速度でテキストを表示します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-slow_cps_multiplier">
+<span class="sig-name descname"><span class="pre">slow_cps_multiplier</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-slow_cps_multiplier" title="Link to this definition"> link</a></dt>
+<dd><p>テキスト速度にこの数値が掛けられます。通常よりも速い速度で話すキャラクターがいるときに使用できます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-strikethrough">
+<span class="sig-name descname"><span class="pre">strikethrough</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-strikethrough" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、テキストの中央に線が描画されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-textalign">
+<span class="sig-name descname"><span class="pre">textalign</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-textalign" title="Link to this definition"> link</a></dt>
+<dd><p>これは行がテキスト displayable の幅よりも短い場合に使用します。これによってテキストの左側に追加のスペースをどの程度入れるかを指定します(つまりテキストの位置合わせです)。</p>
+<p>0.0 で左寄せのテキスト、0.5 で中央揃えのテキスト、1.0 で右寄せのテキストとなります。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-underline">
+<span class="sig-name descname"><span class="pre">underline</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-underline" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、テキストに下線が追加されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-vertical">
+<span class="sig-name descname"><span class="pre">vertical</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-vertical" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、テキストが縦書きでレンダリングされます。</p>
+<p>捕捉が複数あります :</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#style-property-shaper"><code class="xref std std-propref docutils literal notranslate"><span class="pre">shaper</span></code></a> が "freetype" なら縦方向のレイアウトには不具合が出るでしょう。</p></li>
+<li><p>Harfbuzz は、水平方向の form がフォント内に存在する場合、それらの form を垂直方向の form に変換します。</p></li>
+<li><p>文字は上から下、右から左にレイアウトされますが回転はしません。つまり水平方向の文字は他の文字の上に表示されます。</p></li>
+<li><p>縦書きのテキスト情報がフォントに存在しない場合は合成されますが、正しくない可能性があります。一般に非表意文字テキストよりも表意文字テキストでよく動作します。</p></li>
+</ul>
+</dd></dl>
+
+</section>
+<section id="window-style-properties">
+<span id="id4"></span><h3>ウィンドウスタイルプロパティー<a class="headerlink" href="#window-style-properties" title="Link to this heading"> link</a></h3>
+<p>ウィンドウプロパティーは、ウィンドウ、フレーム、ボタンの外観を指定するときに使用します。  <a class="reference internal" href="#margin-style-properties"><span class="std std-ref">マージンスタイルプロパティー</span></a> もこのグループの一部です。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-background">
+<span class="sig-name descname"><span class="pre">background</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-background" title="Link to this definition"> link</a></dt>
+<dd><p>ウィンドウの背景に使用される displayable です。しばしばここに <a class="reference internal" href="displayables.html#Frame" title="Frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">Frame()</span></code></a> を指定して、ウィンドウのサイズに合わせてサイズを変更できるようにします。</p>
+<p>None のときは背景が描画されませんが、他のプロパティーの機能によって背景があるようにも見せられます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-foreground">
+<span class="sig-name descname"><span class="pre">foreground</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-foreground" title="Link to this definition"> link</a></dt>
+<dd><p>None でない場合、ウィンドウの内容に重ねてこの displayable が描画されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_padding">
+<span class="sig-name descname"><span class="pre">left_padding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-left_padding" title="Link to this definition"> link</a></dt>
+<dd><p>背景とウィンドウ内容の左端との間のスペース量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_padding">
+<span class="sig-name descname"><span class="pre">right_padding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-right_padding" title="Link to this definition"> link</a></dt>
+<dd><p>背景とウィンドウ内容の右端との間のスペース量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xpadding">
+<span class="sig-name descname"><span class="pre">xpadding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xpadding" title="Link to this definition"> link</a></dt>
+<dd><p>left_padding と right_padding に同じ値を設定するに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_padding">
+<span class="sig-name descname"><span class="pre">top_padding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-top_padding" title="Link to this definition"> link</a></dt>
+<dd><p>背景とウィンドウ内容の上端との間のスペースの量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_padding">
+<span class="sig-name descname"><span class="pre">bottom_padding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-bottom_padding" title="Link to this definition"> link</a></dt>
+<dd><p>背景とウィンドウ内容の下端との間のスペースの量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ypadding">
+<span class="sig-name descname"><span class="pre">ypadding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ypadding" title="Link to this definition"> link</a></dt>
+<dd><p>top_padding と bottom_padding に同じ値を設定するに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-padding">
+<span class="sig-name descname"><span class="pre">padding</span></span> <span class="pre">-</span>  <span class="pre">tuple</span><a class="headerlink" href="#style-property-padding" title="Link to this definition"> link</a></dt>
+<dd><p>二要素のタプルの指定は、 xpadding と yapadding にその二つの要素を設定するに等しいです。四要素のタプルの指定は、 left_padding と top_padding, right_padding, bottom_padding  にその四つの要素を設定するに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-size_group">
+<span class="sig-name descname"><span class="pre">size_group</span></span> <span class="pre">-</span>  <span class="pre">string</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-size_group" title="Link to this definition"> link</a></dt>
+<dd><p>None を設定するか、文字列を設定します。Ren'Py は、すべての同じ size_group のウィンドウを同じ大きさでレンダリングします。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-modal">
+<span class="sig-name descname"><span class="pre">modal</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">callable</span><a class="headerlink" href="#style-property-modal" title="Link to this definition"> link</a></dt>
+<dd><p>True ならそのウィンドウはモーダルとして扱われ、そのウィンドウやボタン内にマウス全体があるならレイヤー間をイベントは伝播しません。 False なら、ウィンドウはモーダルではありません。</p>
+<p>これは呼び出し可能な関数にもできます。そうであればその関数は (ev, x, y, w, h) を引数に呼び出されます。ここで、 <cite>ev</cite> は pygame event またはNone であり、代替マウスイベントを表します。 <cite>x</cite>, <cite>y</cite> はそのウィンドウに対する相対座標で、  <cite>w</cite> と <cite>h</cite> はウィンドウの高さと幅です。関数が True を返せば、そのウィンドウはモーダルとして扱われ、 False ならモーダルになりません。</p>
+</dd></dl>
+
+</section>
+<section id="button-style-properties">
+<span id="id5"></span><h3>ボタンスタイルプロパティー<a class="headerlink" href="#button-style-properties" title="Link to this heading"> link</a></h3>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-child">
+<span class="sig-name descname"><span class="pre">child</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-child" title="Link to this definition"> link</a></dt>
+<dd><p>None を設定するか、ボタンの子要素を置き換える displayable を設定します。例えば、insensitive_child を使うと無効なボタンの内容を画像によって置き換えてボタンがロックされていると示せます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-hover_sound">
+<span class="sig-name descname"><span class="pre">hover_sound</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-hover_sound" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンがフォーカスされた時に再生されるサウンド。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-activate_sound">
+<span class="sig-name descname"><span class="pre">activate_sound</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-activate_sound" title="Link to this definition"> link</a></dt>
+<dd><p>そのボタンがアクティベート(クリック)された時に再生されるサウンド。これはバーまたは drab がアクティベートされたときも再生されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-mouse">
+<span class="sig-name descname"><span class="pre">mouse</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-mouse" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンがフォーカスされた時に使われるマウスのスタイルです。これは <a class="reference internal" href="config.html#var-config.mouse"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mouse</span></code></a> の1スタイルでなければなりません。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-focus_mask">
+<span class="sig-name descname"><span class="pre">focus_mask</span></span> <span class="pre">-</span>  <span class="pre">multiple</span><a class="headerlink" href="#style-property-focus_mask" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンのどの部分をフォーカスでき、クリックできるかを制御するためのマスクです。このプロパティーの型によって、解釈のされ方が決まります。</p>
+<dl>
+<dt>Displayable</dt><dd><p>displayable の透明以外の領域でボタンがフォーカスされるようになります。</p>
+</dd>
+<dt>True</dt><dd><p>ボタン自身が displayable として使用されます (つまり、透明以外の領域でボタンがフォーカスされるようになります)。</p>
+</dd>
+<dt>callable</dt><dd><p>displayable 以外の (関数やメソッド、<code class="docutils literal notranslate"><span class="pre">__call__</span></code> メソッドを持つオブジェクトのような) callableが与えられた場合、その関数は2つの引数、その displayable の左上角からの x, y 座標で呼び出されます。</p>
+<p>その関数が 2 つの引数で呼び出されて callable を返した場合、その callable は 4 つの引数、その Displayable の 左上隅からの x と y 座標、および幅と高さ で呼び出されます。</p>
+<p>その関数が True を返せばその Displayable はフォーカスされます。</p>
+</dd>
+<dt>None</dt><dd><p>None が与えられた場合、ボタン全体をフォーカスできます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-keyboard_focus">
+<span class="sig-name descname"><span class="pre">keyboard_focus</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-keyboard_focus" title="Link to this definition"> link</a></dt>
+<dd><p>デフォルトは True で、フォーカス可能ならこのボタンはキーボードフォーカスシステムを使用してフォーカスを得られます。 False ならキーボードフォーカスシステムはこのボタンをスキップします ( キーボードフォーカスシステムはゲームパッドのようなキーボードやキーボード風なデバイスで使用されます )。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-keyboard_focus_insets">
+<span class="sig-name descname"><span class="pre">keyboard_focus_insets</span></span> <span class="pre">-</span>  <span class="pre">(int,</span> <span class="pre">int,</span> <span class="pre">int,</span> <span class="pre">int)</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-keyboard_focus_insets" title="Link to this definition"> link</a></dt>
+<dd><p>None または 4 つの整数のタプルであるべきです。4つの数値はキーボードフォーカスに使われるとき、フォーカス矩形の左、上、右、下辺を縮小するのに使われるピクセル数です。</p>
+<p>これはボタンが重なっているときに有用です。キーボードフォーカスのアルゴリズムはボタンが重なっていると機能しないので、これにより内部的にボタンのサイズを縮小してフォーカスが機能するようにします。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-key_events">
+<span class="sig-name descname"><span class="pre">key_events</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-key_events" title="Link to this definition"> link</a></dt>
+<dd><p>True ならキーボードから生成されたイベントがこのボタンの子に渡されます。False ならそれらのイベントは渡されません。デフォルトのスタイルでは、ボタンにフォーカスがあるあいだは True なければ False になります。</p>
+<p>True なら ボタンにフォーカスがないときでもボタン内のインプットにキーボードイベントが渡されます。</p>
+</dd></dl>
+
+</section>
+<section id="bar-style-properties">
+<span id="id6"></span><h3>バースタイルプロパティー<a class="headerlink" href="#bar-style-properties" title="Link to this heading"> link</a></h3>
+<p>バーには左右の枠がともに描画され、クリックしてバーを少し移動出来ます。残りのスペースはバーの値を変更できる部分で、左右の量の比はバーの値に比例し、その値は可変範囲の分数となります。</p>
+<p>つまみ (thumb) はバーの中央部分の領域で、ユーザーはここをドラッグできます。</p>
+<p>バーが描画される時、つまみの影が最初に描画されます。次にバーの上下左右側が描画され、最後にバーそのものが描画されます。</p>
+<p>上述のバーの側面は bar_vertical プロパティーによって変化するので注意して下さい。これが True のときは上下側、それ以外のときは左右側になります。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bar_vertical">
+<span class="sig-name descname"><span class="pre">bar_vertical</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-bar_vertical" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、バーは縦方向になります。False のときは、横方向になります。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bar_invert">
+<span class="sig-name descname"><span class="pre">bar_invert</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-bar_invert" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、バーの値は右/上側が基準となり、それ以外のときは左/下側が基準となります。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bar_resizing">
+<span class="sig-name descname"><span class="pre">bar_resizing</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-bar_resizing" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、バーの側をリサイズします。False のときは、バーの側面をフルサイズでレンダリングし、それを切り抜きます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_gutter">
+<span class="sig-name descname"><span class="pre">left_gutter</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-left_gutter" title="Link to this definition"> link</a></dt>
+<dd><p>バーの左側の枠の大きさを、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_gutter">
+<span class="sig-name descname"><span class="pre">right_gutter</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-right_gutter" title="Link to this definition"> link</a></dt>
+<dd><p>バーの右側の枠の大きさを、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_gutter">
+<span class="sig-name descname"><span class="pre">top_gutter</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-top_gutter" title="Link to this definition"> link</a></dt>
+<dd><p>バーの上側の枠の大きさを、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_gutter">
+<span class="sig-name descname"><span class="pre">bottom_gutter</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-bottom_gutter" title="Link to this definition"> link</a></dt>
+<dd><p>バーの下側の枠の大きさを、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_bar">
+<span class="sig-name descname"><span class="pre">left_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-left_bar" title="Link to this definition"> link</a></dt>
+<dd><p>バーの左側に使用される displayable。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_bar">
+<span class="sig-name descname"><span class="pre">right_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-right_bar" title="Link to this definition"> link</a></dt>
+<dd><p>バーの右側に使用される displayable。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_bar">
+<span class="sig-name descname"><span class="pre">top_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-top_bar" title="Link to this definition"> link</a></dt>
+<dd><p>バーの上側に使用される displayable。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_bar">
+<span class="sig-name descname"><span class="pre">bottom_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-bottom_bar" title="Link to this definition"> link</a></dt>
+<dd><p>バーの下側に使用される displayable。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-base_bar">
+<span class="sig-name descname"><span class="pre">base_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-base_bar" title="Link to this definition"> link</a></dt>
+<dd><p>left_bar/right_bar や top_bar/bottom_bar に使用される displayable です( これは thumb と共にスライダーやスクロールバーの作成にも使えます)。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-thumb">
+<span class="sig-name descname"><span class="pre">thumb</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-thumb" title="Link to this definition"> link</a></dt>
+<dd><p>None を設定するか、バーの両側の境目に描かれる displayable を設定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-thumb_align">
+<span class="sig-name descname"><span class="pre">thumb_align</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-thumb_align" title="Link to this definition"> link</a></dt>
+<dd><p>バーに対するバーのつまみのアライメントです。バーとつまみのサイズが異なる場合、例えばつまみが水平バーの高さよりも高い場合は、 thumb_align を 0.5 に設定するとバーとつまみの中心が揃うようにできます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-thumb_shadow">
+<span class="sig-name descname"><span class="pre">thumb_shadow</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-thumb_shadow" title="Link to this definition"> link</a></dt>
+<dd><p>None を設定するか、バーの両側の境目に描かれる displayable を設定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-thumb_offset">
+<span class="sig-name descname"><span class="pre">thumb_offset</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-thumb_offset" title="Link to this definition"> link</a></dt>
+<dd><p>つまみがバーと重なるピクセル単位の量です。バーの左右で途切れないようにするには、これをピクセル単位でつまみの幅の半分に設定します。これはタプルにもなれ、その場合、最初の数字は左/上のつまみのオフセットに使用され、2 番目の数字は右/下のつまみのオフセットに使用されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-mouse_alt">
+<span class="sig-name descname"><span class="pre">mouse</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-mouse_alt" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンがフォーカスされた時に使われるマウスのスタイルです。これは <a class="reference internal" href="config.html#var-config.mouse"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mouse</span></code></a> の1スタイルでなければなりません。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-unscrollable">
+<span class="sig-name descname"><span class="pre">unscrollable</span></span> <span class="pre">-</span>  <span class="pre">string</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-unscrollable" title="Link to this definition"> link</a></dt>
+<dd><p>バーがスクロール不能な時の挙動を制御します(範囲が0に設定されていて、ビューポートが自身よりも小さい displayable を含んでいる場合に限る)。設定可能な値は3つあります:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">None</span></code></dt><dd><p>バーを通常通りレンダリングします。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"insensitive"</span></code></dt><dd><p>バーを無効な状態でレンダリングします。これはバーのスタイルを変更して使用不能を反映できるようにします。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"hide"</span></code></dt><dd><p>バーがまったくレンダリングされません。スペースはバーのために確保されますが、そのスペースの箇所には何も描画されません。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-keyboard_focus_alt">
+<span class="sig-name descname"><span class="pre">keyboard_focus</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-keyboard_focus_alt" title="Link to this definition"> link</a></dt>
+<dd><p>デフォルトは True で、フォーカス可能ならこのボタンはキーボードフォーカスシステムを使用してフォーカスを得られます。 False ならキーボードフォーカスシステムはこのボタンをスキップします ( キーボードフォーカスシステムはジョイスティックのようなキーボードやキーボード風なデバイスで使用されます )。</p>
+</dd></dl>
+
+</section>
+<section id="box-style-properties">
+<span id="id7"></span><h3>ボックススタイルプロパティー<a class="headerlink" href="#box-style-properties" title="Link to this heading"> link</a></h3>
+<p>これらは、水平または垂直にボックスをレイアウトするときに使用します。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-spacing">
+<span class="sig-name descname"><span class="pre">spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-spacing" title="Link to this definition"> link</a></dt>
+<dd><p>ボックス内の要素間のスペースをピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-first_spacing">
+<span class="sig-name descname"><span class="pre">first_spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-first_spacing" title="Link to this definition"> link</a></dt>
+<dd><p>None を設定するか、ボックス内の1つ目の要素と2つ目の要素の間のスペースを、ピクセル数で設定します。これは、spacing プロパティーを上書きします。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_reverse">
+<span class="sig-name descname"><span class="pre">box_reverse</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-box_reverse" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、ボックス内のアイテムの配置が逆転します。これが True のとき、hbox は右から左に埋められ、vbox は下から上に埋められます。既定値は False です。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_wrap">
+<span class="sig-name descname"><span class="pre">box_wrap</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-box_wrap" title="Link to this definition"> link</a></dt>
+<dd><p>True のとき、ボックスは行や列の終端に達すると折り返されます。False (既定) のときは、行の終端を超えてボックスが配置されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_wrap_spacing">
+<span class="sig-name descname"><span class="pre">box_wrap_spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-box_wrap_spacing" title="Link to this definition"> link</a></dt>
+<dd><p>box_wrap が True なら、これは折り返された行や列の間隔になります( hbox なら行の縦間隔、 vboxなら列の横間隔)。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_align">
+<span class="sig-name descname"><span class="pre">box_align</span></span> <span class="pre">-</span>  <span class="pre">float</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-box_align" title="Link to this definition"> link</a></dt>
+<dd><p>これにより、ボックス内の行または列のアライメントが決まります。デフォルトの 0.0 の場合、行は左揃え、列は上揃えになります。0.5 の場合、折り返された行が中央揃えになります。</p>
+<p>これが None でない場合、<a class="reference internal" href="#style-property-xfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xfill</span></code></a> または <a class="reference internal" href="#style-property-yfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yfill</span></code></a> が設定されている場合、ボックスの主方向における子の位置を無視して、追加のスペースは子に提供されません。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-order_reverse">
+<span class="sig-name descname"><span class="pre">order_reverse</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-order_reverse" title="Link to this definition"> link</a></dt>
+<dd><p>デフォルトでは False で、ボックスの要素は最初の要素が二番目の下に来るように、一つ目から最後まで描写されます。 True ならこの順番は逆になり、ボックスの最初の要素はボックスの他のすべての要素の上に来ます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_justify">
+<span class="sig-name descname"><span class="pre">box_justify</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">"first"</span> <span class="pre">or</span> <span class="pre">"all"</span><a class="headerlink" href="#style-property-box_justify" title="Link to this definition"> link</a></dt>
+<dd><p>Falseでない場合、ボックスの内容は両端揃えされます - つまり、ボックス内のアイテムは、ボックスのサイズに均等に広がるようにそれらの間の間隔が調整されます。True を指定すると、最後の行を除くすべての行が両端揃えになります。"first" は、最初の行のみが両端揃えになります。「all」は、最後の行を含むすべての行を両端揃えにします。両端揃えの行は、1 行に項目が 1 つしかない場合を除き、box_align に従いません。</p>
+<p>これが False でない場合、<a class="reference internal" href="#style-property-xfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xfill</span></code></a> または <a class="reference internal" href="#style-property-yfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yfill</span></code></a> が設定されている場合、ボックスの主方向における子の位置を無視して、追加のスペースは子に提供されません。</p>
+</dd></dl>
+
+</section>
+<section id="grid-style-properties">
+<span id="id8"></span><h3>Grid スタイルプロパティー<a class="headerlink" href="#grid-style-properties" title="Link to this heading"> link</a></h3>
+<p>これらは grid と vgrid displayable に使用されるプロパティーです。 <a class="reference internal" href="#margin-style-properties"><span class="std std-ref">マージンスタイルプロパティー</span></a> もこのグループと同じ形式です。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-spacing_alt">
+<span class="sig-name descname"><span class="pre">spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-spacing_alt" title="Link to this definition"> link</a></dt>
+<dd><p>グリッドのセル間のスペースをピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xspacing">
+<span class="sig-name descname"><span class="pre">xspacing</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-xspacing" title="Link to this definition"> link</a></dt>
+<dd><p>ピクセル数で、grid のセル間を水平方向に空けます。これは None でなければ spacing プロパティーの設定を受け継ぎます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yspacing">
+<span class="sig-name descname"><span class="pre">yspacing</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-yspacing" title="Link to this definition"> link</a></dt>
+<dd><p>ピクセル数で、grid のセル間を垂直方向に空けます。これは None でなければ spacing プロパティーの設定を受け継ぎます。</p>
+</dd></dl>
+
+</section>
+<section id="fixed-style-properties">
+<span id="id9"></span><h3>Fixed スタイルプロパティー<a class="headerlink" href="#fixed-style-properties" title="Link to this heading"> link</a></h3>
+<p>これらは fixed のレイアウトで使用されます。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-fit_first">
+<span class="sig-name descname"><span class="pre">fit_first</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">"width"</span> <span class="pre">or</span> <span class="pre">"height"</span><a class="headerlink" href="#style-property-fit_first" title="Link to this definition"> link</a></dt>
+<dd><p>True なら fixed のサイズはその最初の要素のサイズと等しくなります。"width" なら幅のみが変更されます(fixed は画面を縦に満たします)。 同様に、"height" なら高さのみが変更されます。</p>
+<p>子の position は fit_first のために無視されます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xfit">
+<span class="sig-name descname"><span class="pre">xfit</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-xfit" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、 fixed layout のサイズは fix の最も右側の子の右側面に水平に合わされます。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yfit">
+<span class="sig-name descname"><span class="pre">yfit</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-yfit" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、 fixed layout のサイズは fix の最も下側の子の下端に縦に合わされます。</p>
+</dd></dl>
+
+<p>これらのプロパティが指定されると、 Fixed の子には、最初にその親から Fixed に与えられた完全な領域が提供されます。子のサイズと配置がわかったら、これらのプロパティを使用して Fixed のサイズを選択します。</p>
+</section>
+<section id="margin-style-properties">
+<span id="id10"></span><h3>マージンスタイルプロパティー<a class="headerlink" href="#margin-style-properties" title="Link to this heading"> link</a></h3>
+<p>マージンプロパティーでは displayable の周りに透明なスペースを追加します。主にグリッドの外側やウィンドウ、フレーム、ボタンで使用されます。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_margin">
+<span class="sig-name descname"><span class="pre">left_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-left_margin" title="Link to this definition"> link</a></dt>
+<dd><p>displayableの左にある透明なスペースの量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_margin">
+<span class="sig-name descname"><span class="pre">right_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-right_margin" title="Link to this definition"> link</a></dt>
+<dd><p>displayableの右にある透明なスペースの量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xmargin">
+<span class="sig-name descname"><span class="pre">xmargin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xmargin" title="Link to this definition"> link</a></dt>
+<dd><p>left_margin と right_margin に同じ値を設定するに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_margin">
+<span class="sig-name descname"><span class="pre">top_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-top_margin" title="Link to this definition"> link</a></dt>
+<dd><p>displayableの上にある透明なスペースの量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_margin">
+<span class="sig-name descname"><span class="pre">bottom_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-bottom_margin" title="Link to this definition"> link</a></dt>
+<dd><p>displayableの下にある透明なスペースの量を、ピクセル数で指定します。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ymargin">
+<span class="sig-name descname"><span class="pre">ymargin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ymargin" title="Link to this definition"> link</a></dt>
+<dd><p>top_margin と bottom_margin に同じ値を設定するに等しいです。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-margin">
+<span class="sig-name descname"><span class="pre">margin</span></span> <span class="pre">-</span>  <span class="pre">tuple</span><a class="headerlink" href="#style-property-margin" title="Link to this definition"> link</a></dt>
+<dd><p>二要素のタプルの指定は、 xmargin と ymargin にその二つの要素を設定するのと等価です。四要素のタプルの指定は、 left_margin と top_margin, right_margin, bottom_margin にその四つの要素を設定するに等しいです。</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="style.html" class="btn btn-neutral float-left" title="スタイル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="screens.html" class="btn btn-neutral float-right" title="スクリーンとスクリーン言語" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

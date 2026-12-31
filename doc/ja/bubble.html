@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>吹き出し — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../bubble.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="テキスト入力" href="input.html">
+    <link rel="prev" title="NVL モード" href="nvl_mode.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">吹き出し</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#retained-bubbles">吹き出しの保持</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tips">ヒント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-variables">設定変数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bubble-screen">Bubble スクリーン</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-bubble-support-to-a-game">吹き出しのサポートをゲームに追加する</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../bubble.html">English</a> <a lang="zh-CN" href="../zh-CN/bubble.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/bubble.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">吹き出し</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/bubble.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../bubble.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="speech-bubbles">
+<h1>吹き出し<a class="headerlink" href="#speech-bubbles" title="Link to this heading"> link</a></h1>
+<p>Ren'Py は吹き出し(speech bubble) での台詞表示をサポートしていおり、吹き出しはインタラクティブに画面に配置出来ます。これは ADV スタイルのゲームで使用されるテキストボックスや NVL モードで使用されるフルスクリーンの台詞の代替を提供します。</p>
+<p>ゲームで吹き出しを使用するには、キャラクターを画像タグと <code class="docutils literal notranslate"><span class="pre">kind=buble</span></code> で定義する必要があります。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">bubble</span><span class="p">)</span> <span class="c1"># Eileen</span>
+<span class="k">define</span> <span class="n">l</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"lucy"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">bubble</span><span class="p">)</span>   <span class="c1"># Lucy</span>
+</pre></div>
+</div>
+<p>名前(の表示)もサポートされていますが、一般的には話者は吹き出しの尻尾で示されるので名前は省略できます。</p>
+<p>これらのキャラクターを使用して通常通りに台詞を書けます。</p>
+<p>吹き出しを配置するには、 Shift + B を押して吹き出しエディターを表示します。吹き出しを持つ各キャラクター毎に、ボタンが2つあります。</p>
+<p>area ボタンを押すとドラッグして吹き出しを置くエリアをグリッド上で選択できます。ドラッグが完了すると、吹き出しの位置が変わります。</p>
+<p>properties ボタンを押すと、吹き出しに関連するプロパティーのセットを選択できます。デフォルトの吹き出しでは、さまざまなプロパティで吹き出しの尻尾の位置を制御します。</p>
+<p>いったんキャラクター(または同じ画像タグのキャラクター群)に対する area や properties を変更するとそれらのプロパティーは再度変更されるか、次の scene ステートメントまで設定が維持されます。</p>
+<p>area や properties が現在の台詞の行に設定されていると、対応するボタンがハイライトされます。その値が台詞の前の行またはデフォルトから継承されていると、ボタンは暗くなります。ボタンを右クリックすると現在の行にはその値を設定しないようにします。</p>
+<section id="retained-bubbles">
+<span id="id1"></span><h2>吹き出しの保持<a class="headerlink" href="#retained-bubbles" title="Link to this heading"> link</a></h2>
+<p>Ren'Pyでは、台詞の行間で吹き出しが保持されるモードをサポートしており、以前の吹き出しが画面から排除されるまで毎回吹き出しがポップアップします。このモードを有効にするには、吹き出しを持つキャラクターの <cite>retain</cite> プロパティーを True に設定します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">bubble</span><span class="p">,</span> <span class="n">retain</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>そうすると、吹き出しがどんどん出てくるので、それぞれの吹き出しを個別に配置して各吹き出しが重ならないようにする必要があります。吹き出しエディターで "(clear retained bubbles)" ボタンを押すと、最新の台詞を除いた保持されている吹き出しがすべて画面から削除されます。</p>
+</section>
+<section id="tips">
+<h2>ヒント<a class="headerlink" href="#tips" title="Link to this heading"> link</a></h2>
+<p>吹き出しはで翻訳システムで使用される識別子と同じものを使用しています。これらの識別子については <a class="reference internal" href="translation.html#translation-tips"><span class="std std-ref">翻訳のヒント</span></a> を参照してください。これらの識別子は以下の場合に代わる可能性があります :</p>
+<ul class="simple">
+<li><p>行のテキストの変更</p></li>
+<li><p>同じラベル内に同じテキストを持つ別の行が追加または削除される。</p></li>
+<li><p>行の前のラベルの追加や削除 (しかし、 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 節のあるラベルの追加や削除は翻訳識別子を変更しません)</p></li>
+</ul>
+<p>シーンを編集したなら、その部分を通してリプレイし、変更が吹き出し位置に影響しないか確認するとよいです。</p>
+<p><a class="reference internal" href="#bubble-screen"><span class="std std-ref">Bubble スクリーン</span></a> を編集して、吹き出しに transform を適用できます。</p>
+<p id="bubble-ctc">吹き出しにCTC標識を含めたいなら、 Character への <cite>ctc_position</cite> 引数の値に "screen-variable" を与えることを考えてください。 bubble スクリーンの最後に次も追加する必要があるでしょう。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">showif</span> <span class="n">ctc</span><span class="p">:</span>
+    <span class="k">add</span> <span class="n">ctc</span>
+</pre></div>
+</div>
+<p>これがない場合は、次のようにキャラクターを定義してください</p>
+<blockquote>
+<div><dl class="simple">
+<dt>define e = Character(</dt><dd><p>None,
+image="eileen",
+kind=bubble,
+ctc_position="screen-variable",
+ctc=Transform("ctc_image.png", align=(0.5, 1.0))</p>
+</dd>
+</dl>
+</div></blockquote>
+</section>
+<section id="configuration-variables">
+<h2>設定変数<a class="headerlink" href="#configuration-variables" title="Link to this heading"> link</a></h2>
+<p>吹き出しシステムは <code class="docutils literal notranslate"><span class="pre">bubble</span></code> 名前空間の変数と <code class="docutils literal notranslate"><span class="pre">bubble</span></code> スクリーン、およびそれに関連付けられたスタイルで制御されます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">bubble</span></code> 名前空間には次の変数があります :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.area_property">
+<span class="sig-name descname"><span class="pre">bubble.area_property</span></span> <span class="pre">=</span> <span class="pre">"window_area"</span><a class="headerlink" href="#var-bubble.area_property" title="Link to this definition"> link</a></dt>
+<dd><p>その吹き出しの領域を含むプロパティーの名前です。これは <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> に渡されたかのように、同じ接頭辞のシステムで指定されます。デフォルトではこれは <code class="docutils literal notranslate"><span class="pre">"window_area"</span></code> であり、これはその領域がそのウィンドウ Displayable に対するプロパティーとして指定されます。その他の便利な選択肢として、 <code class="docutils literal notranslate"><span class="pre">"show_area"</span></code> があり、その領域をその吹き出しスクリーンに対する <cite>area</cite> 引数として指定します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.clear_retain_statements">
+<span class="sig-name descname"><span class="pre">bubble.clear_retain_statements</span></span> <span class="pre">=</span> <span class="pre">[</span> <span class="pre">"call</span> <span class="pre">screen",</span> <span class="pre">"menu",</span>  <span class="pre">"say",</span> <span class="pre">"say-centered",</span> <span class="pre">"say-nvl",</span> <span class="pre">"scene",</span> <span class="pre">]</span><a class="headerlink" href="#var-bubble.clear_retain_statements" title="Link to this definition"> link</a></dt>
+<dd><p>こちらは、保持されたバブルを自動的にクリアするステートメントのリストです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.cols">
+<span class="sig-name descname"><span class="pre">bubble.cols</span></span> <span class="pre">=</span> <span class="pre">24</span><a class="headerlink" href="#var-bubble.cols" title="Link to this definition"> link</a></dt>
+<dd><p>水平方向での吹き出しの配置とサイズ決めに使用されるグリッドの細かさです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.db_filename">
+<span class="sig-name descname"><span class="pre">bubble.db_filename</span></span> <span class="pre">=</span> <span class="pre">"bubble.json"</span><a class="headerlink" href="#var-bubble.db_filename" title="Link to this definition"> link</a></dt>
+<dd><p>データベースファイルは game ディレクトリに配置されており、吹き出しの情報を格納しています。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.default_area">
+<span class="sig-name descname"><span class="pre">bubble.default_area</span></span> <span class="pre">=</span> <span class="pre">(15,</span> <span class="pre">1,</span> <span class="pre">8,</span> <span class="pre">5)</span><a class="headerlink" href="#var-bubble.default_area" title="Link to this definition"> link</a></dt>
+<dd><p>他のエリアが指定されなければ吹き出しが配置されるデフォルトのエリアです。これは (x, y, w, h) の形式のタプルであり、各値はグリッドのセルの番号です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.expand_area">
+<span class="sig-name descname"><span class="pre">bubble.expand_area</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span><a class="headerlink" href="#var-bubble.expand_area" title="Link to this definition"> link</a></dt>
+<dd><p>これはプロパティーのセット名から (left, top, right, bottom) のタプルへのマップです。このセットにあれば、その吹き出しのエリアは指定のピクセル数まで拡張されます。</p>
+<p>これは吹き出しを制作者が膨らませたより大きくします。これにより尻尾を考慮せずに吹き出しを膨らませられ、テキスト自体もプロパティーセットが変更されたり尻尾が移動したときでもその場にとどまれます。</p>
+<p>これはデフォルトでは次となります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="n">expand_area</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"bottom_left"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>
+    <span class="s2">"bottom_right"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>
+    <span class="s2">"top_left"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="s2">"top_right"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.layer">
+<span class="sig-name descname"><span class="pre">bubble.layer</span></span> <span class="pre">=</span> <span class="pre">"screens"</span><a class="headerlink" href="#var-bubble.layer" title="Link to this definition"> link</a></dt>
+<dd><p>保持されない吹き出しが配置されるレイヤー</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.properties">
+<span class="sig-name descname"><span class="pre">bubble.properties</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span><a class="headerlink" href="#var-bubble.properties" title="Link to this definition"> link</a></dt>
+<dd><p>これらは area とは別に吹き出しをカスタマイズするために使用できるプロパティーです。これはプロパティーのセット名からプロパティーと値の辞書へのマップです。これらのプロパティーはキャラクターに与えられたものよりも優先され、 <code class="docutils literal notranslate"><span class="pre">bubble</span></code> スクリーンに渡されます。</p>
+<p>これは <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> と同じ接頭辞システムを使用します。 <code class="docutils literal notranslate"><span class="pre">window_</span></code> で始まるプロパティーは接頭辞を取り除かれて bubble スクリーン内の吹き出し自身である id "window" を持つ Displayable に渡されます。 <code class="docutils literal notranslate"><span class="pre">what_</span></code> で始まるプロパティーは接頭辞が取り除かれ、 bubble スクリーン内の吹き出しのテキストである id "what" を持つ Displayable に渡されます。 <code class="docutils literal notranslate"><span class="pre">who_</span></code> を持つプロパティーも同様に扱われてキャラクター名に渡されます。 <code class="docutils literal notranslate"><span class="pre">show_</span></code> を持つプロパティーは bubble スクリーンへの引数として渡されます。</p>
+<p>新規ゲームの screens.rpy は次を含みます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="k">frame</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"gui/bubble.png"</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">95</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="na">properties</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"bottom_left"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_bottom_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"bottom_right"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_bottom_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"top_left"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_top_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"top_right"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_top_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>bubble.frame 変数は単に bubble.properties を簡単に定義するために使用されており、吹き出しの4つのスタイルのそれぞれに対して、吹き出しを反転して尻尾が正しい位置に来るようにするとともに、パディングを調整して尻尾のための余白を残しています。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.properties_order">
+<span class="sig-name descname"><span class="pre">bubble.properties_order</span></span> <span class="pre">=</span> <span class="pre">[</span> <span class="pre">]</span><a class="headerlink" href="#var-bubble.properties_order" title="Link to this definition"> link</a></dt>
+<dd><p>これは吹き出しエディターの表示サイクル順のプロパティーセット名のリストです。プロパティーセット名が指定されないと、プロパティーはアルファベット順のサイクルになります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.properties_callback">
+<span class="sig-name descname"><span class="pre">bubble.properties_callback</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-bubble.properties_callback" title="Link to this definition"> link</a></dt>
+<dd><p>None でなければ、これは画像タグを受け取り、その画像タグに使用されるべきプロパティー名のリストまたはタプルを、それらの名前を循環させる順序で返す関数でなければなりません。これは、 bubble.properties_order よりも優先され、キャラクターごとに bubble プロパティーのリストをカスタマイズするために使用できます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.retain_layer">
+<span class="sig-name descname"><span class="pre">bubble.retain_layer</span></span> <span class="pre">=</span> <span class="pre">"screens"</span><a class="headerlink" href="#var-bubble.retain_layer" title="Link to this definition"> link</a></dt>
+<dd><p>保持される吹き出しが配置されるレイヤー</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.rows">
+<span class="sig-name descname"><span class="pre">bubble.rows</span></span> <span class="pre">=</span> <span class="pre">24</span><a class="headerlink" href="#var-bubble.rows" title="Link to this definition"> link</a></dt>
+<dd><p>垂直方向での吹き出しの配置とサイズ決めに使用されるグリッドの細かさです。</p>
+</dd></dl>
+
+</section>
+<section id="bubble-screen">
+<span id="id2"></span><h2>Bubble スクリーン<a class="headerlink" href="#bubble-screen" title="Link to this heading"> link</a></h2>
+<p>デフォルトの <code class="docutils literal notranslate"><span class="pre">bubble</span></code> スクリーンは <code class="docutils literal notranslate"><span class="pre">screens.rpy</span></code> にあり、デフォルトの <code class="docutils literal notranslate"><span class="pre">say</span></code> スクリーンに似ています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">bubble</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+    <span class="na">style_prefix</span> <span class="s2">"bubble"</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="na">id</span> <span class="s2">"window"</span>
+
+        <span class="k">if</span> <span class="n">who</span> <span class="k">is</span> <span class="k">not</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="k">window</span><span class="p">:</span>
+                <span class="na">id</span> <span class="s2">"namebox"</span>
+                <span class="k">style</span> <span class="s2">"bubble_namebox"</span>
+
+                <span class="k">text</span> <span class="n">who</span><span class="p">:</span>
+                    <span class="na">id</span> <span class="s2">"who"</span>
+
+        <span class="k">text</span> <span class="n">what</span><span class="p">:</span>
+            <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+<p>say スクリーンとの違いは <code class="docutils literal notranslate"><span class="pre">bubble_window</span></code>, <code class="docutils literal notranslate"><span class="pre">bubble_what</span></code>, <code class="docutils literal notranslate"><span class="pre">bubble_namebox</span></code>, <code class="docutils literal notranslate"><span class="pre">bubble_who</span></code> を含むスタイルのセットを使用することです。これらのスタイルを直接カスタマイズするならば <a class="reference internal" href="#var-bubble.properties"><code class="xref std std-var docutils literal notranslate"><span class="pre">bubble.properties</span></code></a> のすべてのプロパティーセットのプロパティーを設定しなくても良いです。</p>
+<p>吹き出しにエフェクトを適用したければ、次のように表示と非表示の transform イベントを受け入れる transform を bubble screen に追加します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">bubble</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+    <span class="na">style_prefix</span> <span class="s2">"bubble"</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="na">id</span> <span class="s2">"window"</span>
+
+        <span class="k">at</span> <span class="k">transform</span><span class="p">:</span>
+            <span class="k">on</span> <span class="k">show</span><span class="p">:</span>
+                <span class="na">alpha</span> <span class="mf">0.0</span>
+                <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+
+            <span class="k">on</span> <span class="k">hide</span><span class="p">:</span>
+                <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+
+        <span class="k">if</span> <span class="n">who</span> <span class="k">is</span> <span class="k">not</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="k">window</span><span class="p">:</span>
+                <span class="na">id</span> <span class="s2">"namebox"</span>
+                <span class="k">style</span> <span class="s2">"bubble_namebox"</span>
+
+                <span class="k">text</span> <span class="n">who</span><span class="p">:</span>
+                    <span class="na">id</span> <span class="s2">"who"</span>
+
+        <span class="k">text</span> <span class="n">what</span><span class="p">:</span>
+            <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+</section>
+<section id="adding-bubble-support-to-a-game">
+<h2>吹き出しのサポートをゲームに追加する<a class="headerlink" href="#adding-bubble-support-to-a-game" title="Link to this heading"> link</a></h2>
+<p>Ren'Py 8.1 のリリース前に作成されたゲームには吹き出しようのデフォルトスクリーンと設定がありません。これの修正に2ステップかかります。まず次をダウンロードしてください :</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://raw.githubusercontent.com/renpy/renpy/master/gui/game/gui/bubble.png">https://raw.githubusercontent.com/renpy/renpy/master/gui/game/gui/bubble.png</a></p></li>
+<li><p><a class="reference external" href="https://raw.githubusercontent.com/renpy/renpy/master/gui/game/gui/thoughtbubble.png">https://raw.githubusercontent.com/renpy/renpy/master/gui/game/gui/thoughtbubble.png</a></p></li>
+</ul>
+<p>これらのファイルをあなたのゲームの <code class="docutils literal notranslate"><span class="pre">game/gui</span></code> ディレクトリーに配置し、次に screens.rpy の末尾に次を追加してください。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1">## Bubble screen ###############################################################</span>
+<span class="c1">##</span>
+<span class="c1">## The bubble screen is used to display dialogue to the player when using</span>
+<span class="c1">## speech bubbles. The bubble screen takes the same parameters as the say</span>
+<span class="c1">## screen, must create a displayable with the id of "what", and can create</span>
+<span class="c1">## displayables with the "namebox", "who", and "window" ids.</span>
+<span class="c1">##</span>
+<span class="c1">## https://www.renpy.org/doc/html/bubble.html#bubble-screen</span>
+
+<span class="k">screen</span> <span class="n">bubble</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+    <span class="na">style_prefix</span> <span class="s2">"bubble"</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="na">id</span> <span class="s2">"window"</span>
+
+        <span class="k">if</span> <span class="n">who</span> <span class="k">is</span> <span class="k">not</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="k">window</span><span class="p">:</span>
+                <span class="na">id</span> <span class="s2">"namebox"</span>
+                <span class="k">style</span> <span class="s2">"bubble_namebox"</span>
+
+                <span class="k">text</span> <span class="n">who</span><span class="p">:</span>
+                    <span class="na">id</span> <span class="s2">"who"</span>
+
+        <span class="k">text</span> <span class="n">what</span><span class="p">:</span>
+            <span class="na">id</span> <span class="s2">"what"</span>
+
+<span class="k">style</span> <span class="n">bubble_window</span> <span class="k">is</span> <span class="n">empty</span>
+<span class="k">style</span> <span class="n">bubble_namebox</span> <span class="k">is</span> <span class="n">empty</span>
+<span class="k">style</span> <span class="n">bubble_who</span> <span class="k">is</span> <span class="k">default</span>
+<span class="k">style</span> <span class="n">bubble_what</span> <span class="k">is</span> <span class="k">default</span>
+
+<span class="k">style</span> <span class="n">bubble_window</span><span class="p">:</span>
+    <span class="na">xpadding</span> <span class="mi">30</span>
+    <span class="na">top_padding</span> <span class="mi">5</span>
+    <span class="na">bottom_padding</span> <span class="mi">5</span>
+
+<span class="k">style</span> <span class="n">bubble_namebox</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.5</span>
+
+<span class="k">style</span> <span class="n">bubble_who</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.5</span>
+    <span class="na">textalign</span> <span class="mf">0.5</span>
+    <span class="na">color</span> <span class="s2">"#000"</span>
+
+<span class="k">style</span> <span class="n">bubble_what</span><span class="p">:</span>
+    <span class="na">align</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="na">text_align</span> <span class="mf">0.5</span>
+    <span class="na">layout</span> <span class="s2">"subtitle"</span>
+    <span class="na">color</span> <span class="s2">"#000"</span>
+
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="k">frame</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"gui/bubble.png"</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">95</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="n">thoughtframe</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"gui/thoughtbubble.png"</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="na">properties</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"bottom_left"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_bottom_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"bottom_right"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_bottom_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"top_left"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_top_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"top_right"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_top_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"thought"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">bubble</span><span class="o">.</span><span class="n">thoughtframe</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="n">expand_area</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"bottom_left"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>
+    <span class="s2">"bottom_right"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>
+    <span class="s2">"top_left"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="s2">"top_right"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="s2">"thought"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nvl_mode.html" class="btn btn-neutral float-left" title="NVL モード" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="input.html" class="btn btn-neutral float-right" title="テキスト入力" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

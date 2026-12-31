@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NVL模式教程 — Ren'Py 中文文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/nvl_mode.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="气泡式台词" href="bubble.html">
+    <link rel="prev" title="自动化测试" href="testcases.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空间
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 说明文档首页</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 插件开发</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 插件快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 插件开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 插件 API 参考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(图形用户接口)定制化指导</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py语言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">编程语言基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">脚本标签(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">对话(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">显示图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">游戏内菜单</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音频</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音频滤波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可视组件、变换和转场</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多语言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">变换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">变换特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">转场(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">层叠式图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">定制化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">样式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">样式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面语言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行为(action)、值(value)和函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名称</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面语言优化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置项变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">环境设定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">存储区配置项</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">定制鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可视组件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本着色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">启动器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">开发者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">交互式编导器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自动化测试</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">NVL模式教程</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#nvl-mode-getting-started">入门</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#nvl-monologue-mode">NVL的独白模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#nvl-mode-menu">NVL模式菜单</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#showing-and-hiding-the-nvl-mode-window">显示和隐藏NVL窗口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#customizing-characters">定制角色</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#config-variables">配置项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python">Python 函数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#nvl_clear"><code class="docutils literal notranslate"><span class="pre">nvl_clear()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl_hide"><code class="docutils literal notranslate"><span class="pre">nvl_hide()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl_menu"><code class="docutils literal notranslate"><span class="pre">nvl_menu()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl_show"><code class="docutils literal notranslate"><span class="pre">nvl_show()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#paged-rollback">Paged Rollback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-question-nvl">“The Question”的脚本(NVL模式版本)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">气泡式台词</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本输入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">头像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">画廊、音乐空间和场景回放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精灵(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">定制按键映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">对话历史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色对话</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">启动界面和加载等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py游戏的生命周期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存档、读档和回滚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高级GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面与Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">创作者定义的可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">创作者定义的语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">定制文本标签</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回调函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件读写</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color类</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基于模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函数和配置变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP请求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截图</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪贴板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用户年龄</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分发版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">构建发行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome浏览器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">树莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序内购</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手机端下载大容量游戏</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手势</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">终端用户文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">处理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">环境变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自动语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">库和开发工具文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">项目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行交互界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎开发者文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本编辑器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮肤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多语言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">变更、许可和制作人员</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">变更日志(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">变更日志 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不兼容的变更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">许可证</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">制作人员</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py开发赞助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文档语言"><a lang="en" href="../nvl_mode.html">English</a> <span lang="zh-CN" aria-current="true">简体中文</span> <a lang="zh-TW" href="../zh-TW/nvl_mode.html">繁體中文</a> <a lang="ja" href="../ja/nvl_mode.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">NVL模式教程</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/nvl_mode.rst" class="fa fa-git-square"> 文档捉虫</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此译本保留了已有译文，部分章节已按随 SDK 附带的 Ren’Py 8.6.2 修订。 <a href="../nvl_mode.html" lang="zh-CN">查看本页完整的 8.6.2 英文原文</a></p><section id="nvl">
+<span id="nvl-mode-tutorial"></span><h1>NVL模式教程<a class="headerlink" href="#nvl" title="Link to this heading"></a></h1>
+<p>视觉小说中总共有两种表现形式。ADV模式下使用界面底部的一个窗口显示对话和旁白，每次显示一行。NVL模式下使用几乎占据整个界面的一个窗口，每次能在界面上显示多行对话和旁白。</p>
+<p>在这篇教程中，我们会解释如何使用Ren’Py制作NVL模式的游戏。教程假设你已经熟悉Ren’Py的基本功能，至少看过 <a class="reference internal" href="quickstart.html"><span class="doc">快速入门</span></a> 内容。</p>
+<section id="nvl-mode-getting-started">
+<span id="id1"></span><h2>入门<a class="headerlink" href="#nvl-mode-getting-started" title="Link to this heading"></a></h2>
+<p>NVL模式可以通过两步操作添加到Ren’Py脚本中。第一步是定义使用NVL模式的角色，第二步是在每页结尾添加 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> 语句。</p>
+<p>在每个角色定义阶段，加入一个 <code class="docutils literal notranslate"><span class="pre">kind=nvl</span></code> 参数就定义了一个使用NVL模式的角色。例如，如果我们在快速入门手册定义的角色：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'希尔维亚'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">m</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'我'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8c8ff"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>改为使用NVL模式，定义方法变成：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'希尔维亚'</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">m</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'我'</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8c8ff"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>NVL模式的旁白可以使用如下定义：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">narrator</span> <span class="o">=</span> <span class="n">nvl_narrator</span>
+</pre></div>
+</div>
+<p>需要注意，我们也可以添加一个 <code class="docutils literal notranslate"><span class="pre">narrator</span></code> 的NVL模式定义。 <code class="docutils literal notranslate"><span class="pre">narrator</span></code> 角色用于不由任何其一个角色发言的内容。</p>
+<p>如果我们一直这样运行，开头的几行文本可以正常显示。一会之后，文本会显示到界面底部下面，就看不到了。要将脚本分割为多页，可以在分页的地方使用一个  <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> 语句。</p>
+<p>下面是一个使用分页的样例脚本：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="s2">"我得问问她！"</span>
+
+    <span class="n">m</span> <span class="s2">"嗯呣……你是否可以……"</span>
+    <span class="n">m</span> <span class="s2">"你是否可以做我的视觉小说画师？"</span>
+
+    <span class="k">nvl</span> <span class="k">clear</span>
+
+    <span class="s2">"沉默。"</span>
+    <span class="s2">"她有些吃惊，然后……"</span>
+
+    <span class="n">s</span> <span class="s2">"当然，不过，什么是</span><span class="se">\"</span><span class="s2">视觉小说</span><span class="se">\"</span><span class="s2">？"</span>
+
+    <span class="k">nvl</span> <span class="k">clear</span>
+</pre></div>
+</div>
+<p>NVL模式的游戏一般在每段都有更多文本，这个样例只是个最基础的NVL模式脚本。(适合用于不需要转场效果的电子小说(kinetic novel)。)</p>
+</section>
+<section id="nvl-monologue-mode">
+<span id="id2"></span><h2>NVL的独白模式<a class="headerlink" href="#nvl-monologue-mode" title="Link to this heading"></a></h2>
+<p>在NVL模式下也可以实现 <a class="reference internal" href="dialogue.html#monologue-mode"><span class="std std-ref">独白模式</span></a> 。
+某行包含文本标签(tag) <code class="docutils literal notranslate"><span class="pre">{clear}</span></code> 的脚本，在功能上等效于 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> 语句，并且会维持独白模式。
+举例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">s</span> <span class="s2">"""</span>
+<span class="s2">这是独白模式的一段文本。</span>
+
+<span class="s2">这是第二段文本，与第一段显示于同一页内。</span>
+
+<span class="si">{clear}</span>
+
+<span class="s2">页面清空了！</span>
+<span class="s2">"""</span>
+</pre></div>
+</div>
+</section>
+<section id="nvl-mode-menu">
+<span id="id3"></span><h2>NVL模式菜单<a class="headerlink" href="#nvl-mode-menu" title="Link to this heading"></a></h2>
+<p>ADV模式下，默认的菜单显示方式会占据整个界面。NVL模式下的菜单展现也有一个对应的变种，就是在当前NVL模式文本页面后面立刻显示菜单。</p>
+<p>要使用这个变种菜单，可以这样写：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="k">menu</span> <span class="o">=</span> <span class="n">nvl_menu</span>
+</pre></div>
+</div>
+<p>在选项菜单的某项被选择之后，菜单会消失，所以通常会在菜单之后使用一条“nvl clear”语句或者某些提示语。</p>
+<p><a class="reference internal" href="menus.html#menu-arguments"><span class="std std-ref">菜单入参</span></a> 也可以用于接入NVL模式菜单。只要把入参 <cite>nvl</cite> 的值设置为True。
+在一个游戏中混用NVL模式与ADV模式时，这个功能非常有用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">menu</span> <span class="p">(</span><span class="k">nvl</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="s2">"我偏好NVL模式。"</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="s2">"我更喜欢ADV模式。"</span><span class="p">:</span>
+        <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="showing-and-hiding-the-nvl-mode-window">
+<span id="id4"></span><h2>显示和隐藏NVL窗口<a class="headerlink" href="#showing-and-hiding-the-nvl-mode-window" title="Link to this heading"></a></h2>
+<p>使用标准的 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code> 和 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code> 语句就可以控制NVL模式窗口。
+如果需要在显示和隐藏窗口是选用默认转场，可以在脚本中使用如下配置：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">window_hide_transition</span> <span class="o">=</span> <span class="n">dissolve</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">window_show_transition</span> <span class="o">=</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>将 <a class="reference internal" href="config.html#var-config.empty_window"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.empty_window</span></code></a> 配置为 <code class="docutils literal notranslate"><span class="pre">nvl_show_core</span></code> 后，就能让NVL模式窗口使用转场(transition)显示。后面两行语句，配置了窗口显示和隐藏时使用的默认转场效果。</p>
+<p>一个显示和隐藏窗口的样例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">meadow</span><span class="p">:</span>
+
+    <span class="k">nvl</span> <span class="k">clear</span>
+
+    <span class="k">window</span> <span class="k">hide</span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">with</span> <span class="n">fade</span>
+    <span class="k">window</span> <span class="k">show</span>
+
+    <span class="s2">"我们抵达了城镇外的牧场。这里的秋天格外秀美。"</span>
+    <span class="s2">"童年时，我们经常在牧场里玩耍。"</span>
+
+    <span class="n">m</span> <span class="s2">"嗨……唔……"</span>
+
+    <span class="k">window</span> <span class="k">hide</span>
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+    <span class="k">window</span> <span class="k">show</span>
+
+    <span class="s2">"她把脸转向我，上面挂着微笑。"</span>
+    <span class="s2">"我得问问她！"</span>
+    <span class="n">m</span> <span class="s2">"嗯呣……你是否可以……"</span>
+    <span class="n">m</span> <span class="s2">"你是否可以做我的视觉小说画师？"</span>
+</pre></div>
+</div>
+<p>这里显示使用了 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">show</span></code> 和 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">hide</span></code> 语句控制NVL模式窗口的显示和隐藏。窗口可选使用转场，并且可以在游戏中混合使用NVL模式和ADV模式窗口。</p>
+</section>
+<section id="customizing-characters">
+<span id="id5"></span><h2>定制角色<a class="headerlink" href="#customizing-characters" title="Link to this heading"></a></h2>
+<p>NVL模式角色可以使用定制，具有几种不同的外观。希望创作者可以选取其中满足自己需求的。</p>
+<ol class="arabic simple">
+<li><p>默认外观是角色名字在左侧。名字后边开始为对话内容。角色名字的颜色由参数“color”控制。</p></li>
+</ol>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'希尔维亚'</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+</pre></div>
+</div>
+<ol class="arabic" start="2">
+<li><p>第二种外观是角色名字内嵌在文本中。角色发言内容包含在引号中。这里需要注意，角色名字放在参数“what_prefix”中，使用开放的引号。(闭合的引号放的是“what_suffix”参数。)</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="n">what_prefix</span><span class="o">=</span><span class="s2">"希尔维亚: </span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span>
+                     <span class="n">what_suffix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>第三种外观不直接分配角色名，把对话内容放在引号中。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="n">what_prefix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span> <span class="n">what_suffix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>由于第三种外观可能会让人难以区分谁在发言，我们可以使用“what_color”参数把对话染色。</p></li>
+</ol>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="n">what_prefix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span> <span class="n">what_suffix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span>
+                     <span class="n">what_color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+</pre></div>
+</div>
+<ol class="arabic simple" start="5">
+<li><p>当然，一个完全没有定制化的NVL模式角色也可以直接使用，前提是你想要把握整体显示效果。(常用于旁白。)</p></li>
+</ol>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="config-variables">
+<span id="id6"></span><h2>配置项<a class="headerlink" href="#config-variables" title="Link to this heading"></a></h2>
+<p>下列配置项控制NVL相关的功能。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_layer">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_layer</span></span> <span class="pre">=</span> <span class="pre">"screens"</span><a class="headerlink" href="#var-config.nvl_layer" title="Link to this definition"></a></dt>
+<dd><p>NVL界面使用的图层(layer)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_list_length">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_list_length</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-config.nvl_list_length" title="Link to this definition"></a></dt>
+<dd><p>若非None，该项表示NVL对话列表的最大长度。配置该项(通常用于将对话强制限制在一个固定高度内)，可以模仿一个可无限滚动的NVL窗口。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_page_ctc">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_page_ctc</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-config.nvl_page_ctc" title="Link to this definition"></a></dt>
+<dd><p>若非None，该项元素用于NVL模式角色的“点击继续”提示，会在底页面底部出现。(也就是后面跟一个“nvl clear”语句)。该项代替了 <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 的ctc参数。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_page_ctc_position">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_page_ctc_position</span></span> <span class="pre">=</span> <span class="pre">"nestled"</span><a class="headerlink" href="#var-config.nvl_page_ctc_position" title="Link to this definition"></a></dt>
+<dd><p>若非None，该项元素用于NVL模式角色的“点击继续”提示坐标，会在页面底部时出现。(也就是后面跟一个“nvl clear”语句)。该项代替了 <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 的ctc_position参数。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_paged_rollback">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_paged_rollback</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-config.nvl_paged_rollback" title="Link to this definition"></a></dt>
+<dd><p>若为True，NVL模式回滚时一次处理一整个页面。</p>
+</dd></dl>
+
+</section>
+<section id="python">
+<span id="nvl-mode-python-functions"></span><h2>Python 函数<a class="headerlink" href="#python" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="NVLCharacter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NVLCharacter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">who</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">renpy.object.Sentinel('NotSet')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NVLCharacter" title="Link to this definition"></a></dt>
+<dd><p>用于实现 NVL 模式。请使用下面的写法，由引擎间接调用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="k">nvl</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>NVLCharacter 有三个专属参数。</p>
+<dl class="simple">
+<dt><cite>clear</cite></dt><dd><p>为 True 时，在显示这一行之前清空 NVL 界面。</p>
+</dd>
+<dt><cite>page_ctc</cite></dt><dd><p>在 NVL 页末使用的点击继续提示。为 None 时采用 <a class="reference internal" href="#var-config.nvl_page_ctc"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.nvl_page_ctc</span></code></a> 的值。</p>
+</dd>
+<dt><cite>page_ctc_position</cite></dt><dd><p>NVL 页末的点击继续提示的位置。为 None 时采用 <a class="reference internal" href="#var-config.nvl_page_ctc_position"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.nvl_page_ctc_position</span></code></a> 的值。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nvl_clear">
+<span class="sig-name descname"><span class="pre">nvl_clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nvl_clear" title="Link to this definition"></a></dt>
+<dd><p>等效于 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> 语句。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nvl_hide">
+<span class="sig-name descname"><span class="pre">nvl_hide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">with_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nvl_hide" title="Link to this definition"></a></dt>
+<dd><p>等效于 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">hide</span></code> 语句。</p>
+<dl class="simple">
+<dt><cite>with_</cite></dt><dd><p>隐藏NVL模式窗口使用的转场(transition)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nvl_menu">
+<span class="sig-name descname"><span class="pre">nvl_menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nvl_menu" title="Link to this definition"></a></dt>
+<dd><p>使用NVL样式显示窗口的Python函数。很少直接使用。通常用于声明菜单变量，像这样：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="k">menu</span> <span class="o">=</span> <span class="n">nvl_menu</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nvl_show">
+<span class="sig-name descname"><span class="pre">nvl_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">with_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nvl_show" title="Link to this definition"></a></dt>
+<dd><p>等效于 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">show</span></code> 语句。</p>
+<dl class="simple">
+<dt><cite>with_</cite></dt><dd><p>显示NVL模式窗口使用的转场(transition)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="paged-rollback">
+<span id="id7"></span><h2>分页回滚<a class="headerlink" href="#paged-rollback" title="Link to this heading"></a></h2>
+<p>页面回滚操作会让Ren’Py一次回滚NVL模式的一个页面，而不是一次一个文本段落。在脚本中如下配置就能启用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">nvl_paged_rollback</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+</section>
+<section id="the-question-nvl">
+<span id="script-of-the-question-nvl-mode-edition"></span><h2>“The Question”的脚本(NVL模式版本)<a class="headerlink" href="#the-question-nvl" title="Link to this heading"></a></h2>
+<p>你可以在 <a class="reference internal" href="thequestion_nvl.html"><span class="doc">这里</span></a> 查看MVL模式版本的“The Question”。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="testcases.html" class="btn btn-neutral float-left" title="自动化测试" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bubble.html" class="btn btn-neutral float-right" title="气泡式台词" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

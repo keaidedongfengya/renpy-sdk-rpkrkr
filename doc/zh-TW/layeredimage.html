@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>層疊式圖像 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/layeredimage.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="3D舞台" href="3dstage.html">
+    <link rel="prev" title="Matrixcolor" href="matrixcolor.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">層疊式圖像</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#defining-layered-images">定義層疊式圖像</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#layeredimage">layeredimage語句</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#always">always語句</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#if">if語句</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#attribute">attribute語句</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#group">group語句</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#when">when表達式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#deprecated-properties">已棄用特性</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#layeredimage-pattern">範式和格式函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#layeredimage.format_function"><code class="docutils literal notranslate"><span class="pre">layeredimage.format_function()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#proxying-layered-images">層疊式圖像代理</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#LayeredImageProxy"><code class="docutils literal notranslate"><span class="pre">LayeredImageProxy</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#attribute-selection-process">選擇顯示屬性</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#advice">幾點建議</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#layeredimage-examples">樣例</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../layeredimage.html">English</a> <a lang="zh-CN" href="../zh-CN/layeredimage.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/layeredimage.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">層疊式圖像</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/layeredimage.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../layeredimage.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="layered-images">
+<span id="id1"></span><h1>層疊式圖像<a class="headerlink" href="#layered-images" title="Link to this heading"></a></h1>
+<p>當某個精靈(sprite)集的複雜度到達某個等級後，分別定義出每種可能的組合就會變得非常不便。
+例如，某個角色有4套服裝、4種髮型和6種表情，就總共有96種組合方式。
+針對每種可能的組合創建靜態圖像會占用很多磁碟空間和編程時間。</p>
+<p>為了應對這種使用場景，Ren’Py提供了一種辦法，可以定義多個圖層(layer)組成的圖像。
+(此處的圖層跟Ren’Py中其他地方的“圖層”不太一樣，更類似於Photoshop或者GIMP等繪圖程序中圖層的概念)。
+有兩種方法選擇圖層中需要顯示的元素，一種是通過圖像的 <a class="reference internal" href="displaying_images.html#concept-image"><span class="std std-ref">屬性</span></a> ，另一種是根據條件即時計算。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">layeredimage</span></code> 語句和一些指定格式的腳本可以定義層疊式圖像。
+<a class="reference internal" href="statement_equivalents.html#LayeredImage" title="LayeredImage"><code class="xref py py-func docutils literal notranslate"><span class="pre">LayeredImage()</span></code></a> 對象是另一種 Python 形式的層疊式圖像。它不是 <a class="reference internal" href="displayables.html"><span class="doc">可視組件</span></a>，但可以用 <code class="docutils literal notranslate"><span class="pre">image</span></code> 語句聲明，用法也與可視組件類似。</p>
+<p>本頁結尾包含了使用層疊式圖像的建議和樣例。</p>
+<section id="defining-layered-images">
+<span id="id2"></span><h2>定義層疊式圖像<a class="headerlink" href="#defining-layered-images" title="Link to this heading"></a></h2>
+<p>腳本語言需要引入若干圖層，然後使用一些語句定義圖層上要顯示的圖像。
+這裡是一個樣例，沒有什麼高超的靈感和技巧，只是在層疊式圖像上加上輪廓線。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">augustina</span><span class="p">:</span>
+    <span class="na">zoom</span> <span class="mf">1.4</span>
+    <span class="k">at</span> <span class="n">recolor_transform</span>
+
+    <span class="k">always</span><span class="p">:</span>
+        <span class="s2">"augustina_base"</span>
+
+    <span class="k">attribute</span> <span class="n">base2</span> <span class="k">default</span>
+
+    <span class="k">group</span> <span class="n">outfit</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">dress</span> <span class="k">default</span><span class="p">:</span>
+            <span class="s2">"augustina_dress"</span>
+        <span class="k">attribute</span> <span class="n">uniform</span>
+        <span class="k">attribute</span> <span class="n">psychedelic</span><span class="p">:</span>
+            <span class="k">image</span><span class="p">:</span>
+                <span class="s2">"augustina_dress"</span>
+                <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#f00"</span><span class="p">)</span>
+                <span class="n">linear</span> <span class="mi">1</span> <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#0f0"</span><span class="p">)</span>
+                <span class="n">linear</span> <span class="mi">1</span> <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#00f"</span><span class="p">)</span>
+                <span class="k">repeat</span>
+
+    <span class="k">group</span> <span class="n">face</span> <span class="k">auto</span><span class="p">:</span>
+        <span class="na">pos</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="k">attribute</span> <span class="n">neutral</span> <span class="k">default</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">augustina</span> <span class="c1"># 顯示裙子和neutral狀態表情</span>
+    <span class="n">aug</span> <span class="s2">"我喜歡這件裙子。"</span>
+
+    <span class="k">show</span> <span class="n">augustina</span> <span class="n">happy</span> <span class="c1"># 在auto組中自定生成定義</span>
+    <span class="n">aug</span> <span class="s2">"但我更喜歡……"</span>
+
+    <span class="k">show</span> <span class="n">augustina</span> <span class="n">uniform</span> <span class="o">-</span><span class="n">happy</span> <span class="c1"># 用校服替代裙子，neutral替代happy表情</span>
+    <span class="n">aug</span> <span class="s2">"這件制服！"</span>
+</pre></div>
+</div>
+<section id="layeredimage">
+<span id="layeredimage-statement"></span><h3>layeredimage語句<a class="headerlink" href="#layeredimage" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">layeredimage</span></code> 語句在Ren’Py用作某個層疊式圖像定義的開頭語句。
+該語句是Ren’Py腳本語言的一部分，可以在 <a class="reference internal" href="lifecycle.html#init-phase"><span class="std std-ref">初始化階段</span></a> 階段運行。
+與 <a class="reference internal" href="transforms.html#atl-image-statement"><span class="std std-ref">帶ATL語句塊的image語句</span></a> 類似，layeredimage語句在開頭定義圖像名稱並開啟一個語句塊，後面的內容則大相徑庭。
+圖像名稱中可以包含空格，類似於Ren’Py中的其他類型的圖像名稱。</p>
+<p>定義layeredimage的語句塊中可能包含下列語句，以及一些特性(property)。</p>
+<dl>
+<dt><cite>image_format</cite></dt><dd><p>如果給定的圖像是一個字串，並且提供了image_format特性，就將 <cite>image_format</cite> 插入到圖像名，根據得到的名稱搜尋對應的圖片文件。
+例如，“sprites/eileen/{image}.png”會在sprites子目錄下搜尋對應的png圖片文件。
+(auto組不使用image_format特性，因為auto組自動搜尋已定義的圖像對象而不是圖片文件。)</p>
+</dd>
+<dt><cite>format_function</cite></dt><dd><p>這是一個函數，在初始化階段執行，用於代替 <cite>layeredimage.format_function</cite> 函數，將圖像資訊格式化並傳入某個可視組件。</p>
+</dd>
+<dt><cite>attribute_function</cite></dt><dd><p>這是一個函數或可調用對象，用於調整最終顯示的圖像屬性(attribute)。
+在圖像上應用一些屬性時，該函數會被調用。函數會返回對應圖層調整後的屬性的集合。
+該函數可以用於計算負責的屬性依賴關係，或者隨機選擇屬性。詳見 <a class="reference internal" href="#attribute-selection-process"><span class="std std-ref">選擇顯示屬性</span></a> 。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>應用於層疊式圖像的一個變換(transform)或變換的列表。
+其也可以用於 <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">transform:</span></code> 形式的ATL語句塊，將ATL變換應用到層疊式圖像上。</p>
+</dd>
+<dt><a class="reference internal" href="transform_properties.html#transform-properties"><span class="std std-ref">transform properties</span></a></dt><dd><p>如果存在變換特性，都會用於構造一個應用於可視組件的 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform</span></code></a> 。</p>
+</dd>
+<dt><cite>offer_screen</cite></dt><dd><p>若為True，層疊式圖像將嘗試匹配整個界面，對其子組件調整位置和尺寸。
+若為False，層疊式圖像將嘗試在更小的包圍矩形空間內放置各元素，每次顯示的層疊式圖像可能並不一樣。</p>
+<p>若為None，即預設值，由配置項 <a class="reference internal" href="config.html#var-config.layeredimage_offer_screen"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.layeredimage_offer_screen</span></code></a> 決定。該配置項的預設值是True。</p>
+</dd>
+</dl>
+</section>
+<section id="always">
+<span id="id3"></span><h3>always語句<a class="headerlink" href="#always" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">always</span></code> 語句定義一個在層疊式圖像中始終顯示的圖像，該圖像不會與任何一個圖像屬性(attribute)做關聯。
+always語句必須提供一個可視組件，當然也可以使用特性(property)。
+這兩部分可以放在同一行，也可以放在一個語句塊(block)中。
+此處的可視組件可以使用ATL語句塊中 <code class="docutils literal notranslate"><span class="pre">image:</span></code> 來定義，類似於 <a class="reference internal" href="transforms.html#atl-image-statement"><span class="std std-ref">帶ATL語句塊的image語句</span></a>。</p>
+<p>always語句使用下列特性：</p>
+<dl class="simple">
+<dt><cite>when</cite></dt><dd><p><a class="reference internal" href="#when"><span class="std std-ref">when表達式</span></a> 表達式需要放在圓括號中。若指定該項，對應圖層只在層疊式圖像滿足表達式時才會顯示設置的對應屬性。</p>
+</dd>
+<dt><a class="reference internal" href="transform_properties.html#transform-properties"><span class="std std-ref">transform properties</span></a></dt><dd><p>如果存在變換特性，都會用於構造一個應用於可視組件的 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform()</span></code></a> 。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>應用於圖層的一個變換(transform)或變換的列表。
+此處也可以使用一個 <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">transform:</span></code> 開頭的ATL語句塊，定義的ATL變換將應用到對應可視組件上。</p>
+</dd>
+</dl>
+</section>
+<section id="if">
+<span id="id4"></span><h3>if語句<a class="headerlink" href="#if" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">if</span></code> 語句(或者更完整的if-elif-else語句)允許創作者設置一個或多個條件表達式。這些條件表達式會運行時進行計算。
+每個條件表達式與某個可視組件關聯，第一個結果為True的條件表達式對應的圖像會被顯示。如果沒有條件表達式為True，<code class="docutils literal notranslate"><span class="pre">else</span></code> 語句對應的圖像就會顯示。</p>
+<p>一個稍微複雜的 <code class="docutils literal notranslate"><span class="pre">if</span></code> 語句樣例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">glasses</span> <span class="o">==</span> <span class="s2">"evil"</span><span class="p">:</span>
+    <span class="s2">"augustina_glasses_evil"</span>
+<span class="k">elif</span> <span class="n">glasses</span> <span class="o">==</span> <span class="s2">"normal"</span><span class="p">:</span>
+    <span class="s2">"augustina_glasses"</span>
+<span class="k">elif</span> <span class="n">glasses</span> <span class="o">==</span> <span class="s2">"funky"</span><span class="p">:</span>
+    <span class="s2">"augustina_glasses_clown"</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="s2">"augustina_nose_mark"</span>
+</pre></div>
+</div>
+<p>每個分句必須指定一個可視組件。此處的可視組件可以是前面使用 <code class="docutils literal notranslate"><span class="pre">image:</span></code> 定義的圖像。
+if語句還可以使用下列特性(property)：</p>
+<dl class="simple">
+<dt><cite>when</cite></dt><dd><p><a class="reference internal" href="#when"><span class="std std-ref">when表達式</span></a> 表達式需要放在圓括號中。若指定該項，對應圖層只在層疊式圖像滿足表達式時才會顯示設置的對應屬性。</p>
+</dd>
+<dt><a class="reference internal" href="transform_properties.html#transform-properties"><span class="std std-ref">transform properties</span></a></dt><dd><p>如果存在變換特性，都會用於構造一個應用於可視組件的 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform()</span></code></a> 。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>應用於圖層的一個變換(transform)或變換的列表。
+此處也可以使用一個 <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">transform:</span></code> 開頭的ATL語句塊，定義的ATL變換將應用到對應可視組件上。</p>
+</dd>
+</dl>
+<p>當 <code class="docutils literal notranslate"><span class="pre">layeredimage</span></code> 語句運行時，<code class="docutils literal notranslate"><span class="pre">if</span></code> 語句就會轉換為 <a class="reference internal" href="displayables.html#ConditionSwitch" title="ConditionSwitch"><code class="xref py py-func docutils literal notranslate"><span class="pre">ConditionSwitch()</span></code></a> 。</p>
+<p><code class="docutils literal notranslate"><span class="pre">predict_all</span></code> 不為True時，應該避免修改if語句的條件表達式。因為層疊式圖像要嘛顯示要嘛即將顯示，修改if語句條件表達式會導致沒有預載入的圖像就被使用。
+這種設計主要用於很少變化的角色自訂選項。</p>
+</section>
+<section id="attribute">
+<span id="id5"></span><h3>attribute語句<a class="headerlink" href="#attribute" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">attribute</span></code> 語句添加了一個可視組件，當使用給定的屬性(attribute)時顯示對應的圖像(image)。
+比如，在前一個樣例中，調用 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">augustina</span> <span class="pre">dress</span></code> 會導致“augustina_dress”作為整個“augustina”的一部分並顯示。</p>
+<p>attribute語句使用一個屬性(attribute)名稱，這種情況下是一個詞(更準確的說，是一個圖像名稱，詳見 <a class="reference internal" href="language_basics.html#elements-of-statements"><span class="std std-ref">語句元素</span></a>)。
+其也可以使用兩個關鍵字。
+<code class="docutils literal notranslate"><span class="pre">default</span></code> 關鍵字表示，在沒有明確使用同組其他屬性的情況下作為預設的屬性。
+<code class="docutils literal notranslate"><span class="pre">null</span></code> 關鍵字防止Ren’Py自動搜索對應屬性的可視組件，
+對某些有使用條件 <cite>:ref:`elements-of-statements`</cite>，<cite>attribute_function</cite>，<a class="reference internal" href="config.html#var-config.adjust_attributes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.adjust_attributes</span></code></a> 和 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_attributes</span></code> 的屬性時很有用。</p>
+<p>相同的屬性名可以同時用在多個 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 分句中(<code class="docutils literal notranslate"><span class="pre">auto</span></code> 組自動定義的屬性會在後續另行說明)，
+在滿足條件時都顯示相應的可視組件(<cite>when</cite> 特性可以調整最終結果)。</p>
+<p>此處可指定的可視組件可以是前面使用 <code class="docutils literal notranslate"><span class="pre">image:</span></code> 定義的圖像。
+如果沒有直接給定可視組件(displayable)，Ren’Py會根據層疊式圖像名稱、組(group)、組變種(group variant)和屬性(attribute)，算出一個可視組件的名稱。
+詳見 <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">pattern</span></a> 章節。</p>
+<p>attribute語句使用下列特性(property)：</p>
+<dl class="simple">
+<dt><cite>when</cite></dt><dd><p><a class="reference internal" href="#when"><span class="std std-ref">when表達式</span></a> 表達式需要放在圓括號中。若指定該項，對應圖層只在層疊式圖像滿足表達式時才會顯示設置的對應屬性。</p>
+</dd>
+<dt><a class="reference internal" href="transform_properties.html#transform-properties"><span class="std std-ref">transform properties</span></a></dt><dd><p>如果存在變換特性，都會用於構造一個應用於可視組件的 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform()</span></code></a> 。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>應用於圖層的一個變換(transform)或變換的列表。
+此處也可以使用一個 <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">transform:</span></code> 開頭的ATL語句塊，定義的ATL變換將應用到對應可視組件上。</p>
+</dd>
+<dt><cite>variant</cite></dt><dd><p>此項是一個關鍵字，會作為屬性名(帶一個下劃線符號)搜索可視組件。
+該特性僅在未指定屬性且group帶變種的可視組件時使用才是合法的。</p>
+</dd>
+</dl>
+<p><cite>when</cite> 從句會基於最終圖像的屬性列表進行嘗試，具體方式詳見 <a class="reference internal" href="displaying_images.html#concept-image"><span class="std std-ref">這裡</span></a>，
+但它 <strong>不會修改</strong> 屬性列表。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eileen</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">a</span>
+    <span class="k">attribute</span> <span class="n">b</span> <span class="k">default</span> <span class="n">when</span> <span class="k">not</span> <span class="n">a</span>
+    <span class="k">attribute</span> <span class="n">c</span> <span class="k">default</span> <span class="n">when</span> <span class="k">not</span> <span class="n">b</span>
+</pre></div>
+</div>
+<p>在上面的例子中，屬性 <code class="docutils literal notranslate"><span class="pre">b</span></code> 和 <code class="docutils literal notranslate"><span class="pre">c</span></code> <em>總是</em> 屬性列表的一部分(原因是他們的 <code class="docutils literal notranslate"><span class="pre">default</span></code> 從句)。
+調用 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">a</span></code> 時，屬性 <code class="docutils literal notranslate"><span class="pre">a</span></code> 根據腳本中寫的需求決定是否顯示，而屬性 <code class="docutils literal notranslate"><span class="pre">b</span></code> 不同，因為有 <code class="docutils literal notranslate"><span class="pre">when</span></code> 特性的約束。
+但是，儘管對顯示結果不起作用，屬性 <code class="docutils literal notranslate"><span class="pre">b</span></code> 始終處於屬性列表中，即意味著屬性 <code class="docutils literal notranslate"><span class="pre">c</span></code> 始終對顯示結果不起作用。</p>
+</section>
+<section id="group">
+<span id="id6"></span><h3>group語句<a class="headerlink" href="#group" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">group</span></code> 語句可以將幾種屬性組成一個組(group)，同組內各屬性互斥。
+除非該組聲明為 <code class="docutils literal notranslate"><span class="pre">multiple</span></code>，否則同組內的屬性 <cite>a</cite> 和 <cite>b</cite> 用在諸如 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">a</span> <span class="pre">b</span></code> 之類地方會出現報錯。
+正確的用法是，只使用屬性 <cite>a</cite> 自動隱藏 <cite>b</cite>，反之亦然。
+另外，多個 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 從句傳入同一個屬性名是合法的。一般出現這種情況的原因是同一個屬性包含多個精靈(sprite)，詳見本節結尾內容。</p>
+<p><code class="docutils literal notranslate"><span class="pre">group</span></code> 語句使用一個名稱(name)。該名稱並不常用，但可以用於生成組內屬性的默認名稱。</p>
+<p>group名稱 <cite>multiple`</cite> 是預置的，可以將group設置為特殊的multiple類型。
+如此設置後，定義在同語句塊中的屬性可以不會衝突。
+可使同一個group內的圖像屬性不再互斥，並同時設置層疊式圖像的多個屬性。
+group與 <code class="docutils literal notranslate"><span class="pre">default</span></code> 關鍵字有衝突。
+注意 <code class="docutils literal notranslate"><span class="pre">multiple</span></code> 類型的group與其他普通group有很大區別，大多數時候並不適用普通group的設計思路。
+可以將 <code class="docutils literal notranslate"><span class="pre">multiple</span></code> 類型的group視為根本沒有名稱(name)。</p>
+<p>group名稱後面可能跟著關鍵字 <code class="docutils literal notranslate"><span class="pre">auto</span></code> 。
+如果在組內的任意屬性後面的確存在auto，且定義了組內的任意屬性後，Ren’Py會掃描自己的圖像列表以匹配組的正則表達式(詳見 <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">pattern</span></a>)。
+有個例外情況，傳入層疊式圖像的 <cite>format_function`</cite> 會被忽略。</p>
+<p>找到的所有圖像，如果匹配不到已定義的屬性，就會自動在組內添加屬性，就像使用 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 語句定義group一樣。
+詳見 <a class="reference internal" href="#layeredimage-examples"><span class="std std-ref">樣例</span></a> 章節的實際樣例。</p>
+<p>在以上這些可選的關鍵字後面，group語句第一行就可以聲明相應的特性(property)，也能以包含特性和屬性的語句塊形式跟著group後面。</p>
+<p>group語句可以使用 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 語句中設置的特性——即 <code class="docutils literal notranslate"><span class="pre">when</span></code>、<code class="docutils literal notranslate"><span class="pre">at</span></code> 等等。
+應用到整個組的特性會分別應用到組內的各個屬性(attribute)，但會被組內屬性自帶的特性所覆蓋。
+此外，有兩個特性是專門用於組的：</p>
+<p><cite>variant</cite></p>
+<blockquote>
+<div><p>該特性類似於 <code class="docutils literal notranslate"><span class="pre">attribute</span></code>，差別在於其不能傳給group中的_and_屬性。
+若指定該特性，其應該是一個字串，用於自動生成圖像名稱的屬性變種(詳見 <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">pattern</span></a>)，
+如果存在這項特性，它會作為圖像名範式的一部分，前提是對應屬性定義在 <code class="docutils literal notranslate"><span class="pre">auto</span></code> 組中。</p>
+</div></blockquote>
+<dl class="simple">
+<dt><cite>prefix</cite></dt><dd><p>給定的prefix前綴會加一個下劃線，並添加到手動或自動定義的屬性名稱前面。
+如果 <em>prefix</em> 為 <code class="docutils literal notranslate"><span class="pre">leftarm</span></code>，遇到的屬性名為 <code class="docutils literal notranslate"><span class="pre">attribute</span> <span class="pre">hip</span></code>，顯示圖像的完整腳本為 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">leftarm_hip</span></code>。</p>
+</dd>
+</dl>
+<p>一項屬性可以用於多個group。但這樣用會讓所有包含該屬性的group中的其他互斥屬性同時失效。
+這種機制可以用於服裝類，例如 <cite>dress`</cite> 屬性可以讓角色的上裝與下裝同時顯示或隱藏。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eileen</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">base</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">bottom</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">jeans</span> <span class="k">default</span>
+        <span class="k">attribute</span> <span class="n">dress</span> <span class="k">null</span>
+    <span class="k">group</span> <span class="n">top</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">shirt</span> <span class="k">default</span>
+        <span class="k">attribute</span> <span class="n">dress</span>
+</pre></div>
+</div>
+<p>定義在同一個層疊式圖像中一些同名的 <code class="docutils literal notranslate"><span class="pre">group</span></code> 語句塊，會被看作同一個組的不同部分。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eileen</span> <span class="n">sitting</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">base</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">arms</span> <span class="na">variant</span> <span class="k">behind</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">on_hips</span>
+        <span class="k">attribute</span> <span class="n">on_knees</span>
+        <span class="k">attribute</span> <span class="n">mixed</span>
+    <span class="k">attribute</span> <span class="n">table</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">arms</span> <span class="na">variant</span> <span class="n">infront</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">on_table</span> <span class="k">default</span>
+        <span class="k">attribute</span> <span class="n">holding_margarita</span>
+        <span class="k">attribute</span> <span class="n">mixed</span>
+</pre></div>
+</div>
+<p>在上面的例子中，<code class="docutils literal notranslate"><span class="pre">eileen_sitting_arms_behind_mixed.png</span></code> 包含在桌子後面的左手，
+<code class="docutils literal notranslate"><span class="pre">eileen_sitting_arms_infront_mixed.png</span></code> 包含在桌子前面的右手。
+當調用 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">sitting</span> <span class="pre">mixed</span></code> 時，兩個圖像同時顯示，分別在桌子前後。
+例子中的 <cite>on_hips</cite> 屬性與 <cite>on_table</cite> 屬性互斥，因為它倆沒有同一段代碼塊中聲明，卻屬於同一個組。</p>
+</section>
+</section>
+<section id="when">
+<span id="id7"></span><h2>when表達式<a class="headerlink" href="#when" title="Link to this heading"></a></h2>
+<p>一個when表達式可以根據層疊式圖像屬性集得到一個布爾型結果，啟動圖像的對應屬性。</p>
+<p>when表達式包含一個或多個屬性名，使用and或or關鍵字分隔，也可以使用not關鍵字表示邏輯“非”。
+創作者可以在表達式中使用圓括號定義運算優先度。</p>
+<p>樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">always</span><span class="p">:</span>
+    <span class="s2">"eileen_red_dress"</span>
+    <span class="n">when</span> <span class="n">b</span> <span class="k">and</span> <span class="k">not</span> <span class="n">c</span>
+    <span class="c1"># 當屬性b啟用而屬性c未啟用時，顯示該圖像</span>
+
+<span class="k">if</span> <span class="n">var</span><span class="p">:</span>
+    <span class="s2">"eileen_blue_ribbon"</span>
+    <span class="n">when</span> <span class="k">not</span> <span class="p">(</span><span class="n">a</span> <span class="k">or</span> <span class="n">b</span><span class="p">)</span>
+    <span class="c1"># 只有屬性a和b都未啟用時，顯示該圖像</span>
+
+<span class="k">attribute</span> <span class="n">a</span><span class="p">:</span>
+    <span class="s2">"eileen_a"</span>
+    <span class="n">when</span> <span class="n">b</span> <span class="k">or</span> <span class="n">e</span>
+    <span class="c1"># 當屬性b或c之一啟用時，顯示該圖像</span>
+</pre></div>
+</div>
+<section id="deprecated-properties">
+<span id="id8"></span><h3>已棄用特性<a class="headerlink" href="#deprecated-properties" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">always</span></code>、<code class="docutils literal notranslate"><span class="pre">if</span></code> 和 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 特性已棄用(deprecated)。在添加 <code class="docutils literal notranslate"><span class="pre">when</span></code> 之前的Ren’Py項目中可能用到這些特性。
+目前這些特性還可以生效，但後續都推薦使用 <code class="docutils literal notranslate"><span class="pre">when</span></code> 。</p>
+<p><cite>if_all</cite></p>
+<blockquote>
+<div><p>屬性名稱的字串或字串列表。如果出現了這項特性，只有所有特定的屬性都出現時，才顯示圖層。</p>
+</div></blockquote>
+<dl class="simple">
+<dt><cite>if_any</cite></dt><dd><p>屬性名稱的字串或字串列表。如果出現了這項特性，只要有任意特定的屬性出現時，就顯示圖層。</p>
+</dd>
+<dt><cite>if_not</cite></dt><dd><p>屬性名稱的字串或字串列表。如果出現了這項特性，只有所有特定的屬性都不出現時，才顯示圖層。</p>
+</dd>
+</dl>
+<p>To convert to the <code class="docutils literal notranslate"><span class="pre">when</span></code> syntax, you can replace
+若要轉換為等效 <code class="docutils literal notranslate"><span class="pre">when</span></code> 語法，例如之前的條件為：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">if_any</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]</span>
+<span class="n">if_all</span> <span class="p">[</span><span class="s2">"c"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">]</span>
+<span class="n">if_not</span> <span class="p">[</span><span class="s2">"e"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>轉換後：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">when</span> <span class="p">(</span><span class="n">a</span> <span class="k">or</span> <span class="n">b</span><span class="p">)</span> <span class="k">and</span> <span class="n">c</span> <span class="k">and</span> <span class="n">d</span> <span class="k">and</span> <span class="k">not</span> <span class="p">(</span><span class="n">e</span> <span class="k">or</span> <span class="n">f</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="layeredimage-pattern">
+<span id="id9"></span><h2>範式和格式函數<a class="headerlink" href="#layeredimage-pattern" title="Link to this heading"></a></h2>
+<p>不明確指定圖像屬性的範式，由下列部分構成：</p>
+<ul class="simple">
+<li><p>層疊式圖像名稱，空格使用下劃線替換。</p></li>
+<li><p>組(group)名稱，前提該組不是 <code class="docutils literal notranslate"><span class="pre">multiple</span></code> 類型。</p></li>
+<li><p>變種(variant)名稱。</p></li>
+<li><p>屬性(attribute)名稱。</p></li>
+</ul>
+<p>各部分都使用下劃線連接。例如，我們有一個名為“augustina work”的圖層圖像，名為“eyes”的組，
+那麼根據範式 augustina_work_eyes_<cite>attribute</cite> 匹配圖像。 如果帶一個 <cite>blue</cite> 的 <cite>variant</cite> ，就會根據範式 augustina_work_eyes_blue_<cite>attribute</cite> 進行匹配。
+在下例中：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">augustina</span> <span class="n">work</span><span class="p">:</span>
+    <span class="k">group</span> <span class="n">eyes</span> <span class="na">variant</span> <span class="n">blue</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">closed</span>
+</pre></div>
+</div>
+<p>圖像屬性(attribute)連結的圖像為 <code class="docutils literal notranslate"><span class="pre">"augustina_work_eyes_blue_closed"</span></code>。
+處理時對應的圖片檔案名為 <code class="file docutils literal notranslate"><span class="pre">augustina_work_eyes_blue_closed.png</span></code>。
+當然，這個例子中也可以使用 <a class="reference internal" href="displaying_images.html#image-statement"><span class="std std-ref">image語句</span></a> 顯式定義。</p>
+<p>可以使用 <cite>format_function</cite> 修改所有範式的結果：<a class="reference internal" href="#layeredimage.format_function" title="layeredimage.format_function"><code class="xref py py-func docutils literal notranslate"><span class="pre">layeredimage.format_function()</span></code></a> 就是一種格式函數的實現。
+請參考入參列表，需要的情況下可以用自己實現的 <cite>格式函數</cite> 替換它。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="layeredimage.format_function">
+<span class="sig-prename descclassname"><span class="pre">layeredimage.</span></span><span class="sig-name descname"><span class="pre">format_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">what</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_format</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#layeredimage.format_function" title="Link to this definition"></a></dt>
+<dd><p>調用該函數可以將各種屬性和情況的資訊串聯起來，並返回一個可視組件名。可以被創作者定義的函數替換，但增加的其他未知入參會被忽略。</p>
+<dl class="simple">
+<dt><cite>what</cite></dt><dd><p>一個字串，描述格式內容，可用於各類報錯資訊中。</p>
+</dd>
+<dt><cite>name</cite></dt><dd><p>層疊式圖像的名稱。</p>
+</dd>
+<dt><cite>group</cite></dt><dd><p>某個屬性的組(group)。未指定或其屬於某種情況的一部分時，可以為None。</p>
+</dd>
+<dt><cite>variant</cite></dt><dd><p>組(group)的變種入參，可以是None。</p>
+</dd>
+<dt><cite>attribute</cite></dt><dd><p>屬性自身。</p>
+</dd>
+<dt><cite>image</cite></dt><dd><p>一個可視組件或一個字串。</p>
+</dd>
+<dt><cite>image_format</cite></dt><dd><p>LayeredImage對象的 image_format 參數。</p>
+</dd>
+</dl>
+<p>如果 <cite>image</cite> 為None，那麼 <cite>name</cite>、<cite>group</cite> (若不是None)、<cite>variant</cite> (若不是None)和 <cite>attribute</cite> 使用下劃線連接得到的圖像會創建為 <cite>image</cite>，並返回圖像名稱對應的字串。</p>
+<p>如果 <cite>images</cite> 是一個字串，並且 <cite>image_format</cite> 不是None，<cite>image</cite> 轉為字串格式並獲取最終的可視組件。</p>
+<p>假設 <cite>name</cite> 的值是“eileen”，<cite>group</cite> 的值是“expression”，<cite>attribute</cite> 的值是“happy”，<cite>image</cite> 的結果就是“eileen_expression_happy”。
+假設 <cite>image_format</cite> 的值是“images/{image}.png”，最終Ren’Py找到的圖片文件就是“images/eileen_expression_happy.png”。
+但要注意不帶format入參時，上面兩種方法找到的都是同一個圖像。</p>
+</dd></dl>
+
+<p>需要注意，傳入 <cite>format_function</cite> 的參數不會改變 <code class="docutils literal notranslate"><span class="pre">auto</span></code> 組搜索圖像的結果。</p>
+</section>
+<section id="proxying-layered-images">
+<span id="id10"></span><h2>層疊式圖像代理<a class="headerlink" href="#proxying-layered-images" title="Link to this heading"></a></h2>
+<p>有時候，為了在多個地方使用同一個層疊式圖像，需要給層疊式圖像生成一個代理對象(proxy)。
+這樣設計的原因之一是，各處可能使用同一個精靈(sprite)的不同圖像尺寸；另一個原因則是，可以使用層疊式圖像作為對話框頭像(side image)。</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">LayeredImagePorxy()</span></code> 對象實現了這個功能，為層疊式圖像創建出可以在各處使用的副本。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">dupe</span> <span class="o">=</span> <span class="n">LayeredImageProxy</span><span class="p">(</span><span class="s2">"augustina"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>會創建一個可以獨立顯示的圖像副本。創建時也可以使用變換作為入參，直接指定剪裁和位置資訊用作頭像：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="k">side</span> <span class="n">augustina</span> <span class="o">=</span> <span class="n">LayeredImageProxy</span><span class="p">(</span><span class="s2">"augustina"</span><span class="p">,</span> <span class="n">Transform</span><span class="p">(</span><span class="na">crop</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">362</span><span class="p">,</span> <span class="mi">362</span><span class="p">),</span> <span class="na">xoffset</span><span class="o">=-</span><span class="mi">80</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>比較以下兩種不同的圖像定義：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">sepia_augustina_one</span> <span class="o">=</span> <span class="n">Transform</span><span class="p">(</span><span class="s2">"augustina"</span><span class="p">,</span> <span class="na">matrixcolor</span><span class="o">=</span><span class="n">SepiaMatrix</span><span class="p">())</span>
+<span class="k">image</span> <span class="n">sepia_augustina_two</span> <span class="o">=</span> <span class="n">LayeredImageProxy</span><span class="p">(</span><span class="s2">"augustina"</span><span class="p">,</span> <span class="n">Transform</span><span class="p">(</span><span class="na">matrixcolor</span><span class="o">=</span><span class="n">SepiaMatrix</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">sepia_augustina_one</span></code> 是層疊式圖像“augustina” <em>原生版本</em> 一個舊照片風格版本，也就是說不需要提供任何屬性(attribute)就可以顯示。
+而 <code class="docutils literal notranslate"><span class="pre">sepia_augustina_two</span></code> 則跟“augustina”一樣可以帶入各種屬性，並同時保持舊照片的風格。
+實現方法如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">augustina</span> <span class="n">happy</span> <span class="n">eyes_blue</span> <span class="n">dress</span>
+</pre></div>
+</div>
+<p>然後：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">sepia_augustina_one</span> <span class="n">happy</span> <span class="n">eyes_blue</span> <span class="n">dress</span>
+<span class="c1"># 無效。因為Transform對象不接受屬性(attribute)</span>
+
+<span class="k">show</span> <span class="n">sepia_augustina_two</span> <span class="n">happy</span> <span class="n">eyes_blue</span> <span class="n">dress</span>
+<span class="c1"># 有效。顯示“augustina happy eyes_blue dress”的舊照片風格。</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="LayeredImageProxy">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayeredImageProxy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LayeredImageProxy" title="Link to this definition"></a></dt>
+<dd><p>該類是一個類圖像對象，生成向某個層疊式圖像傳遞屬性的代理。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>一個字串，表示需要代理的層疊式圖像名稱。</p>
+</dd>
+<dt><cite>transform</cite></dt><dd><p>一個變換或變換列表，會應用到代理的圖像上。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="attribute-selection-process">
+<span id="id11"></span><h2>選擇顯示屬性<a class="headerlink" href="#attribute-selection-process" title="Link to this heading"></a></h2>
+<p>有多個因素會影響 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show語句</span></a> 最終顯示結果。
+為了明確說明各因素的作用順序，本段內容詳細說明了從 <code class="docutils literal notranslate"><span class="pre">show</span></code> 指令開始到螢幕最終顯示的完整流程。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">show</span></code> 語句根據後面跟隨的圖像標籤(image tag)，初始化屬性(attribute)的集合。</p></li>
+<li><p>如果 <a class="reference internal" href="config.html#var-config.adjust_attributes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.adjust_attributes</span></code></a> 成功匹配到圖像標籤並調用了相關函數，函數將返回一個處理後的屬性集合。
+此集合將替代上一步的屬性集合。</p></li>
+<li><p>如果配置項 <a class="reference internal" href="config.html#var-config.default_attribute_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_attribute_callbacks</span></code></a> 中定義了回調函數，當該函數的觸發條件達成時，
+調用函數並將執行結果的屬性加入到上一步的集合中。</p></li>
+</ul>
+<p>上述步驟並不僅限適用於層疊式圖像，Ren’Py對所有需要顯示的圖像和層疊式圖像都要經過前置處理。
+因此，圖像屬性集使用下面的步驟必須能找到一個並且只有一個有明確定義的圖像(或層疊式圖像，或Live2D)。
+詳見 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show語句章節</span></a>。</p>
+<ul class="simple">
+<li><p>show語句中包含的屬性會與層疊式圖像定義時的屬性合併，通過上述前兩步提出一些並保留剩下的。
+如果發現無法識別的屬性則會報錯。無報錯的情況下，Ren’Py根據存在的屬性與圖像標籤做匹配關聯。
+這步計算會考察部分屬性與圖像標籤的不相容限制。某些實際的不相容是由非multiple類型的組中的同名屬性引起，使用 <cite>when</cite> 分句就不會出現這種問題。
+這也是為什麼明明在從句中沒有某個屬性，Ren’Py卻認為該屬性應該啟用並顯示出來的原因，往往在 <cite>when</cite> 從句條件不滿足的情況下容易出現類似問題。
+(譯者註：這段原文使用了很多複雜長句，可能翻譯有誤。)</p></li>
+<li><p>如果某個 <code class="docutils literal notranslate"><span class="pre">attribute_function</span></code> 函數應用到層疊式圖像，將使用經過前述步驟篩選後的屬性作為入參調用該函數。
+該函數可能會返回一個略有差別的屬性集。</p></li>
+<li><p>再來一次不相容檢查，此次是全量檢查。
+這是最後一步處理，剩餘的屬性決定最終顯示效果。</p></li>
+</ul>
+</section>
+<section id="advice">
+<span id="id12"></span><h2>幾點建議<a class="headerlink" href="#advice" title="Link to this heading"></a></h2>
+<p><strong>在圖像名稱中使用下劃線。</strong></p>
+<p>默認情況下，Ren’Py中的層疊式圖像使用下劃線作為圖像名各段的分隔符號。
+可以在圖像中臨時使用空格，不過後面很可能會導致問題和故障。</p>
+<p>Ren’Py的一條規則是，如果創作者想要顯示一個圖像，那個圖像有一個同名圖像正在顯示，那麼就顯示那個同名圖像。
+這個規則也貫徹在層疊式圖像中。創作者可以直接定義並顯示圖層，不過也會導致奇怪的問題，比如一雙眼睛懸浮在空中。</p>
+<p>每個圖像使用的圖像標籤(tag)都與主圖像不同的話，就不存在這個問題了。</p>
+<p><strong>不需要剪裁圖層。</strong></p>
+<p>Ren’Py讀取圖像並載入到RAM之前會進行最佳化，將所有圖像剪裁到非透明像素的包圍框(bounding box)。
+因此，在圖像被正確預載入的前提下，創作者剪裁圖像並不會提升性能或減少圖像尺寸。</p>
+<p><strong>層疊式圖像不應使用運行過程中會發生變化的數據</strong></p>
+<p>注意，定義層疊式圖像之後，在 <code class="docutils literal notranslate"><span class="pre">layeredimage</span></code> 語句塊中的所有表達式都會在初始化階段計算，因此需要提前考慮各個 <code class="docutils literal notranslate"><span class="pre">if</span></code> 語句中的異常情況。
+這與ATL的變換不同，也與 <a class="reference internal" href="config.html#var-config.adjust_attributes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.adjust_attributes</span></code></a>、<a class="reference internal" href="config.html#var-config.default_attribute_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_attribute_callbacks</span></code></a> 和 <code class="docutils literal notranslate"><span class="pre">attribute_function</span></code> 配置不同。
+但與 <code class="docutils literal notranslate"><span class="pre">format_function</span></code> 類似，都只在層疊式圖像定義後調用。</p>
+<p><strong>選擇合適的語法</strong></p>
+<p>如果創作者想要一個總是可見的精靈(sprite)，可以使用 <code class="docutils literal notranslate"><span class="pre">always</span></code> 從句或 <code class="docutils literal notranslate"><span class="pre">attribute</span> <span class="pre">x</span> <span class="pre">default</span></code> 語法。
+<code class="docutils literal notranslate"><span class="pre">always</span></code> 語句要求創作者顯式提供可視組件(使用 <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">範式</span></a> 自動生成的屬性不行)，
+而 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 語句會要求“x”對應的屬性名在層疊式圖像中總是處於啟用狀態。</p>
+<p>如果創作者想要在使用 <code class="docutils literal notranslate"><span class="pre">show</span></code> 語句時向層疊式圖像傳入圖像屬性來決定具體顯示的內容，
+例如使用 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">happy</span></code> 更換 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">jeans</span></code>，則要在 <code class="docutils literal notranslate"><span class="pre">group</span></code> 語句塊中使用 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 語句(或在 <code class="docutils literal notranslate"><span class="pre">auto</span></code> 組中隱式)將兩個標籤設置為互斥關係。</p>
+<p>如果創作者想要根據某個Python變數或條件表達式決定顯示內容，則使用 <code class="docutils literal notranslate"><span class="pre">if</span></code> 語句。</p>
+<p>如果創作者“即要又要”(比如：使用 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">ribbon</span></code> 顯示藍色或紅色緞帶，緞帶顏色由某個變數決定；是否顯示緞帶又由 <code class="docutils literal notranslate"><span class="pre">ribbon</span></code> 屬性控制)，可以將各種屬性組織為不同“版本”，然後使用 <a class="reference internal" href="config.html#var-config.adjust_attributes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.adjust_attributes</span></code></a> 配置的函數處理。</p>
+</section>
+<section id="layeredimage-examples">
+<span id="id13"></span><h2>樣例<a class="headerlink" href="#layeredimage-examples" title="Link to this heading"></a></h2>
+<p><strong>範式和自動分組</strong></p>
+<p>假設下列文件已經存在，並放置到 images/ 目錄(或其子目錄)，使用以下代碼：</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>francis_base.png
+francis_face_neutral.png
+francis_face_angry.png
+francis_face_happy.png
+francis_face_very_happy.png
+francis_face annoyed.png
+francis_supersad.png
+</pre></div>
+</div>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">francis</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">base</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">face</span> <span class="k">auto</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">neutral</span> <span class="k">default</span>
+    <span class="k">attribute</span> <span class="n">supersad</span> <span class="k">image</span><span class="p">:</span>
+        <span class="s2">"#00c3"</span>
+        <span class="na">xysize</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>層疊式圖像 <code class="docutils literal notranslate"><span class="pre">francis</span></code> 會定義一個(預設的) <code class="docutils literal notranslate"><span class="pre">base</span></code> 屬性(attribute)，並使用 <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">範式</span></a> 與(自動定義的)圖像“francis_base”做關聯：
+使用下劃線將圖像名(“francis”)、組名稱(此例中沒有)、變種命中(此例中沒有)和屬性名按順序連接構成圖像名。</p>
+<p>接著，包含“face”並且符合範式的屬性都歸入到 <code class="docutils literal notranslate"><span class="pre">face</span></code> 組，即 <code class="docutils literal notranslate"><span class="pre">neutral</span></code> 屬性會與“francis_face_neutral”圖像關聯，“neutral”是該組中的一個屬性。</p>
+<p>在所有顯式出現的屬性都對照對應的圖像後，<code class="docutils literal notranslate"><span class="pre">face</span></code> 組就成了一個 <code class="docutils literal notranslate"><span class="pre">auto</span></code> 類型的組，所有存在的圖像(無論是否自動定義)都會通過範式進行匹配搜索。
+此例中，使用範式搜索後會找到3個圖像：“francis_face_angry”、“francis_face_happy”和“francis_face_very_happy”。
+分別對應 <code class="docutils literal notranslate"><span class="pre">angry</span></code>、<code class="docutils literal notranslate"><span class="pre">happy</span></code> 和 <code class="docutils literal notranslate"><span class="pre">very_happy</span></code> 三種屬性。
+但是不存在 <code class="docutils literal notranslate"><span class="pre">anoyed</span></code> 屬性，因為“francis_face annoyed”中有一個空格，不符合使用下劃線連接屬性的範式。</p>
+<p>最後定義了 <code class="docutils literal notranslate"><span class="pre">supersad</span></code> 屬性，因為可視組件是顯式聲明的，不需要通過範式搜索。
+roup, so they
+end up not being used in the <code class="docutils literal notranslate"><span class="pre">francis</span></code> layeredimage.
+圖像“francis_supersad”和“francis_face annoyed”會使用Ren’Py原本的 <a class="reference internal" href="displaying_images.html#images-directory"><span class="std std-ref">規則</span></a> 根據圖片檔案名生成圖像名，
+並且無法匹配任何一個屬性或auto組，因為無法用於 <code class="docutils literal notranslate"><span class="pre">francis</span></code> 層疊式圖像。</p>
+<p>可見使用範式關聯圖像與屬性，然後使用auto組能有效減少代碼量。
+同一個層疊式圖像值需要13行程式碼就可以定義完成。
+這種語法可以有效應對sprite圖集數量的幾何式增長——比如此例中添加任何關於face屬性的圖片不需要修改任何代碼。</p>
+<p><strong>Dynamism in attributes</strong>
+<strong>屬性的動態機制</strong></p>
+<p>下面的例子中，定義一些屬性，會根據某些變數發生變化：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eileen</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">base</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">outfit</span> <span class="k">auto</span>
+    <span class="k">group</span> <span class="n">ribbon</span> <span class="na">prefix</span> <span class="n">ribbon</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">red</span>
+        <span class="k">attribute</span> <span class="n">blue</span>
+
+<span class="k">default</span> <span class="n">eileen_ribbon_color</span> <span class="o">=</span> <span class="s2">"red"</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">eileen_adjuster</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+        <span class="n">atts</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+        <span class="k">if</span> <span class="s2">"ribbon"</span> <span class="k">in</span> <span class="n">atts</span><span class="p">:</span>
+            <span class="n">atts</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"ribbon"</span><span class="p">)</span>
+            <span class="n">atts</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"ribbon_"</span> <span class="o">+</span> <span class="n">eileen_ribbon_color</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">*</span><span class="n">atts</span>
+
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">adjust_attributes</span><span class="p">[</span><span class="s2">"eileen"</span><span class="p">]</span> <span class="o">=</span> <span class="n">eileen_adjuster</span>
+</pre></div>
+</div>
+<p><strong>在when特性中包含group</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">when</span></code> 特性不能指定group名稱，只能透過group內的某些屬性或完全不指定屬性來控制層疊式圖像的顯示。
+但是，依然有辦法可以實現，使用層疊式圖像語法控制內部組件的顯示。</p>
+<p>假設group沒有default屬性，可以添加一個默認的 <code class="docutils literal notranslate"><span class="pre">null</span></code> 屬性，實際用什麼做屬性隨個人喜好。
+之後，如果group內沒有啟用任何屬性，則啟用之前定義的屬性(實際上不會顯示內容)，並且當group隱藏時該屬性會再次啟用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eliza</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">head_and_hair</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">top</span> <span class="k">auto</span>
+    <span class="k">group</span> <span class="n">headtop</span> <span class="na">prefix</span> <span class="n">headtop</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">notop</span> <span class="k">null</span> <span class="k">default</span>
+        <span class="k">attribute</span> <span class="n">hat</span>
+        <span class="k">attribute</span> <span class="n">cap</span>
+    <span class="k">attribute</span> <span class="n">hair_patch</span> <span class="n">when</span> <span class="n">notop</span>
+</pre></div>
+</div>
+<p>這段樣例中，如果角色沒有戴帽子，hair_patch屬性僅在角色頂部圖層顯示Eliza的頭髮(也包括肩膀部分的頭髮)。</p>
+</section>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-layeredimage.predict_all">
+<span class="sig-name descname"><span class="pre">layeredimage.predict_all</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-layeredimage.predict_all" title="Link to this definition"></a></dt>
+<dd><p>設定由分層圖像的 <code class="docutils literal notranslate"><span class="pre">if</span></code> 語句生成的 ConditionSwitch 物件的 predict_all 參數。</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="matrixcolor.html" class="btn btn-neutral float-left" title="Matrixcolor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="3dstage.html" class="btn btn-neutral float-right" title="3D舞台" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NVL モード — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../nvl_mode.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="吹き出し" href="bubble.html">
+    <link rel="prev" title="自動テスト" href="testcases.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">NVL モード</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#getting-started">はじめに</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#nvl-mode-menus">NVL-mode Menus</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#showing-and-hiding-the-nvl-mode-window">NVL モード・ウィンドウの表示/非表示</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#customizing-characters">キャラクターのカスタマイズ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#config-variables">config 変数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-functions">Python 関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#nvl_clear"><code class="docutils literal notranslate"><span class="pre">nvl_clear()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl_hide"><code class="docutils literal notranslate"><span class="pre">nvl_hide()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl_menu"><code class="docutils literal notranslate"><span class="pre">nvl_menu()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl_show"><code class="docutils literal notranslate"><span class="pre">nvl_show()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#paged-rollback">ページ毎のロールバック</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#script-of-the-question-nvl-mode-edition">The Question のスクリプト (NVLモード版)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../nvl_mode.html">English</a> <a lang="zh-CN" href="../zh-CN/nvl_mode.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/nvl_mode.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">NVL モード</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/nvl_mode.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../nvl_mode.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="nvl-mode-tutorial">
+<h1>NVL モード<a class="headerlink" href="#nvl-mode-tutorial" title="Link to this heading"> link</a></h1>
+<p>ビジュアルノベルには、主に2つの表示方法があります。ADV スタイルのゲームでは、一般に画面の下部にあるウィンドウに台詞とナレーションを一度に一行だけ表示します。NVL スタイルのゲームでは、画面全体に広げられたウィンドウに一度に複数の行を表示します。</p>
+<p>このチュートリアルでは、Ren'Py を使った NVL モードのゲームをどのように作るかを説明します。このチュートリアルでは、 <a class="reference internal" href="quickstart.html"><span class="doc">クイックスタートマニュアル</span></a> で説明した Ren'Py の基本事項を熟知していることを前提とします。</p>
+<section id="getting-started">
+<h2>はじめに<a class="headerlink" href="#getting-started" title="Link to this heading"> link</a></h2>
+<p>NVL モードは、以下の手順で Ren'Py のスクリプトに追加できます。まず、キャラクターを NVL モードで宣言し、次にそれぞれのページの最後に <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> ステートメントを追加するだけです。</p>
+<p>キャラクターを NVL モードで使うように宣言するには、 <code class="docutils literal notranslate"><span class="pre">kind=nvl</span></code> パラメーターをそれぞれのキャラクター宣言に追加します。例えば、クイックスタートマニュアルのキャラクター宣言を引用すると</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Sylvie'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">m</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Me'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8c8ff"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>NVL モードに変更するには、これらの宣言を以下のようにします:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Sylvie'</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">m</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Me'</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8c8ff"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>NVL モードのナレーターは以下の定義によっても使用可能です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">narrator</span> <span class="o">=</span> <span class="n">nvl_narrator</span>
+</pre></div>
+</div>
+<p>ここで、 <code class="docutils literal notranslate"><span class="pre">narrator</span></code> という NVL モードのキャラクターも追加したことに注意してください。 <code class="docutils literal notranslate"><span class="pre">narrator</span></code> キャラクターは、関連付けられた名前を持たない、ナレーション行に使用されます。</p>
+<p>このようなゲームを実行すると、はじめの数行は普通に表示されますが、しばらくすると、行が画面下部よりも下に表示されてしまいます。スクリプトの途中で改ページをするには、それぞれのページの最後に <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> を含めます。</p>
+<p>次は、改ページを行うスクリプトの例です:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="s2">"I'll ask her..."</span>
+
+    <span class="n">m</span> <span class="s2">"Um... will you..."</span>
+    <span class="n">m</span> <span class="s2">"Will you be my artist for a visual novel?"</span>
+
+    <span class="k">nvl</span> <span class="k">clear</span>
+
+    <span class="s2">"Silence."</span>
+    <span class="s2">"She is shocked, and then..."</span>
+
+    <span class="n">s</span> <span class="s2">"Sure, but what is a </span><span class="se">\"</span><span class="s2">visual novel?</span><span class="se">\"</span><span class="s2">"</span>
+
+    <span class="k">nvl</span> <span class="k">clear</span>
+</pre></div>
+</div>
+<p>NVL モードのゲームでは一般的に段落ごとのテキスト量が多くなりますが、この例では基本的な NVL モードのスクリプトの例を示しています(トランジションの無いキネティックノベルでの使用に適しています)。</p>
+<p id="nvl-monologue-mode"><a class="reference internal" href="dialogue.html#monologue-mode"><span class="std std-ref">モノローグモード</span></a> は NVL モードでも同様に動作します。 <code class="docutils literal notranslate"><span class="pre">{clear}</span></code> テキストタグをその行に含むことはモノローグモードのままである他は <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> ステートメントと等しいです。 例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="n">s</span> <span class="s2">"""</span>
+<span class="s2">    This is one block of text in monologue mode.</span>
+
+<span class="s2">    This is a second block, on the same page as the first.</span>
+
+<span class="s2">    </span><span class="si">{clear}</span>
+
+<span class="s2">    The page just cleared!</span>
+<span class="s2">    """</span>
+</pre></div>
+</div>
+</section>
+<section id="nvl-mode-menus">
+<span id="nvl-mode-menu"></span><h2>NVL モードのメニュー<a class="headerlink" href="#nvl-mode-menus" title="Link to this heading"> link</a></h2>
+<p>デフォルトではメニューは ADV モードのもので表示され、画面全体を占めます。一方 NVL モードでは、NVL モード向けのメニューも表示できます。その場合、メニューは NVL モードの現在のページのテキストの直後に表示されます。</p>
+<p>NVL モードのメニュー表示を行うには、以下のように書きます:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="k">menu</span> <span class="o">=</span> <span class="n">nvl_menu</span>
+</pre></div>
+</div>
+<p>メニューは選択が行われた後に消去されるため、メニューを <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> に続けて表示したり、選択したものが何であるか分かるような表示をするようにすると良いでしょう。</p>
+<p><a class="reference internal" href="menus.html#menu-arguments"><span class="std std-ref">引数付き選択肢</span></a> を使用しても NVL-mode 選択肢にアクセスできます。これは <cite>nvl</cite> 引数に True を入れて実行できます。 NVL-mode と ADV-mode の選択肢を1つのゲーム内で併用するときに便利です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">menu</span> <span class="p">(</span><span class="k">nvl</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="s2">"I prefer NVL-mode."</span><span class="p">:</span>
+        <span class="k">pass</span>
+
+    <span class="s2">"ADV-mode is more for me."</span><span class="p">:</span>
+        <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="showing-and-hiding-the-nvl-mode-window">
+<h2>NVL モード・ウィンドウの表示/非表示<a class="headerlink" href="#showing-and-hiding-the-nvl-mode-window" title="Link to this heading"> link</a></h2>
+<p>NVL モード・ウィンドウは、標準の <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code> 及び <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code> ステートメントによって制御できます。ウィンドウの表示、非表示時のデフォルトトランジションを指定するには次のコードをゲームに追加します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">window_hide_transition</span> <span class="o">=</span> <span class="n">dissolve</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">window_show_transition</span> <span class="o">=</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>デフォルトの <a class="reference internal" href="config.html#var-config.empty_window"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.empty_window</span></code></a> は適切なウィンドウを自動的に選択するはずですが、 <a class="reference internal" href="config.html#var-config.empty_window"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.empty_window</span></code></a> を <code class="docutils literal notranslate"><span class="pre">nvl_show_core</span></code> に設定するとNVL モードウィンドウがトランジション中に強制的に表示されてしまいます(訳注: 以前はこの設定が必要な場合がありましたが現在のバージョンでは不要です。)。.:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">empty_window</span> <span class="o">=</span> <span class="n">nvl_show_core</span>
+</pre></div>
+</div>
+<p>window コマンドを用いてウィンドウの表示/非表示を行う例を次に示します:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">meadow</span><span class="p">:</span>
+
+    <span class="k">nvl</span> <span class="k">clear</span>
+
+    <span class="k">window</span> <span class="k">hide</span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">with</span> <span class="n">fade</span>
+    <span class="k">window</span> <span class="k">show</span>
+
+    <span class="s2">"We reached the meadows just outside our hometown. Autumn was so</span>
+     <span class="n">beautiful</span> <span class="n">here</span><span class="o">.</span><span class="s2">"</span>
+    <span class="s2">"When we were children, we often played here."</span>
+
+    <span class="n">m</span> <span class="s2">"Hey... ummm..."</span>
+
+    <span class="k">window</span> <span class="k">hide</span>
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+    <span class="k">window</span> <span class="k">show</span>
+
+    <span class="s2">"She turned to me and smiled."</span>
+    <span class="s2">"I'll ask her..."</span>
+    <span class="n">m</span> <span class="s2">"Ummm... will you..."</span>
+    <span class="n">m</span> <span class="s2">"Will you be my artist for a visual novel?"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">show</span></code> と <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">hide</span></code> コマンドは NVL モードのウィンドウを表示、非表示します。これらは任意でトランジションを受け取り、また、 NVL と ADV 両方のモードのウィンドウが混在するコードで使用出来ます。</p>
+</section>
+<section id="customizing-characters">
+<h2>キャラクターのカスタマイズ<a class="headerlink" href="#customizing-characters" title="Link to this heading"> link</a></h2>
+<p>NVL モード・キャラクターの外観はカスタマイズできるため、うまく設定すると作成中のゲームに最も適切な外観を選べます。</p>
+<ol class="arabic">
+<li><p>既定の状態ではキャラクター名が左側で、台詞がキャラクター名の右側にインデントされて配置されています。名前の色は「color」パラメーターで設定できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Sylvie'</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>2つ目では、キャラクター名をテキストに含みます。キャラクターが話した台詞はクォーテーション(")で囲まれています。ここでの注意点はキャラクター名が what_prefix パラメーターの中に開きクォーテーション(括弧開き)とともにあることです(閉じクォーテーションは what_suffix パラメーターの中にあります)。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="n">what_prefix</span><span class="o">=</span><span class="s2">"Sylvie: </span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span>
+                     <span class="n">what_suffix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>3つ目はキャラクター名を完全に省くとともに、台詞をクォーテーションの中に入れています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="n">what_prefix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span> <span class="n">what_suffix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>3つ目の表示は、誰が話した言葉なのかを見分けるのが難しくなる可能性があります。その場合は、「what_color」パラメーターを用いて台詞に色を付けられます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">,</span> <span class="n">what_prefix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span> <span class="n">what_suffix</span><span class="o">=</span><span class="s2">"</span><span class="se">\"</span><span class="s2">"</span><span class="p">,</span>
+                     <span class="n">what_color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+<li><p>もちろん、全くカスタマイズされていない NVL モードのキャラクターを使うこともできます(これはナレーターに使われることが多いです)。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ol>
+</section>
+<section id="config-variables">
+<h2>config 変数<a class="headerlink" href="#config-variables" title="Link to this heading"> link</a></h2>
+<p>以下の config 変数は nvl に関連する機能を制御します。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_layer">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_layer</span></span> <span class="pre">=</span> <span class="pre">"screens"</span><a class="headerlink" href="#var-config.nvl_layer" title="Link to this definition"> link</a></dt>
+<dd><p>NVLスクリーンを表示するレイヤーです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_list_length">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_list_length</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-config.nvl_list_length" title="Link to this definition"> link</a></dt>
+<dd><p>None か、NVLダイアログリストの最大長さです。これを設定して無限にスクロールするNVL ウィンドウを再現出来ます(しばしばダイアログを固定長に強制して問題になります)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_page_ctc">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_page_ctc</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-config.nvl_page_ctc" title="Link to this definition"> link</a></dt>
+<dd><p>None を指定するか、ページの最後 ( 直後に nvl clear ステートメントが続くもの ) で NVL キャラクターに使用する ctc を指定します。これは <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> の ctc パラメーターを置き換えます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_page_ctc_position">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_page_ctc_position</span></span> <span class="pre">=</span> <span class="pre">"nestled"</span><a class="headerlink" href="#var-config.nvl_page_ctc_position" title="Link to this definition"> link</a></dt>
+<dd><p>None を指定するか、ページの最後 ( 直後に nvl clear ステートメントが続くもの ) で NVL キャラクターに使用する ctc の座標を指定します。これは <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> の ctc_position パラメーターを置き換えます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.nvl_paged_rollback">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.nvl_paged_rollback</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-config.nvl_paged_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>True の場合、一度にページ全体に対して発生するNVLモード・ロールバックとなります。</p>
+</dd></dl>
+
+</section>
+<section id="python-functions">
+<h2>Python 関数<a class="headerlink" href="#python-functions" title="Link to this heading"> link</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="NVLCharacter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NVLCharacter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">who</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">renpy.object.Sentinel('NotSet')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#NVLCharacter" title="Link to this definition"></a></dt>
+<dd><p>NVL の実装に使います。直接呼び出さず、次のように記述します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="k">nvl</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>NVLCharacter 固有のパラメーターは三つです。</p>
+<dl class="simple">
+<dt><cite>clear</cite></dt><dd><p>True の場合、この行を表示する前に NVL スクリーンを消去します。</p>
+</dd>
+<dt><cite>page_ctc</cite></dt><dd><p>NVL ページ末尾のクリック待ち表示です。None の場合は <a class="reference internal" href="#var-config.nvl_page_ctc"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.nvl_page_ctc</span></code></a> を使います。</p>
+</dd>
+<dt><cite>page_ctc_position</cite></dt><dd><p>NVL ページ末尾のクリック待ち表示の位置です。None の場合は <a class="reference internal" href="#var-config.nvl_page_ctc_position"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.nvl_page_ctc_position</span></code></a> を使います。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nvl_clear">
+<span class="sig-name descname"><span class="pre">nvl_clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nvl_clear" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> ステートメントと Python 等価な Python 式です。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nvl_hide">
+<span class="sig-name descname"><span class="pre">nvl_hide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">with_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nvl_hide" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">hide</span></code> ステートメントと Python 等価な Python 式です。</p>
+<dl class="simple">
+<dt><cite>with_</cite></dt><dd><p>NVLモードウィンドウを非表示するトランジションです。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nvl_menu">
+<span class="sig-name descname"><span class="pre">nvl_menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nvl_menu" title="Link to this definition"> link</a></dt>
+<dd><p>NVL スタイルで選択肢を表示する Python 関数です。直接は滅多に使われず、代わりに <a class="reference internal" href="store_variables.html#var-menu"><code class="xref std std-var docutils literal notranslate"><span class="pre">menu</span></code></a> 変数に以下のように代入されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="k">menu</span> <span class="o">=</span> <span class="n">nvl_menu</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="nvl_show">
+<span class="sig-name descname"><span class="pre">nvl_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">with_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nvl_show" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">show</span></code> ステートメントに相当する Python 式です。</p>
+<dl class="simple">
+<dt><cite>with_</cite></dt><dd><p>NVLモードウィンドウを表示するトランジションです。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="paged-rollback">
+<h2>ページ毎のロールバック<a class="headerlink" href="#paged-rollback" title="Link to this heading"> link</a></h2>
+<p>ページ毎のロールバックにより、Ren'Py は NVL モードのページ1つを1回でロールバックするようになります。この機能は、以下のコードをスクリプトに入れて有効化できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">nvl_paged_rollback</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+</section>
+<section id="script-of-the-question-nvl-mode-edition">
+<h2>The Question のスクリプト (NVLモード版)<a class="headerlink" href="#script-of-the-question-nvl-mode-edition" title="Link to this heading"> link</a></h2>
+<p>NVL モード版の「The Question」の完全なスクリプトは、 <a class="reference internal" href="thequestion_nvl.html"><span class="doc">ここ</span></a> で入手できます。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="testcases.html" class="btn btn-neutral float-left" title="自動テスト" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bubble.html" class="btn btn-neutral float-right" title="吹き出し" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

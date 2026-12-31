@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Python語句 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/python.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="條件語句" href="conditional.html">
+    <link rel="prev" title="遊戲內菜單" href="menus.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Python語句</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#python-statement">Python</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#one-line-python-statement">單行Python語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#init-python">init python語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#define">define語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#default">default語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#names-in-the-store">儲存區變數名</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#named-stores">其他的命名儲存區</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#constant-stores">常量儲存區</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#jsondb">JSONDB</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#JSONDB"><code class="docutils literal notranslate"><span class="pre">JSONDB</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#python-module-package">第一方和第三方Python模組(module)和包(package)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#isinstance">回滾和isinstance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#python_dict"><code class="docutils literal notranslate"><span class="pre">python_dict</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python_list"><code class="docutils literal notranslate"><span class="pre">python_list</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#python_set"><code class="docutils literal notranslate"><span class="pre">python_set</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../python.html">English</a> <a lang="zh-CN" href="../zh-CN/python.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/python.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Python語句</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/python.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../python.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="python">
+<span id="id1"></span><h1>Python語句<a class="headerlink" href="#python" title="Link to this heading"></a></h1>
+<p>Ren’Py使用Python程序語言編寫，並且支持在Ren’Py腳本中包含Python語句。對Python的支持可以用在很多方面，從立一個flag到創建新的可視組件等。本節內容主要涵蓋Ren’Py腳本如何透過各種python語句直接調用Python的方法。</p>
+<p>從Ren’Py 8.4版本開始，Ren’Py支持Python 3.12。Ren’Py使用的Python版本可能會在未來的版本中更新。Ren’Py腳本應該相容Python 3.12及更高版本。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>如果你熟悉Python，將會是一項優勢。
+但並不是任何關於Python的東西都可以直接使用。
+例如，Ren’Py中沒有帶的Python包(package)都不能在Ren’Py中使用。</p>
+<p>Python中還有幾種數據結構，在存檔時可能會有問題。
+詳細資訊請閱讀 <a class="reference internal" href="save_load_rollback.html"><span class="doc">存檔、讀檔和回滾</span></a> 頁面，尤其是 <a class="reference internal" href="save_load_rollback.html#cant-save"><span class="std std-ref">不保存什麼</span></a> 部分。
+(對待文件、socket埠、疊代器、task、future執行緒和generator生成器需要特別小心。)</p>
+<p>最後，雖然很多語句都有等效的Python代碼，但等效Python往往不如直接用Ren’Py語句。
+例如，使用Ren’Py中的 <code class="docutils literal notranslate"><span class="pre">show</span></code> 語句時，圖像可以提前預載入，但如果用 <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.show`()</span></code> 函數則不能預載入。</p>
+</div>
+<section id="python-statement">
+<span id="id2"></span><h2>Python<a class="headerlink" href="#python-statement" title="Link to this heading"></a></h2>
+<p>python語句包含一個Python的語句塊(block)，當主控流程達到該語句時就會執行對應的語句塊。一條基本的python語句非常簡練：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span><span class="p">:</span>
+    <span class="n">flag</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<p>在必要時，python語句可以更複雜：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span><span class="p">:</span>
+    <span class="n">player_health</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">player_health</span> <span class="o">-</span> <span class="n">damage</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">enemy_vampire</span><span class="p">:</span>
+        <span class="n">enemy_health</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">enemy_health</span> <span class="o">+</span> <span class="n">damage</span><span class="p">,</span> <span class="n">enemy_max_health</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>這裡有兩個標識符可以改變python語句的表現：</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">hide</span></code></dt><dd><p>若出現了 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 標識符，python語句將會以匿名者視角運行Python語句塊。在該python語句塊執行完畢後，匿名者視角就會遺失。</p>
+<p>hide標識符允許Python使用不能保存的臨時變數——但也意味著儲存(store)對象不能直接接入儲存區(store)，而必須以欄位(field)的形式接入。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">in</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">in</span></code> 標識符包含一個變數名。Python會使用那個變數名所代表的儲存區(store)，而非默認儲存區。</p>
+</dd>
+</dl>
+</section>
+<section id="one-line-python-statement">
+<span id="dollar-line"></span><span id="id3"></span><h2>單行Python語句<a class="headerlink" href="#one-line-python-statement" title="Link to this heading"></a></h2>
+<p>最常見的情況就是只有一行Python語句，運行在默認儲存區內。例如，一行Python可以用來初始化或者更新一個flag。為了讓編寫只有一行的Python更精煉，這裡提供了單行Python語句。</p>
+<p>單行Python語句以美元符號($)開頭，一行語句內容可以包羅萬象。這是一些單行Python語句樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 立一個flag。</span>
+<span class="k">$</span> <span class="n">flag</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="c1"># 初始化一個變數。</span>
+<span class="k">$</span> <span class="n">romance_points</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="c1"># 變數自增。</span>
+<span class="k">$</span> <span class="n">romance_points</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="c1"># 調用Ren'Py函數。</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">movie_cutscene</span><span class="p">(</span><span class="s2">"opening.ogv"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>單行Python通常運行在預設的儲存區。</p>
+</section>
+<section id="init-python">
+<span id="init-python-statement"></span><h2>init python語句<a class="headerlink" href="#init-python" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> 語句在初始化階段運行，早於其他遊戲資源載入。在其他方面，這種功能可以用於定義類(class)和函數(function)，或者初始化樣式(style)、配置變數、持久化數據。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">auto_voice_function</span><span class="p">(</span><span class="n">ident</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"voice/"</span> <span class="o">+</span> <span class="n">ident</span> <span class="o">+</span> <span class="s2">".ogg"</span>
+
+    <span class="n">config</span><span class="o">.</span><span class="n">auto_voice</span> <span class="o">=</span> <span class="n">auto_voice_function</span>
+
+    <span class="k">if</span> <span class="n">persistent</span><span class="o">.</span><span class="n">endings</span> <span class="k">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">persistent</span><span class="o">.</span><span class="n">endings</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+
+<span class="k">init</span> <span class="mi">1</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="c1"># bad ending始終是解鎖狀態。</span>
+    <span class="n">persistent</span><span class="o">.</span><span class="n">endings</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"bad_ending"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>在 <code class="docutils literal notranslate"><span class="pre">init</span></code> 和 <code class="docutils literal notranslate"><span class="pre">python</span></code> 之間可以放一個運行優先度數值。如果沒有指定優先度，預設使用0。init語句按照優先度數值從低到高的順序運行。優先度相同的情況下，按照檔案名的unicode字元順序。文件內，從頭到尾順序運行。</p>
+<p>為了避免與Ren’Py引擎產生衝突，創作者最好選用-999到999範圍內作為優先度。負整數的優先度主要用在庫(library)和主題設置。普通的init語句應該使用0或者正整數作為優先度。</p>
+<p>init python語句也可以使用 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 或 <code class="docutils literal notranslate"><span class="pre">in</span></code> 分句。</p>
+<p>在init python語句中被賦值的變數不會用於存檔、讀檔，且不接受回滾。因此，在初始化完成後，這些變數值就不該改動。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>在Ren’Py內創建的類，沒有繼承自任何類或顯式繼承自 <code class="docutils literal notranslate"><span class="pre">object</span></code> 類，及其以上類的所有子類，都不支持 <code class="docutils literal notranslate"><span class="pre">__slots__</span></code> 屬性。
+在舊版本Ren’Py中回滾以上類的實例會出現奇怪的表現，在新版本中則會報錯。</p>
+<p>如果要定義可以存檔的類，創作者需要顯式繼承 <code class="docutils literal notranslate"><span class="pre">python_object</span></code>，不過那個類不支持回滾。</p>
+</div>
+</section>
+<section id="define">
+<span id="define-statement"></span><h2>define語句<a class="headerlink" href="#define" title="Link to this heading"></a></h2>
+<p>define語句在初始化時將一個變數賦值。此變數視為一個常量，初始化之後不應再改變。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>等價於(但會遺失一些好處，詳見下文)：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>define語句可以選擇使用一個命名儲存區(詳見下面的例子)，將儲存區名放在變數前面，用英文句號(.)連接。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">character</span><span class="o">.</span><span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>define語句可選擇帶一個索引值，使其可以在一個字典中設置元素：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">tag_layer</span><span class="p">[</span><span class="s2">"eileen"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"master"</span>
+</pre></div>
+</div>
+<p>除了使用等號 <code class="docutils literal notranslate"><span class="pre">=</span></code> ，define語句還可以使用另外兩個運算符。
+<code class="docutils literal notranslate"><span class="pre">+=</span></code> 運算符用於添加元素，還主要用於列表合併。
+<code class="docutils literal notranslate"><span class="pre">|=</span></code> 運算符主要用於集合合併。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">keymap</span><span class="p">[</span><span class="s2">"dismiss"</span><span class="p">]</span> <span class="o">+=</span> <span class="p">[</span> <span class="s2">"K_KP_PLUS"</span> <span class="p">]</span>
+<span class="k">define</span> <span class="n">endings</span> <span class="o">|=</span> <span class="p">{</span> <span class="s2">"best_ending"</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>define語句可以選擇使用一個優先度數值，放在 <code class="docutils literal notranslate"><span class="pre">define</span></code> 和變數名之間。如果沒有指定優先度，預設使用0。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="o">-</span><span class="mi">1</span> <span class="n">config</span><span class="o">.</span><span class="n">image_directories</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"images"</span><span class="p">,</span> <span class="s2">"dlc/images"</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>使用define語句的一個優點是，在聲明時它會記錄下檔案名和該行腳本編號，供啟動器(launcher)的導航(navigation)特性使用。
+另一個優點是，<a class="reference internal" href="developer_tools.html#lint"><span class="std std-ref">Lint</span></a> 可以檢查define後面的值，例如是否重複定義為不同的值。</p>
+<p>通過define語句定義的變數會被當作一個常數，不會保存或讀取，也不該被修改。
+(Ren’Py不做強制要求，但修改那些參數會導致不可預見的情況出現。)</p>
+</section>
+<section id="default">
+<span id="default-statement"></span><h2>default語句<a class="headerlink" href="#default" title="Link to this heading"></a></h2>
+<p>default語句給一個變數賦值，前提是該變數在遊戲啟動或者新遊戲載入時未定義。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">points</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>如果變數 <code class="docutils literal notranslate"><span class="pre">points</span></code> 在遊戲啟動時未定義，這條default語句等價於：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">points</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>如果變數 <code class="docutils literal notranslate"><span class="pre">points</span></code> 在遊戲載入時未定義，這條default語句等價於：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">after_load</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">points</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>default語句可以選擇使用一個命名儲存區(詳見下面的例子)，將儲存區名放在變數前面，用英文句號(.)連接。
+如果儲存區名稱不存在，則創建該名稱的儲存區。
+舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">schedule</span><span class="o">.</span><span class="n">day</span> <span class="o">=</span> <span class="mi">0</span>
+</pre></div>
+</div>
+<p>與 <code class="docutils literal notranslate"><span class="pre">define</span></code> 語句相同，<a class="reference internal" href="developer_tools.html#lint"><span class="std std-ref">Lint</span></a> 會對 <code class="docutils literal notranslate"><span class="pre">default</span></code> 語句進行檢查和最佳化。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>強烈推薦使用 <code class="docutils literal notranslate"><span class="pre">default</span></code> 設置遊戲中可能發生變化的每一個變數。
+如果使用 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> 或 <code class="docutils literal notranslate"><span class="pre">define</span></code> 定義某個變數，玩家在遊戲過程中該變數發生了變化，
+如果回到主選單或開啟新遊戲後，該變數與 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> 中的設置不一致，可能會導致一些遊戲內容提前“洩漏”。
+若有在start腳本標籤(label)中定義變數，會出現讀檔後某些變數不存在的問題。</p>
+</div>
+</section>
+<section id="names-in-the-store">
+<span id="id4"></span><h2>儲存區變數名<a class="headerlink" href="#names-in-the-store" title="Link to this heading"></a></h2>
+<p>Ren’Py儲存Python變數的地方稱作儲存區(store)。請務必保證你使用的儲存區名沒有衝突。</p>
+<p>define語句將一個值聲明為一個變數，也可用作定義一個角色對象。這也意味著角色和flag不能同名。</p>
+<p>下面這段有問題的腳本：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">$</span> <span class="n">e</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="n">e</span> <span class="s2">"你好，世界。"</span>
+
+    <span class="k">$</span> <span class="n">e</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">e</span> <span class="s2">"你得了一分！"</span>
+</pre></div>
+</div>
+<p>無法運行，因為變數 <cite>e</cite> 同時用作角色和flag。</p>
+<p>其他也常常需要放入儲存區的對象是轉場(transition)和變換(transform)。</p>
+<p>以下劃線 (_) 開頭的變數名是預留給Ren’Py內部使用。詳情可以查看 <a class="reference internal" href="reserved.html"><span class="doc">預留變數名目錄</span></a> 。</p>
+</section>
+<section id="named-stores">
+<span id="id5"></span><h2>其他的命名儲存區<a class="headerlink" href="#named-stores" title="Link to this heading"></a></h2>
+<p>命名儲存區提供了一種將Python函數和變數有效組織成模組(module)的方法。利用Python的模組化功能，你可以將命名衝突的可能性降到最小。
+每個儲存區都對應一個Python模組。預設的儲存區名為 <code class="docutils literal notranslate"><span class="pre">store</span></code>，使用 <code class="docutils literal notranslate"><span class="pre">store.named</span></code> 可以訪問對應名稱的儲存區。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">in</span></code> (<code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> 或 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">early</span></code>) 語句塊，
+或者 <code class="docutils literal notranslate"><span class="pre">default</span></code>、<code class="docutils literal notranslate"><span class="pre">define</span></code> 及 <a class="reference internal" href="transforms.html#transform-statement"><span class="std std-ref">transform</span></a> 語句，都可以創建命名儲存區。
+使用 <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">store.named</span> <span class="pre">import</span> <span class="pre">variable</span></code> 可以將變數導入儲存區。
+儲存區自身可以使用 <code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">store</span> <span class="pre">import</span> <span class="pre">named</span></code> 導入腳本中。</p>
+<p>命名儲存區可以通過 <code class="docutils literal notranslate"><span class="pre">python</span></code> 或 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">early</span></code>) 語句中的 <code class="docutils literal notranslate"><span class="pre">in</span></code> 分句讀取，
+使對應的python語句都在該命名儲存區內運行Python。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span> <span class="k">in</span> <span class="n">mystore</span><span class="p">:</span>
+
+    <span class="n">serial_number</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span> <span class="nf">serial</span><span class="p">():</span>
+
+        <span class="k">global</span> <span class="n">serial_number</span>
+        <span class="n">serial_number</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">serial_number</span>
+
+<span class="k">default</span> <span class="n">character_stats</span><span class="o">.</span><span class="n">chloe_substore</span><span class="o">.</span><span class="n">friends</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Eileen"</span><span class="p">,}</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">serial</span> <span class="o">=</span> <span class="n">mystore</span><span class="o">.</span><span class="n">serial</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="s2">"Lucy"</span> <span class="k">in</span> <span class="n">character_stats</span><span class="o">.</span><span class="n">chloe_substore</span><span class="o">.</span><span class="n">friends</span><span class="p">:</span>
+        <span class="n">chloe</span> <span class="s2">"露西是我的朋友！"</span>
+    <span class="k">elif</span> <span class="n">character_stats</span><span class="o">.</span><span class="n">chloe_substore</span><span class="o">.</span><span class="n">friends</span><span class="p">:</span>
+        <span class="n">chloe</span> <span class="s2">"我有很多朋友，但露西並不是其中之一。"</span>
+
+    <span class="k">python</span> <span class="k">in</span> <span class="n">character_stats</span><span class="o">.</span><span class="n">chloe_substore</span><span class="p">:</span>
+        <span class="n">friends</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"Jeremy"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>請注意，與Python一樣，import模組會重新綁定變數或類的名稱，而不是創建別名。更新從store命名空間導入的變數，並不會更新該store中同名變數的值。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span> <span class="k">in</span> <span class="n">mystore</span><span class="p">:</span>
+
+    <span class="na">value</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">store.mystore</span> <span class="kn">import</span> <span class="na">value</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">$</span> <span class="na">value</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="s2">"[value] equals 1, but [mystore.value] remains 0."</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">in</span></code> 語句塊中，預設的“outer”儲存區可以使用 <code class="docutils literal notranslate"><span class="pre">renpy.store</span></code> 或 <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">store</span></code> 讀寫數據。</p>
+<p>命名儲存區與默認儲存區在存檔、讀檔和回滾方面的情況一樣。
+特殊命名空間，比如 <code class="docutils literal notranslate"><span class="pre">persistent</span></code>、<code class="docutils literal notranslate"><span class="pre">config</span></code>、<code class="docutils literal notranslate"><span class="pre">renpy</span></code> 等，不支持在其內部再創建子儲存空間。</p>
+</section>
+<section id="constant-stores">
+<span id="id6"></span><h2>常量儲存區<a class="headerlink" href="#constant-stores" title="Link to this heading"></a></h2>
+<p>定義儲存區時，可以將內建變數 <code class="docutils literal notranslate"><span class="pre">_constan</span></code> 設置為True，這樣儲存區就會變成常量儲存區：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span> <span class="k">in</span> <span class="n">mystore</span><span class="p">:</span>
+    <span class="n">_constant</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<p>儲存區為常量時，其內部儲存的所有變數都不會存檔時保存，並且不參與回滾。</p>
+<p>常量儲存區中的變數僅能在初始化階段修改。
+在init語句塊(包括 <code class="docutils literal notranslate"><span class="pre">define</span></code>、<code class="docutils literal notranslate"><span class="pre">transform</span></code> 等語句)中完成初始化後，儲存區內所有數據都被當作常量。</p>
+<p>Ren’Py沒有辦法強制保證常量儲存區內的數據不會發生改變，所以創作者需要自己想辦法確保初始化階段之後不再會修改常量儲存區的數據。</p>
+<p>定義和使用常量儲存區，可以將部分不會變化的數據分離出來，減少存檔、讀檔和回滾時的數據操作，降低系統開銷。</p>
+<p>以下儲存區預設為常量儲存區：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">_errorhandling</span>
+<span class="n">_gamepad</span>
+<span class="n">_renpysteam</span>
+<span class="n">_warper</span>
+<span class="n">audio</span>
+<span class="n">achievement</span>
+<span class="n">build</span>
+<span class="n">director</span>
+<span class="n">iap</span>
+<span class="k">layeredimage</span>
+<span class="n">updater</span>
+</pre></div>
+</div>
+</section>
+<section id="jsondb">
+<span id="id7"></span><h2>JSONDB<a class="headerlink" href="#jsondb" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="JSONDB">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">JSONDB</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#JSONDB" title="Link to this definition"></a></dt>
+<dd><p>JSONDB是一個兩級資料庫，使用Json儲存數據。
+其可以被遊戲開發者在資料庫中儲存數據，用於遊戲腳本的版本控制。
+例如，可以儲存每一條say語句的相關資訊，控制對應say語句顯示的內容。</p>
+<p>JSONDB不適合儲存用戶行為導致的數據變化。 <a class="reference internal" href="persistent.html"><span class="doc">持久化數據</span></a> 或普通存檔文件更適合那種需求。</p>
+<p>資料庫應該只包含在Python中可以序列化為Json的數據類型，包括列表、字典(字串作為鍵)、字串、數值、True、False和None。
+請參閱 <a class="reference external" href="https://docs.python.org/3/library/json.html#encoders-and-decoders">Python文件</a> ，
+了解不同數據類型間的可互操性(interoperability)，以及數據格式轉換的方法和各種可能遇到的坑。</p>
+<p>兩級資料庫即使用字串作為鍵(key)的字典結構。
+第一級字典是只讀的，當使用某個鍵查詢第一級字典時，第二級字典才會被創建，創建時可以選擇預設的內容。
+第二級字典是可讀寫的，當第二級字典的某個鍵發生改變時，遊戲中對應的內容會在資料庫中保存。</p>
+<p>與其他持久化數據類似，JSONDB不受回滾操作的影響。</p>
+<p>JSONDB實例應該在初始化階段(在init python語句庫或使用define語句)創建，並自動保存在硬碟上。
+該實例創建後是至少包含一個鍵值對的字典。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">balloonData</span> <span class="o">=</span> <span class="n">JSONDB</span><span class="p">(</span><span class="s2">"balloon.json"</span><span class="p">,</span> <span class="k">default</span><span class="o">=</span><span class="p">{</span> <span class="s2">"enabled"</span> <span class="p">:</span> <span class="kc">False</span> <span class="p">})</span>
+</pre></div>
+</div>
+<p>以上代碼創建了一個JSONDB實例，並以預設值儲存在文件balloon.json中。
+第二級字典的數據能直接作為普通字典使用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">say</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+
+    <span class="k">default</span> <span class="n">bd</span> <span class="o">=</span> <span class="n">balloonData</span><span class="p">[</span><span class="n">renpy</span><span class="o">.</span><span class="n">get_translation_identifier</span><span class="p">()]</span>
+
+    <span class="k">if</span> <span class="n">bd</span><span class="p">[</span><span class="s2">"enabled"</span><span class="p">]:</span>
+        <span class="k">use</span> <span class="n">balloon_say</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">use</span> <span class="n">adv_say</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">developer</span><span class="p">:</span>
+        <span class="k">textbutton</span> <span class="s2">"Dialogue Balloon Mode"</span><span class="p">:</span>
+            <span class="na">action</span> <span class="n">ToggleDict</span><span class="p">(</span><span class="n">bd</span><span class="p">,</span> <span class="s2">"enabled"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>JSONDB構造器使用以下入參：</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>資料庫實際儲存的對應檔案名。默認以game目錄作為基礎路徑。
+推薦文件副檔名為“.json”。</p>
+</dd>
+<dt><cite>default</cite></dt><dd><p>若該入參不是None，其應該是一個字典性數據。當第二級字典創建時，該入參的數據會淺拷貝作為新字典的初始值。
+僅當至少有一個鍵值對發生改變時，新字典才會作為整個資料庫的一部分而保存。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="python-module-package">
+<span id="python-modules"></span><h2>第一方和第三方Python模組(module)和包(package)<a class="headerlink" href="#python-module-package" title="Link to this heading"></a></h2>
+<p>Ren’Py可以導入(import)純python的模組和包。創作者需要用在遊戲中的第一方的模組和包，可以直接放置在game文件夾裡。第三方的包可以放在game/python-packages文件夾裡。</p>
+<p>例如，如果要安裝requests包，創作者可以用命令行進入遊戲所在目錄，然後運行如下命令：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">pip</span> <span class="n">install</span> <span class="o">--</span><span class="n">target</span> <span class="n">game</span><span class="o">/</span><span class="k">python</span><span class="o">-</span><span class="n">packages</span> <span class="k">python</span><span class="o">-</span><span class="n">dateutil</span>
+</pre></div>
+</div>
+<p>無論何種情況，模組和包都可以導入(import)一個init python語句塊(block)中:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="kn">import</span> <span class="nn">dateutil.parser</span>
+</pre></div>
+</div>
+<p>並非所有的Python包都與Ren’Py相容。創作者需要自己先安裝並確保對應的包可以正常工作。</p>
+</section>
+<section id="isinstance">
+<span id="rollback-and-isinstance"></span><h2>回滾和isinstance<a class="headerlink" href="#isinstance" title="Link to this heading"></a></h2>
+<p>在.rpy文件裡定義的Python語句會格式轉換，使其允許回滾。從.py文件導入(import)的文件則不會發生這種格式轉換。因此，在Python中創建的對象無法使用回滾(rollback)操作，且在創建之後就最好不要更改。
+作為變換的一部分，Ren’Py將dict、list和set類替換為支持回滾的版本。這些類是內建類的子類，所以所有方法都會工作。然而，這些類無法使用isinstance函數檢測其是否為python內建的dict、list和set類的實例。
+為了解決這個問題，Ren’Py提供了Python內建的dict、list和set類的異名。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="python_dict">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">python_dict</span></span><a class="headerlink" href="#python_dict" title="Link to this definition"></a></dt>
+<dd><p>python_dict類是Python內建的dict類。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="python_list">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">python_list</span></span><a class="headerlink" href="#python_list" title="Link to this definition"></a></dt>
+<dd><p>python_list類是Python內建的list類。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="python_set">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">python_set</span></span><a class="headerlink" href="#python_set" title="Link to this definition"></a></dt>
+<dd><p>python_set類是Python內建的set類。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="menus.html" class="btn btn-neutral float-left" title="遊戲內菜單" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="conditional.html" class="btn btn-neutral float-right" title="條件語句" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

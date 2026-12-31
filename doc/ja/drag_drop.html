@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ドラッグ＆ドロップ — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../drag_drop.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="Sprite" href="sprites.html">
+    <link rel="prev" title="イメージギャラリー、ミュージックルーム、リプレイアクション" href="rooms.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ドラッグ＆ドロップ</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#dropping">ドロップ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#displayables">Displayable</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Drag"><code class="docutils literal notranslate"><span class="pre">Drag</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Drag.bottom"><code class="docutils literal notranslate"><span class="pre">Drag.bottom()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Drag.set_child"><code class="docutils literal notranslate"><span class="pre">Drag.set_child()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Drag.snap"><code class="docutils literal notranslate"><span class="pre">Drag.snap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Drag.top"><code class="docutils literal notranslate"><span class="pre">Drag.top()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#DragGroup"><code class="docutils literal notranslate"><span class="pre">DragGroup</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#DragGroup.add"><code class="docutils literal notranslate"><span class="pre">DragGroup.add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#DragGroup.get_child_by_name"><code class="docutils literal notranslate"><span class="pre">DragGroup.get_child_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#DragGroup.remove"><code class="docutils literal notranslate"><span class="pre">DragGroup.remove()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#examples">例</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../drag_drop.html">English</a> <a lang="zh-CN" href="../zh-CN/drag_drop.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/drag_drop.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ドラッグ＆ドロップ</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/drag_drop.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../drag_drop.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="drag-and-drop">
+<span id="id1"></span><h1>ドラッグ＆ドロップ<a class="headerlink" href="#drag-and-drop" title="Link to this heading"> link</a></h1>
+<p>Ren'Py にはマウスで画面上を移動できるドラッグドロップ displayable があります。ドラッグの使用法としては次があります :</p>
+<ul class="simple">
+<li><p>ウィンドウの位置合わせ、ウィンドウ位置を記憶できるようにする。</p></li>
+<li><p>カードを画面上でドラッグする必要のあるカードゲーム ( 例えばソリティア )。</p></li>
+<li><p>アイテムシステム。</p></li>
+<li><p>ドラッグで並び順を変えるシステム。</p></li>
+</ul>
+<p>ドラッグドロップ displayable は、上記やその他の場面においてドラッグドロップを実装できるようにします。ここに関係する2つのクラスがあります。 Drag クラスは、スクリーン上をドラッグできるもの、またはその上にドロップされたドラッグ可能なものを受け取れるもの、その両方が出来るもののいずれかを表します。 DragGroup クラスは Drag のグループを表します。ドラッグドロップを実行するためには、両方の Drag が同じドラッググループに属していなければなりません。</p>
+<p>ドラッグドロップシステムは <a class="reference internal" href="screens.html"><span class="doc">スクリーン言語</span></a> を通してか、または直接 displayable として使用できます。作成後に作成した Drag を参照する必要がないときは、スクリーン言語を使用すると良いでしょう。これはドラッグ可能オブジェクトが、ユーザーがスクリーン上に配置したウィンドウである場合などです。作成後も作成した Drag を参照する必要がある場合は、直接 Drag を作成し、それらを DragGroup に追加すると良いでしょう。</p>
+<section id="dropping">
+<h2>ドロップ<a class="headerlink" href="#dropping" title="Link to this heading"> link</a></h2>
+<p>Ren'Py にはドロップを実施する 2 つの方法があります。</p>
+<ul class="simple">
+<li><p><cite>mouse_drop</cite> が True なら、 drag はマウスカーソルの直下にあるドロップ可能なものにドロップします。</p></li>
+<li><p><cite>mouse_drop</cite> はデフォルトで False であり、そうならドロップはその drag ともっとも重なっているドロップ可能なものに行われます。</p></li>
+</ul>
+<p><cite>focus_mask</cite> が使用されるドラッグの開始時とは異なり、ドロップでは、透明ピクセルを含む、 ドラッグ可能なものとドロップ可能なものの矩形領域全体が考慮されます。drap と drop displayable はこれを考慮して一般的に矩形にして設計する必要があるでしょう。</p>
+</section>
+<section id="displayables">
+<h2>Displayable<a class="headerlink" href="#displayables" title="Link to this heading"> link</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="Drag">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Drag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">draggable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">droppable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_raise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dragging</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dragged</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropped</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_handle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_joined</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clicked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hovered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unhovered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mouse_drop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Drag" title="Link to this definition"> link</a></dt>
+<dd><p>それを囲んでいる領域上でドラッグ可能なオブジェクトを表わす displayable です。 Drag は他の Drag がドロップ可能な領域も表現できます。</p>
+<p>その内側で Drag が移動可能なものを親と呼びます。一般的には親は <a class="reference internal" href="displayables.html#Fixed" title="Fixed"><code class="xref py py-func docutils literal notranslate"><span class="pre">Fixed()</span></code></a> か <a class="reference internal" href="#DragGroup" title="DragGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">DragGroup</span></code></a> であるはずです。</p>
+<p>Drag は子を一つ持ちます。子の状態はドラッグドロップ処理の状態を反映します。 :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">selected_hover</span></code> ドラッグされている時。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">selected_idle</span></code> その上にドロップ可能な時。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hover</span></code> - マウスをクリックすればドラッグ可能オブジェクトをドラッグできる時。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">idle</span></code> それ以外。</p></li>
+</ul>
+<p>ドラッグで持てる部分はその子の内側の長方形です。ドラッグやクリックを実行するためにはマウスが Drag のその部分のピクセル上になければなりません。 <a class="reference internal" href="style_properties.html#style-property-focus_mask"><code class="xref std std-propref docutils literal notranslate"><span class="pre">focus_mask</span></code></a> プロパティーが True なら、さらにそのピクセルが不透明でなければなりません。</p>
+<p>新しく作成されたドラッグ可能なオブジェクトはデフォルトの DragGroup に追加されます。 ドラッグ可能オブジェクトは 一つの DragGroup にのみ所属できます。二つ目のグループに追加すると、最初のものからは削除されます。</p>
+<p>Drag が最初にレンダリングされる時に、それが所属する DragGroup からその座標を決定できない場合その左上の座標が基本的なレイアウトアルゴリズムを使用して算出されます。いったん座標が算出されると、その Drag に保存された座標を優先し、レイアウトプロパティーは無視されます。</p>
+<p>Transform はドラッグに直接適用するべきでありません。代わりに、ドラッグの子に Transform を適用してください。</p>
+<dl>
+<dt><cite>d</cite></dt><dd><p>与えられると、この Drag の子になります。 None でなければ Drag はこれに優先して child スタイルを使用します。</p>
+</dd>
+<dt><cite>drag_name</cite></dt><dd><p>None を指定するかこのドラッグ可能オブジェクトの名前を指定します。これはドラッグ可能オブジェクトの <cite>name</cite> プロパティーとして利用できます。もし同じ名前の Drag がその DragGroup に所属しているまたはしていたならこの Drag の最初の座標はそのドラッグ可能オブジェクトから受け取ります。</p>
+</dd>
+<dt><cite>draggable</cite></dt><dd><p>True の場合、Drag はスクリーン上をマウスでドラッグできます。</p>
+</dd>
+<dt><cite>droppable</cite></dt><dd><p>True なら他の Drag がこの Drag 上にドロップ可能です。</p>
+</dd>
+<dt><cite>drag_raise</cite></dt><dd><p>True ならこの Drag がドラッグされたときにトップまで持ち上げられます。他の Drag と接続されていたら、すべての接続された Drag も持ち上げられます。</p>
+</dd>
+<dt><cite>activated</cite></dt><dd><p>Drag 上でマウスが押されたとき呼び出されるコールバック ( またはコールバックのリスト ) です。ドラッグされている Drag のリストを引数に呼び出されます。このコールバックの返り値は無視されます。</p>
+</dd>
+<dt><cite>dragging</cite></dt><dd><p>Drag がドラッグ中に呼び出されるコールバック ( またはコールバックのリスト ) です。それは1つの引数で呼び出され、ドラッグされている Drag のリストです。コールバックが None 以外の値を返すと、その値はインタラクションの結果として返されます。</p>
+</dd>
+<dt><cite>dragged</cite></dt><dd><p>Drag がドラッグされた時に呼び出されるコールバック ( またはコールバックのリスト ) です。それは二つの引数で呼び出されます。一つ目はドラッグされている Drag のリストです。二つ目はその上にドロップされている Drag か、ドロップが起きていないなら None です。コールバックが None ではなく値を返すとその値はインタラクションの結果として返されます。</p>
+</dd>
+<dt><cite>dropped</cite></dt><dd><p>Drag がドロップされた時に呼び出されるコールバック ( またはコールバックのリスト ) です。それは二つの引数で呼び出されます。一つ目はその上にドロップされている Drag 二つ目はドラッグされている Drag のリストです。コールバックが None 以外の値を返すと、その値はインタラクションの結果として返されます。</p>
+<p>dragged と dropped のコールバックが同じイベントで起こされると、 dropped コールバックは dragged が None を返したときのみ呼び出されます。</p>
+</dd>
+<dt><cite>clicked</cite></dt><dd><p>Drag が移動なしでクリックされたときに、クリックされた Drag を引数に呼び出されるコールバックです。ドロップ可能オブジェクトもフォーカスを持て、クリックすることも可能です。 コールバックが None ではなく値を返したら、その値がインタラクションの結果として返されます。</p>
+</dd>
+<dt><cite>alternate</cite></dt><dd><p>Drag が(デスクトップの場合)右クリックされるか動かさないで長押し(モバイル)すると実行されるアクションです。このトリガーがモバイルプラットフォームで早すぎる場合は  <a class="reference internal" href="config.html#var-config.longpress_duration"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.longpress_duration</span></code></a> を大きくする必要があります。</p>
+</dd>
+<dt><cite>hovered</cite></dt><dd><p>Drag がフォーカスを所得すると実行するアクションです。</p>
+</dd>
+<dt><cite>unhovered</cite></dt><dd><p>Drag がフォーカスを失うと実行するアクションです。</p>
+</dd>
+<dt><cite>tooltip</cite></dt><dd><p>Drag がホバー状態で表示される tooltip です。</p>
+</dd>
+<dt><cite>drag_handle</cite></dt><dd><p>子内部のドラッグ有効範囲の位置を与える (x, y, width, height) のタプルです。このタプルには、 <a class="reference internal" href="style_properties.html#term-position"><span class="xref std std-term">positions</span></a> を含めます。</p>
+</dd>
+<dt><cite>drag_joined</cite></dt><dd><p>これは現在の Drag を引数として呼び出されます。ひとかたまりでドラッグしているドラッグ可能オブジェクトのタプル [ (drag, x, y) ] を返すことが期待されます。 <cite>x</cite>, <cite>y</cite> は Drag の互いに対するオフセットで、この drag に対するものではありません。 <cite>drag</cite> は組み合わされる Drag オブジェクトかそのような Drag の drag_name です。</p>
+</dd>
+<dt><cite>drag_offscreen</cite></dt><dd><p>drag が画面外へ動かせるかの条件を判定します。 drag_joined やサイズを変更出来る drag に使用すると、その drag が完全に画面外に出て画面に戻す方法がなくなる可能性があるため危険になり得ます。</p>
+<p>これは次のうちどれか1つであるべきです。 :</p>
+<dl>
+<dt>False</dt><dd><p>画面外への drag の移動を禁止します(デフォルト)。</p>
+</dd>
+<dt>True</dt><dd><p>どの方向にも画面外へのドラッグを許可します。</p>
+</dd>
+<dt>"horizontal"</dt><dd><p>水平方向のみ画面外へのドラッグを許可します。</p>
+</dd>
+<dt>"vertical"</dt><dd><p>垂直方向のみ画面外へのドラッグを許可します。</p>
+</dd>
+<dt>(width, height)</dt><dd><p>width とheight は共に整数でなければなりません。 (width, height) のサイズ分が画面内にある限り、画面外へドラッグできます。例えば (100, 100) ならば、その displayable の他の部分が画面外にあっても、少なくとも 100x100 ピクセルの領域が画面内に残っていると保証します。これをドラッグされている displayable の幅と高さに設定すると、全く画面外へのドラッグを許可しないのと同じになります。</p>
+</dd>
+<dt>(min_x, max_x, min_y, max_y)</dt><dd><p>min_x, max_x, min_y, max_y はそれぞれ整数であり、 min_x が左端からのピクセル数、 max_x が右端からのピクセル数です。 min_y と max_y の上端と下端との関係も同じです。ドラッグはその端が指定した端にぶつかるまで動かせます。 (0, 0, 0, 0) は全く画面外へのドラッグを許可しないのと同じになります。</p>
+<p>例えば (-100, 200, 0, 0) ならば drag は 100 ピクセル画面の端から左へドラッグでき、 200 ピクセル画面の端から右へドラッグできます。上下の画面外へのドラッグは許可しません。</p>
+<p>これを使用して、 drag を画面内の境界に制限できます。 (200, -200, 200, -200) なら画面の端から 200 ピクセル内でのみドラッグを許可します。</p>
+<p>これは drag の周りの追加の "境界" を想像しください。これは画面外に境界を置き、その中に drag を制限します。</p>
+</dd>
+<dt>callable</dt><dd><p>drag_offscreen には呼び出し可能オブジェクトも渡せます。引数は二つ必要となり、その drag のドラッグされた左上の座標を表す x と y 座標です。 drag の新しい (x, y) 座標となる (x, y) タプルを返さなければいけません。この呼び出し可能オブジェクトは drag の移動中頻繁に呼び出されます。例えば次の関数は drag を 300 ピクセル区切りにスナップします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">drag_snap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+
+    <span class="k">if</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">300</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">elif</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">600</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mi">300</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mi">600</span>
+
+    <span class="k">return</span> <span class="mi">200</span><span class="p">,</span> <span class="n">y</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</dd>
+<dt><cite>mouse_drop</cite></dt><dd><p>True なら、 drag はカーソル下の最初のドロップ可能な物にドロップされます。デフォルトでは False で drag は重なりがもっとも大きい ドロップ可能なものにドロップされます。</p>
+</dd>
+<dt><cite>drop_allowable</cite></dt><dd><p>現在ドラッグしているもののこれへのドロップを許可するか決定するコールバックです。二つの引数で呼び出され、一つ目はドロップを受け取る Drag, 二つ目はドラッグされている Drag のリストです。</p>
+</dd>
+<dt><cite>snapped</cite></dt><dd><p>ドラッグがスナップを完了すると呼び出されるコールバック(またはコールバックのリスト)です。4つの引数で呼び出されます。1つ目はスナップアニメーションが処理された Drag です。2つ目と3つ目は Drag がスナップするよう設定された x と y 座標です。4つ目は真偽値で、 True ならスナップアニメーションは成功し、 False なら中断しました。例えば次の関数はスナップアニメーションが中断されると、その Drag の start_x と start_y 位置を意図したスナップ位置に設定します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">snapped_callback</span><span class="p">(</span><span class="k">drag</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">completed</span><span class="p">):</span>
+    <span class="k">if</span> <span class="k">not</span> <span class="n">completed</span><span class="p">:</span>
+        <span class="k">drag</span><span class="o">.</span><span class="n">start_x</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="k">drag</span><span class="o">.</span><span class="n">start_y</span> <span class="o">=</span> <span class="n">y</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+<p><cite>d</cite> を除いてパラメーターのすべてはその Drag オブジェクトでフィールドとして ( 同じ名前で ) 利用可能です。さらに Drag がレンダリングされた後は次のフィールドが利用可能になります。</p>
+<dl class="simple">
+<dt><cite>x</cite>, <cite>y</cite></dt><dd><p>ピクセルでのその親に対する Drag の位置</p>
+</dd>
+<dt><cite>start_x</cite>, <cite>start_y</cite></dt><dd><p>ピクセルでのその親に対するドラッグ開始時の Drag の位置</p>
+</dd>
+<dt><cite>grab_x</cite>, <cite>grab_y</cite></dt><dd><p>ピクセルでのその Drag に対する捕まれた x, y 位置です。</p>
+</dd>
+<dt><cite>last_drop</cite></dt><dd><p>離せば現在の Drag をドロップできる最後尾の Drag であり、妥当な Drag が現在なければ None になります。</p>
+</dd>
+<dt><cite>snapping</cite></dt><dd><p>この Drag がスナップアニメーションの途中なら True になります。</p>
+</dd>
+<dt><cite>w</cite>, <cite>h</cite></dt><dd><p>Drag の子のピクセルでの幅と高さです。</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="Drag.bottom">
+<span class="sig-name descname"><span class="pre">bottom</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Drag.bottom" title="Link to this definition"> link</a></dt>
+<dd><p>この displayable をその DragGroup の最下端にします。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Drag.set_child">
+<span class="sig-name descname"><span class="pre">set_child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Drag.set_child" title="Link to this definition"> link</a></dt>
+<dd><p>この Drag の子を <cite>d</cite> に変更します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Drag.snap">
+<span class="sig-name descname"><span class="pre">snap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Drag.snap" title="Link to this definition"> link</a></dt>
+<dd><p>Drag の位置を変更します。 Drag が表示されていないと位置の変更は瞬間です。そうでなければ、位置の変更は <cite>delay</cite> 秒かけて任意のワーパーで行われ、ワーパーが指定されていなければ等速で移動します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Drag.top">
+<span class="sig-name descname"><span class="pre">top</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Drag.top" title="Link to this definition"> link</a></dt>
+<dd><p>この displayable をその DragGroup のトップに持ち上げます。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DragGroup">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">DragGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">children</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DragGroup" title="Link to this definition"> link</a></dt>
+<dd><p>Drag のグループを表します。ドラッグはその DragGroup 内部に制限されます。ドロップは同じ DragGroup に所属する Drag 間でのみ働きます。 Drag はそれが DragGroup の内側にあるときのみ持ち上げられます。</p>
+<p><a class="reference internal" href="displayables.html#Fixed" title="Fixed"><code class="xref py py-func docutils literal notranslate"><span class="pre">Fixed()</span></code></a> と同様に DragGroup はレイアウトされます。</p>
+<p>DragGroup のコンストラクターに渡されるすべての位置パラメーターはその DragGroup に追加される Drag であるべきです。</p>
+<dl class="simple">
+<dt><cite>min_overlap</cite></dt><dd><p>ドロップが受け入れられる最小のオーバーラップするピクセル数を表す整数です。</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="DragGroup.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DragGroup.add" title="Link to this definition"> link</a></dt>
+<dd><p>ドラッグされなければならない <cite>child</cite> をこの DragGroup に追加します。 <cite>child</cite> はこの DragGroup の他の全ての子の上に追加されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DragGroup.get_child_by_name">
+<span class="sig-name descname"><span class="pre">get_child_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DragGroup.get_child_by_name" title="Link to this definition"> link</a></dt>
+<dd><p><cite>name</cite> の drag_name を持つ DragGroup の最初の子を返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DragGroup.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DragGroup.remove" title="Link to this definition"> link</a></dt>
+<dd><p>DragGroup から <cite>child</cite> を除去します。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="examples">
+<h2>例<a class="headerlink" href="#examples" title="Link to this heading"> link</a></h2>
+<p>以下の say スクリーンの例では、スクリーン上をドラッグしてユーザーがウィンドウの位置を選べます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">say</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+
+    <span class="k">drag</span><span class="p">:</span>
+        <span class="na">drag_name</span> <span class="s2">"say"</span>
+        <span class="na">yalign</span> <span class="mf">1.0</span>
+        <span class="na">drag_handle</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+
+        <span class="k">window</span> <span class="na">id</span> <span class="s2">"window"</span><span class="p">:</span>
+            <span class="c1"># Ensure that the window is smaller than the screen.</span>
+            <span class="na">xmaximum</span> <span class="mi">600</span>
+
+            <span class="k">has</span> <span class="k">vbox</span>
+
+            <span class="k">if</span> <span class="n">who</span><span class="p">:</span>
+                <span class="k">text</span> <span class="n">who</span> <span class="na">id</span> <span class="s2">"who"</span>
+
+            <span class="k">text</span> <span class="n">what</span> <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+<p>こちらはより複雑な例で、どのようにゲームプレイにドラッグを使用して影響を与えられるかを示します。どのようにキャラクターをドラッグしてある場所に移せるかを表わしています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">detective_dragged</span><span class="p">(</span><span class="n">drags</span><span class="p">,</span> <span class="n">drop</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="k">not</span> <span class="n">drop</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="n">store</span><span class="o">.</span><span class="n">detective</span> <span class="o">=</span> <span class="n">drags</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="na">drag_name</span>
+        <span class="n">store</span><span class="o">.</span><span class="n">city</span> <span class="o">=</span> <span class="n">drop</span><span class="o">.</span><span class="na">drag_name</span>
+
+        <span class="k">return</span> <span class="kc">True</span>
+
+<span class="k">screen</span> <span class="n">send_detective_screen</span><span class="p">:</span>
+
+    <span class="c1"># A map as background.</span>
+    <span class="k">add</span> <span class="s2">"europe.jpg"</span>
+
+    <span class="c1"># A drag group ensures that the detectives and the cities can be</span>
+    <span class="c1"># dragged to each other.</span>
+    <span class="k">draggroup</span><span class="p">:</span>
+
+        <span class="c1"># Our detectives.</span>
+        <span class="k">drag</span><span class="p">:</span>
+            <span class="na">drag_name</span> <span class="s2">"Ivy"</span>
+            <span class="na">droppable</span> <span class="kc">False</span>
+            <span class="na">dragged</span> <span class="n">detective_dragged</span>
+            <span class="na">xpos</span> <span class="mi">100</span> <span class="na">ypos</span> <span class="mi">100</span>
+
+            <span class="k">add</span> <span class="s2">"ivy.png"</span>
+        <span class="k">drag</span><span class="p">:</span>
+            <span class="na">drag_name</span> <span class="s2">"Zack"</span>
+            <span class="na">droppable</span> <span class="kc">False</span>
+            <span class="na">dragged</span> <span class="n">detective_dragged</span>
+            <span class="na">xpos</span> <span class="mi">150</span> <span class="na">ypos</span> <span class="mi">100</span>
+
+            <span class="k">add</span> <span class="s2">"zack.png"</span>
+
+        <span class="c1"># The cities they can go to.</span>
+        <span class="k">drag</span><span class="p">:</span>
+            <span class="na">drag_name</span> <span class="s2">"London"</span>
+            <span class="na">draggable</span> <span class="kc">False</span>
+            <span class="na">xpos</span> <span class="mi">450</span> <span class="na">ypos</span> <span class="mi">140</span>
+
+            <span class="k">add</span> <span class="s2">"london.png"</span>
+
+        <span class="k">drag</span><span class="p">:</span>
+            <span class="na">drag_name</span> <span class="s2">"Paris"</span>
+            <span class="na">draggable</span> <span class="kc">False</span>
+            <span class="na">xpos</span> <span class="mi">500</span> <span class="na">ypos</span> <span class="mi">280</span>
+
+            <span class="k">add</span> <span class="s2">"paris.png"</span>
+
+<span class="k">label</span> <span class="n">send_detective</span><span class="p">:</span>
+    <span class="s2">"We need to investigate! Who should we send, and where should they go?"</span>
+
+    <span class="k">call</span> <span class="k">screen</span> <span class="n">send_detective_screen</span>
+
+    <span class="s2">"Okay, we'll send [detective] to [city]."</span>
+</pre></div>
+</div>
+<p>より複雑なシステムを正しく構築するためには、かなりのプログラミング技術が必要です。</p>
+<p id="as-example"><code class="docutils literal notranslate"><span class="pre">as</span></code> 節を使用して drag と変数を結び付け、その Drag のメソッドを呼び出すのに使用出来るようにします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">snap</span><span class="p">():</span>
+
+    <span class="k">drag</span><span class="p">:</span>
+        <span class="k">as</span> <span class="n">carmen</span>
+        <span class="na">draggable</span> <span class="kc">True</span>
+        <span class="na">xpos</span> <span class="mi">100</span> <span class="na">ypos</span> <span class="mi">100</span>
+        <span class="k">frame</span><span class="p">:</span>
+            <span class="k">style</span> <span class="s2">"empty"</span>
+            <span class="na">background</span> <span class="s2">"carmen.png"</span>
+            <span class="na">xysize</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+
+            <span class="k">vbox</span><span class="p">:</span>
+                <span class="k">textbutton</span> <span class="s2">"London"</span> <span class="na">action</span> <span class="n">Function</span><span class="p">(</span><span class="n">carmen</span><span class="o">.</span><span class="n">snap</span><span class="p">,</span> <span class="mi">450</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="s2">"Paris"</span> <span class="na">action</span> <span class="n">Function</span><span class="p">(</span><span class="n">carmen</span><span class="o">.</span><span class="n">snap</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">280</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rooms.html" class="btn btn-neutral float-left" title="イメージギャラリー、ミュージックルーム、リプレイアクション" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sprites.html" class="btn btn-neutral float-right" title="Sprite" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

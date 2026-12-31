@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ステートメントに相当するもの — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../statement_equivalents.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="セーブ、ロード、ロールバック" href="save_load_rollback.html">
+    <link rel="prev" title="実行中の Ren'Py ゲームのライフサイクル" href="lifecycle.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ステートメントに相当するもの</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#dialogue">台詞</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#proxy-functions">Proxy 関数</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.say"><code class="docutils literal notranslate"><span class="pre">renpy.say()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#dialogue-window-management">台詞ウィンドウの管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#window_hide"><code class="docutils literal notranslate"><span class="pre">_window_hide()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#window_show"><code class="docutils literal notranslate"><span class="pre">_window_show()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#choice-menus">選択肢</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.Choice"><code class="docutils literal notranslate"><span class="pre">renpy.Choice</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.display_menu"><code class="docutils literal notranslate"><span class="pre">renpy.display_menu()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#displaying-images">画像の表示</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_at_list"><code class="docutils literal notranslate"><span class="pre">renpy.get_at_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.hide"><code class="docutils literal notranslate"><span class="pre">renpy.hide()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.image"><code class="docutils literal notranslate"><span class="pre">renpy.image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.scene"><code class="docutils literal notranslate"><span class="pre">renpy.scene()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.show"><code class="docutils literal notranslate"><span class="pre">renpy.show()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.show_layer_at"><code class="docutils literal notranslate"><span class="pre">renpy.show_layer_at()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#transitions">トランジション</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.with_statement"><code class="docutils literal notranslate"><span class="pre">renpy.with_statement()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#jump">Jump</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.jump"><code class="docutils literal notranslate"><span class="pre">renpy.jump()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#call">Call</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.call"><code class="docutils literal notranslate"><span class="pre">renpy.call()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.return_statement"><code class="docutils literal notranslate"><span class="pre">renpy.return_statement()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pause">Pause</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.pause"><code class="docutils literal notranslate"><span class="pre">renpy.pause()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#layeredimage">Layeredimage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Attribute"><code class="docutils literal notranslate"><span class="pre">Attribute</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Condition"><code class="docutils literal notranslate"><span class="pre">Condition</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ConditionGroup"><code class="docutils literal notranslate"><span class="pre">ConditionGroup</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#LayeredImage"><code class="docutils literal notranslate"><span class="pre">LayeredImage</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#LayeredImage.add"><code class="docutils literal notranslate"><span class="pre">LayeredImage.add()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../statement_equivalents.html">English</a> <a lang="zh-CN" href="../zh-CN/statement_equivalents.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/statement_equivalents.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ステートメントに相当するもの</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/statement_equivalents.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../statement_equivalents.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="statement-equivalents">
+<h1>ステートメントに相当するもの<a class="headerlink" href="#statement-equivalents" title="Link to this heading"> link</a></h1>
+<p>Ren'Py のスクリプトを Python コードで記述できるようにするため、それぞれの Ren'Py のステートメントには Python のコードで相当するものがあります。これは通常 Python の関数で構成されていますが、ステートメントに相当した動作をする複数のコードで構成されることもあります。</p>
+<p>元のステートメントの代わりに相当するステートメントを使用すると、通常 <a class="reference internal" href="developer_tools.html#lint"><span class="std std-ref">Lint</span></a> によるチェックと予測最適化がなくなるため、ゲームのチェックが容易にできなくなり、動作の軽快さも低下する可能性があるので注意してください。場合によっては機能を無化する可能性もあります。</p>
+<section id="dialogue">
+<h2>台詞<a class="headerlink" href="#dialogue" title="Link to this heading"> link</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>既読文章のスキップのようないくつかの機能は python 版では利用出来ず、通常の say ステートメントの使用でのみ有効です。</p>
+</div>
+<p>Ren'Py の <a class="reference internal" href="dialogue.html#say-statement"><span class="std std-ref">say ステートメント</span></a> は(作成された)キャラクターオブジェクトの関数としての呼び出しに相当します。ナレーションの表示も <code class="docutils literal notranslate"><span class="pre">narrator</span></code> キャラクターを使用して同様に行われます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span>
+<span class="k">$</span> <span class="n">e</span><span class="p">(</span><span class="s2">"Hello, world."</span><span class="p">)</span>
+
+<span class="s2">"And then the sun exploded."</span>
+<span class="k">$</span> <span class="n">narrator</span><span class="p">(</span><span class="s2">"And then the sun exploded."</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="proxy-functions">
+<span id="say-proxy"></span><h3>Proxy 関数<a class="headerlink" href="#proxy-functions" title="Link to this heading"> link</a></h3>
+<p>キャラクターと関数オブジェクトの等価性はその他の面でも同様に働きます。 python 関数を宣言して、キャラクターオブジェクトの代わりに使用できます。例えば、以下の関数は二人のキャラクターを選択するために変数を使用しています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">lucy_normal</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Lucy"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">lucy_evil</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Evil Lucy"</span><span class="p">)</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">l</span><span class="p">(</span><span class="n">what</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">lucy_is_evil</span><span class="p">:</span>
+            <span class="n">lucy_evil</span><span class="p">(</span><span class="n">what</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lucy_normal</span><span class="p">(</span><span class="n">what</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">$</span> <span class="n">lucy_is_evil</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="n">l</span> <span class="s2">"Usually, I feel quite normal."</span>
+
+    <span class="k">$</span> <span class="n">lucy_is_evil</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="n">l</span> <span class="s2">"But sometimes, I get really mad!"</span>
+</pre></div>
+</div>
+<p>このように使用された関数は未知のキーワード引数を無視するか、 キャラクター関数に渡すべきです。これによりゲームは Ren'Py が将来のバージョンで追加のキーワード引数をキャラクター呼び出しに加えても動作し続けられます。</p>
+<p>他の引数とは異なり、 <code class="docutils literal notranslate"><span class="pre">interact=True</span></code> は常に関数に渡されることに注意してください - 手動で <code class="docutils literal notranslate"><span class="pre">(interact=False)</span></code> を渡さない限り。 <a class="reference internal" href="dialogue.html#say-with-arguments"><span class="std std-ref">引数つきの say</span></a> では、関数に渡される引数（補足の <cite>interact</cite> を含む）を参照します。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span> <span class="p">(</span><span class="n">what_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これは次の呼び出しと等しいです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span><span class="p">(</span><span class="s2">"Hello, world."</span><span class="p">,</span> <span class="n">what_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">interact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>キャラクターオブジェクトを呼び出して意図したように動作させるときには、 <code class="docutils literal notranslate"><span class="pre">interact=True</span></code> を渡す必要はないことに注意してください。次の記述は同様に動作します。 :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">e</span><span class="p">(</span><span class="s2">"Hello, world."</span><span class="p">,</span> <span class="n">what_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>e がキャラクターならば、これはさらに次と等しいです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">Character</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">e</span><span class="p">,</span> <span class="n">what_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)(</span><span class="s2">"Hello, world."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>しかし、 <a class="reference internal" href="config.html#var-config.say_arguments_callback"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_arguments_callback</span></code></a> を使用したり、 <code class="docutils literal notranslate"><span class="pre">e</span></code> にキャラクターをラップさせて異なる動作をさせられます。</p>
+<p>say ステートメントを Python を使用して置き換える方法はもう一つあります。 :</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.say">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">say</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">who</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">what</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.say" title="Link to this definition"> link</a></dt>
+<dd><p>say ステートメントに相当するものです。</p>
+<dl class="simple">
+<dt><cite>who</cite></dt><dd><p>発言するキャラクターかキャラクター名の文字列で、ナレーターなら None,です。文字列の場合、 <a class="reference internal" href="store_variables.html#var-say"><code class="xref std std-var docutils literal notranslate"><span class="pre">say</span></code></a> store 関数が呼び出されます。</p>
+</dd>
+<dt><cite>what</cite></dt><dd><p>発言する文字列です。 % 置換文字列はこの文字列で使用されます。</p>
+</dd>
+<dt><cite>interact</cite></dt><dd><p>True なら Ren'Py は台詞表示時にプレイヤーの入力を待ちます。 False なら Ren'Py は台詞を表示しますが、インタラクションを実行しません(これはキーワード引数として渡されます)。</p>
+</dd>
+</dl>
+<p>次の3行が相当するため、この関数は滅多に必要ありません。 :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">say</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="s2">"Hello, world."</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">e</span><span class="p">(</span><span class="s2">"Hello, world."</span><span class="p">)</span> <span class="c1"># when e is not a string</span>
+<span class="k">$</span> <span class="n">say</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="s2">"Hello, world."</span><span class="p">)</span> <span class="c1"># when e is a string</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="dialogue-window-management">
+<h3>台詞ウィンドウの管理<a class="headerlink" href="#dialogue-window-management" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="dialogue.html#dialogue-window-management"><span class="std std-ref">テキストウィンドウの管理</span></a> は <a class="reference internal" href="store_variables.html#var-_window"><code class="xref std std-var docutils literal notranslate"><span class="pre">_window</span></code></a> と <a class="reference internal" href="store_variables.html#var-_window_auto"><code class="xref std std-var docutils literal notranslate"><span class="pre">_window_auto</span></code></a> 変数の設定と次の2つの関数により処理されます。 :</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="window_hide">
+<span class="sig-name descname"><span class="pre">_window_hide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#window_hide" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code> ステートメントに相当する python コードです。</p>
+<dl class="simple">
+<dt><cite>trans</cite></dt><dd><p>False ならデフォルトのウィンドウ非表示トランジションが使用されます。 None なら、トランジションは使用されません。そうでなければ、指定のトランジションが使用されます。</p>
+</dd>
+<dt><cite>auto</cite></dt><dd><p>True なら、 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span> <span class="pre">hide</span></code> ステートメントに相当するものとなります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="window_show">
+<span class="sig-name descname"><span class="pre">_window_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#window_show" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code> ステートメントに相当する python コードです。</p>
+<dl class="simple">
+<dt><cite>trans</cite></dt><dd><p>False ならデフォルトのウィンドウ表示トランジションが使用されます。 None なら、トランジションは使用されません。そうでなければ、指定のトランジションが使用されます。</p>
+</dd>
+<dt><cite>auto</cite></dt><dd><p>True なら、 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span> <span class="pre">show</span></code> ステートメントに相当するものとなります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+<section id="choice-menus">
+<h2>選択肢<a class="headerlink" href="#choice-menus" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="menus.html"><span class="doc">menu ステートメント</span></a> に相当する Python 関数があります。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.Choice">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">Choice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Choice" title="Link to this definition"> link</a></dt>
+<dd><p>これは、 引数を持つ選択肢メニューをカプセル化します。最初の位置指定引数は返される値であり、他の引数は choice スクリーンに渡される引数です。</p>
+<p>これは、 <a class="reference internal" href="#renpy.display_menu" title="renpy.display_menu"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.display_menu()</span></code></a> の items リストで使用してそのスクリーンに引数を渡すことを意図しています。</p>
+<dl class="simple">
+<dt><cite>value</cite></dt><dd><p>choice スクリーンに渡される値</p>
+</dd>
+</dl>
+<p>位置引数とキーワード引数はこのオブジェクトに格納され、 renpy.display_menu によって使用されます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.display_menu">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">display_menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interact</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'choice'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'menu'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.display_menu" title="Link to this definition"> link</a></dt>
+<dd><p>これはユーザーに選択肢を表示します。 <cite>items</cite> は 2 つの要素のタプルのリストです。各タプルの最初の要素はメニューに表示される文字通りのラベルで、 2 つ目の要素はその要素が選択された時に返される値です。値が None ならその最初の要素はキャプションに使用されます。</p>
+<p>この関数は多くの引数を受け取りますが、一部のみドキュメントに記載されています。 <cite>items</cite> を除いてすべての引数はキーワード引数として指定されるべきです。</p>
+<dl class="simple">
+<dt><cite>interact</cite></dt><dd><p>False なら選択肢は表示されますが、インタラクションは実行されません。</p>
+</dd>
+<dt><cite>screen</cite></dt><dd><p>選択肢を表示するために使用されるスクリーンの名前です。</p>
+</dd>
+<dt><cite>type</cite></dt><dd><p>「menu」または「nvl」を指定できます。「nvl」の場合、選択肢はNVLモードで表示されます。そうでなければ、 ADVモードで表示されます。</p>
+</dd>
+<dt><cite>_layer</cite></dt><dd><p>選択肢を表示するレイヤーです。指定しない場合、通常の選択肢は <a class="reference internal" href="config.html#var-config.choice_layer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.choice_layer</span></code></a> で、NVL 選択肢の場合は <code class="xref std std-var docutils literal notranslate"><span class="pre">config.nvl_choice_layer</span></code> になります。</p>
+</dd>
+<dt><cite>_args</cite></dt><dd><p>これは None またはこのメニューに与えられた位置 <a class="reference internal" href="menus.html#menu-arguments"><span class="std std-ref">メニュー引数</span></a> を含むタプルです。</p>
+</dd>
+<dt><cite>_kwargs</cite></dt><dd><p>None でない場合、これはこのメニューに与えられたキーワード <a class="reference internal" href="menus.html#menu-arguments"><span class="std std-ref">menu arguments</span></a> を含む辞書でなければなりません。</p>
+</dd>
+</dl>
+<p>ほとんどの Ren'Py ゲームはメニューのキャプションを使用せず、代わりにナレーションを使用します。ナレーションを使用してメニューを表示するには次のように記述します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">narrator</span><span class="p">(</span><span class="s2">"Which direction would you like to go?"</span><span class="p">,</span> <span class="n">interact</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">result</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">display_menu</span><span class="p">([</span> <span class="p">(</span><span class="s2">"East"</span><span class="p">,</span> <span class="s2">"east"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"West"</span><span class="p">,</span> <span class="s2">"west"</span><span class="p">)</span> <span class="p">])</span>
+</pre></div>
+</div>
+<p>item ごとに引数を指定する必要がある場合は、 <a class="reference internal" href="#renpy.Choice" title="renpy.Choice"><code class="xref py py-class docutils literal notranslate"><span class="pre">renpy.Choice</span></code></a> オブジェクトを値として使用します。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="n">display_menu</span><span class="p">([</span>
+    <span class="p">(</span><span class="s2">"East"</span><span class="p">,</span> <span class="n">renpy</span><span class="o">.</span><span class="n">Choice</span><span class="p">(</span><span class="s2">"east"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"right_arrow"</span><span class="p">)),</span>
+    <span class="p">(</span><span class="s2">"West"</span><span class="p">,</span> <span class="n">renpy</span><span class="o">.</span><span class="n">Choice</span><span class="p">(</span><span class="s2">"west"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"left_arrow"</span><span class="p">))</span>
+    <span class="p">])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="displaying-images">
+<h2>画像の表示<a class="headerlink" href="#displaying-images" title="Link to this heading"> link</a></h2>
+<p>image, scene, show, hide ステートメントはそれぞれ相当する python 関数を持ちます (元のステートメントは <a class="reference internal" href="displaying_images.html"><span class="doc">画像の表示</span></a> を参照してください。)</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_at_list">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_at_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_at_list" title="Link to this definition"> link</a></dt>
+<dd><p><cite>layer</cite> 上の <cite>name</cite> タグの画像に適用されている transform のリストを返します。 transform が適用されていなければ空のリストを返し、画像が表示されていなければ None 返します。</p>
+<p><cite>layer</cite> が None なら、指定されたタグのデフォルトレイヤーを使用します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.hide">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">hide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.hide" title="Link to this definition"> link</a></dt>
+<dd><p>レイヤーから画像を非表示します。 hide ステートメントに相当する python コードです。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>非表示する画像の名前です。画像タグのみが使用され、そのタグのすべての画像が非表示されます(正確な画像名は必要ありません)。</p>
+</dd>
+<dt><cite>layer</cite></dt><dd><p>この関数が処理するレイヤーです。None ならタグのデフォルトレイヤーを使用します。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.image">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.image" title="Link to this definition"> link</a></dt>
+<dd><p>画像を定義する。この関数は image ステートメントに相当する python コードです。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>表示する画像の名前で、文字列です。</p>
+</dd>
+<dt><cite>d</cite></dt><dd><p>その画像名に関連付けられる displayable です。</p>
+</dd>
+</dl>
+<p>この関数は init ブロック内でのみ実行されます。一旦ゲームが実行されてからこの関数が実行されると、エラーになります。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.scene">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'master'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.scene" title="Link to this definition"> link</a></dt>
+<dd><p><cite>layer</cite> からすべての displayable を除去します。これは表示する画像が与えられない時の scene ステートメントに相当します。</p>
+<p>scene ステートメントは renpy.scene とそれに続く <a class="reference internal" href="#renpy.show" title="renpy.show"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.show()</span></code></a> の呼び出しに相当します。例えば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">scene</span> <span class="n">bg</span> <span class="n">beach</span>
+</pre></div>
+</div>
+<p>これは次に相当します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">scene</span><span class="p">()</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"bg beach"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.show">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at_list</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">what</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">behind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">atl</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.show" title="Link to this definition"> link</a></dt>
+<dd><p>レイヤーに画像を表示します。これは show ステートメントにプログラム的に相当します。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>表示する画像の名前で、文字列です。</p>
+</dd>
+<dt><cite>at_list</cite></dt><dd><p>画像に適用される transform のリストです。 <code class="docutils literal notranslate"><span class="pre">at</span></code> プロパティーに相当します。</p>
+</dd>
+<dt><cite>layer</cite></dt><dd><p>画像が表示されるレイヤーの名前の文字列です。 <code class="docutils literal notranslate"><span class="pre">onlayer</span></code> に相当します。None ならそのタグに関連付けられたデフォルトレイヤーを使用します。</p>
+</dd>
+<dt><cite>what</cite></dt><dd><p>None でないならこれは画像を 探す代わりに表示される displayable です ( これは show expression ステートメントに相当します )。 <cite>what</cite> パラメーターが与えられると、 <cite>name</cite> はその画像とタグを関連づけるために使用されます。</p>
+</dd>
+<dt><cite>zorder</cite></dt><dd><p><code class="docutils literal notranslate"><span class="pre">zorder</span></code> プロパティーに相当する整数です。 None だと zorder があれば維持され、そうでなければ 0 に設定されます。</p>
+</dd>
+<dt><cite>tag</cite></dt><dd><p>表示される画像の画像タグを指定するために使用される文字列です。 <code class="docutils literal notranslate"><span class="pre">as</span></code> プロパティーに相当します。</p>
+</dd>
+<dt><cite>behind</cite></dt><dd><p>この画像が背後に表示される画像タグの文字列のリストです。 <code class="docutils literal notranslate"><span class="pre">behind</span></code> プロパティーに相当します。</p>
+</dd>
+<dt><cite>atl</cite></dt><dd><p>None または適用される ATL Transform です。これは ATL 自体のみを取得し、以前の状態は適用されません。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">a</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"a"</span><span class="p">)</span>
+
+<span class="k">show</span> <span class="k">expression</span> <span class="n">w</span>
+<span class="c1"># anonymous show expression : no equivalent</span>
+
+<span class="k">show</span> <span class="k">expression</span> <span class="n">w</span> <span class="k">as</span> <span class="n">a</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">what</span><span class="o">=</span><span class="n">w</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="n">what</span><span class="o">=</span><span class="n">w</span><span class="p">,</span> <span class="k">tag</span><span class="o">=</span><span class="s2">"a"</span><span class="p">)</span> <span class="c1"># in this case, name is ignored</span>
+
+<span class="k">show</span> <span class="n">a</span> <span class="k">at</span> <span class="n">T</span><span class="p">,</span> <span class="n">T2</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="n">at_list</span><span class="o">=</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">T2</span><span class="p">))</span>
+
+<span class="k">show</span> <span class="n">a</span> <span class="k">onlayer</span> <span class="n">b</span> <span class="k">behind</span> <span class="n">c</span> <span class="k">zorder</span> <span class="n">d</span> <span class="k">as</span> <span class="n">e</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="na">layer</span><span class="o">=</span><span class="s2">"b"</span><span class="p">,</span> <span class="k">behind</span><span class="o">=</span><span class="p">[</span><span class="s2">"c"</span><span class="p">],</span> <span class="k">zorder</span><span class="o">=</span><span class="s2">"d"</span><span class="p">,</span> <span class="k">tag</span><span class="o">=</span><span class="s2">"e"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.show_layer_at">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">show_layer_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">at_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'master'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">camera</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.show_layer_at" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">layer</span></code> <cite>layer</cite> <code class="docutils literal notranslate"><span class="pre">at</span></code> <cite>at_list</cite> ステートメントに Python コードで相当するものです。 <cite>camera</cite> が True なら、 <code class="docutils literal notranslate"><span class="pre">camera</span></code> ステートメントに相当する物でもあります。</p>
+<dl class="simple">
+<dt><cite>reset</cite></dt><dd><p>True なら、 transform の状態はその表示時までリセットされ、 False なら持続し、次のt ransform で状態を更新できるようにします。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="transitions">
+<h2>トランジション<a class="headerlink" href="#transitions" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with ステートメント</span></a> に相当する <a class="reference internal" href="#renpy.with_statement" title="renpy.with_statement"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.with_statement()</span></code></a> 関数です。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.with_statement">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">with_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">always</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.with_statement" title="Link to this definition"> link</a></dt>
+<dd><p>トランジションを実行します。これは with ステートメントに相当する python コードです。</p>
+<dl class="simple">
+<dt><cite>trans</cite></dt><dd><p>トランジション</p>
+</dd>
+<dt><cite>always</cite></dt><dd><p>True なら、トランジションはユーザーがトランジションを無効化していても常に実行します。</p>
+</dd>
+</dl>
+<p>この関数はユーザーがトランジションの中断を選択するなら True を、そうでないなら False を返します。</p>
+</dd></dl>
+
+</section>
+<section id="jump">
+<h2>Jump<a class="headerlink" href="#jump" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="label.html#jump-statement"><span class="std std-ref">jump ステートメント</span></a> ステートメントは <a class="reference internal" href="#renpy.jump" title="renpy.jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.jump()</span></code></a> 関数に相当します。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.jump">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">jump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.jump" title="Link to this definition"> link</a></dt>
+<dd><p>現在のステートメントを終了し、制御を指定されたラベルに移します。</p>
+</dd></dl>
+
+</section>
+<section id="call">
+<h2>Call<a class="headerlink" href="#call" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="label.html#call-statement"><span class="std std-ref">call ステートメント</span></a> に相当するものは <a class="reference internal" href="#renpy.call" title="renpy.call"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.call()</span></code></a> 関数です。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.call">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">from_current</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.call" title="Link to this definition"> link</a></dt>
+<dd><p>現在の Ren'Py ステートメントを終了し、指定された <cite>label</cite> にジャンプします。ジャンプから戻ると、現在のステートメントに続くステートメントに制御が移ります。</p>
+<p>ラベルは "global_name" または "global_name.local_name" の形式でなければなりません。 ".local_name" の形式は未許可です。</p>
+<dl class="simple">
+<dt><cite>from_current</cite></dt><dd><p>True なら、制御は現在のステートメントに続くステートメントではなく現在のステートメントに返ります(これにより現在のステートメントは二回実行されます。これはキーワード引数として渡されるべきです)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.return_statement">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">return_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.return_statement" title="Link to this definition"> link</a></dt>
+<dd><p>現在の Ren'Py の呼び出しレベルから Ren'Py を返します。</p>
+</dd></dl>
+
+</section>
+<section id="pause">
+<h2>Pause<a class="headerlink" href="#pause" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="quickstart.html#pause-statement"><span class="std std-ref">Pause ステートメント</span></a> は <a class="reference internal" href="#renpy.jump" title="renpy.jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.jump()</span></code></a> 関数に相当します</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.pause">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">pause</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hard</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.pause" title="Link to this definition"> link</a></dt>
+<dd><p>Ren'Py をポーズさせます。ユーザーがクリックしてポーズを終わらせると True, ポーズがタイムアウトするかスキップされると False を返します。</p>
+<dl class="simple">
+<dt><cite>delay</cite></dt><dd><p>指定されると、その秒数 Ren'Py はボーズするはずです。</p>
+</dd>
+</dl>
+<p>以下はキーワード引数として指定するべきです。</p>
+<dl>
+<dt><cite>predict</cite></dt><dd><p>True の場合、Ren'Py は <a class="reference internal" href="displaying_images.html#renpy.start_predict" title="renpy.start_predict"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.start_predict()</span></code></a> と <a class="reference internal" href="screen_python.html#renpy.start_predict_screen" title="renpy.start_predict_screen"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.start_predict_screen()</span></code></a> でスケジュールした予測も含め、すべての予測が終了したときにポーズを終了します。</p>
+<p>また、Ren'Py はポーズの間、表示の滑らかさよりも予測を優先させます。そのため、予測中のアニメーション表示は非推奨です。</p>
+<p>ポーズは、ユーザーがクリックやスキップしたとき、または(あれば) delay 秒が過ぎたときなど、他の方法でも終了します。</p>
+</dd>
+<dt><cite>modal</cite></dt><dd><p>True なら、ポーズはモーダルスクリーンが表示されているときは(一時停止して)終わりません。 False なら、ポーズはモーダルスクリーンが表示されていても終わります。</p>
+</dd>
+<dt><cite>hard</cite></dt><dd><p>True なら、Ren'Py はクリックでユーザーがポーズを中断できないようにします。プレイヤーがスキップを有効にした場合はハードポーズはスキップされます。他にも、ハードポーズが早く終了したり、Ren'Py が正しく動作しない状況があるかもしれませんが、これらはバグとして扱われません。</p>
+<p>一般的に、ハードポーズの使用は失礼にあたります。ユーザーがゲームを進めるためにクリックするなら、それは明示的な要求です - ユーザーはゲームを進めることを望んでいます。その要求を覆すということは、プレイヤーが何を望んでいるかをプレイヤー以上に理解していると思い込むことです。</p>
+<p>つまり、 hard = True にして renpy.pause を使用しないでください。</p>
+</dd>
+</dl>
+<p>renpy.pause を呼び出すと、画面に表示されているものが少なくとも1フレームはプレーヤーに表示されることが保証されます。</p>
+</dd></dl>
+
+</section>
+<section id="layeredimage">
+<h2>Layeredimage<a class="headerlink" href="#layeredimage" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="layeredimage.html#layeredimage-statement"><span class="std std-ref">Layeredimage</span></a> ステートメントには Python で相当する物がありますが、グループステートメントはありません。グループ名は <a class="reference internal" href="#Attribute" title="Attribute"><code class="xref py py-class docutils literal notranslate"><span class="pre">Attribute</span></code></a> に渡され、その <code class="docutils literal notranslate"><span class="pre">auto</span></code> 機能は <a class="reference internal" href="displaying_images.html#renpy.list_images" title="renpy.list_images"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.list_images()</span></code></a> を使用して実装できます。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Attribute">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Attribute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Attribute" title="Link to this definition"> link</a></dt>
+<dd><p>これを使用して属性に制御される LayerdImage のレイヤーを表します。1つの属性で複数のレイヤーを制御でき、この場合、その属性に対応する全てのレイヤーが表示されます。</p>
+<dl class="simple">
+<dt><cite>group</cite></dt><dd><p>属性が加わるグループの文字列です。 None である場合、属性と同じ名前のグループが作成されます。</p>
+</dd>
+<dt><cite>attribute</cite></dt><dd><p>属性の名前の文字列です。</p>
+</dd>
+<dt><cite>image</cite></dt><dd><p>これは None または、この属性が表示される displayable です。</p>
+</dd>
+<dt><cite>default</cite></dt><dd><p>True かつそのグループの他の属性が選択されていなければ、この属性となります。</p>
+</dd>
+</dl>
+<p>次のキーワード引数もあります。 :</p>
+<dl class="simple">
+<dt><cite>at</cite></dt><dd><p>画像に適用される transform または transform のリストです。</p>
+</dd>
+<dt><cite>when</cite></dt><dd><p><a class="reference internal" href="layeredimage.html#when"><span class="std std-ref">When</span></a> セクションで述べたように <code class="docutils literal notranslate"><span class="pre">when</span></code> 式を含む文字列です。 git pull &amp;&amp; ./sphinx/build.sh &amp;&amp; cp ./sphinx/source/inc /media/sf_Downloads/ -rdisplayable は、 layeredimage に現在適用されている属性のプールによって式が満たされている場合にのみ表示されます。</p>
+</dd>
+<dt><cite>variant</cite></dt><dd><p>属性のバージョンを指定する文字列です。これは <cite>image</cite> が None のときに displayable 検索の一部に使用されます。</p>
+</dd>
+</dl>
+<p>他のキーワード引数は transform プロパティーとして解釈されます。与えられると、画像をラップする transform が作成されます(例えば、 pos=(100, 200) を使用して、画像を 100 ピクセル横に、 200 ピクセル縦にオフセットできます)。</p>
+<p><cite>image</cite> パラメーターが省略されるか None であり、LayerdImage に <cite>image_format</cite> パラメーターが与えられると、 image_format を使用して画像ファイル名を生成します。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Condition">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Condition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">condition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Condition" title="Link to this definition"> link</a></dt>
+<dd><p>条件が True ならそのレイヤーが表示されます。そうでなければ何も表示されません。</p>
+<p>これは <code class="docutils literal notranslate"><span class="pre">if</span></code> や <code class="docutils literal notranslate"><span class="pre">elif</span></code>, <code class="docutils literal notranslate"><span class="pre">else</span></code> レイヤー画像を実装するのに使用されます (<code class="docutils literal notranslate"><span class="pre">else</span></code> では <cite>condition</cite> は "True" であるべきです)。いくつかの Conditions が <a class="reference internal" href="#ConditionGroup" title="ConditionGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConditionGroup</span></code></a> に渡され、 if/elif/else ステートメントを再現します。</p>
+<dl class="simple">
+<dt><cite>condition</cite></dt><dd><p>レイヤーが表示されるかどうかを決定する Python  の条件の文字列です。</p>
+</dd>
+<dt><cite>image</cite></dt><dd><p>これは None または条件が True なら表示される displayable です。</p>
+</dd>
+<dt><cite>when</cite></dt><dd><p><a class="reference internal" href="layeredimage.html#when"><span class="std std-ref">When</span></a> セクションで述べたように <code class="docutils literal notranslate"><span class="pre">when</span></code> 式を含む文字列です。条件は、 layeredimage に現在適用されている属性のプールによって式が満たされているときにのみ評価されます。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>画像に適用される transform または transform のリストです。</p>
+</dd>
+</dl>
+<p>他のキーワード引数は transform プロパティーとして解釈されます。どれかが与えられると、画像をラップする transform が作成されます(例えば pos=(100, 200) を使用して画像を 100 ピクセル水平に、 200 ピクセル垂直にオフセットできます)。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ConditionGroup">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ConditionGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conditions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ConditionGroup" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="#Condition" title="Condition"><code class="xref py py-class docutils literal notranslate"><span class="pre">Condition</span></code></a> のリストを受け取って 1 つの <a class="reference internal" href="displayables.html#ConditionSwitch" title="ConditionSwitch"><code class="xref py py-func docutils literal notranslate"><span class="pre">ConditionSwitch()</span></code></a> に組み込みます。</p>
+<p>if/elif/else ステートメントを実装します。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="LayeredImage">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LayeredImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attributes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at=[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_format=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format_function=&lt;function</span> <span class="pre">format_function</span> <span class="pre">at</span> <span class="pre">0x7e86161136a0&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute_function=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offer_screen=None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">**kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LayeredImage" title="Link to this definition"> link</a></dt>
+<dd><p>これは画像のようなオブジェクトで、適切な属性の組み合わせで表示されると、それらの属性と関連付けられた displayable を合成して作成した displayable を表示します。</p>
+<dl class="simple">
+<dt><cite>attributes</cite></dt><dd><p>これは Attribute や Condition, ConditionGroup, <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> オブジェクトのリストでなければいけません。それぞれは画像の一部として表示される、またはされない Displayable を反映します。このリストの要素は後ろから前の順で、最初の要素は遠く、最後のは近くになります。直接 displayable を渡のは <cite>always</cite> レイヤー画像ステートメントに相当します。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>合成後に displayable に適用される transform または transform のリストです。</p>
+</dd>
+<dt><cite>name</cite></dt><dd><p>レイヤー画像の名前で、画像要素の名前の一部として使用されます。</p>
+</dd>
+<dt><cite>image_format</cite></dt><dd><p>文字列で画像が与えられており、かつこのプロパティーが与えられていると、<cite>image_format</cite> にその画像名が補完され、画像ファイルになります。例えば、 "sprites/eileen/{image}.png" ならsptritesのサブディレクトリーからその画像を探します ( これは画像ファイルではなく画像を探す自動グループでは使用されません )。</p>
+</dd>
+<dt><cite>format_function</cite></dt><dd><p><cite>layeredimage.format_function</cite> の代わりに使用して画像の情報を displayable 形式にする関数です。</p>
+</dd>
+<dt><cite>attribute_function</cite></dt><dd><p>None を指定するか、画像に渡される属性の set で呼び出され、レイヤーの選択に使用される属性の set を返す関数です。</p>
+</dd>
+<dt><cite>offer_screen</cite></dt><dd><p>子の配置と (可変サイズである場合) サイズ合わせで利用可能な領域を考慮するかどうか設定します。 False であれば利用可能な領域を考慮し、True であれば考慮しません。 None の場合、デフォルトは <a class="reference internal" href="config.html#var-config.layeredimage_offer_screen"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.layeredimage_offer_screen</span></code></a> です。</p>
+</dd>
+</dl>
+<p>追加のキーワード引数には transofrm プロパティーが含められます。与えられれば Transorm が作成され結果の画像をラップします。残りのキーワード引数はレイヤーを貼り付けるために作成された Fixed に渡されます。明示的な上書きがなければ、 xfit と yfit は Fixed で True に設定され、表示している全てのレイヤー画像にフィットする最小サイズに縮みます。</p>
+<p>LayerdImage は displayable ではなく、 displayable が使用可能な全ての場所では使用出来ません。これは (一般的に画像属性を含む) 画像名 の提供が必要なためです。そういうわけで、 LayerdImage は scene や show ステートメントか、 displayable として使用される画像名の文字列から表示されるべきです。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="LayeredImage.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LayeredImage.add" title="Link to this definition"> link</a></dt>
+<dd><dl class="simple">
+<dt><cite>a</cite></dt><dd><p>Attribute や Condition, ConditionGroup, <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> オブジェクト</p>
+</dd>
+</dl>
+<p>このメソッドはレイヤー画像のレイヤーのリストに <cite>attributes</cite> 引数がコンストラクターに渡されたかのように指定のレイヤーが加えられます。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="lifecycle.html" class="btn btn-neutral float-left" title="実行中の Ren'Py ゲームのライフサイクル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="save_load_rollback.html" class="btn btn-neutral float-right" title="セーブ、ロード、ロールバック" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

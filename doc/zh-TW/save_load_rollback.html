@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>存檔、讀檔和回滾 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/save_load_rollback.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="持久化數據" href="persistent.html">
+    <link rel="prev" title="等效語句" href="statement_equivalents.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">存檔、讀檔和回滾</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#what-is-saved">什麼內容會被存檔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-isnt-save">什麼內容不會被存檔</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ren-py">Ren’Py存檔在哪裡</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-ren-py-can-save">Ren’Py能存檔什麼內容</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#cant-save">Ren’Py不能存檔什麼內容</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#save-file-structure">存檔文件結構</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tranceback-saves">回溯存檔</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#save-functions">存檔函數和變數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.can_load"><code class="docutils literal notranslate"><span class="pre">renpy.can_load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.copy_save"><code class="docutils literal notranslate"><span class="pre">renpy.copy_save()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_save_data"><code class="docutils literal notranslate"><span class="pre">renpy.get_save_data()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.list_saved_games"><code class="docutils literal notranslate"><span class="pre">renpy.list_saved_games()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.list_slots"><code class="docutils literal notranslate"><span class="pre">renpy.list_slots()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.load"><code class="docutils literal notranslate"><span class="pre">renpy.load()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.newest_slot"><code class="docutils literal notranslate"><span class="pre">renpy.newest_slot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.rename_save"><code class="docutils literal notranslate"><span class="pre">renpy.rename_save()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.save"><code class="docutils literal notranslate"><span class="pre">renpy.save()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.slot_json"><code class="docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.slot_mtime"><code class="docutils literal notranslate"><span class="pre">renpy.slot_mtime()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.slot_screenshot"><code class="docutils literal notranslate"><span class="pre">renpy.slot_screenshot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.take_screenshot"><code class="docutils literal notranslate"><span class="pre">renpy.take_screenshot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.unlink_save"><code class="docutils literal notranslate"><span class="pre">renpy.unlink_save()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#retaining-data-after-load">讀取存檔後保持數據</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.retain_after_load"><code class="docutils literal notranslate"><span class="pre">renpy.retain_after_load()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#rollback">回滾</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#what-data-is-rolled-back">什麼數據會回滾</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#supporting-rollback-and-roll-forward">支持回滾和前向滾動</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.can_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.can_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.checkpoint"><code class="docutils literal notranslate"><span class="pre">renpy.checkpoint()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_identifier_checkpoints"><code class="docutils literal notranslate"><span class="pre">renpy.get_identifier_checkpoints()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.in_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.in_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.roll_forward_info"><code class="docutils literal notranslate"><span class="pre">renpy.roll_forward_info()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.rollback"><code class="docutils literal notranslate"><span class="pre">renpy.rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.suspend_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.suspend_rollback()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#blocking-rollback">阻塞回滾</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fixing-rollback">固定回滾</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#styling-fixed-rollback">樣式化固定回滾</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fixed-rollback-and-custom-screens">固定回滾和自訂界面</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#rollback-blocking-and-fixing-functions">回滾阻塞和固定函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.block_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.block_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.fix_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.fix_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.in_fixed_rollback"><code class="docutils literal notranslate"><span class="pre">renpy.in_fixed_rollback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.ChoiceJump"><code class="docutils literal notranslate"><span class="pre">ui.ChoiceJump()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ui.ChoiceReturn"><code class="docutils literal notranslate"><span class="pre">ui.ChoiceReturn()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#norollback">不回滾</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#NoRollback"><code class="docutils literal notranslate"><span class="pre">NoRollback</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#SlottedNoRollback"><code class="docutils literal notranslate"><span class="pre">SlottedNoRollback</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#id19">支持回滾的類</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#MultiRevertable"><code class="docutils literal notranslate"><span class="pre">MultiRevertable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defaultdict"><code class="docutils literal notranslate"><span class="pre">defaultdict</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../save_load_rollback.html">English</a> <a lang="zh-CN" href="../zh-CN/save_load_rollback.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/save_load_rollback.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">存檔、讀檔和回滾</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/save_load_rollback.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../save_load_rollback.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="saving-loading-and-rollback">
+<span id="id1"></span><h1>存檔、讀檔和回滾<a class="headerlink" href="#saving-loading-and-rollback" title="Link to this heading"></a></h1>
+<p>Ren’Py支持保存遊戲狀態、載入遊戲狀態和回滾到之前的某個遊戲狀態。
+儘管實現的方式明顯不同，回滾(rollback)可以認為每一條能與用戶互動的語句開始時都保存了遊戲狀態，當用戶進行回滾時載入之前保存的狀態。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>我們通常需要保證不同release版本存檔的相容性，但相容性並不能得到絕對保證。如果能帶來巨大的遊戲表現提升，我們也可以打破存檔相容性的要求。</p>
+</div>
+<section id="what-is-saved">
+<span id="id2"></span><h2>什麼內容會被存檔<a class="headerlink" href="#what-is-saved" title="Link to this heading"></a></h2>
+<p>Ren’Py會保存遊戲狀態。保存的內容包括內部狀態和Python的狀態。</p>
+<p>內部狀態由幾個部分組成：Ren’Py在遊戲啟動後就改變的所有內容，以及下列內容：</p>
+<ul class="simple">
+<li><p>當前語句和所有主控流程可能返回到的語句。</p></li>
+<li><p>正在顯示的圖像和可視組件。</p></li>
+<li><p>正在顯示的界面，以及界面內所有的變數值。</p></li>
+<li><p>Ren’Py正在播放的音樂。</p></li>
+<li><p>NVL模式文本塊(block)列表。</p></li>
+</ul>
+<p>Python狀態包括從遊戲啟動後儲存區變化過的所有變數，以及跟那些變數有關的所有對象。注意，只有變數相關才行——改變對象內的欄位(field)並不會觸發對象存檔。</p>
+<p>使用 <a class="reference internal" href="python.html#default-statement"><span class="std std-ref">default語句</span></a> 定義的變數總是會存檔。</p>
+<p>在下例中：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="k">define</span> <span class="n">o</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+<span class="k">default</span> <span class="n">c</span> <span class="o">=</span> <span class="mi">17</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">b</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">$</span> <span class="n">o</span><span class="o">.</span><span class="na">value</span> <span class="o">=</span> <span class="mi">42</span>
+</pre></div>
+</div>
+<p>只有 <cite>b</cite> 和 <cite>c</cite> 會被存檔。 a 不會被存檔，因為它從遊戲啟動後就沒有變動。 <cite>o</cite> 不會被存檔因為它也沒有變動——這裡的變動是指引用對象發生變化，而不是對象成員變數的值的變化。</p>
+</section>
+<section id="what-isnt-save">
+<span id="id3"></span><h2>什麼內容不會被存檔<a class="headerlink" href="#what-isnt-save" title="Link to this heading"></a></h2>
+<p>遊戲開始後沒有改變過的Python變數不會存檔。
+這可能是個重大的問題，前提是某個存檔的變數引用了相同的對象。(對象的別名(alias)。)在這個例子中：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+    <span class="n">a</span><span class="o">.</span><span class="n">f</span> <span class="o">=</span> <span class="mi">1</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">b</span> <span class="o">=</span> <span class="n">a</span>
+    <span class="k">$</span> <span class="n">b</span><span class="o">.</span><span class="n">f</span> <span class="o">=</span> <span class="mi">2</span>
+
+    <span class="s2">"a.f=[a.f] b.f=[b.f]"</span>
+</pre></div>
+</div>
+<p><cite>b</cite> 是 <cite>a</cite> 的別名。存檔和載入可能打斷這個別名關係，導致
+<cite>a</cite> 和 <cite>b</cite> 引用不同的對象。因為這個問題讓人十分頭大，所以最好的辦法就是避免在存檔和不存檔的變數間建立別名關係。(很少直接遇到這種情況，往往發生在不存檔的變數和存檔的欄位(field)別名上。)</p>
+<p>還有幾種其他類型的狀態不存檔。</p>
+<dl class="simple">
+<dt>主控流程路徑</dt><dd><p>Ren’Py只存檔當前語句，以及該語句需要返回的對應語句。Ren’Py不記得如何抵達當前語句。關鍵是，被添加到遊戲的語句(包括變數聲明)不會運行。</p>
+</dd>
+<dt>可視組件與圖片名的映射關係</dt><dd><p>因為這個映射關係不會存檔，遊戲載入後圖像可能變成了一個新的圖像。隨著遊戲的進度，允許某個圖像改用另一個文件。</p>
+</dd>
+<dt>配置項變數、樣式和樣式特性</dt><dd><p>配置項變數和樣式不會作為遊戲的一部分存檔。所以它們應該只在初始化語句塊(init block)中改變，遊戲啟動後就不再改變。</p>
+</dd>
+</dl>
+</section>
+<section id="ren-py">
+<span id="where-ren-py-saves"></span><h2>Ren’Py存檔在哪裡<a class="headerlink" href="#ren-py" title="Link to this heading"></a></h2>
+<p>存檔發生在外沿(outermost)互動上下文(context)中，Ren’Py語句的開頭。</p>
+<p>這裡關注的重點是，存檔發生在語句的 <strong>開頭</strong> 。如果載入或回滾發生在某個語句中間，而且那個語句有多次互動，所有狀態都會重設為語句開始的狀態。</p>
+<p>在使用Python定義的語句中，這可能會導致問題。在下面的語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span><span class="p">:</span>
+
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+
+        <span class="n">narrator</span><span class="p">(</span><span class="s2">"現在的計數是 [i] 。"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>如果用戶在中間存檔和載入，循環會從頭開始。使用Ren’Py腳本——而不是直接用Python語句——的循環就能避免這個問題：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">i</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">while</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">:</span>
+
+    <span class="k">$</span> <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="s2">"The count is now [i]."</span>
+</pre></div>
+</div>
+</section>
+<section id="what-ren-py-can-save">
+<span id="id4"></span><h2>Ren’Py能存檔什麼內容<a class="headerlink" href="#what-ren-py-can-save" title="Link to this heading"></a></h2>
+<p>Ren’Py使用Python的pickle系統保存遊戲狀態。這個模組可以存檔：</p>
+<ul class="simple">
+<li><p>基本數據類型，比如True、False、None、整型(int)、字元型(str)、浮點型(float)、複雜字元(complex str)和unicode對象。</p></li>
+<li><p>複合類型，比如列表(list)、元組(tuple)、集合(set)和字典(dict)。</p></li>
+<li><p>創作者定義的對象(object)、類(class)、函數(function)、方法(methed)和綁定方法(bound method)。成功pickle後，它們可以使用原來的名稱維持功能。</p></li>
+<li><p>角色(character)、可視組件(displayable)、變換(transform)和轉場(transition)對象。</p></li>
+</ul>
+</section>
+<section id="cant-save">
+<span id="id5"></span><h2>Ren’Py不能存檔什麼內容<a class="headerlink" href="#cant-save" title="Link to this heading"></a></h2>
+<p>還有幾種無法pickle的數據類型：</p>
+<ul class="simple">
+<li><p>渲染(render)對象</p></li>
+<li><p>疊代器(iterator)對象。</p></li>
+<li><p>生成器(generator)對象。</p></li>
+<li><p>協程任務和future執行緒，比如使用 <code class="docutils literal notranslate"><span class="pre">async</span></code> 和 <code class="docutils literal notranslate"><span class="pre">await</span></code> 創建的對象。</p></li>
+<li><p>類文件(file-like)對象。</p></li>
+<li><p>網路socket埠，及依附於埠的對象。</p></li>
+<li><p>內部函數和lambda。</p></li>
+</ul>
+<p>以下是一個不完整的清單。</p>
+<p>無法使用pickle處理的對象依然可以使用，只是無法在Ren’Py儲存而已，
+但可以在儲存命名空間的某些用法中儲存(比如初始化變數值，儲存空間內的函數，或 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">hide</span></code> 語句塊)。</p>
+<p>例如，像這樣使用一個文件對象：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">monika_file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">gamedir</span> <span class="o">+</span> <span class="s2">"/monika.chr"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">monika_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"不要刪除。</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">monika_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>是不能正常生效的，因為 <code class="docutils literal notranslate"><span class="pre">f</span></code> 會在3條Python語句中儲存。
+需要放在 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">hide</span></code> 語句塊中才可以：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="k">hide</span><span class="p">:</span>
+
+    <span class="n">monika_file</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">gamedir</span> <span class="o">+</span> <span class="s2">"/monika.chr"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span>
+    <span class="n">monika_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"不要刪除。</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">monika_file</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>(當然，使用Python中的 <code class="docutils literal notranslate"><span class="pre">with</span></code> 語句更簡潔)：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="k">hide</span><span class="p">:</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">gamedir</span> <span class="o">+</span> <span class="s2">"/monika.chr"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">)</span> <span class="k">as</span> <span class="n">monika_file</span><span class="p">:</span>
+        <span class="n">monika_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"不要刪除。</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">async</span></code>、<code class="docutils literal notranslate"><span class="pre">await</span></code> 或 <code class="docutils literal notranslate"><span class="pre">asyncio</span></code> 開啟的協程類似，這樣處理：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="kn">import</span> <span class="nn">asyncio</span>
+
+    <span class="k">async</span> <span class="k">def</span> <span class="nf">sleep_func</span><span class="p">():</span>
+        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>接著直接使用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">sleep_task</span> <span class="o">=</span> <span class="n">sleep_func</span><span class="p">()</span>
+<span class="k">$</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">sleep_task</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>會產生問題，因為 <cite>sleep_task</cite> 無法存檔。但如果不把定義的非同步函數與變數做關聯的話：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">sleep_func</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>反而可以正常運行。</p>
+<section id="save-file-structure">
+<span id="id6"></span><h3>存檔文件結構<a class="headerlink" href="#save-file-structure" title="Link to this heading"></a></h3>
+<p>Ren’Py存檔文件(例如， <code class="docutils literal notranslate"><span class="pre">1-1.save</span></code> )會經過下列壓縮和歸檔步驟：</p>
+<ul>
+<li><p><strong>遊戲狀態</strong>: 序列化遊戲狀態對應的Python對象。</p></li>
+<li><p><strong>metadata</strong>: 一個目錄，包含存檔描述資訊欄位。根據不同的調用方法，獲取的欄位可能不同：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#renpy.slot_json" title="renpy.slot_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a>: 返回一個目錄和 <code class="docutils literal notranslate"><span class="pre">_save_name</span></code>、<code class="docutils literal notranslate"><span class="pre">_renpy_version</span></code>、<code class="docutils literal notranslate"><span class="pre">_version</span></code>、<code class="docutils literal notranslate"><span class="pre">_game_runtime</span></code>、<code class="docutils literal notranslate"><span class="pre">_ctime</span></code> 以及通過 <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> 添加的自訂欄位。</p></li>
+<li><p><a class="reference internal" href="screen_actions.html#FileJson" title="FileJson"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileJson()</span></code></a>: 若 <a class="reference internal" href="#renpy.slot_json" title="renpy.slot_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a> 中的 <code class="docutils literal notranslate"><span class="pre">key</span></code> 參數為 <code class="docutils literal notranslate"><span class="pre">None</span></code> (預設值)，返回meta數據目錄及自訂欄位。若指定的 <code class="docutils literal notranslate"><span class="pre">key</span></code> (例如，<code class="docutils literal notranslate"><span class="pre">"_save_name"</span></code>)，則返回指定的欄位。</p></li>
+<li><p><a class="reference internal" href="#renpy.list_saved_games" title="renpy.list_saved_games"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.list_saved_games()</span></code></a>: 返回一個元組，包含 <code class="docutils literal notranslate"><span class="pre">_save_name</span></code> (欄位名 <code class="docutils literal notranslate"><span class="pre">extra_info</span></code>)，<code class="docutils literal notranslate"><span class="pre">mtime</span></code> (欄位名 <code class="docutils literal notranslate"><span class="pre">time</span></code>) 和 <code class="docutils literal notranslate"><span class="pre">_screenshot</span></code> (欄位名 <code class="docutils literal notranslate"><span class="pre">screenshot</span></code>)，但沒有其他metadata欄位。</p></li>
+</ul>
+<p>標準metadata欄位包含：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">_save_name</span></code>: 通過函數 <a class="reference internal" href="#renpy.save" title="renpy.save"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.save()</span></code></a> 中的 <code class="docutils literal notranslate"><span class="pre">extra_info</span></code> 參數設置的字串，即全局變數 <a class="reference internal" href="store_variables.html#var-save_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">save_name</span></code></a> (例如，“Chapter 1”)。若為空，則對應一個空字串。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_renpy_version</span></code>: 創建存檔的Ren’Py版本號(例如， <code class="docutils literal notranslate"><span class="pre">[8,</span> <span class="pre">3,</span> <span class="pre">7,</span> <span class="pre">25031702]</span></code> 對應Ren’Py 8.3.7.25031702)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_version</span></code>: 存檔時，<a class="reference internal" href="config.html#var-config.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.version</span></code></a> 對應的遊戲版本號(例如，“1.0”)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_game_runtime</span></code>: 遊戲運行時長，單位為秒。與存檔時 <a class="reference internal" href="other.html#renpy.get_game_runtime" title="renpy.get_game_runtime"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_game_runtime()</span></code></a> 返回結果相同。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_ctime</span></code>: 存檔時的UNIX時間戳，單位為秒。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">_screenshot</span></code>: 用作存檔截圖的可視組件。圖片由 <a class="reference internal" href="#renpy.list_saved_games" title="renpy.list_saved_games"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.list_saved_games()</span></code></a> 或 <a class="reference internal" href="screen_actions.html#FileScreenshot" title="FileScreenshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileScreenshot()</span></code></a> 返回。</p></li>
+</ul>
+</li>
+</ul>
+<p>metadata儲存在Json格式中，因此也受到Json格式的值類型限制，只能使用字串、數值、列表和字典。
+在使用 <code class="docutils literal notranslate"><span class="pre">_save_name</span></code> 時，如果在存檔/讀檔UI界面中遇到 <code class="docutils literal notranslate"><span class="pre">[]</span></code> 和 <code class="docutils literal notranslate"><span class="pre">{}</span></code> 之類的特殊字元，
+可能會被Ren’Py的文本處理器解釋為文本內插(interprete)，並產生報錯或渲染錯誤。
+<a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> 可以安全儲存複雜的metadata，或者使用 <code class="docutils literal notranslate"><span class="pre">substitute</span> <span class="pre">False</span></code> 強制讓 <a class="reference internal" href="text.html#Text" title="Text"><code class="xref py py-class docutils literal notranslate"><span class="pre">Text</span></code></a> 顯示原始內容。</p>
+</section>
+<section id="tranceback-saves">
+<span id="id7"></span><h3>回溯存檔<a class="headerlink" href="#tranceback-saves" title="Link to this heading"></a></h3>
+<p>如果Ren’Py遇到未捕獲的異常，會創建存檔。存檔包含遊戲狀態和回溯資訊(traceback)。
+這些存檔會保存在 <code class="file docutils literal notranslate"><span class="pre">_tracesave-1</span></code> 到 <code class="file docutils literal notranslate"><span class="pre">_tracesave-10</span></code> 存檔槽。
+存檔文件中的回溯資訊保存在metadata中，可以使用如下代碼檢索：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">traceback</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">slot_json</span><span class="p">(</span><span class="s2">"_tracesave-1"</span><span class="p">)[</span><span class="s2">"_traceback"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>還可以使用 <a class="reference internal" href="#renpy.get_save_data" title="renpy.get_save_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_save_data()</span></code></a> 函數，根據回溯存檔中的資訊檢索遊戲中的變數。</p>
+<p>新增的 <a class="reference internal" href="#renpy.get_save_data" title="renpy.get_save_data"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_save_data()</span></code></a> 函數可以直接從指定存檔槽檢索數據，而不需要真的載入對應的存檔。
+這樣可以在遊戲存檔本身有錯誤的情況，檢索數據。</p>
+</section>
+</section>
+<section id="save-functions">
+<span id="id8"></span><h2>存檔函數和變數<a class="headerlink" href="#save-functions" title="Link to this heading"></a></h2>
+<p>有一個變數用於高級存檔系統：<a class="reference internal" href="store_variables.html#var-save_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">save_name</span></code></a>。</p>
+<p>這是一個字串，每次存檔時都會儲存。它可以用作存檔名稱，幫助用戶區分不同存檔。</p>
+<p>更多存檔文件的訂製化可以使用Json數據系統，詳見 <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a>。</p>
+<p>在 <a class="reference internal" href="screen_actions.html#screen-actions"><span class="std std-ref">界面行為</span></a> 中定義了一些高級別的存檔行為和函數。除此之外，還有一些低級別的存檔和載入行為。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.can_load">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">can_load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">test</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.can_load" title="Link to this definition"></a></dt>
+<dd><p>如果 <cite>filename</cite> 對應的存檔槽(例如，’3-2’ 表示第3頁第2槽位)已存在則返回True，否則返回False。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.copy_save">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">copy_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.copy_save" title="Link to this definition"></a></dt>
+<dd><p>將存檔 <cite>old</cite> 複製到存檔 <cite>new</cite> 。(如果 <cite>old</cite> 不存在則不做任何事。)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_save_data">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_save_data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_save_data" title="Link to this definition"></a></dt>
+<dd><p>該函數從指定存檔文件 <cite>filename</cite> (例如，’3-2’ 表示第3頁第2槽位)載入遊戲數據而不改變遊戲狀態。
+該函數會返回一個字典，字典的鍵為默認儲存區的變數名，字典的值為存檔中對應變數的值。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.list_saved_games">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">list_saved_games</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">regexp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'.'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fast</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.list_saved_games" title="Link to this definition"></a></dt>
+<dd><p>列出存檔的遊戲。每一個存檔的遊戲返回的一個元組中包含：</p>
+<ul class="simple">
+<li><p>存檔的檔案名。</p></li>
+<li><p>傳入的extra_info。</p></li>
+<li><p>一個可視組件，存檔的截圖。</p></li>
+<li><p>遊戲時間戳，UNIX時代開始計算的秒數。</p></li>
+</ul>
+<dl class="simple">
+<dt><cite>regexp</cite></dt><dd><p>在列表中過濾檔案名的正則表達式。若為 <code class="docutils literal notranslate"><span class="pre">None</span></code>，表示包括所有存檔。</p>
+</dd>
+<dt><cite>fast</cite></dt><dd><p>若為True，返回匹配的檔案名列表，而不是元組，等效於 <a class="reference internal" href="#renpy.list_slots" title="renpy.list_slots"><code class="xref py py-func docutils literal notranslate"><span class="pre">list_slots()</span></code></a>。</p>
+</dd>
+</dl>
+<p>除非 <code class="docutils literal notranslate"><span class="pre">fast=True</span></code>，否則該函數將返回一個由元組構成的列表。列表中的每個元組包含下列資訊：
+- 存檔操作名稱 (例如， <code class="docutils literal notranslate"><span class="pre">"1-1"</span></code>)。
+- 存檔文件metadata中的 <code class="docutils literal notranslate"><span class="pre">extra_info</span></code> 、<code class="docutils literal notranslate"><span class="pre">_save_name</span></code>。這兩個欄位由 <a class="reference internal" href="#renpy.save" title="renpy.save"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.save()</span></code></a> 函數的 <code class="docutils literal notranslate"><span class="pre">extra_info</span></code> 參數決定。
+- <code class="docutils literal notranslate"><span class="pre">time</span></code>，即存檔文件修改時間，表示Unix時代開始後的秒數(等於 <a class="reference internal" href="#renpy.slot_json" title="renpy.slot_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a> 或 <a class="reference internal" href="screen_actions.html#FileJson" title="FileJson"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileJson()</span></code></a> 中的 <code class="docutils literal notranslate"><span class="pre">_ctime</span></code>)。
+- <code class="docutils literal notranslate"><span class="pre">screenshot</span></code>，用作存檔截圖縮圖的可視組件(可以是 <code class="docutils literal notranslate"><span class="pre">None</span></code>)。該欄位由 <a class="reference internal" href="screen_actions.html#FileScreenshot" title="FileScreenshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileScreenshot()</span></code></a> 獲取。</p>
+<p>若要獲取metadata中的其他欄位(例如 <code class="docutils literal notranslate"><span class="pre">_renpy_version</span></code>、<code class="docutils literal notranslate"><span class="pre">_version</span></code>、<code class="docutils literal notranslate"><span class="pre">_game_runtime</span></code> 和自訂欄位)，可以使用 <a class="reference internal" href="#renpy.slot_json" title="renpy.slot_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a> 函數或 <a class="reference internal" href="screen_actions.html#FileJson" title="FileJson"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileJson()</span></code></a>。</p>
+<p>使用樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">save_list</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">extra_info</span><span class="p">,</span> <span class="k">time</span><span class="p">,</span> <span class="n">screenshot</span> <span class="k">in</span> <span class="n">renpy</span><span class="o">.</span><span class="n">list_saved_games</span><span class="p">(</span><span class="n">fast</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+            <span class="k">textbutton</span> <span class="s2">"[name]: [extra_info]"</span> <span class="na">action</span> <span class="n">FileLoad</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Ren’Py存檔槽遵循以下命名規則：
+手動存檔使用格式 <code class="docutils literal notranslate"><span class="pre">page-slot</span></code> (例如 <code class="docutils literal notranslate"><span class="pre">1-1</span></code>、<code class="docutils literal notranslate"><span class="pre">2-3</span></code>)。
+自動存檔使用 <code class="docutils literal notranslate"><span class="pre">auto-slot</span></code> (例如 <code class="docutils literal notranslate"><span class="pre">auto-1</span></code>)。
+快速存檔使用 <code class="docutils literal notranslate"><span class="pre">quick-slot</span></code> (例如 <code class="docutils literal notranslate"><span class="pre">quick-1</span></code>)。
+<code class="docutils literal notranslate"><span class="pre">regexp</span></code> 參數可以使用Python正則表達式篩選存檔槽名稱。</p>
+<p>一些有用的正則表達式如下：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">r"^(\\d+|auto|quick)-\\d+$"</span></code>: 匹配所有手動存檔、自動存檔和快速存檔，旨在避免某些Ren’Py內建存檔類型，比如 <code class="docutils literal notranslate"><span class="pre">_reload-1</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r"^\\d+-\\d+$"</span></code>: 匹配所有手動存檔。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r"^auto-\\d+$"</span></code>: 匹配所有自動存檔。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r"^quick-\\d+$"</span></code>: 匹配所有快速存檔。</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.list_slots">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">list_slots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">regexp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.list_slots" title="Link to this definition"></a></dt>
+<dd><p>返回一個非空存檔槽的列表。如果 <cite>regexp</cite> 存在，只返回開頭為 <cite>regexp</cite> 的槽位。列表內的槽位按照字串排序(string-order)。</p>
+<p>若要一個正則表達式列表，請參考 <a class="reference internal" href="#renpy.list_saved_games" title="renpy.list_saved_games"><code class="xref py py-func docutils literal notranslate"><span class="pre">list_saved_games()</span></code></a> 。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.load">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.load" title="Link to this definition"></a></dt>
+<dd><p>從存檔槽 <cite>filename</cite> 載入遊戲狀態。如果文件載入成功，該函數沒有返回結果。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.newest_slot">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">newest_slot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">regexp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.newest_slot" title="Link to this definition"></a></dt>
+<dd><p>返回最新(具有最近修改時間)存檔槽的名稱，如果沒有(匹配的)存檔則返回None。</p>
+<p>如果 <cite>regexp</cite> 存在，只返回開頭為 <cite>regexp</cite> 的槽位。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.rename_save">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">rename_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.rename_save" title="Link to this definition"></a></dt>
+<dd><p>將某個名為 <cite>old</cite> 的存檔重命名為 <cite>new</cite> 。(如果 <cite>old</cite> 不存在則不做任何事。)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.save">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_info</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_json</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.save" title="Link to this definition"></a></dt>
+<dd><p>將遊戲狀態存檔為 <cite>filename</cite>。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>一個表示存檔槽名稱的字串。
+這是個變數名，不要求與存檔檔案名嚴格對應。</p>
+</dd>
+<dt><cite>extra_info</cite></dt><dd><p>儲存在存檔文件metadata中字串，即 <code class="docutils literal notranslate"><span class="pre">_save_name</span></code> 欄位。
+<a class="reference internal" href="#renpy.slot_json" title="renpy.slot_json"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.slot_json()</span></code></a> (key為“_savename”)、<a class="reference internal" href="screen_actions.html#FileJson" title="FileJson"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileJson()</span></code></a> (<code class="docutils literal notranslate"><span class="pre">key=None</span></code> 或 <code class="docutils literal notranslate"><span class="pre">key="_save_name"</span></code>)或 <a class="reference internal" href="#renpy.list_saved_games" title="renpy.list_saved_games"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.list_saved_games()</span></code></a> 函數返回結果中的 <code class="docutils literal notranslate"><span class="pre">extra_info</span></code> 欄位，
+可以在出問題時用於修復 <code class="docutils literal notranslate"><span class="pre">_save_name</span></code> 欄位。
+該參數大多數時候都可以使用全局變數 <a class="reference internal" href="store_variables.html#var-save_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">save_name</span></code></a> (例如，<code class="docutils literal notranslate"><span class="pre">"Chapter</span> <span class="pre">1"</span></code>)。若為空，<code class="docutils literal notranslate"><span class="pre">_save_name</span></code> 就是一個空字串。</p>
+</dd>
+<dt><cite>extra_json</cite></dt><dd><p>一個字典，用於儲存存檔文件的額外metadata。該參數會與預設的metadata以及 <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> 返回結果中的metadata合併。</p>
+</dd>
+</dl>
+<p>樣例：</p>
+<dl class="simple">
+<dt>::</dt><dd><p>$ save_name = “Chapter 1”
+$ renpy.save(“1-1”, extra_info=save_name)</p>
+</dd>
+</dl>
+<p>若需要儲存額外的複雜metadata，可以使用 <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> 將自訂欄位添加到metadata字典中。</p>
+<p><a class="reference internal" href="#renpy.take_screenshot" title="renpy.take_screenshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.take_screenshot()</span></code></a> 應該在這個函數之前被調用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.slot_json">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">slot_json</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slotname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.slot_json" title="Link to this definition"></a></dt>
+<dd><p>返回一個字典，包含存檔文件 <cite>slotname</cite> 中的metadata，具體包括 <cite>_save_name`</cite>、<code class="docutils literal notranslate"><span class="pre">_renpy_version</span></code>、<code class="docutils literal notranslate"><span class="pre">_version</span></code>、<code class="docutils literal notranslate"><span class="pre">_game_runtime</span></code>、<code class="docutils literal notranslate"><span class="pre">_ctime</span></code>
+和使用 <a class="reference internal" href="config.html#var-config.save_json_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_json_callbacks</span></code></a> 添加的額外欄位。
+如果對應存檔槽是空的，則返回 <cite>None</cite> 。對於 save/load 界面行為，<a class="reference internal" href="screen_actions.html#FileJson" title="FileJson"><code class="xref py py-func docutils literal notranslate"><span class="pre">FileJson()</span></code></a> 提供了以上所有欄位的一個子集(包括自訂欄位)。</p>
+<p>樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">show_game_runtime</span><span class="p">(</span><span class="n">slot</span><span class="p">):</span>
+    <span class="n">metadata</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">slot_json</span><span class="p">(</span><span class="n">slot</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_save_name'</span><span class="p">,</span> <span class="s1">''</span><span class="p">)</span>
+    <span class="n">runtime</span> <span class="o">=</span> <span class="n">metadata</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'_game_runtime'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">hours</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">runtime</span> <span class="o">//</span> <span class="mi">3600</span><span class="p">)</span>
+    <span class="n">minutes</span> <span class="o">=</span> <span class="nb">int</span><span class="p">((</span><span class="n">runtime</span> <span class="o">%</span> <span class="mi">3600</span><span class="p">)</span> <span class="o">//</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="n">seconds</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">runtime</span> <span class="o">%</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="n">runtime_formatted</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">hours</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">minutes</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">seconds</span><span class="si">:</span><span class="s2">02d</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">notify</span><span class="p">(</span><span class="s2">"存檔名： [name]，遊戲運行時長： [runtime_formatted]"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.slot_mtime">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">slot_mtime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slotname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.slot_mtime" title="Link to this definition"></a></dt>
+<dd><p>返回 <cite>slotname</cite> 的修改時間，如果對應的槽位為空則返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.slot_screenshot">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">slot_screenshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">slotname</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.slot_screenshot" title="Link to this definition"></a></dt>
+<dd><p>返回 <cite>slotname</cite> 使用的截圖，如果對應的槽位為空則返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.take_screenshot">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">take_screenshot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.take_screenshot" title="Link to this definition"></a></dt>
+<dd><p>執行截圖。截圖圖像會被作為存檔的一部分保存。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.unlink_save">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">unlink_save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.unlink_save" title="Link to this definition"></a></dt>
+<dd><p>刪除指定名稱的存檔。</p>
+</dd></dl>
+
+</section>
+<section id="retaining-data-after-load">
+<span id="id9"></span><h2>讀取存檔後保持數據<a class="headerlink" href="#retaining-data-after-load" title="Link to this heading"></a></h2>
+<p>當遊戲載入後，遊戲狀態會被重設(使用下面會提到的回滾系統)為當前語句開始執行的狀態。</p>
+<p>在某些情況下，這是不希望發生的。例如，當某個界面允許編輯某個值時，我們可能想要遊戲載入後維持那個值。調用 <a class="reference internal" href="#renpy.retain_after_load" title="renpy.retain_after_load"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.retain_after_load()</span></code></a> 後，當遊戲在下一個帶檢查點(checkpoint)的交互結束前，進行存檔和載入行為都會保持不變。</p>
+<p>注意，當數據沒有被改變，主控流程會被重設為當前語句的開頭。這條語句將再次執行，語句開頭則使用新的數據。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">edit_value</span><span class="p">:</span>
+    <span class="k">hbox</span><span class="p">:</span>
+        <span class="k">text</span> <span class="s2">"[value]"</span>
+        <span class="k">textbutton</span> <span class="s2">"+"</span> <span class="na">action</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="na">value</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"-"</span> <span class="na">action</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"value"</span><span class="p">,</span> <span class="na">value</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"+"</span> <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="na">value</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">retain_after_load</span><span class="p">()</span>
+    <span class="k">call</span> <span class="k">screen</span> <span class="n">edit_value</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.retain_after_load">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">retain_after_load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.retain_after_load" title="Link to this definition"></a></dt>
+<dd><p>在當前語句和包含下一個檢查點(checkpoint)的語句之間發生載入(load)時，保持數據。</p>
+</dd></dl>
+
+</section>
+<section id="rollback">
+<span id="id10"></span><h2>回滾<a class="headerlink" href="#rollback" title="Link to this heading"></a></h2>
+<p>回滾(rollback)允許用戶將遊戲恢復到之前的狀態，類似流行應用程式中的“撤銷/重做”系統。在回滾事件中，系統需要重點維護可視化和遊戲變數，所以在創作遊戲時有幾點需要考慮。</p>
+</section>
+<section id="what-data-is-rolled-back">
+<span id="id11"></span><h2>什麼數據會回滾<a class="headerlink" href="#what-data-is-rolled-back" title="Link to this heading"></a></h2>
+<p>回滾操作的作用範圍包括，初始化階段之後還可以改變的變數，以及通過那些變數訪問的可恢復的對象。
+粗略來說，就是在Ren’Py腳本中定義並創建的類的實例，比如列表、字典和集合。
+在Python和Ren’Py中內部創建的數據通常都是不可恢復的。</p>
+<p>進一步來看，在Ren’Py腳本運行時，腳本內部的Python儲存區中對象，包括列表、字典和集合類型都會替換為可恢復的類型。
+從以上類派生的類型也是可恢復的。<a class="reference internal" href="cdd.html#renpy.Displayable" title="renpy.Displayable"><code class="xref py py-class docutils literal notranslate"><span class="pre">renpy.Displayable</span></code></a> 派生的類也是可恢復的類。</p>
+<p>為了使可恢復的對象使用起來更便利，Ren’Py會對腳本中找到的Python語句做如下修改：</p>
+<ul class="simple">
+<li><p>原生的列表、字典和集合會自動轉為可恢復的等效對象。</p></li>
+<li><p>包含在其他語句中的列表、字典和集合也會自動轉為可恢復的等效對象。</p></li>
+<li><p>其他Python語法中，類似解包之類的操作，會創建列表、字典和集合的部分也會轉為可恢復的等效對象。
+但是，函數和方法中帶兩個星號的入參(即根據額外關鍵字入參創建字典)並不會轉為可恢復的對象。</p></li>
+<li><p>不顯示從其他任意類型派生的類，會自動從可恢復對象的類型派生。</p></li>
+</ul>
+<p>除此之外：</p>
+<ul class="simple">
+<li><p>可恢復類型的方法和操作中產生的列表、字典和集合類型會修改可恢復對象。</p></li>
+<li><p>內建函數如果返回列表、字典和集合的，都會返回可恢復的等效對象。</p></li>
+</ul>
+<p>直接調用Python代碼一般都不會生成可恢復對象。
+某些情況下，獲得的對象可能不會參與回滾：</p>
+<ul class="simple">
+<li><p>調用內建類型的方法，比如 str.split 方法。</p></li>
+<li><p>使用導入的Python模組創建的對象，返回給Ren’Py。
+(例如，collections.defaultdict的實例不參與回滾。)</p></li>
+<li><p>Ren’Py的API返回的對象，除非文件另有說明。</p></li>
+</ul>
+<p>如果以上數據需要參與回滾，需要對其進行轉換。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ren'Py中的Python代碼中調用list函數</span>
+<span class="c1"># 可以將不可恢復列錶轉為可恢復列表</span>
+<span class="k">$</span> <span class="n">attrs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">renpy</span><span class="o">.</span><span class="n">get_attributes</span><span class="p">(</span><span class="s2">"eileen"</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="supporting-rollback-and-roll-forward">
+<span id="id12"></span><h2>支持回滾和前向滾動<a class="headerlink" href="#supporting-rollback-and-roll-forward" title="Link to this heading"></a></h2>
+<p>大多數Ren’Py語句自動支持回滾和前向滾動。如果直接調用 <a class="reference internal" href="screen_python.html#ui.interact" title="ui.interact"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.interact()</span></code></a> ，就需要自行添加對回滾和前向滾動的支持。可以使用下列結構實現：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 非回滾狀態這項是None；或前向滾動時最後傳入檢查點的值。</span>
+<span class="na">roll_forward</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">roll_forward_info</span><span class="p">()</span>
+
+<span class="c1"># 這裡配置界面……</span>
+
+<span class="c1"># 與用戶交互</span>
+<span class="n">rv</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">interact</span><span class="p">(</span><span class="na">roll_forward</span><span class="o">=</span><span class="na">roll_forward</span><span class="p">)</span>
+
+<span class="c1"># 儲存互動結果。</span>
+<span class="n">renpy</span><span class="o">.</span><span class="n">checkpoint</span><span class="p">(</span><span class="n">rv</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>重點是，你的遊戲在調用renpy.checkpoint後不與用戶發生交互。(不然，用戶可能無法回滾。)</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.can_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">can_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.can_rollback" title="Link to this definition"></a></dt>
+<dd><p>如果可以回滾則返回True。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.checkpoint">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">checkpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">hard</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.checkpoint" title="Link to this definition"></a></dt>
+<dd><p>在當前語句設置一個能讓用戶回滾的檢查點(checkpoint)。一旦調用這個函數，當前語句就不該再出現互動行為。</p>
+<p>該函數也會清除存檔使用的截圖。</p>
+<dl class="simple">
+<dt><cite>data</cite></dt><dd><p>當遊戲回滾時，該數據通過 <a class="reference internal" href="#renpy.roll_forward_info" title="renpy.roll_forward_info"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.roll_forward_info()</span></code></a> 返回。</p>
+</dd>
+<dt><cite>hard</cite></dt><dd><p>若為True，創建的檢查點會攔截回滾。
+若為False，檢查點不會攔截回滾。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_identifier_checkpoints">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_identifier_checkpoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">identifier</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_identifier_checkpoints" title="Link to this definition"></a></dt>
+<dd><p>從HistoryEntry對象中尋找rollback_identifier，返回需要的檢查點(checkpoint)數量，並傳入 <a class="reference internal" href="#renpy.rollback" title="renpy.rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.rollback()</span></code></a> 以到達目標標識符(identifier)。如果標識符不在回滾歷史中，返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_rollback_identifier">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_rollback_identifier</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_rollback_identifier" title="Link to this definition"></a></dt>
+<dd><p>傳回目前正在執行的陳述式的回溯識別碼。這和 <a class="reference internal" href="history.html#HistoryEntry" title="HistoryEntry"><code class="xref py py-class docutils literal notranslate"><span class="pre">HistoryEntry</span></code></a> 物件的 rollback_identifier 欄位是同一類識別碼，可傳給 <a class="reference internal" href="screen_actions.html#RollbackToIdentifier" title="RollbackToIdentifier"><code class="xref py py-func docutils literal notranslate"><span class="pre">RollbackToIdentifier()</span></code></a> 或 <a class="reference internal" href="#renpy.get_identifier_checkpoints" title="renpy.get_identifier_checkpoints"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_identifier_checkpoints()</span></code></a>。</p>
+<p>識別碼指向包含此陳述式的回溯記錄。記錄可能從更早、未與玩家互動的陳述式開始，此時回溯到該識別碼也會重新執行這些陳述式。</p>
+<p>只有在識別碼仍位於長度受 <a class="reference internal" href="config.html#var-config.rollback_length"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.rollback_length</span></code></a> 限制的回溯記錄中，且未禁止回溯到該識別碼時，才能回溯。</p>
+<p>目前的執行環境不支援回溯、正在跳轉或無可用的回溯記錄時傳回 None。</p>
+<p>此函式應從 <a class="reference internal" href="config.html#var-config.statement_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.statement_callbacks</span></code></a> 中的回呼函式呼叫。下列範例會記住最近出現的選單。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">last_menu_identifier</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remember_menu</span><span class="p">(</span><span class="n">statement</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">statement</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"menu"</span><span class="p">):</span>
+            <span class="n">store</span><span class="o">.</span><span class="n">last_menu_identifier</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">get_rollback_identifier</span><span class="p">()</span>
+
+    <span class="n">config</span><span class="o">.</span><span class="n">statement_callbacks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">remember_menu</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>接著可在快速選單等畫面新增按鈕，讓玩家回溯至該選單。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Last Choice"</span><span class="p">)</span> <span class="na">action</span> <span class="n">RollbackToIdentifier</span><span class="p">(</span><span class="n">last_menu_identifier</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.in_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">in_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.in_rollback" title="Link to this definition"></a></dt>
+<dd><p>遊戲回滾過則返回True。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.roll_forward_info">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">roll_forward_info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.roll_forward_info" title="Link to this definition"></a></dt>
+<dd><p>在回滾中，返回這條語句最後一次執行時返回並應用於 <a class="reference internal" href="#renpy.checkpoint" title="renpy.checkpoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.checkpoint()</span></code></a> 的數據。如果超出滾回範圍，則返回None。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">rollback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checkpoints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">greedy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">abnormal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.rollback" title="Link to this definition"></a></dt>
+<dd><p>將遊戲狀態回滾至最後一個檢查點(checkpoint)。</p>
+<dl class="simple">
+<dt><cite>force</cite></dt><dd><p>若為True，所有情況下都可以回滾。否則，在儲存區、上下文(context)和配置(config)中啟用時才能進行回滾。</p>
+</dd>
+<dt><cite>checkpoints</cite></dt><dd><p>通過renpy.checkpoint回滾的目標檢查點(checkpoint)。這種情況下，會盡可能快地回滾。</p>
+</dd>
+<dt><cite>defer</cite></dt><dd><p>若為True，調用會推遲到主控流程回到主語境(context)。</p>
+</dd>
+<dt><cite>greedy</cite></dt><dd><p>若為True，回滾會在前一個檢查點(checkpoint)後面結束。若為False，回滾會在當前檢查點前結束。</p>
+</dd>
+<dt><cite>label</cite></dt><dd><p>若不是None，當回滾完成後，調用的腳本標籤(label)。</p>
+</dd>
+<dt><cite>abnormal</cite></dt><dd><p>若為True，也是預設值，異常(abnormal)模式下的轉場(transition)會被跳過，否則顯示轉場。當某個互動行為開始時，異常(abnormal)模式結束。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.suspend_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">suspend_rollback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">flag</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.suspend_rollback" title="Link to this definition"></a></dt>
+<dd><p>回滾會跳過遊戲中已經掛起回滾的章節。</p>
+<dl class="simple">
+<dt><cite>flag</cite></dt><dd><p>當 <cite>flag</cite> 為True時，回滾掛起。當 <cite>flag</cite> 為False時，回滾恢復。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="blocking-rollback">
+<span id="id13"></span><h2>阻塞回滾<a class="headerlink" href="#blocking-rollback" title="Link to this heading"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>阻塞回滾是一個對用戶不友好的事情。如果一個用戶錯誤點擊了不希望進入的分支選項，ta就不能修正自己的錯誤。由於回滾等效於存檔和讀檔，用戶就會被強迫頻繁地存檔，破壞遊戲體驗。</p>
+</div>
+<p>部分或者完全禁用回滾是可能的。如果根本不想要回滾，可以使用 <a class="reference internal" href="config.html#var-config.rollback_enabled"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.rollback_enabled</span></code></a> 函數關閉選項。</p>
+<p>更通用的做法是分段阻塞回滾。這可以通過 <a class="reference internal" href="#renpy.block_rollback" title="renpy.block_rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.block_rollback()</span></code></a> 函數實現。當調用該函數時，Ren’Py的回滾會在某個點上停止。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">final_answer</span><span class="p">:</span>
+    <span class="s2">"這就是你的最終答案嗎？"</span>
+
+<span class="k">menu</span><span class="p">:</span>
+    <span class="s2">"是"</span><span class="p">:</span>
+        <span class="k">jump</span> <span class="n">no_return</span>
+    <span class="s2">"不"</span><span class="p">:</span>
+        <span class="s2">"我們有辦法讓你開口。"</span>
+        <span class="s2">"你還是好好想考慮一下吧。"</span>
+        <span class="s2">"我再問你一次……"</span>
+        <span class="k">jump</span> <span class="n">final_answer</span>
+
+<span class="k">label</span> <span class="n">no_return</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">block_rollback</span><span class="p">()</span>
+
+    <span class="s2">"然後到了這裡。現在不能回頭了。"</span>
+</pre></div>
+</div>
+<p>當到達腳本標籤(label)no_return時，Ren’Py就停止回滾，不會進一步回滾到標籤menu。</p>
+</section>
+<section id="fixing-rollback">
+<span id="id14"></span><h2>固定回滾<a class="headerlink" href="#fixing-rollback" title="Link to this heading"></a></h2>
+<p>固定回滾提供了一種介於完全無限制回滾和完全阻塞回滾之間的中間選項。回滾是允許的，但用戶無法修改之前做出的選擇。固定回滾使用 <a class="reference internal" href="#renpy.fix_rollback" title="renpy.fix_rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.fix_rollback()</span></code></a> 函數實現，下面是樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">final_answer</span><span class="p">:</span>
+    <span class="s2">"這就是你的最終答案嗎？"</span>
+<span class="k">menu</span><span class="p">:</span>
+    <span class="s2">"是"</span><span class="p">:</span>
+        <span class="k">jump</span> <span class="n">no_return</span>
+    <span class="s2">"不"</span><span class="p">:</span>
+        <span class="s2">"我們有辦法讓你開口。"</span>
+        <span class="s2">"你還是好好想考慮一下吧。"</span>
+        <span class="s2">"我再問你一次……"</span>
+        <span class="k">jump</span> <span class="n">final_answer</span>
+
+<span class="k">label</span> <span class="n">no_return</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">fix_rollback</span><span class="p">()</span>
+
+    <span class="s2">"然後到了這裡。現在不能回頭了。"</span>
+</pre></div>
+</div>
+<p>現在，調用fix_rollback函數後，用戶依然可以回滾到標籤menu，但不能選擇一個不同的分支選項。</p>
+<p>使用fix_rollback設計遊戲時，還有幾處要點。Ren’Py會自動關注並鎖定傳入 <code class="xref py py-func docutils literal notranslate"><span class="pre">checkpoint()</span></code> 的任何數據。
+但由於Ren’Py的天然特性，可以用Python語句穿透這個顯示並修改數據，這樣會導致不需要的結果。
+特別注意，<code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 不能與固定回滾共用。
+這最終取決於遊戲設計者是否在某些有問題的地方阻塞回滾來處理問題。</p>
+<p>內部用戶的菜單互動選項， <a class="reference internal" href="input.html#renpy.input" title="renpy.input"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.input()</span></code></a> 和 <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.imagemap()</span></code> 被設計為完全支持fix_rollback。</p>
+</section>
+<section id="styling-fixed-rollback">
+<span id="id15"></span><h2>樣式化固定回滾<a class="headerlink" href="#styling-fixed-rollback" title="Link to this heading"></a></h2>
+<p>因為fix_rollback改變了菜單和imagemap的功能，建議考慮應對這種情況。理解菜單按鈕的組件狀態如何改變很重要。通過 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.fix_rollback_without_choice()</span></code> 選項，可以更改兩種模式。</p>
+<p>默認配置會將選過的選項設定為“selected”，進而啟用樣式所有帶“selected_”前綴的樣式特性。所有其他按鈕會被設置為不可用，並使用前綴為“insensitive_”前綴的特性顯示。這樣的最終效果就是菜單僅有一個可選的選項。</p>
+<p>當 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.fix_rollback_without_choice()</span></code> 項被設為False時，所有按鈕都會設置為不可用。之前選過的那項會使用“selected_insensitive_”前綴的風格特性，而其他按鈕會使用前綴為“insensitive_”前綴的特性。</p>
+</section>
+<section id="fixed-rollback-and-custom-screens">
+<span id="id16"></span><h2>固定回滾和自訂界面<a class="headerlink" href="#fixed-rollback-and-custom-screens" title="Link to this heading"></a></h2>
+<p>當使用fix_rollback系統編寫訂製Python路由，使遊戲流程更舒服時，有幾個簡單的要點。首先是 <a class="reference internal" href="#renpy.in_fixed_rollback" title="renpy.in_fixed_rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.in_fixed_rollback()</span></code></a> 函數可以用作決定遊戲當前是否處於固定回滾狀態。其次，當處於固定回滾狀態時， <a class="reference internal" href="screen_python.html#ui.interact" title="ui.interact"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.interact()</span></code></a> 函數總會返回使用的roll_forward數據，而不考慮行為是否執行。這表示，當 <a class="reference internal" href="screen_python.html#ui.interact" title="ui.interact"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.interact()</span></code></a>/<a class="reference internal" href="#renpy.checkpoint" title="renpy.checkpoint"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.checkpoint()</span></code></a> 函數被使用時，大多數工作都已經完成了。</p>
+<p>為了簡化訂製界面的創建，Ren’Py提供了兩個最常用的行為(action)。當按鈕檢測到被按下時， <a class="reference internal" href="#ui.ChoiceReturn" title="ui.ChoiceReturn"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.ChoiceReturn()</span></code></a> 行為會返回。 <a class="reference internal" href="#ui.ChoiceJump" title="ui.ChoiceJump"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.ChoiceJump()</span></code></a> 行為可以用於跳轉到某個腳本標籤(label)。當界面通過一個  <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 語句被調用時，這個行為才能正常工作。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">demo_imagemap</span><span class="p">:</span>
+    <span class="k">imagemap</span><span class="p">:</span>
+        <span class="na">ground</span> <span class="s2">"imagemap_ground.jpg"</span>
+        <span class="na">hover</span> <span class="s2">"imagemap_hover.jpg"</span>
+        <span class="na">selected_idle</span> <span class="s2">"imagemap_selected_idle.jpg"</span>
+        <span class="na">selected_hover</span> <span class="s2">"imagemap_hover.jpg"</span>
+
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">78</span><span class="p">)</span> <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceJump</span><span class="p">(</span><span class="s2">"swimming"</span><span class="p">,</span> <span class="s2">"go_swimming"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">204</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">78</span><span class="p">)</span> <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceJump</span><span class="p">(</span><span class="s2">"science"</span><span class="p">,</span> <span class="s2">"go_science_club"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">452</span><span class="p">,</span> <span class="mi">79</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">78</span><span class="p">)</span> <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceJump</span><span class="p">(</span><span class="s2">"art"</span><span class="p">,</span> <span class="s2">"go_art_lessons"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">602</span><span class="p">,</span> <span class="mi">316</span><span class="p">,</span> <span class="mi">78</span><span class="p">,</span> <span class="mi">78</span><span class="p">)</span> <span class="na">action</span> <span class="n">ui</span><span class="o">.</span><span class="n">ChoiceJump</span><span class="p">(</span><span class="s2">"home"</span><span class="p">,</span> <span class="s2">"go_home"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span><span class="p">:</span>
+    <span class="na">roll_forward</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">roll_forward_info</span><span class="p">()</span>
+    <span class="k">if</span> <span class="na">roll_forward</span> <span class="k">not</span> <span class="k">in</span> <span class="p">(</span><span class="s2">"Rock"</span><span class="p">,</span> <span class="s2">"Paper"</span><span class="p">,</span> <span class="s2">"Scissors"</span><span class="p">):</span>
+        <span class="na">roll_forward</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="n">ui</span><span class="o">.</span><span class="k">hbox</span><span class="p">()</span>
+    <span class="n">ui</span><span class="o">.</span><span class="k">imagebutton</span><span class="p">(</span><span class="s2">"rock.png"</span><span class="p">,</span> <span class="s2">"rock_hover.png"</span><span class="p">,</span> <span class="na">selected_insensitive</span><span class="o">=</span><span class="s2">"rock_hover.png"</span><span class="p">,</span> <span class="na">clicked</span><span class="o">=</span><span class="n">ui</span><span class="o">.</span><span class="n">ChoiceReturn</span><span class="p">(</span><span class="s2">"rock"</span><span class="p">,</span> <span class="s2">"Rock"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">ui</span><span class="o">.</span><span class="k">imagebutton</span><span class="p">(</span><span class="s2">"paper.png"</span><span class="p">,</span> <span class="s2">"paper_hover.png"</span><span class="p">,</span> <span class="na">selected_insensitive</span><span class="o">=</span><span class="s2">"paper_hover.png"</span><span class="p">,</span> <span class="na">clicked</span><span class="o">=</span><span class="n">ui</span><span class="o">.</span><span class="n">ChoiceReturn</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">,</span> <span class="s2">"Paper"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">ui</span><span class="o">.</span><span class="k">imagebutton</span><span class="p">(</span><span class="s2">"scissors.png"</span><span class="p">,</span> <span class="s2">"scissors_hover.png"</span><span class="p">,</span> <span class="na">selected_insensitive</span><span class="o">=</span><span class="s2">"scissors_hover.png"</span><span class="p">,</span> <span class="na">clicked</span><span class="o">=</span><span class="n">ui</span><span class="o">.</span><span class="n">ChoiceReturn</span><span class="p">(</span><span class="s2">"scissors"</span><span class="p">,</span> <span class="s2">"Scissors"</span><span class="p">,</span> <span class="n">block_all</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">ui</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="n">renpy</span><span class="o">.</span><span class="n">in_fixed_rollback</span><span class="p">():</span>
+        <span class="n">ui</span><span class="o">.</span><span class="n">saybehavior</span><span class="p">()</span>
+
+    <span class="k">choice</span> <span class="o">=</span> <span class="n">ui</span><span class="o">.</span><span class="n">interact</span><span class="p">(</span><span class="na">roll_forward</span><span class="o">=</span><span class="na">roll_forward</span><span class="p">)</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">checkpoint</span><span class="p">(</span><span class="k">choice</span><span class="p">)</span>
+
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">fix_rollback</span><span class="p">()</span>
+<span class="n">m</span> <span class="s2">"[choice]!"</span>
+</pre></div>
+</div>
+</section>
+<section id="rollback-blocking-and-fixing-functions">
+<span id="id17"></span><h2>回滾阻塞和固定函數<a class="headerlink" href="#rollback-blocking-and-fixing-functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.block_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">block_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.block_rollback" title="Link to this definition"></a></dt>
+<dd><p>防止回滾到當前語句之前的腳本。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.fix_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">fix_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.fix_rollback" title="Link to this definition"></a></dt>
+<dd><p>防止用於更改在當前語句之前做出的選項決定。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.in_fixed_rollback">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">in_fixed_rollback</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.in_fixed_rollback" title="Link to this definition"></a></dt>
+<dd><p>如果正在發生回滾的當前上下文(context)後面有一個執行過的renpy.fix_rollback()語句，就返回True。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ui.ChoiceJump">
+<span class="sig-prename descclassname"><span class="pre">ui.</span></span><span class="sig-name descname"><span class="pre">ChoiceJump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensitive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.ChoiceJump" title="Link to this definition"></a></dt>
+<dd><p>一個菜單選項行為(action)，返回值為 <cite>value</cite> 。同時管理按鈕在固定回滾模式下的狀態。(詳見對應的 <cite>block_all</cite> 參數。)</p>
+<dl>
+<dt><cite>label</cite></dt><dd><p>按鈕的文本標籤(label)。對imagebutton和hotspot來說可以是任何類型。這個標籤用作當前界面內選項的唯一標識符。這個標識符與 <cite>location</cite> 一起儲存，用於記錄該選項是否可以被選擇。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>跳轉的位置。</p>
+</dd>
+<dt><cite>location</cite></dt><dd><p>當前選項界面的唯一位置標識符。</p>
+</dd>
+<dt><cite>block_all</cite></dt><dd><p>若為False，被選中選項的按鈕會賦予“selected”角色，未選中的選項按鈕會置為不可用。</p>
+<p>若為True，固定回滾時按鈕總是不可用。</p>
+<p>若為None，該值使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.fix_rollback_without_choice()</span></code> 配置項。</p>
+<p>當某個界面內所有選項都被賦值為True時，選項菜單變成點擊無效狀態(回滾依然有效)。這可以通過在 <a class="reference internal" href="screen_python.html#ui.interact" title="ui.interact"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.interact()</span></code></a> 之前調用 <code class="xref py py-func docutils literal notranslate"><span class="pre">ui.saybehavior()</span></code> 修改。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ui.ChoiceReturn">
+<span class="sig-prename descclassname"><span class="pre">ui.</span></span><span class="sig-name descname"><span class="pre">ChoiceReturn</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sensitive</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ui.ChoiceReturn" title="Link to this definition"></a></dt>
+<dd><p>一個菜單選項行為(action)，返回值為 <em>value</em> 。同時管理按鈕在固定回滾模式下的狀態。(詳見對應的 <cite>block_all</cite> 參數。)</p>
+<dl>
+<dt><cite>label</cite></dt><dd><p>按鈕的文本標籤(label)。對imagebutton和hotspot來說可以是任何類型。這個標籤用作當前界面內選項的唯一標識符。這個標識符與 <em>location</em> 一起儲存，用於記錄該選項是否可以被選擇。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>選擇某個選項後返回的位置。</p>
+</dd>
+<dt><cite>location</cite></dt><dd><p>當前選項界面的唯一位置標識符。</p>
+</dd>
+<dt><cite>block_all</cite></dt><dd><p>若為False，被選中選項的按鈕會賦予“selected”角色，未選中的選項按鈕會置為不可用。</p>
+<p>若為True，固定回滾時按鈕總是不可用。</p>
+<p>若為None，該值使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.fix_rollback_without_choice()</span></code> 配置項。</p>
+<p>當某個界面內所有選項都被賦值為True時，選項菜單變成點擊無效狀態(回滾依然有效)。這可以通過在 <a class="reference internal" href="screen_python.html#ui.interact" title="ui.interact"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.interact()</span></code></a> 之前調用 <code class="xref py py-func docutils literal notranslate"><span class="pre">ui.saybehavior()</span></code> 修改。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="norollback">
+<span id="id18"></span><h2>不回滾<a class="headerlink" href="#norollback" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="NoRollback">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NoRollback</span></span><a class="headerlink" href="#NoRollback" title="Link to this definition"></a></dt>
+<dd><p>從這個類繼承的類的實例，在回滾操作中不執行回滾。一個NoRollback類實例的所有相關對象，僅在它們有其他可抵達路徑的情況下才不回滾。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="SlottedNoRollback">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SlottedNoRollback</span></span><a class="headerlink" href="#SlottedNoRollback" title="Link to this definition"></a></dt>
+<dd><p>從這個類繼承的類的實例，在回滾操作中不執行回滾。此類與 <a class="reference internal" href="#NoRollback" title="NoRollback"><code class="xref py py-class docutils literal notranslate"><span class="pre">NoRollback</span></code></a> 的區別是，沒有一個關聯字典，可以使用 <code class="docutils literal notranslate"><span class="pre">__slots__</span></code> 降低記憶體消耗。</p>
+<p>NoRollback類對象實例在回滾後的變化，就像其是透過非回滾的其他方式抵達回滾目標點。</p>
+</dd></dl>
+
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">class</span> <span class="nc">MyClass</span><span class="p">(</span><span class="n">NoRollback</span><span class="p">):</span>
+        <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="na">value</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">o</span> <span class="o">=</span> <span class="n">MyClass</span><span class="p">()</span>
+
+    <span class="s2">"歡迎！"</span>
+
+    <span class="k">$</span> <span class="n">o</span><span class="o">.</span><span class="na">value</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="s2">"o.value的值是 [o.value] 。你每次回滾並點到這裡都會增加它的值。"</span>
+</pre></div>
+</div>
+</section>
+<section id="id19">
+<h2>支持回滾的類<a class="headerlink" href="#id19" title="Link to this heading"></a></h2>
+<p>下列的幾個類用於支持遊戲中回滾。在某些場景下可能會用到。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="MultiRevertable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultiRevertable</span></span><a class="headerlink" href="#MultiRevertable" title="Link to this definition"></a></dt>
+<dd><p>MultiRevertable是一種可恢復對象的最小可繼承抽象類。可以繼承MultiRevertable並實現自己需要的可恢復對象。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">MyDict</span><span class="p">(</span><span class="n">MultiRevertable</span><span class="p">,</span> <span class="nb">dict</span><span class="p">,</span> <span class="nb">object</span><span class="p">):</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+<p>這個樣例會創建一個類，在回滾時恢復dict的內容和object的對象欄位。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="defaultdict">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">defaultdict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">default_factory</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#defaultdict" title="Link to this definition"></a></dt>
+<dd><p>這是一個可恢復版的collections.defaultdict。該類會接受一個工廠(factory)函數。
+如果接入的“鍵”不存在，則會將“鍵”作為入參並調用 <cite>default_factory</cite> 函數，將結果返回。</p>
+<p>如果該類的對象中存在 default_factory 屬性，則不會參與回滾，即回滾不會改變該對象。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="statement_equivalents.html" class="btn btn-neutral float-left" title="等效語句" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="persistent.html" class="btn btn-neutral float-right" title="持久化數據" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

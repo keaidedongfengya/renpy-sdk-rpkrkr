@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高級GUI — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/gui_advanced.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="界面與Python" href="screen_python.html">
+    <link rel="prev" title="持久化數據" href="persistent.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">高級GUI</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#python">Python函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gui.button_properties"><code class="docutils literal notranslate"><span class="pre">gui.button_properties()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.init"><code class="docutils literal notranslate"><span class="pre">gui.init()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.rebuild"><code class="docutils literal notranslate"><span class="pre">gui.rebuild()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.text_properties"><code class="docutils literal notranslate"><span class="pre">gui.text_properties()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#variant"><code class="docutils literal notranslate"><span class="pre">variant()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.button_text_properties"><code class="docutils literal notranslate"><span class="pre">gui.button_text_properties()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui-rebuild">更多關於gui.rebuild的內容</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#defaultguigui-rebuild">default語句、gui命名空間和gui.rebuild</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#gui-preferences">GUI環境設定設置</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#gui.SetPreference"><code class="docutils literal notranslate"><span class="pre">gui.SetPreference()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.TogglePreference"><code class="docutils literal notranslate"><span class="pre">gui.TogglePreference()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui.preference"><code class="docutils literal notranslate"><span class="pre">gui.preference()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui-advanced-example">樣例</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../gui_advanced.html">English</a> <a lang="zh-CN" href="../zh-CN/gui_advanced.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/gui_advanced.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">高級GUI</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/gui_advanced.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../gui_advanced.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="gui">
+<span id="gui-advanced"></span><h1>高級GUI<a class="headerlink" href="#gui" title="Link to this heading"></a></h1>
+<p>這個章節有一些關於GUI高級用法的細節。</p>
+<section id="python">
+<span id="python-functions"></span><h2>Python函數<a class="headerlink" href="#python" title="Link to this heading"></a></h2>
+<p>一些支持GUI的Python函數。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.button_properties">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">button_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.button_properties" title="Link to this definition"></a></dt>
+<dd><p>給定按鈕的 <em>kind</em> 類型，返回那個按鈕對應的標準樣式特性的字典數據。字典中包括：</p>
+<dl class="simple">
+<dt><a class="reference internal" href="style_properties.html#style-property-background"><code class="xref std std-propref docutils literal notranslate"><span class="pre">background</span></code></a></dt><dd><p>詳見後面的內容。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-padding"><code class="xref std std-propref docutils literal notranslate"><span class="pre">padding</span></code></a></dt><dd><p>用於gui.kind_borders.padding(前提是這項存在)。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-xsize"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xsize</span></code></a></dt><dd><p>用於gui.kind_width(前提是這項存在)。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-ysize"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ysize</span></code></a></dt><dd><p>用於gui.kind_height(前提是這項存在)。</p>
+</dd>
+</dl>
+<p>(需要注意，如果 <cite>kind</cite> 的值是字串“nvl_button”，就會尋找gui.nvl_button_background配置項的值。)</p>
+<p>background是一個frame，使用以下第一個能匹配到的文件作為其背景圖：</p>
+<ul class="simple">
+<li><p>gui/button/kind_[prefix_].background.png</p></li>
+<li><p>gui/button/[prefix_].background.png</p></li>
+</ul>
+<p>如果某個GUI變數名為gui.kind_borders存在就使用。否則，使用 <a class="reference internal" href="gui.html#var-gui.button_borders"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.button_borders</span></code></a> 。如果gui.kind_tile存在，他決定邊界是否使用tile風格， <a class="reference internal" href="gui.html#var-gui.button_tile"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.button_tile</span></code></a> 項控制tile。</p>
+<p>[prefix_]代表的意思，詳見 <a class="reference internal" href="style_properties.html#style-prefix-search"><span class="std std-ref">樣式前綴搜索</span></a> 。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.init">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fov</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">75</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.init" title="Link to this definition"></a></dt>
+<dd><p>初始化GUI。</p>
+<dl class="simple">
+<dt><cite>width</cite></dt><dd><p>默認窗口寬度。</p>
+</dd>
+<dt><cite>height</cite></dt><dd><p>默認窗口高度。</p>
+</dd>
+<dt><cite>fov</cite></dt><dd><p>3D舞台的視野(field of view)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.rebuild">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">rebuild</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gui.rebuild" title="Link to this definition"></a></dt>
+<dd><p>重建GUI。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.text_properties">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">text_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.text_properties" title="Link to this definition"></a></dt>
+<dd><p>給定按鈕的 <cite>kind</cite> 類型，返回那個按鈕對應的標準樣式特性的字典數據。字典中包括：</p>
+<dl class="simple">
+<dt><a class="reference internal" href="style_properties.html#style-property-font"><code class="xref std std-propref docutils literal notranslate"><span class="pre">font</span></code></a></dt><dd><p>用於gui.kind_text_font，前提是它存在。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-size"><code class="xref std std-propref docutils literal notranslate"><span class="pre">size</span></code></a></dt><dd><p>用於gui.kind_text_size，前提是它存在。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-xalign"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xalign</span></code></a></dt><dd><p>用於gui.kind_text_xalign，前提是它存在。</p>
+</dd>
+<dt><code class="xref std std-propref docutils literal notranslate"><span class="pre">text_align</span></code></dt><dd><p>用於gui.kind_text_xalign，前提是它存在。</p>
+</dd>
+<dt><a class="reference internal" href="style_properties.html#style-property-layout"><code class="xref std std-propref docutils literal notranslate"><span class="pre">layout</span></code></a></dt><dd><p>用於“subtitle”，前提是gui.kind_text_xalign大於0小於1。</p>
+</dd>
+</dl>
+<p>還有一些變數設置文本的 <code class="docutils literal notranslate"><span class="pre">color</span></code> 樣式特性(property)。</p>
+<dl class="simple">
+<dt><strong>color</strong></dt><dd><p>用於gui.kind_text_color，前提是它存在。如果變數沒有設置，那麼 <em>accent</em> 的值是True，將文本顏色設置為預設的強調(accent)色。</p>
+</dd>
+<dt><strong>insensitive_color</strong></dt><dd><p>用於gui.kind_text_insensitive_color，前提是它存在。</p>
+</dd>
+<dt><strong>idle_color</strong></dt><dd><p>用於gui.kind_text_idle_color，前提是它存在。</p>
+</dd>
+<dt><strong>hover_color</strong></dt><dd><p>用於gui.kind_text_hover_color，前提是它存在。</p>
+</dd>
+<dt><strong>selected_color</strong></dt><dd><p>用於gui.kind_text_selected_color，前提是它存在。</p>
+</dd>
+</dl>
+<p>也可以使用所有其他 <a class="reference internal" href="style_properties.html#text-style-properties"><span class="std std-ref">文本樣式特性</span></a> 。
+若 <cite>kind</cite> 不為None，還可以使用 <a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a> 。
+例如，使用gui.kind_text_outlines設置outlines樣式特性，使用gui.kind_text_kerning設置行距，等等</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.variant">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">variant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.variant" title="Link to this definition"></a></dt>
+<dd><p>此裝飾器使被裝飾的函式在 GUI 初次初始化和每次重建時都被呼叫。可按下面的形式用作函式裝飾器。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="nd">@gui</span><span class="o">.</span><span class="na">variant</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">small</span><span class="p">():</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">30</span>
+    <span class="c1"># ...</span>
+</pre></div>
+</div>
+<p>也可以直接傳入 f（函式）與 variant（字符串形式的變體名稱）。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="variant">
+<span class="sig-name descname"><span class="pre">variant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#variant" title="Link to this definition"></a></dt>
+<dd><p>函數裝飾器，在GUI初始化或重建GUI時調用。使用方法如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="nd">@gui</span><span class="o">.</span><span class="na">variant</span>
+<span class="k">def</span> <span class="nf">small</span><span class="p">():</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">30</span>
+    <span class="c1"># ...</span>
+</pre></div>
+</div>
+<p>指定variant名稱後，可以使用 <cite>f</cite> (一個函數) 和 <cite>variant</cite> (一個字串)調用該函數。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.button_text_properties">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">button_text_properties</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">accent</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.button_text_properties" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#gui.text_properties" title="gui.text_properties"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.text_properties()</span></code></a> 的一個已過時(obsolete)異名。</p>
+</dd></dl>
+
+<section id="gui-rebuild">
+<span id="more-on-gui-rebuild"></span><h3>更多關於gui.rebuild的內容<a class="headerlink" href="#gui-rebuild" title="Link to this heading"></a></h3>
+<p>gui.rebuild函數是一個非常慢的函數，更新整套GUI以適應Ren’Py當前的狀態。它的處理的內容包括：</p>
+<ul class="simple">
+<li><p>重新運行所有在gui命名空間(namespace)中定義變數的 <code class="docutils literal notranslate"><span class="pre">define</span></code> 語句。</p></li>
+<li><p>重新運行所有針對當前語言的多語言支持 <code class="docutils literal notranslate"><span class="pre">translate</span> <span class="pre">python</span></code> 語句塊(block)。</p></li>
+<li><p>重新運行所有 <code class="docutils literal notranslate"><span class="pre">style</span></code> 語句。</p></li>
+<li><p>重建系統內所有樣式。</p></li>
+</ul>
+<p>注意， <code class="docutils literal notranslate"><span class="pre">gui.rebuild</span></code> 中 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> 語句塊不會重新運行。使用這種方式定義：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="n">persistent</span><span class="o">.</span><span class="na">text_size</span>
+</pre></div>
+</div>
+<p>跟使用這種方式定義：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="n">persistent</span><span class="o">.</span><span class="na">text_size</span>
+</pre></div>
+</div>
+<p>在調用gui.rebuild後得到的結果不同。</p>
+</section>
+<section id="defaultguigui-rebuild">
+<span id="the-default-statement-the-gui-namespace-and-gui-rebuild"></span><h3>default語句、gui命名空間和gui.rebuild<a class="headerlink" href="#defaultguigui-rebuild" title="Link to this heading"></a></h3>
+<p>應用於 <code class="docutils literal notranslate"><span class="pre">gui</span></code> 命名空間時， <code class="docutils literal notranslate"><span class="pre">default</span></code> 語句會改變語義。default語句與define語句穿插運行，調用 <a class="reference internal" href="#gui.rebuild" title="gui.rebuild"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.rebuild()</span></code></a> 函數時default語句不會重新運行。</p>
+<p>這表示，如果我們有如下語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">gui</span><span class="o">.</span><span class="n">accent_color</span> <span class="o">=</span> <span class="s2">"#c04040"</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">hover_color</span> <span class="o">=</span> <span class="n">gui</span><span class="o">.</span><span class="n">accent_color</span>
+</pre></div>
+</div>
+<p>遊戲首次運行時，會設置accent_color，並且將hover_color設為與accent_color相同。</p>
+<p>另外，如果我們的腳本中還有這樣一段：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">gui</span><span class="o">.</span><span class="n">accent_color</span> <span class="o">=</span> <span class="s2">"#4040c0"</span>
+<span class="k">$</span> <span class="n">gui</span><span class="o">.</span><span class="n">rebuild</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Ren’Py值會重新運行define語句，所以它會將hover_color設置為accent_color，並更新樣式。這個機制就能讓部分gui隨著遊戲進度一起改變。</p>
+</section>
+</section>
+<section id="gui-preferences">
+<span id="id1"></span><h2>GUI環境設定設置<a class="headerlink" href="#gui-preferences" title="Link to this heading"></a></h2>
+<p>Ren’Py也支持GUI環境設定設置(preference)系統，包括一個函數和一系列行為(action)。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.SetPreference">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">SetPreference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rebuild</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.SetPreference" title="Link to this definition"></a></dt>
+<dd><p>這個行為(action)將名為 <em>name</em> 的環境設定設置項的值設置為 <em>value</em> 。</p>
+<dl class="simple">
+<dt><cite>rebuild</cite></dt><dd><p>若為True，也就是預設值，調用 <a class="reference internal" href="#gui.rebuild" title="gui.rebuild"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.rebuild()</span></code></a> 會讓修改生效。這項應該始終為True，除了存在多個gui.SetPreference行為的情況。那種情況除了最後一個設置為True其他都設置為False。</p>
+</dd>
+</dl>
+<p>這是一個非常慢的行為，所以不適合在按鈕處於指針懸垂(hover)狀態時使用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.TogglePreference">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">TogglePreference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rebuild</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.TogglePreference" title="Link to this definition"></a></dt>
+<dd><p>這個行為切換gui中名為 <em>name</em> 的環境設定設置在值 <em>a</em> 和 <em>b</em> 之間切換。當這個值等於 <em>a</em> 時表示該項被選中。</p>
+<dl class="simple">
+<dt><cite>rebuild</cite></dt><dd><p>若為True，也就是預設值，調用 <a class="reference internal" href="#gui.rebuild" title="gui.rebuild"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.rebuild()</span></code></a> 會讓修改生效。這項應該始終為True，除了存在多個gui.SetPreference行為的情況，那種情況除了最後一個設置為True其他都設置為False。</p>
+</dd>
+</dl>
+<p>這是一個非常慢的行為，所以不適合在按鈕處於指針懸垂(hover)狀態時使用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gui.preference">
+<span class="sig-prename descclassname"><span class="pre">gui.</span></span><span class="sig-name descname"><span class="pre">preference</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;renpy.python.RevertableObject</span> <span class="pre">object</span> <span class="pre">at</span> <span class="pre">0x7f77abf8a6d0&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gui.preference" title="Link to this definition"></a></dt>
+<dd><p>這個函數返回gui中名為 <em>name</em> 的環境設定設置的值。</p>
+<dl class="simple">
+<dt><cite>default</cite></dt><dd><p>若存在，這個值會成為gui環境設定設置 <em>name</em> 的預設值。第一次使用環境設定設置就需要用到預設值。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<section id="gui-advanced-example">
+<span id="id2"></span><h3>樣例<a class="headerlink" href="#gui-advanced-example" title="Link to this heading"></a></h3>
+<p>當透過調用 <a class="reference internal" href="#gui.preference" title="gui.preference"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.preference()</span></code></a> 函數，使用環境設定設置名稱和預設值定義變數後，就能使用GUI環境設定設置系統了。例如，我們可以環境設定配置文本字體和字號：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_font</span> <span class="o">=</span> <span class="n">gui</span><span class="o">.</span><span class="n">preference</span><span class="p">(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"DejaVuSans.ttf"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="n">gui</span><span class="o">.</span><span class="n">preference</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>使用 <a class="reference internal" href="#gui.SetPreference" title="gui.SetPreference"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.SetPreference()</span></code></a> 和 <a class="reference internal" href="#gui.TogglePreference" title="gui.TogglePreference"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.TogglePreference()</span></code></a> 行為可以添加和修改環境設定配置的值。這是添加到環境設定配置界面的樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">vbox</span><span class="p">:</span>
+    <span class="na">style_prefix</span> <span class="s2">"check"</span>
+    <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Options"</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"OpenDyslexic"</span><span class="p">)</span> <span class="na">action</span> <span class="n">gui</span><span class="o">.</span><span class="n">TogglePreference</span><span class="p">(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"OpenDyslexic-Regular.otf"</span><span class="p">,</span> <span class="s2">"DejaVuSans.ttf"</span><span class="p">)</span>
+
+<span class="k">vbox</span><span class="p">:</span>
+    <span class="na">style_prefix</span> <span class="s2">"radio"</span>
+    <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Text Size"</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Small"</span><span class="p">)</span> <span class="na">action</span> <span class="n">gui</span><span class="o">.</span><span class="n">SetPreference</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Medium"</span><span class="p">)</span> <span class="na">action</span> <span class="n">gui</span><span class="o">.</span><span class="n">SetPreference</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">22</span><span class="p">)</span>
+    <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Big"</span><span class="p">)</span> <span class="na">action</span> <span class="n">gui</span><span class="o">.</span><span class="n">SetPreference</span><span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="persistent.html" class="btn btn-neutral float-left" title="持久化數據" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="screen_python.html" class="btn btn-neutral float-right" title="界面與Python" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

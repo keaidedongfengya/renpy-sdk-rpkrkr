@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rpkrkr プラグイン API リファレンス &mdash; rpkrkr</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="rpkrkr-plugin-api.html" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+     
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul class="current"><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1 current"><a class="reference internal current" href="rpkrkr-plugin-api.html" aria-current="page">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../rpkrkr-plugin-api.html">English</a> <a lang="zh-CN" href="../zh-CN/rpkrkr-plugin-api.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/rpkrkr-plugin-api.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">rpkrkr プラグイン API リファレンス</li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+<section id="rpkrkr-plugin-api">
+<h1>rpkrkr プラグイン API リファレンス</h1>
+<ul class="simple"><li><a href="#registration">登録とリンク</a></li><li><a href="#script">TJS への公開、呼び出しの横取り、KAG</a></li><li><a href="#tjs">TJS の値とオブジェクト</a></li><li><a href="#lifecycle">ライフサイクル、スケジュール、キャッシュ</a></li><li><a href="#storage">ストレージとカスタムメディア</a></li><li><a href="#graphics">レイヤー、画像、フォント</a></li><li><a href="#pixels">RGBA バッファの操作</a></li><li><a href="#media">トランジション、音声、映像</a></li><li><a href="#platform">プラットフォームとウィンドウの機能</a></li></ul>
+<p>この SDK の <code>PLUGIN_API_VERSION</code> は <code>3</code> です。バージョン定数と <code>PythonPlugin</code> は <code>rpkrkr.plugins</code> からインポートできます。以前のビルドにも対応する場合は <code>context.api_version</code> を確認してください。<code>image_displayable()</code> と一部のピクセル処理は API 3 の公開後に追加されたため、必要なメンバーが存在するかも確認してください。実例は<a href="rpkrkr-plugin-quickstart.html">クイックスタート</a>と<a href="rpkrkr-plugin-guide.html">開発ガイド</a>にあります。</p>
+<section id="registration">
+<h2>登録とリンク</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>PythonPlugin(name, install, *, autoload=False, smart_cache=True)
+register_python_plugin(name, install, *, autoload=False, smart_cache=True)
+Plugins.link(name)
+Plugins.unlink(name)
+Plugins.getList()
+</pre></div></div>
+<p><code>install(context)</code> はリンクが成立するたびに実行され、引数なしのアンインストール関数を返せます。<code>context.name</code> は正規化済みのファイル名、<code>context.link_name</code> はリンクに指定した文字列です。同じ文字列の再リンクは既存のリンクを再利用します。表記やパスが異なると別のリンクになり、登録名が競合することがあります。<code>link()</code> は TJS の <code>void</code>、<code>unlink()</code> はアンリンクの成否を返します。アンインストール関数が <code>False</code> を返すか例外を送出すると、リンクは有効なままです。未知の名前には TJS の実行時エラーが発生します。<code>getList()</code> は現在のリンク名を TJS の Array で返します。</p>
+</section>
+<section id="script">
+<h2>TJS への公開、呼び出しの横取り、KAG</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.export(name, value)
+context.function(name, callback)
+context.method(target, callback, *, static=False, without_result=None)
+context.property(target, getter, setter=None, *, static=False)
+context.constant(target, value)
+context.intercept(target, handler)
+context.kag_tag(name, handler)
+context.call(target, *args, this=None, result_required=True)
+</pre></div></div>
+<ul>
+<li><code>export()</code> は TJS の値、<code>NativeClass</code>、<code>NativeObject</code> をグローバルに公開します。関数、メソッド、アクセサーのコールバックは <code>(this, args)</code> を受け取ります。getter の引数リストは空で、setter の <code>args[0]</code> は書き込む値です。setter を省略すると読み取り専用になります。戻り値を捨てるメソッド呼び出しに対しては、<code>without_result</code> に別のコールバックを指定できます。</li>
+<li>メンバーの指定には <code>"Class.member"</code> または <code>"Object.member"</code> を使用します。プロパティの対象はネイティブクラスです。<code>static=True</code> でクラス側にメソッドやプロパティを登録します。定数はネイティブクラスまたはオブジェクトのメンバーです。リンク時に登録名の重複を検査します。</li>
+<li>インターセプターは <code>(next_call, this, args)</code> を受け取り、<code>next_call(args)</code> に元の引数または変更した引数を渡して処理を続けられます。最後にリンクされたインターセプターが先に実行されます。対象を別のプラグインが提供する場合は、提供側を先にリンクします。</li>
+<li>KAG ハンドラーには <code>(kag, attrs)</code> が渡されます。戻り値はそのまま Conductor に返ります。<code>call()</code> には TJS 関数、グローバル名、または <code>this</code> とメンバー名を指定できます。</li>
+</ul>
+</section>
+<section id="tjs">
+<h2>TJS の値とオブジェクト</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.tjs.global_object
+context.tjs.get_global(name)
+context.tjs.get_member(obj, name, *, missing=None, ignore_property=False)
+context.tjs.set_member(obj, name, value, *, ignore_property=False)
+context.tjs.construct(cls, args, *, resolve_name=True)
+context.tjs.is_instance(obj, name)
+context.tjs.class_instance_names(obj)
+context.tjs.require_valid(obj)
+context.tjs.call_function(func, this, args, *, result_required=True)
+context.tjs.invoke(func, this, args)
+context.tjs.call_class_method(cls, name, this, args, *, resolve_name=True)
+context.tjs.set_class_property(cls, name, this, value, *, resolve_name=True)
+context.tjs.read_property_ref(value, context=None)
+context.tjs.write_property_ref(ref, value, context=None)
+context.tjs.on_invalidate(obj, handler)
+context.tjs.enable_missing_member_calls(obj)
+</pre></div></div>
+<p><code>rpkrkr.plugins.tjs</code> から <code>TjsObject</code>、<code>TjsArray</code>、<code>NativeClass</code>、<code>NativeFunction</code>、<code>PropertyRef</code> などの型と、<code>TjsRuntimeError</code>、<code>TjsParseError</code> をインポートできます。<code>None</code> は TJS の <code>void</code>、<code>NULL</code> は <code>null</code>、<code>bytes</code> は octet に対応します。<code>to_bool()</code>、<code>to_int()</code>、<code>to_num()</code>、<code>to_str()</code>、<code>strict_equal()</code> は TJS の規則に従います。テキストや構造データには <code>decode_tjs()</code>、<code>parse_text_structure()</code>、<code>format_tjs_literal()</code> が使えます。</p>
+<p><code>ignore_property=True</code> を指定するとアクセサーを呼ばずにプロパティのスロットを操作します。<code>resolve_name=False</code> を指定すると TJS の文字列値をグローバルクラス名として解釈しません。<code>call_function()</code> は通常のスクリプトの呼び出し規則に従い、<code>invoke()</code> は解決済みのクロージャーを直接呼び出します。クラス指定の呼び出しは指定したネイティブクラスの実装を選びます。<code>on_invalidate()</code> で登録した解放処理は、リンク終了後でも TJS が対象オブジェクトを無効化するときに実行されます。</p>
+</section>
+<section id="lifecycle">
+<h2>ライフサイクル、スケジュール、キャッシュ</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.on(event, handler)
+context.defer(cleanup)
+context.callback(handler)
+context.schedule(delay_ms, handler)
+context.run_in_background(work)
+context.log(message)
+context.pure(name, compute, *, steps=None)
+cached(*args)
+cached.prepare(*args)
+cached.accepts_size(input_bytes, output_bytes)
+</pre></div></div>
+<ul>
+<li><code>on()</code> は引数なしのコールバックを登録します。<code>ready</code> はゲームの起動成功後に実行され、起動後にリンクされた場合はリンク完了時に実行されます。<code>restore</code> と <code>rollback</code> はそれぞれの処理が成功した後に実行されます。<code>context.state</code> はリンクごとの一時辞書で、アンリンク時に消去されます。</li>
+<li><code>defer()</code> は引数なしの解放処理を登録します。インストール失敗時またはアンリンク成功時に登録の逆順で実行されます。<code>callback()</code> で包んだ関数はアンリンク後に実行されなくなります。<code>schedule()</code> には有限かつ非負のミリ秒と引数なしのコールバックを渡します。ゲームスレッドで一度実行され、取り消し用の関数が返ります。アンリンク時には未実行のコールバックが破棄されます。</li>
+<li><code>run_in_background()</code> はワーカーを起動できなければ <code>False</code> を返します。ワーカーからのスクリプト呼び出しや描画はゲームスレッドに渡します。プラグインが所有するワーカーとリソースは明示的に解放します。</li>
+<li><code>pure()</code> は決定的で副作用のない計算を包みます。引数と結果には <code>None</code>、真偽値、整数、浮動小数点数、文字列、バイト列、またはそれらのタプルを使います。すべての依存値を引数で渡してください。<code>prepare()</code> は空き時間に先行計算します。Web 向けの <code>steps(*args)</code> は処理を小分けにして <code>yield</code> し、最終的に <code>compute(*args)</code> と同じ値を返します。キャッシュできない場合は通常どおり計算します。<code>smart_cache=False</code> でキャッシュを無効にできます。</li>
+</ul>
+</section>
+<section id="storage">
+<h2>ストレージとカスタムメディア</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.storage.storage_exists(name)
+context.storage.storage_open(name)
+context.storage.storage_output(name)
+context.storage.storage_update(name, offset)
+context.storage.storage_directory(name)
+context.storage_media(scheme, media)
+context.zip_domain_mounted(domain)
+context.mount_zip(domain, archive, entries)
+context.unmount_zip(domain, archive)
+</pre></div></div>
+<p><code>with context.storage.storage_open(name) as stream</code> でバイナリを読み込みます。<code>storage_output()</code> または <code>storage_update()</code> のコンテキストマネージャーからシーク可能な書き込みストリームを取得できます。ゲーム用バックエンドは正常終了時に結果を確定します。更新はバイトオフセットから始まり、書き込み範囲外のデータは保持されます。</p>
+<p>カスタムスキーム名には ASCII の小文字を使います。<code>file</code> と <code>zip</code> は予約されています。メディアオブジェクトは <code>exists(name)</code>、<code>open(name)</code>、<code>output(name)</code>、<code>update(name, offset)</code>、<code>directory(name)</code> を提供します。いずれも完全なストレージ名を受け取ります。<code>open()</code> は先頭から読める新しいバイナリストリームを、書き込み側のメソッドはコンテキストマネージャーを返します。<code>directory()</code> は直下の項目を返し、サブディレクトリには末尾に <code>/</code> を付けます。存在しないパスの読み取りや列挙では <code>FileNotFoundError</code> を送出します。</p>
+<p>ZIP のマウントには、開いたアーカイブと正規化済みの項目テーブルを渡します。ドメインの重複時は <code>False</code> を返します。一致するアーカイブのみがアンマウントされます。アーカイブはプラグインが閉じます。</p>
+</section>
+<section id="graphics">
+<h2>レイヤー、画像、フォント</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.layer_snapshot(layer)
+context.layer_edit(layer, transform)
+context.layer_has_image(layer)
+context.layer_pixels(layer)
+context.layer_clip(layer)
+context.layer_mark_modified(layer, pixels=None)
+context.layer_commit_pixels(layer, pixels, *, clear_pending=False)
+context.layer_publish_pixels(layer, pixels)
+context.layer_assign_frame(layer, pixels)
+context.resolve_bitmap(name)
+context.read_bitmap(path)
+context.image_displayable(name)
+context.clear_graphic_cache()
+context.font_asset(name)
+context.register_font_faces(faces)
+context.list_fonts()
+context.font_ascent(face, size, bold=False, italic=False, *, face_is_file_name=False)
+context.measure_text_width(face, size, text, *, bold=False, italic=False, face_is_file_name=False)
+context.font_mask(face, size, text, style, antialias, *, face_is_file_name=False)
+</pre></div></div>
+<p><code>layer_snapshot()</code> は有効なレイヤーの主画像を不変な <code>LayerImage(width, height, rgba)</code> で返します。RGBA の行は上から下に隙間なく並びます。<code>layer_edit()</code> は <code>transform(image)</code> にそのスナップショットを渡し、同じ長さの <code>bytes</code> を受け取ります。変換中にレイヤーが変更されると書き戻しを拒否し、更新がある場合は一度だけ反映します。</p>
+<p>直接編集する場合は <code>layer_pixels()</code> でバッファを取得し、<code>writable_data()</code> を通してコピーオンライトを維持します。<code>layer_clip()</code> は <code>(x, y, width, height)</code> または <code>None</code> を返します。<code>layer_mark_modified()</code> は <code>Layer.update()</code> まで反映を保留できます。<code>layer_commit_pixels()</code> はネイティブ処理で即時反映し、<code>layer_publish_pixels()</code> はスクリプトの更新処理を経由せず描画に反映します。<code>layer_assign_frame()</code> はデコード済みフレームを主画像に設定します。</p>
+<p><code>resolve_bitmap()</code> で画像名を解決し、<code>read_bitmap()</code> で得られたパスをデコードします。<code>image_displayable()</code> は遅延読み込みの Ren’Py Displayable を返し、見つからなければ <code>None</code> を返します。<code>register_font_faces()</code> で登録したフォントの別名はアンリンク時に取り消されます。補助メソッドを使うとフォントの解決、テキストの計測、グリフマスクの取得ができます。</p>
+</section>
+<section id="pixels">
+<h2>RGBA バッファの操作</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.pixels.workspace(*, max_bytes=16777216)
+context.pixels.filter_chain(target, width, height)
+context.pixels.fill_into(target, width, height, color, *, rect=None, blend="copy", clip=None)
+context.pixels.blit_into(target, width, height, source, source_width, source_height, source_rect, target_rect, *, blend="copy", opacity=255, interpolation="nearest", clip=None)
+context.pixels.affine_image_into(target, width, height, source, source_width, source_height, source_rect, matrix, *, interpolation="bilinear", clip=None)
+context.pixels.photoshop_blend_into(target, source, width, height, mode, *, opacity=255)
+context.pixels.additive_alpha_over_into(target, source, width, height, *, opacity=255)
+context.pixels.apply_mask_into(target, width, height, mask, mask_width, mask_height, mask_rect=None, position=(0, 0), *, channel=None, mode="multiply", additive=False, clip=None)
+context.pixels.box_blur_into(target, width, height, radius_x, radius_y, *, alpha_weighted=True, clip=None)
+context.pixels.convert_alpha_into(target, width, height, *, additive)
+context.pixels.straight_rgba_for_blit(source, width, height)
+context.pixels.flip_into(target, width, height, *, horizontal, rect=None)
+context.pixels.copy_nine_patch_into(target, width, height, source, source_width, source_height)
+context.pixels.color_key_into(target, width, height, rgb)
+context.pixels.diff_rgba(source, reference, width, height, *, bounds=False)
+context.pixels.paint_rgba_diff_into(target, reference, width, height, *, same=None, changed=None)
+context.pixels.grayscale_into(target, width, height, *, clip=None)
+context.pixels.gamma_into(target, width, height, channels, *, additive=False, clip=None)
+context.pixels.lightness_rgb_into(target, width, height, palette, *, weight=256, clip=None)
+</pre></div></div>
+<p>書き込み先は <code>bytearray</code>、読み取り元は <code>bytes</code> または <code>bytearray</code> です。幅と高さは正の整数、長さは <code>width * height * 4</code> バイトで、画像ごとの上限は 16,777,216 ピクセルです。矩形は <code>(x, y, width, height)</code> で指定します。読み取り元の矩形は元画像の範囲内とします。書き込み範囲は画像の境界とクリップ領域に制限されます。元と先が同じバッファの場合は変更前の値を参照します。ホストは利用可能な C、Wasm、Python の実装を選択します。</p>
+<ul>
+<li><code>blit_into()</code> はストレート RGBA のコピーや合成を行います。補間は <code>nearest</code>、<code>bilinear</code>、<code>bicubic</code>、<code>lanczos3</code>、または拡大を伴わない <code>area</code> です。アフィン行列 <code>(a, b, c, d, tx, ty)</code> は元画像の矩形内のピクセル中心 <code>(u, v)</code> を <code>(a*u + c*v + tx, b*u + d*v + ty)</code> に写します。</li>
+<li><code>convert_alpha_into()</code> はストレートアルファと加算アルファの間で RGB を変換します。<code>diff_rgba()</code> は差分ピクセル数を返します。<code>bounds=True</code> では最小の外接矩形を返し、差分がなければ <code>None</code> を返します。両方が完全に透明なピクセルの RGB 差分は無視します。<code>paint_rgba_diff_into()</code> は着色前の差分数を返します。<code>copy_nine_patch_into()</code> はコンテンツの余白を返し、元画像が条件を満たさない場合は <code>None</code> を返します。</li>
+<li><code>workspace()</code> は作成したスレッド上で連続する処理の作業バッファを再利用します。<code>filter_chain()</code> はグレースケール、ガンマ、ボックスぼかしを登録し、正常終了時に順番に適用します。バッファの操作後、必要に応じてレイヤーに反映してください。</li>
+</ul>
+</section>
+<section id="media">
+<h2>トランジション、音声、映像</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.transition(name, prepare)
+context.audio_decoder(extension, decode)
+context.video_format(extension, open_overlay)
+context.scoped_pcm_buffer(destination)
+context.resolve_movie(name, *, missing_message=None)
+context.movie_format(path)
+context.play_layer_movie(layer, path, loop, on_frame, on_stop)
+context.stop_layer_movie(layer)
+context.is_layer_movie_playing(layer)
+context.video_viewport(owner)
+</pre></div></div>
+<ul>
+<li><code>prepare(destination, source, option)</code> は秒単位の <code>duration</code> と <code>displayable(old, new, origin)</code> を持つトランジションオブジェクトを返します。<code>option(name)</code> は TJS のオプション値、または欠けている場合は <code>None</code> を返します。<code>displayable()</code> には Ren’Py の前後のスナップショットと描画先のキャンバス座標が渡され、描画可能な Displayable を返します。レイヤーの反映と完了通知はホストが行います。アンリンク後も進行中のトランジションはエフェクトのオブジェクトを参照することがあります。</li>
+<li>メディアの拡張子はピリオドで始め、大文字と小文字を区別せず照合します。<code>decode(stream)</code> は <code>rpkrkr.tjs.wave_pcm.WavePCM(rate, channels, samples)</code> またはホストでのデコードを試すために <code>None</code> を返します。サンプルは符号付き 16 ビットの <code>array("h")</code> で、フレーム単位でチャンネルを交互に並べます。ストリームはホストが管理し、一時的な PCM ハンドルはコンテキストマネージャー内で有効です。</li>
+<li><code>open_overlay(storage, owner, notify)</code> はホストに任せる場合に <code>None</code> を返します。独自のプレーヤーには <code>set_status(status)</code>、<code>play()</code>、<code>stop()</code>、<code>close()</code> を実装します。ゲームスレッドで <code>notify(owner, "onStatusChanged", [status])</code> を使って状態を通知し、自然に再生終了した場合も <code>"stop"</code> を送ります。プレーヤーは作成したプラグインが解放します。レイヤー上の映像再生を補助するメソッドはホストのチャンネルを使用し、ゲームスレッドでコールバックを実行します。</li>
+</ul>
+</section>
+<section id="platform">
+<h2>プラットフォームとウィンドウの機能</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.storage.get_os_name()
+context.storage.supports_desktop_host()
+context.storage.supports_windows_host()
+context.storage.host_storage_unavailable(name)
+context.registry_reader(handler)
+context.window_message_receiver(callback)
+context.main_window()
+context.windows()
+context.detach_window_message_receiver(window, token)
+context.dispatch_window_message_receiver(token, message, wparam, lparam, userdata)
+</pre></div></div>
+<p>デスクトップ固有の操作を行う前にストレージの機能を確認します。<code>host_storage_unavailable(name)</code> は指定したホストパスが現在のバックエンドで利用不可かを調べます。<code>registry_reader()</code> は <code>System.readRegValue()</code> 用に <code>handler(path, next_read)</code> を登録します。処理しないパスは <code>next_read()</code> に渡します。既定のレジストリ読み取りは Windows で行われ、値を取得できない場合は TJS の <code>void</code> を返します。</p>
+<p>Windows 用の <code>window_message_receiver()</code> は <code>Window.registerMessageReceiver(0, token, userdata)</code> に渡すトークンを返します。コールバックは <code>(message, wparam, lparam, userdata)</code> を受け取り、メッセージを消費する場合は整数、ホストへ渡す場合は <code>None</code> を返します。登録解除のモードは <code>1</code> です。<code>main_window()</code> は <code>None</code> を返す場合があり、<code>windows()</code> はウィンドウの一覧をタプルで返します。</p>
+</section>
+
+<p><a href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a> · <a href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

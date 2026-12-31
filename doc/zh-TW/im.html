@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>圖像處理器 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/im.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../im.html">English</a> <a lang="zh-CN" href="../zh-CN/im.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/im.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">圖像處理器</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/im.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../im.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="image-manipulator">
+<span id="id1"></span><h1>圖像處理器<a class="headerlink" href="#image-manipulator" title="Link to this heading"></a></h1>
+<p>圖像處理器(Image Manipulator)本身是一個可視組件。它會接受一個圖像或者另一個圖像處理器對象，對原有對象進行某些處理。圖像處理器只接受圖像或其他圖像處理器作為輸入。</p>
+<p>任何能放可視組件的地方也可以放圖像處理器，但反過來不一定可行。 <a class="reference internal" href="displayables.html#Image" title="Image"><code class="xref py py-func docutils literal notranslate"><span class="pre">Image()</span></code></a> 對象是一種圖像處理器，所以任何需要使用圖像處理器的地方都可以使用image對象。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>圖像處理的應用具有重大意義。過去的一些圖像處理器由於各種的問題不應再使用。
+除了使用 <a class="reference internal" href="#im.Data" title="im.Data"><code class="xref py py-func docutils literal notranslate"><span class="pre">im.Data()</span></code></a> 的情況，可視組件 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> 提供了很多類似的功能，並同時修復了過去的問題。</p>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="im.AlphaMask">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">AlphaMask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.AlphaMask" title="Link to this definition"></a></dt>
+<dd><p>使用兩個圖像處理器 <em>base</em> 和 <em>mask</em> 作為入參，創建一個圖像處理器。其使用 <em>mask</em> 的紅色通道值替換了 <em>base</em> 的alpha通道值。</p>
+<p>該函數用於向某個圖像提供alpha通道值，來源是另一個圖像。比如某個jpeg圖片提供色彩數據，使用另一個jpeg圖片提供alpha值。在某些情況下，兩張jpeg圖片的檔案大小可能比一張png圖文文件還要小。</p>
+<p>需要注意，該函數與 <a class="reference internal" href="displayables.html#AlphaMask" title="AlphaMask"><code class="xref py py-func docutils literal notranslate"><span class="pre">AlphaMask()</span></code></a> 使用不同的入參，AlphaMask()使用的是mask參數的alpha通道值。</p>
+<p>兩張圖像需要是相同的尺寸，以及相同的過採樣係數。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="im.Blur">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">Blur</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xrad</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yrad</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.Blur" title="Link to this definition"></a></dt>
+<dd><p>可以將圖像 <cite>im</cite> 模糊化的圖像處理器。使用 <cite>xrad</cite> 和可選的 <cite>yrad</cite> 表示模糊區域的橢圓中心區域。</p>
+<p>如果 <cite>yrad</cite> 的值是None，就與 <cite>xrad</cite> 的值相同，也就意味著中心區域是個圓形。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">logo</span> <span class="n">blurred</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">Blur</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>現在可以使用變換特性 <a class="reference internal" href="transform_properties.html#transform-property-blur"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">blur</span></code></a> 獲得相同的效果。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="im.Crop">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">Crop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.Crop" title="Link to this definition"></a></dt>
+<dd><p>該圖像處理器實現了圖像剪裁功能。對原圖像 <cite>im</cite> ，剪裁其在 <cite>rect</cite> 範圍內的圖像。 <cite>rect</cite> 參數是一個(x, y, width, height)形式的元組。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">logo</span> <span class="na">crop</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">Crop</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">307</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>現在可以使用變換特性 <a class="reference internal" href="transform_properties.html#transform-property-crop"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">crop</span></code></a> 獲得相同的效果。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="im.Data">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">Data</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.Data" title="Link to this definition"></a></dt>
+<dd><p>這個圖像處理器從二進制文件載入圖像。</p>
+<dl class="simple">
+<dt><cite>data</cite></dt><dd><p>由byte組成的字串，表示標準檔案格式下的壓縮圖片數據。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>與圖像關聯的 <em>filename</em> 檔案名。這項用於向Ren’Py提供數據格式的提示。(圖像並不是從磁碟載入的。)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="im.FactorScale">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">FactorScale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bilinear</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.FactorScale" title="Link to this definition"></a></dt>
+<dd><p>該圖像處理器實現圖像(或圖像處理器) <cite>im</cite> 的等比縮放。縮放後的圖像寬高比不變。如果 <cite>height</cite> 入參為空，默認與 <cite>width</cite> 值相同。</p>
+<p>如果 <cite>bilinear</cite> 為True，縮放時使用雙線性插值算法。否則，縮放時使用最近鄰插值算法。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">logo</span> <span class="n">doubled</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">FactorScale</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>現在可以使用變換特性 <a class="reference internal" href="transform_properties.html#transform-property-zoom"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">zoom</span></code></a> 或 <a class="reference internal" href="transform_properties.html#transform-property-xzoom"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xzoom</span></code></a> 和 <a class="reference internal" href="transform_properties.html#transform-property-yzoom"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">yzoom</span></code></a> 獲得相同的效果。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="im.Flip">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">Flip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">horizontal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.Flip" title="Link to this definition"></a></dt>
+<dd><p>該圖像處理器實現圖像(或圖像處理器) <cite>im</cite> 在垂直或水平方向的翻轉。 <em>vertical</em> 和 <em>horizontal</em> 參數控制具體的翻轉方向。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">flip</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">Flip</span><span class="p">(</span><span class="s2">"eileen_happy.png"</span><span class="p">,</span> <span class="na">vertical</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>現在可以使用變換特性 <a class="reference internal" href="transform_properties.html#transform-property-xzoom"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xzoom</span></code></a> (水平翻轉)或 <a class="reference internal" href="transform_properties.html#transform-property-yzoom"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">yzoom</span></code></a> (垂直翻轉)獲得相同的效果。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.Grayscale">
+<span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">Grayscale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">desat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.2126,</span> <span class="pre">0.7152,</span> <span class="pre">0.0722)</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.Grayscale" title="Link to this definition"></a></dt>
+<dd><p>該圖像處理器創建了一個 <cite>im</cite> 的灰度版本(即色彩飽和度為0)。</p>
+<p>現在可以通過SaturationMatrix(0)傳入變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 獲得相同的效果。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.Sepia">
+<span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">Sepia</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">desat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.2126,</span> <span class="pre">0.7152,</span> <span class="pre">0.0722)</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.Sepia" title="Link to this definition"></a></dt>
+<dd><p>該圖像處理器創建了一個 <cite>im</cite> 的舊化版本(即老照片樣式)。</p>
+<p>現在可以通過SepiaMatrix()傳入變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 獲得相同的效果。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="im.Tile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">Tile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.Tile" title="Link to this definition"></a></dt>
+<dd><p>在 <cite>size</cite> 範圍內平鋪(tile) <cite>im</cite> 。</p>
+<dl class="simple">
+<dt><cite>size</cite></dt><dd><p>如果不為None，該值是一個(width, height)元組。如果為空，預設值為(config.screen_width, config.screen_height)，即整個界面的尺寸。</p>
+</dd>
+</dl>
+<p>7.4.0版本起，使用 <a class="reference internal" href="displayables.html#Tile" title="Tile"><code class="xref py py-class docutils literal notranslate"><span class="pre">Tile()</span></code></a> 可以實現同樣效果。</p>
+</dd></dl>
+
+<section id="im-matrixcolor">
+<span id="id2"></span><h2>im.MatrixColor<a class="headerlink" href="#im-matrixcolor" title="Link to this heading"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>圖像處理器im.MatrixColor已經被Transform和ATL變換中的matrixcolor特性完全替代。
+每個 <cite>im.matrix</cite> 生成器都會給定一個新的等效 <cite>Matrix</cite>，詳見 <a class="reference internal" href="matrixcolor.html"><span class="doc">matrixcolor</span></a> 。</p>
+</div>
+<p>im.MatrixColor圖像處理器是使用一個矩陣控制圖像色彩變換的圖像處理器。使用的矩陣可以是一個im.matrix對象，該矩陣使用一個支持矩陣乘法的5×5矩陣進行編碼，通過一系列函數返回編碼結果。im.matrix對象可以多重相乘並同時生效。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">city</span> <span class="n">blue</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">MatrixColor</span><span class="p">(</span>
+    <span class="s2">"city.jpg"</span><span class="p">,</span>
+    <span class="n">im</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">desaturate</span><span class="p">()</span> <span class="o">*</span> <span class="n">im</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>樣例中，先將圖像黑白化，然後提高圖像中藍色的純度(實際降低了紅色和綠色的純度)。如果處理過程環節中的圖片不需要儲存，多個矩陣的使用是非常高效的，無論是在處理時間和快取空間要求方面，都比單獨使用兩個im.MatrixColor矩陣好。</p>
+<p>圖像處理器 im.MatrixColor 的功能已經被Transform類和ATL中transform的matrixcolor特性替代了。
+每次生成 <cite>im.matrix</cite> 都會將賦值給一個新的 <cite>Matrix</cite> 對象，詳見 <a class="reference internal" href="matrixcolor.html"><span class="doc">matrixcolor</span></a> 。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Matrix對象的乘法規則與 im.Matrixcolor 相反。為了獲得相同的效果， <code class="docutils literal notranslate"><span class="pre">im.a*im.b*im.c</span></code> 要改成 <code class="docutils literal notranslate"><span class="pre">C*B*A</span></code> 。</p>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="im.MatrixColor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">MatrixColor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">matrix</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.MatrixColor" title="Link to this definition"></a></dt>
+<dd><p>使用 <em>matrix</em> 線性化轉換圖像處理器 <cite>im</cite> 。</p>
+<p><em>matrix</em> 是一個列表元組或者 <a class="reference internal" href="#im.matrix" title="im.matrix"><code class="xref py py-func docutils literal notranslate"><span class="pre">im.matrix()</span></code></a> 對象，包含20或者25個元素。如果對象中包含25個元素，第20個元素之後的部分在計算時忽略。</p>
+<p>假設原圖像的色彩值有4項，分別為R、G、B和A，值的範圍為0.0至1.0；轉換後的色彩值為R’、G’、B’和A’，值的範圍為0.0至1.0；色彩轉換矩陣的各項值如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span>
+  <span class="n">f</span><span class="p">,</span> <span class="n">g</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">,</span>
+  <span class="n">k</span><span class="p">,</span> <span class="n">l</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span>
+  <span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>轉換後的顏色可以使用如下方程計算：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="sa">R</span><span class="s1">' = (a * R) + (b * G) + (c * B) + (d * A) + e</span>
+<span class="n">G</span><span class="s1">' = (f * R) + (g * G) + (h * B) + (i * A) + j</span>
+<span class="sa">B</span><span class="s1">' = (k * R) + (l * G) + (m * B) + (n * A) + o</span>
+<span class="n">A</span><span class="s1">' = (p * R) + (q * G) + (r * B) + (s * A) + t</span>
+</pre></div>
+</div>
+<p>轉換後圖像的各項顏色值會被限制在區間[0.0, 1.0]裡。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="im.matrix">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">im.</span></span><span class="sig-name descname"><span class="pre">matrix</span></span><a class="headerlink" href="#im.matrix" title="Link to this definition"></a></dt>
+<dd><p>從 <cite>matrix</cite> 參數構造一個im.matrix對象。im.matrix對象支持矩陣乘法、標量乘法(scalar multiplication)、點位(element-wise)加法和點位(element-wise)減法。進行這些運算時，使用標準的數學符號(分別使用*、*、+和-)。兩種乘法的使用取決於兩個因子：如果兩個im.matrix相乘就使用矩陣乘法，如果有一個因子不是矩陣則使用標量乘法。</p>
+<p><cite>matrix</cite> 是一個列表元組或者im.matrix對象，包含20或者25個元素。如果對象中包含20個元素，後面會加(0, 0, 0, 0, 1)填充成5×5矩陣，為了符合乘法運算的需求。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.brightness">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">brightness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.brightness" title="Link to this definition"></a></dt>
+<dd><p>返回一個im.matrix矩陣對象，可用於轉換某個圖像的明度。</p>
+<dl class="simple">
+<dt><cite>b</cite></dt><dd><p>圖像明度的變化值。該值是一個介於-1和1之間的數值。-1表示最低明度，1表示最高明度。</p>
+</dd>
+</dl>
+<p>等效於 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 變換特性BrightnessMatrix(b)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.colorize">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">colorize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">black_color</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">white_color</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.colorize" title="Link to this definition"></a></dt>
+<dd><p>為黑白圖像添加色調分離效果的im.matrix矩陣。 <em>black_color</em> 和 <em>white_color</em> 是Ren’Py中的樣式色彩，所以可以表示為一個色彩字串或者0-255範圍內色彩值組成的元組。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 這個矩陣能使圖像黑色變為紅色，而白色變為藍色。</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="n">colored</span> <span class="o">=</span> <span class="n">im</span><span class="o">.</span><span class="n">MatrixColor</span><span class="p">(</span>
+    <span class="s2">"bwlogo.png"</span><span class="p">,</span>
+    <span class="n">im</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">colorize</span><span class="p">(</span><span class="s2">"#f00"</span><span class="p">,</span> <span class="s2">"#00f"</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>等效於 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 變換特性ColorizeMatrix(black_color, white_color)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.contrast">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">contrast</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">c</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.contrast" title="Link to this definition"></a></dt>
+<dd><p>返回一個im.matrix矩陣對象，可用於轉換某個圖像的對比度。 <em>c</em> 應是一個大於0.0的值，其值介於0.0和1.0之間時降低對比度，其值大於1.0時增加對比度。</p>
+<p>等效於變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 設置為ContrastMatrix(c)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.desaturate">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">desaturate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.desaturate" title="Link to this definition"></a></dt>
+<dd><p>返回一個im.matrix矩陣對象，可以將某個圖像轉為黑白(變成灰度圖像)。等效於調用im.matrix.saturation(0)。</p>
+<p>等效於變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 設置為SaturationMatrix(0)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.hue">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">hue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">h</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.hue" title="Link to this definition"></a></dt>
+<dd><p>返回一個im.matrix矩陣對象，用於調整色相，保持亮度的情況下轉動色相環 <em>h</em> 度。</p>
+<p>等效於變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 設置為HueMatrix(h)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.identity">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">identity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.identity" title="Link to this definition"></a></dt>
+<dd><p>返回一個標識符矩陣，標識某些色彩或者alpha值不會改變。</p>
+<p>等效於變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 設置為IdentityMatrix()。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.invert">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">invert</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.invert" title="Link to this definition"></a></dt>
+<dd><p>返回一個im.matrix矩陣對象，在不改變alpha通道的情況下，反轉圖像的紅、綠、藍三色值。</p>
+<p>等效於變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 設置為InvertMatrix(1.0)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.opacity">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">opacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.opacity" title="Link to this definition"></a></dt>
+<dd><p>返回一個im.matrix矩陣對象，改變圖像的透明度。 <em>o</em> 為0.0表示完全透明，為1.0表示完全不透明。</p>
+<p>等效於變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 設置為OpacityMatrix(o)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.saturation">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">saturation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">desat</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.2126,</span> <span class="pre">0.7152,</span> <span class="pre">0.0722)</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.saturation" title="Link to this definition"></a></dt>
+<dd><p>返回一個im.matrix矩陣對象，改變圖像的飽和度。這種改變與alpha通道無關。</p>
+<dl class="simple">
+<dt><cite>level</cite></dt><dd><p>處理後圖像的色彩飽和度相對值。1.0表示原圖色彩飽和度，0.0表示灰度圖。</p>
+</dd>
+<dt><cite>desat</cite></dt><dd><p>這是一個3元素元組，每個元素對應紅、綠、藍三個通道的飽和度相對值。預設值基於NTSC色彩空間亮度通道的值。由於人眼對綠色最敏感，所以綠色通道保留的資訊通常比其他兩個通道多。</p>
+</dd>
+</dl>
+<p>等效於變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 設置為SaturationMatrix(value, desat)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="im.matrix.tint">
+<span class="sig-prename descclassname"><span class="pre">im.matrix.</span></span><span class="sig-name descname"><span class="pre">tint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">g</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#im.matrix.tint" title="Link to this definition"></a></dt>
+<dd><p>返回一個im.matrix矩陣對象，圖像增亮，但不改變alpha通道。 <em>r</em> 、 <em>g</em> 和 <em>b</em> 是介於0跟1之間的數值，各個通道原值與入參的乘積就是最終圖像的值。(例如，若 <em>r</em> 是0.5，原圖像紅色通道的值是100，轉換後的圖像紅色通道值就是50。)</p>
+<p>等效於變換特性 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 設置為TintMatrix(Color((r, g, b)))。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

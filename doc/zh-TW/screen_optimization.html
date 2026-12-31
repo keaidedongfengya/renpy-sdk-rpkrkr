@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>界面語言最佳化 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/screen_optimization.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="配置項變數" href="config.html">
+    <link rel="prev" title="特殊界面名稱" href="screen_special.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">界面語言最佳化</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#parameter-list">參數列表</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prediction">預載入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#displayable-reuse">可視組件的復用</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#const-expressions-and-pure-functions">常表達式和純函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#definitions">定義</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#how-const-optimizes-screen-language">如何使用常量最佳化界面語言</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#const-text">常量文本</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#const-functions">常函數</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.const"><code class="docutils literal notranslate"><span class="pre">renpy.const()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.not_const"><code class="docutils literal notranslate"><span class="pre">renpy.not_const()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.pure"><code class="docutils literal notranslate"><span class="pre">renpy.pure()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#profiling">性能分析</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.profile_screen"><code class="docutils literal notranslate"><span class="pre">renpy.profile_screen</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#const-names">常量名</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pure-names">純函數名</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../screen_optimization.html">English</a> <a lang="zh-CN" href="../zh-CN/screen_optimization.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/screen_optimization.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">界面語言最佳化</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/screen_optimization.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../screen_optimization.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="screen-language-optimization">
+<span id="id1"></span><h1>界面語言最佳化<a class="headerlink" href="#screen-language-optimization" title="Link to this heading"></a></h1>
+<p>Ren’Py有一些技巧能最佳化界面語言的速度。當使用Ren’Py創建複雜的UI時，例如模擬遊戲使用的介面，理解界面語言的工作機制有助於創作者實現最佳的畫面表現。</p>
+<p>這篇指導適用於界面語言的第二種實現方式，其是在Ren’Py的6.18版本中加入的。如果你的項目使用Ren’Py6.17或者更早的版本創建，最好在啟動器(launcher)選擇“強制重新編譯”，確保界面工具升級到最新版本。</p>
+<p>本指導並不能替代良好養成編程習慣的練習。如果某個界面使用循環嵌套實現一大堆無效的工作，就會比不需要這種循環的界面運行得慢。由於理解本指導中的技巧十分重要，完全避免這種辣雞行為總是比讓Ren’Py最佳化你的項目代碼更好。</p>
+<section id="parameter-list">
+<span id="id2"></span><h2>參數列表<a class="headerlink" href="#parameter-list" title="Link to this heading"></a></h2>
+<p>為了實現最好的畫面效果，所有界面都應該定義一個參數列表。如果某個界面不使用參數，應該使用一個空的參數列表。這個界面：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">test</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="na">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+            <span class="k">text</span> <span class="s2">"[i]"</span>
+</pre></div>
+</div>
+<p>比下面那個運行得更快：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">test</span><span class="p">:</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="na">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
+            <span class="k">text</span> <span class="s2">"[i]"</span>
+</pre></div>
+</div>
+<p>當不使用參數列表定義一個界面時，界面使用的任何名稱都可以在界面顯示時被重定義。這要求Ren’Py分析界面時更加保守，限制最佳化級別。</p>
+</section>
+<section id="prediction">
+<span id="id3"></span><h2>預載入<a class="headerlink" href="#prediction" title="Link to this heading"></a></h2>
+<p>提前預載入界面可以提升表現效果。因為Ren’Py在預載入時間內依然會執行界面，並載入界面使用的圖像。</p>
+<p>總共有兩種Ren’Py自動預載入界面的方法：</p>
+<ul class="simple">
+<li><p>Ren’Py會預載入通過 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">screen</span></code> 和 <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 語句顯示的界面。</p></li>
+<li><p>Ren’Py會預載入通過 <a class="reference internal" href="screen_actions.html#Show" title="Show"><code class="xref py py-func docutils literal notranslate"><span class="pre">Show()</span></code></a> 和 <a class="reference internal" href="screen_actions.html#ShowMenu" title="ShowMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">ShowMenu()</span></code></a> 行為顯示的界面。</p></li>
+</ul>
+<p>如果界面直接通過Python語句顯示，最好在顯示之前就開始預載入界面。開始預載入某個界面可以使用
+<a class="reference internal" href="screen_python.html#renpy.start_predict_screen" title="renpy.start_predict_screen"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.start_predict_screen()</span></code></a> 函數。停止預載入某個界面可以使用 <a class="reference internal" href="screen_python.html#renpy.stop_predict_screen" title="renpy.stop_predict_screen"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.stop_predict_screen()</span></code></a>  函數。</p>
+</section>
+<section id="displayable-reuse">
+<span id="id4"></span><h2>可視組件的復用<a class="headerlink" href="#displayable-reuse" title="Link to this heading"></a></h2>
+<p>當編譯解釋界面語言中創建某個可視組件時，Ren’Py會檢查固定位置參數和特性(property)是否與最近編譯解釋過的語句中有一樣的。如果存在同樣的可視組件，Ren’Py就不會創建新的，而是復用原來的。</p>
+<p>可視組件的復用具有一系列性能表現方面的意義。它節省了創建新可視組件的消耗，很明顯新創建可視組件包含大量的內部環節。更為重要的是，很多情況下的可視組件復用，Ren’Py顯示時就不需要重新渲染了，可以導致另一項明顯的速度提升。</p>
+<p>要比較固定位置參數和特性(property)時，Ren’Py使用的相等概念即Python內嵌的 “==” 操作符。我們已經擴展了行為(action)的相等概念，可以判斷兩個行為是否相等，也就是行為間沒有差異的情況——當無論哪個行為被調用，行為的需求和最終作用於組件的可用性和可選擇性都相同。</p>
+<p>所有Ren’Py提供的行為(action)都符合該定義。當定義你自己的行為(action)時，也需要讓行為符契約樣的相等概念。可以通過提供一個合適的 <code class="docutils literal notranslate"><span class="pre">__eq__</span></code> 函數實現。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">class</span> <span class="nc">TargetShip</span><span class="p">(</span><span class="n">Action</span><span class="p">):</span>
+    <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ship</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ship</span> <span class="o">=</span> <span class="n">ship</span>
+
+    <span class="k">def</span> <span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">if</span> <span class="k">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">TargetShip</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">False</span>
+
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ship</span> <span class="k">is</span> <span class="n">other</span><span class="o">.</span><span class="n">ship</span>
+
+    <span class="k">def</span> <span class="fm">__call__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">global</span> <span class="n">target</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ship</span>
+</pre></div>
+</div>
+<p>認真細緻地定義 <code class="docutils literal notranslate"><span class="pre">__eq__</span></code> 函數很重要，確保這個函數可以比較行為的所有欄位(field)，並可以合適地使用相等符號(==)和標識(is)比較。</p>
+</section>
+<section id="const-expressions-and-pure-functions">
+<span id="id5"></span><h2>常表達式和純函數<a class="headerlink" href="#const-expressions-and-pure-functions" title="Link to this heading"></a></h2>
+<p>Ren’Py可以檢索常變數和純函數的特性(property)，並提升界面賦值式的運行速度，且避免界面某些部分的賦值運算。</p>
+<section id="definitions">
+<span id="id6"></span><h3>定義<a class="headerlink" href="#definitions" title="Link to this heading"></a></h3>
+<p>如果一個表達式計算結果總是同樣的值，那麼這個表達式就是 <strong>const</strong> 的(constant常量的縮寫)。出於Ren’Py的需要，只有在表達式計算結果為常量或者表達式被定義為常量時，表達式才是常表達式。</p>
+<ul class="simple">
+<li><p>將任何一元，二元或三元運算符應用於表達式，前提是其他操作數也是常量。</p></li>
+<li><p>訪問表達式上的欄位。</p></li>
+<li><p>使用數字或對象為表達式建立索引。</p></li>
+</ul>
+<p>Python的數值和字串都是常量，由常量數值和字串組成的列表、元組、集和字典類型數據也都是常量。Ren’Py中使用 <code class="docutils literal notranslate"><span class="pre">define</span></code> 語句將變數定義為常量。
+<a class="reference internal" href="#renpy.const" title="renpy.const"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.const()</span></code></a> 和 <a class="reference internal" href="#renpy.not_const" title="renpy.not_const"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.not_const()</span></code></a> 函數可以用於在Ren’Py判斷是否為常量的問題上進行更細緻的操作。在下面的 <a class="reference internal" href="#const-names"><span class="std std-ref">常量名稱</span></a>
+中會列出預設的常量名。</p>
+<p>如果你使用的某個變數從來不會改變，使用 <code class="docutils literal notranslate"><span class="pre">define</span></code> 將其定義和聲明為常量是合理的。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">GRID_WIDTH</span> <span class="o">=</span> <span class="mi">20</span>
+<span class="k">define</span> <span class="n">GRID_HEIGHT</span> <span class="o">=</span> <span class="mi">10</span>
+</pre></div>
+</div>
+<p>當某個可調用的函數、類(class)或者行為(action)的入參都是常量，返回值也始終是同一個常量，那麼這個函數、類或者行為就是 <strong>pure</strong> (純粹的)。除此之外，一個使用常表達式調用純函數的表達式也總是一個常表達式。</p>
+<p>大量的默認函數、類和行為都已被標記為“pure”。這些函數會在後面的 <a class="reference internal" href="#pure-names"><span class="std std-ref">純函數名</span></a>
+章節中列出。</p>
+<p>函數可以使用 <a class="reference internal" href="#renpy.pure" title="renpy.pure"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.pure()</span></code></a> 定義為純函數，並在默認儲存區中用作函數修飾器(decorator)。</p>
+<p>常表達式和純函數在下列事件消息中不需要可以維護同一個值：</p>
+<ul class="simple">
+<li><p>初始化段落的結尾。</p></li>
+<li><p>語言的改變。</p></li>
+<li><p>重建樣式。</p></li>
+</ul>
+</section>
+<section id="how-const-optimizes-screen-language">
+<span id="id7"></span><h3>如何使用常量最佳化界面語言<a class="headerlink" href="#how-const-optimizes-screen-language" title="Link to this heading"></a></h3>
+<p>確保界面語言入參和特性(property)是常量，會帶來三點優勢。</p>
+<p>第一點優勢是，常量入參和特性(property)在界面準備階段就可以計算和簡化，比如在初始化階段結束時、語言改變時、重建樣式時。在那之後，就不需要再浪費時間計算常量入參和特性了。</p>
+<p>第二點優勢是，常量與可視組件復用功能的相性很好。如果某個可視組件的入參和特性都是常量，那麼這個可視組件就總是可以被復用的，獲得了可視組件復用的最大收益。</p>
+<p>最後一點優勢是，當Ren’Py遇到可視組件的樹(tree)，整個樹的所有入參、特性和作用主控流程的表達式都是常量的話，Ren’Py就不在重新計算表達式或創建新的可視組件，而會重用整個樹。這種規格的復用會帶來明顯的性能飛升。</p>
+<p>例如，下列的界面不執行任何Python語句，僅在首次預載入或者顯示時創建可視組件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">mood_picker</span><span class="p">():</span>
+    <span class="k">hbox</span><span class="p">:</span>
+        <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="na">yalign</span> <span class="mf">0.0</span>
+
+        <span class="k">textbutton</span> <span class="s2">"Happy"</span> <span class="na">action</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"mood"</span><span class="p">,</span> <span class="s2">"happy"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Sad"</span> <span class="na">action</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"mood"</span><span class="p">,</span> <span class="s2">"sad"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Angry"</span> <span class="na">action</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"mood"</span><span class="p">,</span> <span class="s2">"angry"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="const-text">
+<span id="id8"></span><h3>常量文本<a class="headerlink" href="#const-text" title="Link to this heading"></a></h3>
+<p>定義文本時請注意，包含新樣式文本替代的字串都是常量：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">t</span> <span class="o">=</span> <span class="s2">"Hello, world."</span>
+<span class="k">text</span> <span class="s2">"[t]"</span>
+</pre></div>
+</div>
+<p>直接包含某個文本變數的字串，一般不是常量：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">t</span> <span class="o">=</span> <span class="s2">"Hello, world."</span>
+<span class="k">text</span> <span class="n">t</span>
+</pre></div>
+</div>
+<p>使用百分號替代格式的字串，也不是常量：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">t</span> <span class="o">=</span> <span class="s2">"Hello, world."</span>
+<span class="k">text</span> <span class="s2">"</span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="n">t</span>
+</pre></div>
+</div>
+<p>最後需要注意的是，文本多語言支持函數下劃線(_)是純函數，所以如果這個函數包含一個字串，整個表達式是常表達式：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Your score is: [score]"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>如果變數中包含文本替換，就需要使用 <code class="docutils literal notranslate"><span class="pre">!i</span></code> 轉義符：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">who</span> <span class="o">=</span> <span class="s2">"Jane"</span>
+<span class="k">$</span> <span class="n">t</span> <span class="o">=</span> <span class="s2">"Hello, [who]!"</span>
+<span class="k">text</span> <span class="s1">'Then I told her, "[t!i]"'</span>
+</pre></div>
+</div>
+</section>
+<section id="const-functions">
+<span id="id9"></span><h3>常函數<a class="headerlink" href="#const-functions" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.const">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">const</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.const" title="Link to this definition"></a></dt>
+<dd><p>將某個儲存區的變數聲明為常量。</p>
+<p>如果沒有什麼可以改變一個變數的值，或者無法建立索引抵達變數，或者不能存取變數的各種屬性(attribute)，那這個變數就是常量。變數必須在定義、初始化和多語言支持Python語句塊(block)之外保持一個常值。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>一個字串，表示聲明為常量的變數名。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.not_const">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">not_const</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.not_const" title="Link to this definition"></a></dt>
+<dd><p>將某個儲存區的變數聲明不是常量。</p>
+<p>這個函數會取消 <a class="reference internal" href="#renpy.const" title="renpy.const"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.const()</span></code></a> 和 <a class="reference internal" href="#renpy.pure" title="renpy.pure"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.pure()</span></code></a> 的效果。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>聲明不為常量的變數名。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.pure">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">pure</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fn</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.pure" title="Link to this definition"></a></dt>
+<dd><p>聲明某個函數為純函數。純函數必須在定義、初始化和多語言支持Python語句塊(block)之外總是使用同樣的入參並返回同樣的值。</p>
+<dl class="simple">
+<dt><cite>fn</cite></dt><dd><p>聲明為純函數的函數名。可以是包含函數名的字串，或者函數本身。</p>
+</dd>
+</dl>
+<p>返回 <cite>fn</cite> ，允許函數用作修飾器(decorator)。</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="profiling">
+<span id="id10"></span><h2>性能分析<a class="headerlink" href="#profiling" title="Link to this heading"></a></h2>
+<p>Ren’Py支持使用 <code class="docutils literal notranslate"><span class="pre">renpy.profile_screen</span></code> 函數對界面執行進行性能分析。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.profile_screen">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">profile_screen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">request</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">const</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.profile_screen" title="Link to this definition"></a></dt>
+<dd><p>請求對名為 <cite>name</cite> 的界面進行界面分析， <cite>name</cite> 必須是個字串。</p>
+<p>除了 <cite>name</cite> ，所有入參都必須以關鍵字入參形式提供。該函數使用三組入參。</p>
+<dl class="simple">
+<dt><cite>predict</cite></dt><dd><p>若為真(True)，在界面預載入時進行性能分析。</p>
+</dd>
+<dt><cite>show</cite></dt><dd><p>若為真(True)，在界面第一次顯示時進行性能分析。</p>
+</dd>
+<dt><cite>update</cite></dt><dd><p>若為真(True)，在界面更新時進行性能分析。</p>
+</dd>
+<dt><cite>request</cite></dt><dd><p>若為真(True)，在按下F8時進行性能分析。</p>
+</dd>
+</dl>
+<p>第二組入參控制性能分析的輸出結果。</p>
+<dl class="simple">
+<dt><cite>time</cite></dt><dd><p>若為真(True)，Ren’Py會記錄界面運算消耗的時間。</p>
+</dd>
+<dt><cite>debug</cite></dt><dd><p>若為真(True)，Ren’Py會記錄界面運算的相關資訊，包括：</p>
+<ul class="simple">
+<li><p>哪些可視組件被Ren’Py處理為常量。</p></li>
+<li><p>哪些入參需要被運算。</p></li>
+<li><p>哪些可視組件被復用。</p></li>
+</ul>
+</dd>
+</dl>
+<p>產生和記錄這些除錯資訊會消耗可觀的時間。所以當 <em>debug</em> 為真(True)時，輸出的 <em>time</em> 時間應該就不是完全可信的。</p>
+<p>最後一組入參控制每次Ren’Py運行時的輸出結果。</p>
+<dl class="simple">
+<dt><cite>const</cite></dt><dd><p>顯示在界面中標記為常量和非常量的變數。</p>
+</dd>
+</dl>
+<p>所有性能分析輸出都會記錄在遊戲目錄的profile_screen.txt文件中。</p>
+</dd></dl>
+
+</section>
+<section id="const-names">
+<span id="id11"></span><h2>常量名<a class="headerlink" href="#const-names" title="Link to this heading"></a></h2>
+<p>以下是預設的常量名：</p>
+<ul class="simple">
+<li><p>False</p></li>
+<li><p>None</p></li>
+<li><p>True</p></li>
+<li><p>config</p></li>
+<li><p>style</p></li>
+</ul>
+</section>
+<section id="pure-names">
+<span id="id12"></span><h2>純函數名<a class="headerlink" href="#pure-names" title="Link to this heading"></a></h2>
+<p>以下是預設為純函數或常量名。</p>
+<ul class="simple">
+<li><p>ADVCharacter</p></li>
+<li><p>ADVSpeaker</p></li>
+<li><p>AddToSet()</p></li>
+<li><p>Alpha</p></li>
+<li><p>AlphaBlend()</p></li>
+<li><p>AlphaDissolve()</p></li>
+<li><p>AlphaMask()</p></li>
+<li><p>AnimatedValue()</p></li>
+<li><p>Animation</p></li>
+<li><p>At()</p></li>
+<li><p>AudioPositionValue()</p></li>
+<li><p>Call()</p></li>
+<li><p>Character()</p></li>
+<li><p>Color</p></li>
+<li><p>ComposeTransition()</p></li>
+<li><p>ConditionSwitch()</p></li>
+<li><p>Confirm()</p></li>
+<li><p>CropMove()</p></li>
+<li><p>DictInputValue()</p></li>
+<li><p>DictValue()</p></li>
+<li><p>DisableAllInputValues()</p></li>
+<li><p>Dissolve()</p></li>
+<li><p>Drag</p></li>
+<li><p>DynamicCharacter</p></li>
+<li><p>DynamicDisplayable()</p></li>
+<li><p>EndReplay()</p></li>
+<li><p>FactorZoom</p></li>
+<li><p>Fade()</p></li>
+<li><p>FieldInputValue()</p></li>
+<li><p>FieldValue()</p></li>
+<li><p>FileDelete()</p></li>
+<li><p>FilePage()</p></li>
+<li><p>FilePageNameInputValue()</p></li>
+<li><p>FileTakeScreenshot()</p></li>
+<li><p>Fixed()</p></li>
+<li><p>Flatten()</p></li>
+<li><p>FontGroup()</p></li>
+<li><p>Frame()</p></li>
+<li><p>Grid()</p></li>
+<li><p>HBox()</p></li>
+<li><p>Help()</p></li>
+<li><p>Hide()</p></li>
+<li><p>HideInterface()</p></li>
+<li><p>If()</p></li>
+<li><p>Image()</p></li>
+<li><p>ImageDissolve()</p></li>
+<li><p>ImageReference</p></li>
+<li><p>InputValue</p></li>
+<li><p>InvertSelected()</p></li>
+<li><p>Jump()</p></li>
+<li><p>Language()</p></li>
+<li><p>LiveComposite()</p></li>
+<li><p>LiveCrop()</p></li>
+<li><p>LiveTile()</p></li>
+<li><p>MainMenu()</p></li>
+<li><p>MixerValue()</p></li>
+<li><p>Motion</p></li>
+<li><p>MouseMove()</p></li>
+<li><p>Move</p></li>
+<li><p>MoveFactory</p></li>
+<li><p>MoveIn</p></li>
+<li><p>MoveOut</p></li>
+<li><p>MoveTransition()</p></li>
+<li><p>Movie()</p></li>
+<li><p>MultipleTransition()</p></li>
+<li><p>NVLCharacter</p></li>
+<li><p>Notify()</p></li>
+<li><p>Null()</p></li>
+<li><p>NullAction()</p></li>
+<li><p>OldMoveTransition</p></li>
+<li><p>OpenURL()</p></li>
+<li><p>Pan</p></li>
+<li><p>ParameterizedText()</p></li>
+<li><p>Particles</p></li>
+<li><p>Pause()</p></li>
+<li><p>PauseAudio()</p></li>
+<li><p>Pixellate()</p></li>
+<li><p>Play</p></li>
+<li><p>PlayCharacterVoice()</p></li>
+<li><p>Position</p></li>
+<li><p>Preference()</p></li>
+<li><p>PushMove()</p></li>
+<li><p>Queue()</p></li>
+<li><p>QueueEvent()</p></li>
+<li><p>QuickLoad()</p></li>
+<li><p>QuickSave()</p></li>
+<li><p>Quit()</p></li>
+<li><p>RemoveFromSet()</p></li>
+<li><p>Replay()</p></li>
+<li><p>RestartStatement()</p></li>
+<li><p>Return()</p></li>
+<li><p>Revolve</p></li>
+<li><p>RevolveInOut</p></li>
+<li><p>RollForward()</p></li>
+<li><p>Rollback()</p></li>
+<li><p>RotoZoom</p></li>
+<li><p>ScreenVariableValue()</p></li>
+<li><p>Screenshot()</p></li>
+<li><p>SelectedIf()</p></li>
+<li><p>SensitiveIf()</p></li>
+<li><p>SetCharacterVolume()</p></li>
+<li><p>SetDict()</p></li>
+<li><p>SetField()</p></li>
+<li><p>SetMixer()</p></li>
+<li><p>SetMute()</p></li>
+<li><p>SetScreenVariable()</p></li>
+<li><p>SetVariable()</p></li>
+<li><p>SetVoiceMute()</p></li>
+<li><p>Show()</p></li>
+<li><p>ShowMenu()</p></li>
+<li><p>ShowTransient()</p></li>
+<li><p>ShowingSwitch()</p></li>
+<li><p>SizeZoom</p></li>
+<li><p>Skip()</p></li>
+<li><p>SnowBlossom()</p></li>
+<li><p>Solid()</p></li>
+<li><p>Speaker</p></li>
+<li><p>Start()</p></li>
+<li><p>StaticValue()</p></li>
+<li><p>Stop</p></li>
+<li><p>StylePreference()</p></li>
+<li><p>SubTransition</p></li>
+<li><p>Text()</p></li>
+<li><p>ToggleDict()</p></li>
+<li><p>ToggleField()</p></li>
+<li><p>ToggleMute()</p></li>
+<li><p>ToggleScreen()</p></li>
+<li><p>ToggleScreenVariable()</p></li>
+<li><p>ToggleSetMembership()</p></li>
+<li><p>ToggleVariable()</p></li>
+<li><p>ToggleVoiceMute()</p></li>
+<li><p>Transform</p></li>
+<li><p>Update</p></li>
+<li><p>VBox()</p></li>
+<li><p>VariableInputValue()</p></li>
+<li><p>VariableValue()</p></li>
+<li><p>Viewport</p></li>
+<li><p>VoiceReplay()</p></li>
+<li><p>Window</p></li>
+<li><p>Zoom</p></li>
+<li><p>ZoomInOut</p></li>
+<li><p>_()</p></li>
+<li><p>_DisplayReset</p></li>
+<li><p>_InputValueAction</p></li>
+<li><p>_m1_00gallery__GalleryAction</p></li>
+<li><p>_m1_00gallery__GalleryToggleSlideshow</p></li>
+<li><p>_m1_00musicroom__MusicRoomPlay</p></li>
+<li><p>_m1_00musicroom__MusicRoomRandomPlay</p></li>
+<li><p>_m1_00musicroom__MusicRoomStop</p></li>
+<li><p>_m1_00musicroom__MusicRoomTogglePlay</p></li>
+<li><p>_m1_00preferences__DisplayAction</p></li>
+<li><p>_movebottom</p></li>
+<li><p>_moveleft</p></li>
+<li><p>_moveright</p></li>
+<li><p>_movetop</p></li>
+<li><p>_narrator</p></li>
+<li><p>_notify_transform</p></li>
+<li><p>_p()</p></li>
+<li><p>abs</p></li>
+<li><p>all</p></li>
+<li><p>any</p></li>
+<li><p>apply</p></li>
+<li><p>bin</p></li>
+<li><p>blinds</p></li>
+<li><p>bool</p></li>
+<li><p>bytes</p></li>
+<li><p>callable</p></li>
+<li><p>centered</p></li>
+<li><p>chr</p></li>
+<li><p>cmp</p></li>
+<li><p>color</p></li>
+<li><p>dict</p></li>
+<li><p>dissolve</p></li>
+<li><p>divmod</p></li>
+<li><p>fade</p></li>
+<li><p>filter</p></li>
+<li><p>float</p></li>
+<li><p>frozenset</p></li>
+<li><p>getattr</p></li>
+<li><p>globals</p></li>
+<li><p>gui.SetPreference()</p></li>
+<li><p>gui.TogglePreference()</p></li>
+<li><p>gui.preference()</p></li>
+<li><p>hasattr</p></li>
+<li><p>hash</p></li>
+<li><p>hex</p></li>
+<li><p>hpunch</p></li>
+<li><p>int</p></li>
+<li><p>irisin</p></li>
+<li><p>irisout</p></li>
+<li><p>isinstance</p></li>
+<li><p>len</p></li>
+<li><p>list</p></li>
+<li><p>long</p></li>
+<li><p>map</p></li>
+<li><p>max</p></li>
+<li><p>min</p></li>
+<li><p>name_only</p></li>
+<li><p>narrator</p></li>
+<li><p>oct</p></li>
+<li><p>ord</p></li>
+<li><p>pixellate</p></li>
+<li><p>pow</p></li>
+<li><p>pushdown</p></li>
+<li><p>pushleft</p></li>
+<li><p>pushright</p></li>
+<li><p>pushup</p></li>
+<li><p>range</p></li>
+<li><p>reduce</p></li>
+<li><p>renpy.Keymap</p></li>
+<li><p>renpy.ParameterizedText()</p></li>
+<li><p>renpy.check_text_tags()</p></li>
+<li><p>renpy.curried_call_in_new_context</p></li>
+<li><p>renpy.curried_invoke_in_new_context</p></li>
+<li><p>renpy.curry</p></li>
+<li><p>renpy.easy_displayable</p></li>
+<li><p>renpy.exists()</p></li>
+<li><p>renpy.filter_text_tags()</p></li>
+<li><p>renpy.fsdecode()</p></li>
+<li><p>renpy.fsencode()</p></li>
+<li><p>renpy.get_all_labels()</p></li>
+<li><p>renpy.has_label()</p></li>
+<li><p>renpy.has_screen</p></li>
+<li><p>renpy.image_exists</p></li>
+<li><p>renpy.image_size()</p></li>
+<li><p>renpy.known_languages()</p></li>
+<li><p>renpy.license</p></li>
+<li><p>renpy.list_files()</p></li>
+<li><p>renpy.loadable()</p></li>
+<li><p>renpy.munged_filename</p></li>
+<li><p>renpy.partial</p></li>
+<li><p>renpy.unelide_filename</p></li>
+<li><p>renpy.variant()</p></li>
+<li><p>renpy.version()</p></li>
+<li><p>renpy.version_name</p></li>
+<li><p>renpy.version_only</p></li>
+<li><p>renpy.version_string</p></li>
+<li><p>renpy.version_tuple</p></li>
+<li><p>repr</p></li>
+<li><p>round</p></li>
+<li><p>set</p></li>
+<li><p>slideawaydown</p></li>
+<li><p>slideawayleft</p></li>
+<li><p>slideawayright</p></li>
+<li><p>slideawayup</p></li>
+<li><p>slidedown</p></li>
+<li><p>slideleft</p></li>
+<li><p>slideright</p></li>
+<li><p>slideup</p></li>
+<li><p>sorted</p></li>
+<li><p>squares</p></li>
+<li><p>str</p></li>
+<li><p>sum</p></li>
+<li><p>tuple</p></li>
+<li><p>ui.callsinnewcontext</p></li>
+<li><p>ui.gamemenus</p></li>
+<li><p>ui.invokesinnewcontext</p></li>
+<li><p>ui.jumps</p></li>
+<li><p>ui.jumpsoutofcontext</p></li>
+<li><p>ui.returns</p></li>
+<li><p>unichr</p></li>
+<li><p>unicode</p></li>
+<li><p>vars</p></li>
+<li><p>vcentered</p></li>
+<li><p>vpunch</p></li>
+<li><p>wipedown</p></li>
+<li><p>wipeleft</p></li>
+<li><p>wiperight</p></li>
+<li><p>wipeup</p></li>
+<li><p>zip</p></li>
+<li><p>zoomin</p></li>
+<li><p>zoominout</p></li>
+<li><p>zoomout</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="screen_special.html" class="btn btn-neutral float-left" title="特殊界面名稱" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="config.html" class="btn btn-neutral float-right" title="配置項變數" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

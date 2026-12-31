@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>轉場(transition) — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/transitions.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="Matrixcolor" href="matrixcolor.html">
+    <link rel="prev" title="變換特性" href="transform_properties.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">轉場(transition)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#pre-defined-transitions">預定義轉場</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transition-classes">轉場(transition)類</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#AlphaDissolve"><code class="docutils literal notranslate"><span class="pre">AlphaDissolve</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ComposeTransition"><code class="docutils literal notranslate"><span class="pre">ComposeTransition</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#CropMove"><code class="docutils literal notranslate"><span class="pre">CropMove</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Dissolve"><code class="docutils literal notranslate"><span class="pre">Dissolve</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Fade"><code class="docutils literal notranslate"><span class="pre">Fade</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ImageDissolve"><code class="docutils literal notranslate"><span class="pre">ImageDissolve</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#MoveTransition"><code class="docutils literal notranslate"><span class="pre">MoveTransition</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#MultipleTransition"><code class="docutils literal notranslate"><span class="pre">MultipleTransition</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Pause"><code class="docutils literal notranslate"><span class="pre">Pause</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Pixellate"><code class="docutils literal notranslate"><span class="pre">Pixellate</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#PushMove"><code class="docutils literal notranslate"><span class="pre">PushMove</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Swing"><code class="docutils literal notranslate"><span class="pre">Swing</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#transition-families">轉場族群</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#define.move_transitions"><code class="docutils literal notranslate"><span class="pre">define.move_transitions()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#dict-transitions">字典轉場(Dict Transitions)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#atl">ATL轉場</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python">Python轉場</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sceneshowhide">在scene、show和hide語句後自動應用轉場</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transition-see-also">其他參考</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../transitions.html">English</a> <a lang="zh-CN" href="../zh-CN/transitions.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/transitions.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">轉場(transition)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/transitions.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../transitions.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="transition">
+<span id="transitions"></span><h1>轉場(transition)<a class="headerlink" href="#transition" title="Link to this heading"></a></h1>
+<p>在Ren’Py中，轉場(transition)可以用作  <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with 語句</span></a> 及其他語句的一部分，用於場景切換(或將某個可視組件切換為另一個)時提供各種效果。
+Ren’Py自帶一些預定義的轉場(transition)效果，可以直接使用在 <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with語句</span></a> 中。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">bg</span> <span class="n">washington</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<section id="pre-defined-transitions">
+<span id="id1"></span><h2>預定義轉場<a class="headerlink" href="#pre-defined-transitions" title="Link to this heading"></a></h2>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-dissolve">
+<span class="sig-name descname"><span class="pre">dissolve</span></span><a class="headerlink" href="#var-dissolve" title="Link to this definition"></a></dt>
+<dd><p>0.5秒時間，使用溶解效果從舊界面切到新界面。一個 <a class="reference internal" href="#Dissolve" title="Dissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">Dissolve()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-fade">
+<span class="sig-name descname"><span class="pre">fade</span></span><a class="headerlink" href="#var-fade" title="Link to this definition"></a></dt>
+<dd><p>0.5秒時間畫面逐漸暗淡至全黑，然後0.5秒時間畫面從全黑逐漸變亮成新界面。一個 <a class="reference internal" href="#Fade" title="Fade"><code class="xref py py-func docutils literal notranslate"><span class="pre">Fade()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-pixellate">
+<span class="sig-name descname"><span class="pre">pixellate</span></span><a class="headerlink" href="#var-pixellate" title="Link to this definition"></a></dt>
+<dd><p>0.5秒像素化舊場景，並0.5秒反向像素化至新場景。一個 <a class="reference internal" href="#Pixellate" title="Pixellate"><code class="xref py py-func docutils literal notranslate"><span class="pre">Pixellate()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-move">
+<span class="sig-name descname"><span class="pre">move</span></span><a class="headerlink" href="#var-move" title="Link to this definition"></a></dt>
+<dd><p>0.5秒時間，將圖像移動到新的位置。一個 <a class="reference internal" href="#MoveTransition" title="MoveTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">MoveTransition()</span></code></a> 的轉場實例。</p>
+<p>move轉場，與ease轉場類似，只能使用 <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with語句</span></a> 應用在單個圖層或同時應用在所有圖層。
+其不能在其他場景下生效，比如 <a class="reference internal" href="transforms.html#displayable-atl-statement"><span class="std std-ref">ATL</span></a>、<a class="reference internal" href="#ComposeTransition" title="ComposeTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">ComposeTransition()</span></code></a> 等。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-moveinright">
+<span class="sig-name descname"><span class="pre">moveinright</span></span><a class="headerlink" href="#var-moveinright" title="Link to this definition"></a></dt>
+<dd><p>及： <strong>moveinleft, moveintop, moveinbottom</strong></p>
+<p>從界面上對應的邊界移入圖像，用時0.5秒。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-moveoutright">
+<span class="sig-name descname"><span class="pre">moveoutright</span></span><a class="headerlink" href="#var-moveoutright" title="Link to this definition"></a></dt>
+<dd><p>及： <strong>moveoutleft, moveouttop, moveoutbottom</strong></p>
+<p>從界面上對應的邊界移出圖像，用時0.5秒。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-ease">
+<span class="sig-name descname"><span class="pre">ease</span></span><a class="headerlink" href="#var-ease" title="Link to this definition"></a></dt>
+<dd><p>及： <strong>easeinright, easeinleft, easeintop, easeinbottom, easeoutright, easeoutleft, easeouttop, easeoutbottom</strong></p>
+<p>類似於上面的move系列轉場效果，差別在於ease系列基於餘弦曲線放緩開始和結束的轉場。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-zoomin">
+<span class="sig-name descname"><span class="pre">zoomin</span></span><a class="headerlink" href="#var-zoomin" title="Link to this definition"></a></dt>
+<dd><p>鏡頭放大切入圖像，耗時0.5秒。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-zoomout">
+<span class="sig-name descname"><span class="pre">zoomout</span></span><a class="headerlink" href="#var-zoomout" title="Link to this definition"></a></dt>
+<dd><p>鏡頭縮小離開圖像，耗時0.5秒。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-zoominout">
+<span class="sig-name descname"><span class="pre">zoominout</span></span><a class="headerlink" href="#var-zoominout" title="Link to this definition"></a></dt>
+<dd><p>先鏡頭放大切入圖像，然後鏡頭縮小離開圖像，耗時0.5秒。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-vpunch">
+<span class="sig-name descname"><span class="pre">vpunch</span></span><a class="headerlink" href="#var-vpunch" title="Link to this definition"></a></dt>
+<dd><p>這種轉場效果，會垂直搖晃界面0.25秒。
+可以使用 <a class="reference internal" href="#atl-transitions"><span class="std std-ref">ATL轉場</span></a> 仿寫一個vpunch轉場和 <a class="reference internal" href="#var-hpunch"><code class="xref std std-var docutils literal notranslate"><span class="pre">hpunch</span></code></a> 類似的效果。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-hpunch">
+<span class="sig-name descname"><span class="pre">hpunch</span></span><a class="headerlink" href="#var-hpunch" title="Link to this definition"></a></dt>
+<dd><p>這種轉場效果，會水平搖晃界面0.25秒。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-blinds">
+<span class="sig-name descname"><span class="pre">blinds</span></span><a class="headerlink" href="#var-blinds" title="Link to this definition"></a></dt>
+<dd><p>垂直遮蔽原界面，耗時1秒。一個 <a class="reference internal" href="#ImageDissolve" title="ImageDissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">ImageDissolve()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-squares">
+<span class="sig-name descname"><span class="pre">squares</span></span><a class="headerlink" href="#var-squares" title="Link to this definition"></a></dt>
+<dd><p>以平面效果轉場界面，耗時1秒。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-wipeleft">
+<span class="sig-name descname"><span class="pre">wipeleft</span></span><a class="headerlink" href="#var-wipeleft" title="Link to this definition"></a></dt>
+<dd><p>及： <strong>wiperight, wipeup, wipedown</strong></p>
+<p>以指定方向擦除原界面。 <a class="reference internal" href="#CropMove" title="CropMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">CropMove()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-slideleft">
+<span class="sig-name descname"><span class="pre">slideleft</span></span><a class="headerlink" href="#var-slideleft" title="Link to this definition"></a></dt>
+<dd><p>及： <strong>slideright, slideup, slidedown</strong></p>
+<p>以指定方向滑入新場景。 <a class="reference internal" href="#CropMove" title="CropMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">CropMove()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-slideawayleft">
+<span class="sig-name descname"><span class="pre">slideawayleft</span></span><a class="headerlink" href="#var-slideawayleft" title="Link to this definition"></a></dt>
+<dd><p>及： <strong>slideawayright, slideawayup, slideawaydown</strong></p>
+<p>以指定方向滑出舊場景。 <a class="reference internal" href="#CropMove" title="CropMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">CropMove()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-pushright">
+<span class="sig-name descname"><span class="pre">pushright</span></span><a class="headerlink" href="#var-pushright" title="Link to this definition"></a></dt>
+<dd><p>及： <strong>pushleft, pushup, pushdown</strong></p>
+<p>新場景把舊場景從指定的邊界推出。 <a class="reference internal" href="#PushMove" title="PushMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">PushMove()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-irisin">
+<span class="sig-name descname"><span class="pre">irisin</span></span><a class="headerlink" href="#var-irisin" title="Link to this definition"></a></dt>
+<dd><p>及： <strong>irisout</strong></p>
+<p>使用一個矩形iris顯示新界面，或者隱藏舊界面。 <a class="reference internal" href="#CropMove" title="CropMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">CropMove()</span></code></a> 轉場類的實例。</p>
+</dd></dl>
+
+</section>
+<section id="transition-classes">
+<span id="id2"></span><h2>轉場(transition)類<a class="headerlink" href="#transition-classes" title="Link to this heading"></a></h2>
+<p>轉場(transition)類是可以用於創建新轉場效果的功能函數。這些函數是參數化的，允許創建一個系列的轉場。
+與表象有差別的是，這些通常在Python中不認為是通常的“類(class)”，也不應視為具有各種類特徵的抽象。</p>
+<p>使用with語句就可以調用轉場類。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 一個持續時間10秒的溶解轉場</span>
+<span class="k">with</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>如果我們經常調用同一個轉場效果，可以使用 <a class="reference internal" href="python.html#define-statement"><span class="std std-ref">define語句</span></a> 把轉場效果聲明為一個變數。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">dissolve1</span> <span class="o">=</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">bg</span> <span class="n">washington</span>
+    <span class="k">with</span> <span class="n">dissolve1</span>
+</pre></div>
+</div>
+<p>time_warp參數可以使用 <code class="docutils literal notranslate"><span class="pre">_warper</span></code> 模組中內建warper類中對應的多個轉場對象，
+詳見 <a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">warpers</span></a> 。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="AlphaDissolve">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">AlphaDissolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#AlphaDissolve" title="Link to this definition"></a></dt>
+<dd><p>返回一個轉場(transition)效果，其使用一個控制組件(大多數情況下是某些動畫)實現新舊界面的轉場。transform表達式會進行計算。當transform完全不透明時新界面被啟用，而transform完全透明時依然使用舊界面。</p>
+<dl class="simple">
+<dt><cite>control</cite></dt><dd><p>控制transform。</p>
+</dd>
+<dt><cite>delay</cite></dt><dd><p>轉場效果使用時間。</p>
+</dd>
+<dt><cite>reverse</cite></dt><dd><p>若該值為True，alpha通道值反轉。不透明區域來自舊圖像，而透明區域來自新圖像。</p>
+</dd>
+<dt><cite>mipmap</cite></dt><dd><p>如果溶解轉場會將圖片縮小至原尺寸的一半以下，可以將 <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> 樣式特性設置為True。
+生成mipmap會消耗更多GPU資源，但能減少顯示瑕疵。詳見 <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> 。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ComposeTransition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComposeTransition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">before</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">after</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ComposeTransition" title="Link to this definition"></a></dt>
+<dd><p>返回由三種轉場合成的一個轉場效果。 <cite>before</cite> 和 <cite>after</cite> 轉場會分別應用在舊場景和新場景，前提是這兩個參數非None。被更新後的舊場景和新場景最後還會應用 <cite>trans</cite> 轉場效果。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 舊場景圖像從左側移出，新場景圖像從右側移入，同時使用溶解效果。(這是一個系統消耗比較大的轉場。)</span>
+<span class="k">define</span> <span class="n">moveinoutdissolve</span> <span class="o">=</span> <span class="n">ComposeTransition</span><span class="p">(</span><span class="n">dissolve</span><span class="p">,</span> <span class="n">before</span><span class="o">=</span><span class="n">moveoutleft</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">moveinright</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="CropMove">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">CropMove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'slideright'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startcrop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startpos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endcrop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topnew</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CropMove" title="Link to this definition"></a></dt>
+<dd><p>返回一個轉場效果，其會剪裁一個場景並將其放置在界面中指定位置。其可以模板化處理一堆效果，這些效果的共通點是將界面分割成矩形條(slice)。</p>
+<dl>
+<dt><cite>time</cite></dt><dd><p>轉場效果耗時。</p>
+</dd>
+<dt><cite>mode</cite></dt><dd><p>轉場模式名。轉場模式總共有3大類：wipes、slides、其他。也可以是“custom”，是一個用戶自己定義的模式。</p>
+<p>在wipe模式下，原圖像先保持不變，然後逐漸使用轉場效果全部擦除。例如，在“wiperight”模式下，一個刷子會從左到右擦除原圖像，即先擦除界面最左邊的圖像，接著擦除界面中間，最後擦除界面最右邊。其他的wipe包括“wipeleft”、“wipedown”和“wipeup”。</p>
+<p>在slide模式下，圖像會移動。在“slideright”模式下，圖像的右邊從界面的左邊開始，平移至界面右邊，完成整個轉場過程。其他slide模式包括“slideleft”、“slidedown”和“slideup”。</p>
+<p>還有slideaway模式，這個模式下原圖像在新圖像上層，平移出界面。slideaway模式包括“slideawayright”、“slideawayleft”、“slideawayup”和“slideawaydown”。</p>
+<p>我們還支持矩形iris，包括“irisin”和“irisout”。</p>
+</dd>
+</dl>
+<p>下列參數值在模式為“custom”的情況下才會使用。位置資訊與界面尺寸相關，剪裁大小與圖像尺寸相關。一個(0.25, 0.0, 0.5, 1.0)的剪裁會使用某個圖像的中間一小塊。</p>
+<dl class="simple">
+<dt><cite>startcrop</cite></dt><dd><p>頂層圖像的剪裁起始矩形。一個4元素的元組，包含x、y、width和height。</p>
+</dd>
+<dt><cite>startpos</cite></dt><dd><p>頂層圖像繪製在界面上起始坐標。一個2元素的元組，包含x和y。</p>
+</dd>
+<dt><cite>endcrop</cite></dt><dd><p>頂層圖像的剪裁結束矩形。一個4元素的元組，包含x、y、width和height。</p>
+</dd>
+<dt><cite>endpos</cite></dt><dd><p>頂層圖像繪製在界面上結束坐標。一個2元素的元組，包含x和y。</p>
+</dd>
+<dt><cite>topnew</cite></dt><dd><p>若該值為True，被剪裁和移動的是新場景。若該值為False，被剪裁和移動的是舊場景。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">wiperight</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"wiperight"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">wipeleft</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"wipeleft"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">wipeup</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"wipeup"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">wipedown</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"wipedown"</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">slideright</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideright"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideleft</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideleft"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideup</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideup"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slidedown</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slidedown"</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">slideawayright</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideawayright"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideawayleft</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideawayleft"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideawayup</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideawayup"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideawaydown</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideawaydown"</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">irisout</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"irisout"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">irisin</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"irisin"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Dissolve">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Dissolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mipmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Dissolve" title="Link to this definition"></a></dt>
+<dd><p>返回一個使用溶解效果切換新舊場景的轉場效果。</p>
+<dl class="simple">
+<dt><cite>time</cite></dt><dd><p>溶解效果持續時間。</p>
+</dd>
+<dt><cite>time_warp</cite></dt><dd><p>一個 <a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">調整時間線的功能函數</span></a>。若不為None，其應該是一個使用0.0至1.0之間的小數作為輸入的函數，返回結果也是0.0至1.0之間。</p>
+</dd>
+<dt><cite>mipmap</cite></dt><dd><p>如果溶解轉場會將圖片縮小至原尺寸的一半以下，可以將 <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> 樣式特性設置為True。
+生成mipmap會消耗更多GPU資源，但能減少顯示瑕疵。詳見 <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> 。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Fade">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Fade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hold_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_time</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'#000'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Fade" title="Link to this definition"></a></dt>
+<dd><p>返回一個轉場效果，其使用入參 <cite>out_time</cite> 時間(單位為秒)，逐漸將整個界面填充為 <cite>color</cite> 指定的顏色，維持這個界面 <cite>hold_time</cite> 指定的時間(單位為秒)，最後使用入參 <cite>in_time</cite> 時間(單位為秒)逐漸切換為新界面。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 逐漸變黑並還原。</span>
+<span class="k">define</span> <span class="n">fade</span> <span class="o">=</span> <span class="n">Fade</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># 保持全黑界面1秒。</span>
+<span class="k">define</span> <span class="n">fadehold</span> <span class="o">=</span> <span class="n">Fade</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># 鏡頭閃光——快速且為純白，然後恢復原界面。</span>
+<span class="k">define</span> <span class="n">flash</span> <span class="o">=</span> <span class="n">Fade</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#fff"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ImageDissolve">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ImageDissolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ramplen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mipmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ImageDissolve" title="Link to this definition"></a></dt>
+<dd><p>返回一個轉場效果，其使用溶解特效切換新舊界面，並利用某個圖像控制溶解過程。這意味著純白的像素首先被溶解，而純黑的像素最後溶解。</p>
+<dl class="simple">
+<dt><cite>image</cite></dt><dd><p>使用的控制圖像。其必須是一個圖片文件或者圖像控制器。控制圖像需要與待溶解場景的尺寸一致。</p>
+</dd>
+<dt><cite>time</cite></dt><dd><p>溶解效果持續時間。</p>
+</dd>
+<dt><cite>ramplen</cite></dt><dd><p>色彩蔓延(ramp)步長。其必須是一個2的整次冪。預設值是8，當純白像素全部溶解之後，下一步溶解的像素是在灰度上比純白色低8度的顏色。</p>
+</dd>
+<dt><cite>reverse</cite></dt><dd><p>若該值為True，黑色像素反而先於白色像素溶解。</p>
+</dd>
+<dt><cite>time_warp</cite></dt><dd><p>一個 <a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">調整時間線的功能函數</span></a>。若不為None，其應該是一個使用0.0至1.0之間的小數作為輸入的函數，返回結果也是0.0至1.0之間。</p>
+</dd>
+<dt><cite>mipmap</cite></dt><dd><p>如果溶解轉場會將圖片縮小至原尺寸的一半以下，可以將 <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> 樣式特性設置為True。
+生成mipmap會消耗更多GPU資源，但能減少顯示瑕疵。詳見 <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> 。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">circirisout</span> <span class="o">=</span> <span class="n">ImageDissolve</span><span class="p">(</span><span class="s2">"circiris.png"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">circirisin</span> <span class="o">=</span> <span class="n">ImageDissolve</span><span class="p">(</span><span class="s2">"circiris.png"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">circiristbigramp</span> <span class="o">=</span> <span class="n">ImageDissolve</span><span class="p">(</span><span class="s2">"circiris.png"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">ramplen</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>如果溶解轉場會將圖片縮小至原尺寸的一半以下，可以將 <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> 樣式特性設置為True。
+生成mipmap會消耗更多GPU資源，但能減少顯示瑕疵。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="MoveTransition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MoveTransition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">enter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leave</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['master']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_warper.linear</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enter_time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_warper.linear</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leave_time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_warper.linear</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MoveTransition" title="Link to this definition"></a></dt>
+<dd><p>使用這些轉場時，圖像會用新舊場景插值計算，因此移動場景切換會更順滑。</p>
+<p>由於只有圖層標籤(layer tag)，MoveTransition只能使用 <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with語句</span></a> 應用在單個圖層或同時應用在所有圖層。
+在不同上下文(context)中無法使用MoveTransition，
+例如 <a class="reference internal" href="transforms.html#displayable-atl-statement"><span class="std std-ref">ATL</span></a>、<a class="reference internal" href="#ComposeTransition" title="ComposeTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">ComposeTransition()</span></code></a> 等其他轉場。</p>
+<dl class="simple">
+<dt><cite>delay</cite></dt><dd><p>插入效果耗時。</p>
+</dd>
+<dt><cite>old</cite></dt><dd><p>若該值為True，轉場過程過圖像發生變化時，使用舊圖像而不是新圖像。
+否則，使用新圖像。</p>
+</dd>
+<dt><cite>layers</cite></dt><dd><p>移動的圖層(layer)列表。</p>
+</dd>
+</dl>
+<p>下面兩個參數可以使用變換(transform)賦值，並且動效時間不應長於整個轉場時間。</p>
+<dl class="simple">
+<dt><cite>enter</cite></dt><dd><p>若該值非空，圖像所進入的場景會一同移動。 <em>enter</em> 的值應是一個應用在圖像行的變換(transform)，該變換可以獲取其起始坐標。</p>
+</dd>
+<dt><cite>leave</cite></dt><dd><p>若該值非空，圖像所離開的場景會一同移動。 <em>leave</em> 的值應是一個應用在圖像行的變換(transform)，該變換可以獲取其結束坐標。</p>
+</dd>
+</dl>
+<p>下面三個參數可以使用 <a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">調整時間線的功能函數</span></a> 賦值，一個使用0.0至1.0之間的小數作為輸入的函數，返回結果也是0.0至1.0之間。</p>
+<dl class="simple">
+<dt><cite>time_warp</cite></dt><dd><p>應用於圖像位移效果的時間warp函數。</p>
+</dd>
+<dt><cite>enter_time_warp</cite></dt><dd><p>應用於圖像進入場景的時間warp函數。</p>
+</dd>
+<dt><cite>leave_time_warp</cite></dt><dd><p>應用於圖像離開場景的時間warp函數。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">longer_easein</span> <span class="o">=</span> <span class="n">MoveTransition</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">enter</span><span class="o">=</span><span class="n">offscreenright</span><span class="p">,</span> <span class="n">enter_time_warp</span><span class="o">=</span><span class="n">_warper</span><span class="o">.</span><span class="n">easein</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>下列程式碼中，“a”會離開當前場景(用到 <cite>leave</cite> 和 <cite>leave_time_warp</cite>)，“b”會修改位置(用到 <cite>time_warp</cite>)，
+“c”會進入當前場景(用到 <cite>enter</cite> 和 <cite>enter_time_warp</cite>)。
+由於轉場前後的tag相同，所以“d”不會離開場景並重新進入，而是只發生平移。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">some_move_trans</span> <span class="o">=</span> <span class="n">MoveTransition</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">a</span>
+    <span class="k">show</span> <span class="n">b</span> <span class="k">at</span> <span class="n">left</span>
+    <span class="k">show</span> <span class="n">ugly_eileen</span> <span class="k">as</span> <span class="n">d</span> <span class="k">at</span> <span class="n">right</span>
+    <span class="n">e</span> <span class="s2">"This is a dialogue !"</span>
+
+    <span class="k">hide</span> <span class="n">a</span>
+    <span class="k">show</span> <span class="n">b</span> <span class="k">at</span> <span class="n">right</span>
+    <span class="k">show</span> <span class="n">c</span>
+    <span class="k">show</span> <span class="n">pretty_eileen</span> <span class="k">as</span> <span class="n">d</span> <span class="k">at</span> <span class="n">left</span>
+    <span class="k">with</span> <span class="n">some_move_trans</span>
+</pre></div>
+</div>
+<p>當組件“d”移動時，會根據 <cite>old</cite> 的取值決定顯示 ugly_eileen 還是 pretty_eileen：
+如果 <cite>old</cite> 為預設值False，ugly_eileen會立刻變為pretty_eileen然後移動；
+如果 <cite>old</cite> 為True，ugly_eileen會先移動到目標位置再立刻變為pretty_eileen。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="MultipleTransition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MultipleTransition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MultipleTransition" title="Link to this definition"></a></dt>
+<dd><p>返回一個轉場效果，其是多個轉場效果順序顯示之後的結果。</p>
+<dl>
+<dt><cite>args</cite></dt><dd><p>一個包含奇數個元素的 <strong>列表</strong>。列表中奇數序號的元素必須是場景，偶數序號的元素必須是轉場效果。這裡說的場景可以是如下類別之一：</p>
+<ul class="simple">
+<li><p>可視組件。</p></li>
+<li><p>False值，表示使用舊場景。</p></li>
+<li><p>True值，表示使用新場景。</p></li>
+</ul>
+<p>大多數情況下，第一個元素會是False而最後一個是True。</p>
+<p>注意，整個列表是一個參數，而不是 <code class="docutils literal notranslate"><span class="pre">*args</span></code>。</p>
+</dd>
+</dl>
+<p><cite>args</cite> 中的轉場按順序執行。對每一個轉場效果而言，其前面的參數就是舊場景，其後面的參數就是新場景。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">logodissolve</span> <span class="o">=</span> <span class="n">MultipleTransition</span><span class="p">([</span>
+    <span class="kc">False</span><span class="p">,</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="s2">"logo.jpg"</span><span class="p">,</span> <span class="n">Pause</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="s2">"logo.jpg"</span><span class="p">,</span> <span class="n">dissolve</span><span class="p">,</span>
+    <span class="kc">True</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>這個例子中，首先會使用溶解效果切換到logo.jpg文件，等待1秒鐘後，再使用溶解效果切換至新場景。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Pause">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Pause</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Pause" title="Link to this definition"></a></dt>
+<dd><p>返回一個轉場效果，其會在 <cite>delay</cite> 秒後顯示新的場景。這個轉場效果可以用作MultipleTransition的一部分。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Pixellate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Pixellate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Pixellate" title="Link to this definition"></a></dt>
+<dd><p>返回一個轉場效果，其使用像素化切換新舊場景。</p>
+<dl class="simple">
+<dt><cite>time</cite></dt><dd><p>轉場效果總耗時，單位為秒。</p>
+</dd>
+<dt><cite>steps</cite></dt><dd><p>在各個方向展開像素化使用的步數。每一步都會創建出上一步兩倍寬度和高度的像素方塊，所以5步像素化就能創建出32×32大小的像素方塊。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="PushMove">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PushMove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pushright'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PushMove" title="Link to this definition"></a></dt>
+<dd><p>返回一個轉場效果，其使用新場景把舊場景“推”出界面。</p>
+<dl class="simple">
+<dt><cite>time</cite></dt><dd><p>轉場效果耗時。</p>
+</dd>
+<dt><cite>mode</cite></dt><dd><p>總共有4種模式：“pushright”、“pushleft”、“pushup”和“pushdown”，對應舊場景被“推”出界面的方向。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">pushright</span> <span class="o">=</span> <span class="n">PushMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"pushright"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">pushleft</span> <span class="o">=</span> <span class="n">PushMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"pushleft"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">pushup</span> <span class="o">=</span> <span class="n">PushMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"pushup"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">pushdown</span> <span class="o">=</span> <span class="n">PushMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"pushdown"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Swing">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Swing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'#000'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flatten</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Swing" title="Link to this definition"></a></dt>
+<dd><p>一個轉場效果。將舊場景繞某個軸旋轉90度，此時畫面是該場景一條邊；切換為新場景並繼續旋轉90度。</p>
+<dl class="simple">
+<dt><cite>delay</cite></dt><dd><p>轉場持續時間。</p>
+</dd>
+<dt><cite>vertical</cite></dt><dd><p>若為True，場景繞x軸旋轉(像素在垂直方向移動)。若為False，場景繞y軸旋轉(像素在水平方向移動)。</p>
+</dd>
+<dt><cite>reverse</cite></dt><dd><p>若為True，反向旋轉。</p>
+</dd>
+<dt><cite>background</cite></dt><dd><p>場景旋轉時，顯示為背景的可視組件。</p>
+</dd>
+<dt><cite>flatten</cite></dt><dd><p>若為True，場景內元素將編排為螢幕尺寸相同的圖像進行旋轉。
+某些圖像沒有完整顯示在螢幕中導致不希望出現的效果時，可以設置該參數。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="transition-families">
+<span id="id3"></span><h2>轉場族群<a class="headerlink" href="#transition-families" title="Link to this heading"></a></h2>
+<p>轉場族群是可以定義一系列相關轉場效果的函數。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="define.move_transitions">
+<span class="sig-prename descclassname"><span class="pre">define.</span></span><span class="sig-name descname"><span class="pre">move_transitions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['master']</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#define.move_transitions" title="Link to this definition"></a></dt>
+<dd><p>該函數定義了 <a class="reference internal" href="#MoveTransition" title="MoveTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">MoveTransition</span></code></a> 轉場效果的族群，類似於 <a class="reference internal" href="#var-move"><code class="xref std std-var docutils literal notranslate"><span class="pre">move</span></code></a> 和 <a class="reference internal" href="#var-ease"><code class="xref std std-var docutils literal notranslate"><span class="pre">ease</span></code></a> 轉場。
+根據給定的入參 <cite>prefix</cite> ，其定義了以下轉場效果：</p>
+<ul class="simple">
+<li><p><em>prefix</em> ——一個轉場效果，其使用 <cite>delay</cite> 秒時間，將圖像移動至新坐標。</p></li>
+<li><p><em>prefix</em>inleft， <em>prefix</em>inright， <em>prefix</em>intop， <em>prefix</em>inbottom —— 這些轉場效果，使用 <cite>delay</cite> 秒時間，將圖像移動至新坐標，並將新的圖像從對應的界面邊緣移入界面。</p></li>
+<li><p><em>prefix</em>outleft， <em>prefix</em>outright， <em>prefix</em>outtop， <em>prefix</em>outbottom —— 這些轉場效果，使用 <cite>delay</cite> 秒時間，將圖像移動至新坐標，並將新的需要隱藏的圖像從對應的界面邊緣移出界面。</p></li>
+</ul>
+<p><a class="reference internal" href="#MoveTransition" title="MoveTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">MoveTransition</span></code></a> 類的其他參數如下：</p>
+<dl>
+<dt><cite>time_warp, in_time_warp, out_time_warp</cite></dt><dd><p><a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">調整時間線的功能函數</span></a> 是根據輸入的圖像移動完成時間(取值範圍為0.0值1.0)，返回一個圖像直線運動的完成時間比例(取值範圍為0.0值1.0)。</p>
+<p>該功能讓圖像運動速度複合緩動(ease)曲線，而不是讓所有圖像以一個統一恆定的速度移動。</p>
+<p>三個變數分別對應停留在界面的圖像、新顯示的圖像和新隱藏的圖像。</p>
+</dd>
+<dt><cite>old</cite></dt><dd><p>若該值為True，某標籤(tag)對應的圖像在轉場過程中使用舊圖像；否則使用新圖像。</p>
+</dd>
+<dt><cite>layers</cite></dt><dd><p>應用轉場效果的圖層(layer)名。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 這條語句定義了所有以“move”開頭的預定義轉場效果的delay時間</span>
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">define</span><span class="o">.</span><span class="n">move_transitions</span><span class="p">(</span><span class="s2">"move"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="dict-transitions">
+<span id="id4"></span><h2>字典轉場(Dict Transitions)<a class="headerlink" href="#dict-transitions" title="Link to this heading"></a></h2>
+<p>在很多Ren’Py用到轉場的地方，可以用一個字典存放各圖層和轉場的映射關係。這種情況下，Ren’Py會給每個圖層應用一個合適的轉場。</p>
+<p>當用到dict時，不會發生轉場時通常發生的暫停。相反的是，dict語句立即返回字典，並且轉場在下一次交互時開始執行。</p>
+<p>這可以與main圖層一起使用，以便在界面(screen)上顯示對話時發生轉場。舉個例子，如果我們寫成：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">dis</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"master"</span> <span class="p">:</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="p">}</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+    <span class="k">with</span> <span class="n">dis</span>
+
+    <span class="n">e</span> <span class="s2">"Hello, world."</span>
+</pre></div>
+</div>
+<p>溶解效果將在文本顯示的時候發生。</p>
+<p>使用自定轉場時有一個例外，即字典中有一個鍵是 <cite>None</cite>。如果字典將 <cite>None</cite> 圖層映射至某個轉場，實際轉場效果是標準的暫停。這個功能可以用來通過 <cite>NoTransition</cite> 創建一個暫停。</p>
+<p>字典層轉場不能在所有能用轉場的地方使用，只有在能給一個層應用的轉場時它才能使用。可以使用 <code class="docutils literal notranslate"><span class="pre">with</span></code> 語句和scene、show、hide語句的 <code class="docutils literal notranslate"><span class="pre">with</span></code> 子句。它也可以和 <a class="reference internal" href="statement_equivalents.html#renpy.with_statement" title="renpy.with_statement"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.with_statement()</span></code></a> ，
+<a class="reference internal" href="other.html#renpy.transition" title="renpy.transition"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.transition()</span></code></a> ， <a class="reference internal" href="screen_actions.html#Show" title="Show"><code class="xref py py-func docutils literal notranslate"><span class="pre">Show()</span></code></a> and <a class="reference internal" href="screen_actions.html#Hide" title="Hide"><code class="xref py py-func docutils literal notranslate"><span class="pre">Hide()</span></code></a> 行為和一系列接受轉場的config變數一起使用。 字典層*不會*在不能作用於層的功能上起作用，比如ATL，<a class="reference internal" href="#ComposeTransition" title="ComposeTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">ComposeTransition()</span></code></a>
+和 <a class="reference internal" href="#MultipleTransition" title="MultipleTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">MultipleTransition()</span></code></a>。</p>
+<p>這可能與導致轉場發生的語句互動不佳，就像由 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span></code> 產生的轉場。這通常可以透過適用於不同層次的第二個字典轉場來解決。舉例來說，如果你發現當對話窗口顯示和隱藏時出現了奇怪的閃動，試著把 options.rpy改成：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">window_show_transition</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"screens"</span> <span class="p">:</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">.25</span><span class="p">)</span> <span class="p">}</span>
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">window_hide_transition</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"screens"</span> <span class="p">:</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">.25</span><span class="p">)</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>因為對話窗口整個都在界面(screen)層上所以可以修復這個問題。</p>
+</section>
+<section id="atl">
+<span id="atl-transitions"></span><h2>ATL轉場<a class="headerlink" href="#atl" title="Link to this heading"></a></h2>
+<p><em>其他參考</em> <a class="reference internal" href="transforms.html#atl"><span class="std std-ref">動畫和變換語言</span></a></p>
+<p>可以使用ATL變換定義一個轉場(transition)。
+這樣定義的轉場需要接受 <cite>old_widget</cite> 和 <cite>new_widget</cite> 入參，分別指定轉場的起始和結束使用的可視組件。</p>
+<p>ATL轉場必須設置 <a class="reference internal" href="transform_properties.html#transform-property-delay"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">delay</span></code></a> 特性，表示轉場時間，單位為秒。
+還可以使用 <a class="reference internal" href="transform_properties.html#transform-property-events"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">events</span></code></a> 特性，使舊組件屏蔽事件消息。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">spin</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">old_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+    <span class="c1"># 設置變換耗時</span>
+    <span class="na">delay</span> <span class="n">duration</span>
+
+    <span class="c1"># 置於正中</span>
+    <span class="na">xcenter</span> <span class="mf">0.5</span>
+    <span class="na">ycenter</span> <span class="mf">0.5</span>
+
+    <span class="c1"># 轉動舊組件</span>
+    <span class="n">old_widget</span>
+    <span class="na">events</span> <span class="kc">False</span>
+    <span class="na">rotate</span> <span class="mf">0.0</span>
+    <span class="n">easeout</span> <span class="p">(</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="na">rotate</span> <span class="mf">360.0</span>
+
+    <span class="c1"># 轉動新組件</span>
+    <span class="n">new_widget</span>
+    <span class="na">events</span> <span class="kc">True</span>
+    <span class="n">easein</span> <span class="p">(</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="na">rotate</span> <span class="mf">720.0</span>
+</pre></div>
+</div>
+</section>
+<section id="python">
+<span id="transitions-python"></span><h2>Python轉場<a class="headerlink" href="#python" title="Link to this heading"></a></h2>
+<p>一個Python可調用對象也可用做轉場。若要如此做，其必須可以使用兩個入參 <cite>old_widget</cite> 和 <cite>new_widget</cite>，
+並返回一個可視組件用示範轉場效果——通常會委託給另一個轉場。
+入參 <cite>old_widget</cite> 表示轉場的起始畫面，入參 <cite>new_widget</cite> 表示轉場的結束畫面。</p>
+<p>The displayable returned by the callable should have a <code class="docutils literal notranslate"><span class="pre">delay</span></code> attribute,
+set to the number of seconds that the transition should run for.
+用作轉場的Python可調用對象，返回結果需要有 <code class="docutils literal notranslate"><span class="pre">delay</span></code> 屬性，用作設置轉場的持續時間。</p>
+<p>例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">dissolve_or_pixellate</span><span class="p">(</span><span class="n">old_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">persistent</span><span class="o">.</span><span class="n">want_pixellate</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pixellate</span><span class="p">(</span><span class="n">old_widget</span><span class="o">=</span><span class="n">old_widget</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="n">new_widget</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dissolve</span><span class="p">(</span><span class="n">old_widget</span><span class="o">=</span><span class="n">old_widget</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="n">new_widget</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>這樣定義後，各種轉場都可以被正常調用，並傳入需要的參數，示範可視組件的動畫效果。</p>
+</section>
+<section id="sceneshowhide">
+<span id="scene-show-hide-transition"></span><h2>在scene、show和hide語句後自動應用轉場<a class="headerlink" href="#sceneshowhide" title="Link to this heading"></a></h2>
+<p>Ren’Py可以在在scene、show和hide語句後自動顯示某個轉場。
+該自動轉場設置在 <a class="reference internal" href="store_variables.html#var-_scene_show_hide_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">_scene_show_hide_transition</span></code></a> 項。</p>
+<p>所有 <code class="docutils literal notranslate"><span class="pre">scene</span></code>、<code class="docutils literal notranslate"><span class="pre">show</span></code> 和 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 語句都會應用此轉場，除了下面幾種情況：
+* 後面帶with從句
+* <code class="docutils literal notranslate"><span class="pre">window</span></code> 語句之類，由 <a class="reference internal" href="dialogue.html#dialogue-window-management"><span class="std std-ref">對話窗口管理</span></a> 控制轉場
+* 菜單上下文(context)中</p>
+<p>例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">_scene_show_hide_transition</span> <span class="o">=</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">washington</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+
+    <span class="s2">"由於對話框使用自己的轉場，前面定義的溶解轉場不會出現。"</span>
+
+    <span class="k">show</span> <span class="n">lucy</span> <span class="n">mad</span> <span class="k">at</span> <span class="n">right</span>
+
+    <span class="s2">"前面定義的溶解轉場會出現在這裡。"</span>
+
+    <span class="k">hide</span> <span class="n">lucy</span> <span class="n">mad</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">vhappy</span>
+
+    <span class="s2">"這裡會再次出現。"</span>
+</pre></div>
+</div>
+</section>
+<section id="transition-see-also">
+<span id="id5"></span><h2>其他參考<a class="headerlink" href="#transition-see-also" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="#atl-transitions"><span class="std std-ref">ATL轉場</span></a>、<a class="reference internal" href="#transitions-python"><span class="std std-ref">使用Python的轉場</span></a> ：
+兩部分分別闡述了如何使用ATL系統和Python創建轉場。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="transform_properties.html" class="btn btn-neutral float-left" title="變換特性" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="matrixcolor.html" class="btn btn-neutral float-right" title="Matrixcolor" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

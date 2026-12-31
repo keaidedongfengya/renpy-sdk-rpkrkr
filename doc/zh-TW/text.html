@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文本 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/text.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="多語言支持" href="translation.html">
+    <link rel="prev" title="語音" href="voice.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">文本</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#escape-characters">跳脫字元</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#text-interpolation">內插數值</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tag">樣式化和文本標籤(tag)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#general-text-tags">通用文本標籤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dialogue-text-tags">對話文本標籤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#style-text-tags">樣式文本標籤</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#non-english-languages">非英語</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vertical-text">垂直文本</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ruby">Ruby文本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fonts">字體</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#font-replacement">字體替換</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#font-names-and-aliases">字體名稱與別名：</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#image-based-fonts">基於圖形的字體</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.register_bmfont"><code class="docutils literal notranslate"><span class="pre">renpy.register_bmfont()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.register_mudgefont"><code class="docutils literal notranslate"><span class="pre">renpy.register_mudgefont()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.register_sfont"><code class="docutils literal notranslate"><span class="pre">renpy.register_sfont()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#fontgroup">字體組</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#FontGroup"><code class="docutils literal notranslate"><span class="pre">FontGroup</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#text-displayables">文本組件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.ParameterizedText"><code class="docutils literal notranslate"><span class="pre">renpy.ParameterizedText()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Text"><code class="docutils literal notranslate"><span class="pre">Text()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#text-utility-functions">文本功能函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.filter_text_tags"><code class="docutils literal notranslate"><span class="pre">renpy.filter_text_tags()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.substitute"><code class="docutils literal notranslate"><span class="pre">renpy.substitute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.transform_text"><code class="docutils literal notranslate"><span class="pre">renpy.transform_text()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#slow-text-concerns">慢速文本的顧慮</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#text-overflow-logging">文本溢出日誌</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#variable-fonts">可變字體</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.variable_font_info"><code class="docutils literal notranslate"><span class="pre">renpy.variable_font_info()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../text.html">English</a> <a lang="zh-CN" href="../zh-CN/text.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/text.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">文本</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/text.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../text.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="text">
+<span id="id1"></span><h1>文本<a class="headerlink" href="#text" title="Link to this heading"></a></h1>
+<p>Ren’Py內涵多種方式用於顯示文本。 <a class="reference internal" href="dialogue.html#say-statement"><span class="std std-ref">say</span></a>
+和 <a class="reference internal" href="menus.html"><span class="doc">menu</span></a> 語句就會用到文本顯示。 用戶介面通常都包含文本，顯示時使用 <a class="reference internal" href="screens.html#sl-text"><span class="std std-ref">text</span></a>， <a class="reference internal" href="screens.html#sl-textbutton"><span class="std std-ref">textbutton</span></a>，
+和 <a class="reference internal" href="screens.html#sl-label"><span class="std std-ref">label</span></a> screen語言語句。這些screen語句加上其他的函數，可以創建 <a class="reference internal" href="#Text" title="Text"><code class="xref py py-func docutils literal notranslate"><span class="pre">Text()</span></code></a> 文本組件，並在界面上展示出來。</p>
+<p>文本組件用於管理顯示給用戶的文本內容。文本組件按以下順序執行行為：</p>
+<ol class="arabic simple">
+<li><p>轉化文本。</p></li>
+<li><p>在文本中內插數據</p></li>
+<li><p>使用樣式和文本標籤將文本樣式化。</p></li>
+<li><p>給樣式化後的文本布局。</p></li>
+<li><p>將文本內容繪製到界面上。</p></li>
+</ol>
+<p>本節內容討論在Ren’Py中處理文本顯示問題的過程。</p>
+<section id="escape-characters">
+<span id="id2"></span><h2>跳脫字元<a class="headerlink" href="#escape-characters" title="Link to this heading"></a></h2>
+<p>對Ren’Py來說，有3個特殊字元能控制文本顯示。創作者需要注意，這3個字元的寫法不要讓引擎產生曲解。</p>
+<dl>
+<dt>(反斜槓)</dt><dd><p>反斜槓用於Ren’Py和Python字串中的字元轉義。一些常見的轉義符號如下：</p>
+<dl class="simple">
+<dt>\” (反斜槓雙引號)</dt><dd><p>兩端用雙引號標識的字串中含有一個雙引號。</p>
+</dd>
+<dt>\’ (反斜槓單引號)</dt><dd><p>兩端用單引號標識的字串中含有一個單引號。</p>
+</dd>
+<dt>\ (雙引號空格)</dt><dd><p>在Ren’Py字串中含有一個額外的空格。默認情況下，Ren’Py腳本會將一段連續的空白轉為一個空格字元。</p>
+</dd>
+<dt>\n (反斜槓-字元n)</dt><dd><p>文本含有一個換行符。</p>
+</dd>
+<dt>\\ (反斜槓-反斜槓)</dt><dd><p>文本含有一個反斜槓字元。</p>
+</dd>
+<dt>\% (反斜槓-百分號)</dt><dd><p>文本中包含一個百分號字元。
+也可以寫作 %%。
+兩種寫法都會顯示為一個百分號。</p>
+</dd>
+</dl>
+</dd>
+<dt>[ (左方括號)</dt><dd><p>左方括號用於轉義在文本中內插的值。如果要在文本中包含左方括號，需要寫兩個左方括號 —— <code class="docutils literal notranslate"><span class="pre">[[</span></code> 。</p>
+</dd>
+<dt>{ (左花括號)</dt><dd><p>左花括號用於轉義文本標籤(tag)。如果要在文本中包含左花括號，需要寫兩個左花括號 —— <code class="docutils literal notranslate"><span class="pre">{{</span></code> 。</p>
+</dd>
+<dt>【 (左方頭凹形括號)</dt><dd><p>左方頭凹形括號用於引入Ruby/振假名文本。若要在文本中直接顯示左方頭凹形括號，需要寫兩個連續的方頭凹形括號 <code class="docutils literal notranslate"><span class="pre">【【</span></code>。</p>
+</dd>
+</dl>
+</section>
+<section id="text-interpolation">
+<span id="id3"></span><h2>內插數值<a class="headerlink" href="#text-interpolation" title="Link to this heading"></a></h2>
+<p>Ren’Py支持在文本字串中內插數值。例如，假設使用者名稱字儲存在 <code class="docutils literal notranslate"><span class="pre">playername</span></code> 變數中，我們可以寫這樣一行對話：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"歡迎來到貓耳協會， [playername] ！"</span>
+</pre></div>
+</div>
+<p>Ren’Py會按以下順序搜索變數：</p>
+<ul class="simple">
+<li><p>在某個界面中時，搜索界面本地變數。</p></li>
+<li><p>搜索 <code class="docutils literal notranslate"><span class="pre">interpolate</span></code> 命名空間的變數。</p></li>
+<li><p>搜索全局變數。</p></li>
+</ul>
+<p>Ren’Py並不限制只允許內插簡單變數值，也支持合法的Python表達式。以下寫法也是可以的：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"我姓 [player.names[0]]。"</span>
+</pre></div>
+</div>
+<p>顯示數值之前可以先進行格式化。下面的例子顯示的是一個保留小數點後兩位的浮點數：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"我百分之 [100.0 * points / max_points:.2] 喜歡你！"</span>
+</pre></div>
+</div>
+<p>Ren’Py字串的數值內插符合 <span class="target" id="index-0"></span><a class="pep reference external" href="https://peps.python.org/pep-3101/"><strong>PEP 3101</strong></a> 的字串格式規範。 Ren’Py字串內插使用  <code class="docutils literal notranslate"><span class="pre">[</span></code> ，因為 <code class="docutils literal notranslate"><span class="pre">{</span></code> 被用於文本標籤(tag)了。</p>
+<p>還有，Ren’Py支持!s、!r、!q和!t等轉換標記。!q轉換標記表示文本標籤(tag)內引號已經正確匹配和使用，顯示字串時不會轉義為不希望出現的格式。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"你別想唬弄我， [playername!q] ！"</span>
+</pre></div>
+</div>
+<p>!t轉換標記會轉換或計算內插字串的值：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">points</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"高興"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"頭大"</span><span class="p">)</span>
+
+<span class="n">g</span> <span class="s2">"見到你我很 [mood!t] 。"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">!i</span></code> 標識會在字串中執行一次額外的插值：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">earned_points_info</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"[points]{image=points.png} 贏得點數"</span><span class="p">)</span>
+<span class="n">g</span> <span class="s2">"我很高興看到你 [earned_points_info!ti] "</span>
+</pre></div>
+</div>
+<p>界面語言中會經常用到，詳見 <a class="reference internal" href="screen_optimization.html#const-text"><span class="std std-ref">常量文本</span></a> 。</p>
+<p><code class="docutils literal notranslate"><span class="pre">!f</span></code> 標識會將非None的字串傳給 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_menu_text_filter</span></code> 處理。
+該標識用於過濾文本。</p>
+<p><code class="docutils literal notranslate"><span class="pre">!u</span></code> 標識強制將(英文)文本轉為大寫， <code class="docutils literal notranslate"><span class="pre">!l</span></code> 標識強制將(英文)文本轉為小寫。
+<code class="docutils literal notranslate"><span class="pre">!c</span></code> 標識將首字母大寫。
+這些標識可以聯用，比如使用 <code class="docutils literal notranslate"><span class="pre">!cl</span></code> 可以將首字母大寫，後面所有文本強制小寫。</p>
+<p>有幾個點需要注意：</p>
+<ul class="simple">
+<li><p>標記的使用順序不會影響最終結果： <code class="docutils literal notranslate"><span class="pre">!cl</span></code> 與 <code class="docutils literal notranslate"><span class="pre">!lc</span></code> 是一樣的。</p></li>
+<li><p>各標記前補充驚嘆號將被忽略，並且依然遵循上一條規則：
+<code class="docutils literal notranslate"><span class="pre">!l!c</span></code>、<code class="docutils literal notranslate"><span class="pre">!c!l</span></code> 和 <code class="docutils literal notranslate"><span class="pre">!cl</span></code> 的結果都是一樣的。</p></li>
+</ul>
+<p>具體變換遵照以下順序進行：</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">r</span></code>/<code class="docutils literal notranslate"><span class="pre">s</span></code> (替換字串)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t</span></code> (多語言)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">i</span></code> (循環插值)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q</span></code> (引用)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u</span></code> (將字母大寫)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">l</span></code> (將字母小寫)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c</span></code> (首字母大寫)</p></li>
+</ol>
+<p>若需要獲取最終字串，也就是使用各種實際數據替換標識位的結果，可以使用 <span class="xref std std-ref">renpy.substitute</span>。</p>
+</section>
+<section id="tag">
+<span id="styling-and-text-tags"></span><h2>樣式化和文本標籤(tag)<a class="headerlink" href="#tag" title="Link to this heading"></a></h2>
+<p>在Ren’Py中，文本有兩種方式獲取樣式(style)資訊。第一種是，根據整個文本段落(block)應用的樣式獲取。請詳見 <a class="reference internal" href="style.html"><span class="doc">樣式系統</span></a> 及 <a class="reference internal" href="style_properties.html#text-style-properties"><span class="std std-ref">文本樣式特性</span></a> 部分的內容。</p>
+<p>第二種是，透過使用文本標籤(tag)。文本標籤(tag)可用於一個文本段落(block)中一部分的樣式化，也可以用於程序中所有文本段落中一部分的樣式化。如果你發現自己在文本的每一行裡都應用了同樣的文本標籤，可以考慮使用樣式代替這種做法。</p>
+<p>總共有兩種文本標籤。某些文本標籤是自閉合的，而有些文本標籤需要成對的閉合標籤。當多個成對的閉合標籤出現時，閉合順序必須是後出現的標籤先閉合——Ren’Py會拒絕不正確匹配。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 這行是正確的</span>
+<span class="s2">"Plain </span><span class="si">{b}</span><span class="s2">Bold </span><span class="si">{i}</span><span class="s2">Bold-Italic{/i} Bold{/b} Plain"</span>
+
+<span class="c1"># 這行是不正確的，並會引起報錯或不正確的畫面表現</span>
+<span class="s2">"Plain </span><span class="si">{b}</span><span class="s2">Bold </span><span class="si">{i}</span><span class="s2">Bold-Italic{/b} Italic{/i} Plain"</span>
+</pre></div>
+</div>
+<p>某些文本標籤可以帶一個入參。帶入參的文本標籤後面會帶一個等號(=)，後面跟參數值。入參不能含有右花括號(})。入參的含義根據不同的文本標籤而不同。</p>
+<section id="general-text-tags">
+<span id="id4"></span><h3>通用文本標籤<a class="headerlink" href="#general-text-tags" title="Link to this heading"></a></h3>
+<p>通用文本標籤可以應用於如下文本：</p>
+<dl class="std text-tag" id="a-tag">
+<dt class="sig sig-object std" id="text-tag-a">
+<span class="sig-name descname"><span class="pre">a</span></span><a class="headerlink" href="#text-tag-a" title="Link to this definition"></a></dt>
+<dd><p>錨點標籤在其自身和自己的閉合標籤內，創建了一個超連結。超連結的行為表現由
+<a class="reference internal" href="style_properties.html#style-property-hyperlink_functions"><code class="xref std std-propref docutils literal notranslate"><span class="pre">hyperlink_functions</span></code></a> 樣式特性控制。 預設的處理包含以下行為：</p>
+<ul class="simple">
+<li><p>當入參以 <code class="docutils literal notranslate"><span class="pre">jump:</span></code> 開頭，入參的其餘部分是要跳轉的腳本標籤(label)名。</p></li>
+<li><p>當入參以 <code class="docutils literal notranslate"><span class="pre">call:</span></code> 開頭，入參的其餘部分是要調用的腳本標籤(label)名。通常來說，call執行完後會回到當前的Ren’Py語句。</p></li>
+<li><p>當入參以 <code class="docutils literal notranslate"><span class="pre">call_in_new_context:</span></code> 開頭，入參的其餘部分是某個新的上下文(使用 <a class="reference internal" href="label.html#renpy.call_in_new_context" title="renpy.call_in_new_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.call_in_new_context()</span></code></a> 函數)中需要調用的腳本標籤名。</p></li>
+<li><p>當入參以 <code class="docutils literal notranslate"><span class="pre">show:</span></code> 開頭，入參的其餘部分是待顯示的界面。</p></li>
+<li><p>當入參以 <code class="docutils literal notranslate"><span class="pre">showmenu:</span></code> 開頭，入參的其餘部分是待顯示的遊戲菜單界面。</p></li>
+<li><p>除了以上情況，入參是一個URL，可以使用系統web瀏覽器打開。</p></li>
+</ul>
+<p>如果在入參中沒有顯式的協議頭， <a class="reference internal" href="config.html#var-config.hyperlink_protocol"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.hyperlink_protocol</span></code></a>
+中配置的值會自動添加到入參頭部。如果 <a class="reference internal" href="config.html#var-config.hyperlink_protocol"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.hyperlink_protocol</span></code></a> 已經被配置為“jump”，{a=label}跟{a=jump:label}就是等價的。創作者可以使用 <a class="reference internal" href="config.html#var-config.hyperlink_handlers"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.hyperlink_handlers</span></code></a> 配置一個新的協議名稱。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">test</span><span class="p">:</span>
+
+    <span class="n">e</span> <span class="s2">"你可以訪問 {a=https://renpy.org}Ren'Py's 首頁{/a}。"</span>
+
+    <span class="n">e</span> <span class="s2">"或者 {a=jump:more_text}這裡來得到更多資訊{/a}."</span>
+
+    <span class="k">return</span>
+
+<span class="k">label</span> <span class="n">more_text</span><span class="p">:</span>
+
+    <span class="n">e</span> <span class="s2">"在阿肯薩斯的溫泉，有一座可以作為拍照景點的艾爾·卡彭雕像。"</span>
+
+    <span class="n">e</span> <span class="s2">"這就是更多資訊，但不是你想要的那種對不？"</span>
+
+    <span class="k">return</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#text-tag-alpha" title="Link to this definition"></a></dt>
+<dd><p>alpha文本標籤(tag)指定一個透明度，渲染範圍為自身及其閉合標籤內的文本。透明度是一個介於0.0和1.0之間的數值，分別對應完全透明和完全不透明。若這個數值前綴帶有+或者-，則表示是在原有透明度基礎上做相應增減。若這個數值前綴帶有 *, 該數值與原值相乘的積作為透明度。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{alpha=0.1}這字完全不能看！{/alpha}"</span>
+<span class="s2">"{alpha=-0.1}現在字的透明度少了10\%{/alpha}"</span>
+<span class="s2">"{alpha=*0.5}字的透明度是預設的50\%。{/alpha}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-alt">
+<span class="sig-name descname"><span class="pre">alt</span></span><a class="headerlink" href="#text-tag-alt" title="Link to this definition"></a></dt>
+<dd><p>alt文本標籤(tag)將阻止文本內容被渲染，不過TTS系統依然有效：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Good to see you! {image=heart.png}</span><span class="si">{alt}</span><span class="s2">heart{/alt}"</span>
+</pre></div>
+</div>
+<p>還可以查看 <a class="reference internal" href="self_voicing.html#var-alt"><code class="xref std std-var docutils literal notranslate"><span class="pre">alt</span></code></a> 角色相關內容.</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-art">
+<span class="sig-name descname"><span class="pre">art</span></span><a class="headerlink" href="#text-tag-art" title="Link to this definition"></a></dt>
+<dd><p>art文本標籤(tag)會把閉合標籤內的文本作為ruby文本的頂部文字顯示。
+詳見 <a class="reference internal" href="#ruby-text"><span class="std std-ref">Ruby文本</span></a> 。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-b">
+<span class="sig-name descname"><span class="pre">b</span></span><a class="headerlink" href="#text-tag-b" title="Link to this definition"></a></dt>
+<dd><p>粗體標籤，將自身及其畢業標籤內的文本渲染為粗體。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"一個 </span><span class="si">{b}</span><span class="s2">粗體測試{/b}。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-color">
+<span class="sig-name descname"><span class="pre">color</span></span><a class="headerlink" href="#text-tag-color" title="Link to this definition"></a></dt>
+<dd><p>顏色文本標籤將自身及其閉合標籤內的文本渲染為特定的顏色值。顏色值使用#rgb、#rgba、#rrggbb或#rrggbbaa格式。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{color=#f00}紅色{/color}, {color=#00ff00}綠色{/color}, {color=#0000ffff}藍色{/color}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-cps">
+<span class="sig-name descname"><span class="pre">cps</span></span><a class="headerlink" href="#text-tag-cps" title="Link to this definition"></a></dt>
+<dd><p>“每秒鐘字元數”標籤設置了文本顯示速度，作用範圍為標籤自身及其閉合標籤範圍內文本。若入參開頭帶有一個星號和數字n，表示使用文本n倍速顯示。如果沒有星號，則數字n表示每秒顯示n個字元。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{cps=20}固定速度{/cps} {cps=*2}兩倍速{/cps}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-feature">
+<span class="sig-name descname"><span class="pre">feature</span></span><a class="headerlink" href="#text-tag-feature" title="Link to this definition"></a></dt>
+<dd><blockquote>
+<div><p>功能特性標籤啟用或禁用OpenType布局功能特性。功能特性名稱就是標籤的一部分，使用冒號分隔。
+參數為1表示啟用，參數為0表示禁用。
+例如，想要禁用ligatures，需要這樣寫：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{feature:liga=0}Traffic{/feature} is light today."</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>布局功能特性列表可以參考 <a class="reference external" href="https://learn.microsoft.com/en-us/typography/opentype/spec/featuretags">這裡</a> .</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-font">
+<span class="sig-name descname"><span class="pre">font</span></span><a class="headerlink" href="#text-tag-font" title="Link to this definition"></a></dt>
+<dd><p>字體標籤將標籤自身及其閉合區間之間的文本渲染為指定的字體。入參即使用的字體檔案名。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"嘗試使用字體 {font=mikachan.ttf}mikachan font{/font}。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-i">
+<span class="sig-name descname"><span class="pre">i</span></span><a class="headerlink" href="#text-tag-i" title="Link to this definition"></a></dt>
+<dd><p>斜體標籤將自身及其閉合標籤之間的文本渲染為斜體。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"遊覽 </span><span class="si">{i}</span><span class="s2">比薩斜塔{/i}。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-image">
+<span class="sig-name descname"><span class="pre">image</span></span><a class="headerlink" href="#text-tag-image" title="Link to this definition"></a></dt>
+<dd><p>圖片標籤是一個自閉合標籤，作用是在文本中內插一個圖片。內插的圖片高度應該和單行文本的高度一致。入參可以是圖片檔案名，或者使用image語句定義的圖像名。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"見到你真好！ {image=heart.png}</span><span class="si">{alt}</span><span class="s2">heart{/alt}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-k">
+<span class="sig-name descname"><span class="pre">k</span></span><a class="headerlink" href="#text-tag-k" title="Link to this definition"></a></dt>
+<dd><p>字偶距標籤調整文本字偶距，作用範圍為其自身及其閉合標籤之間的文本。其使用一個浮點數值作為入參，該值給定了字元之間增加的距離，單位是像素(該值也可以是負值，表示字元之間縮小的距離)。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{k=-.5}Negative{/k} Normal {k=.5}Positive{/k}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-noalt">
+<span class="sig-name descname"><span class="pre">noalt</span></span><a class="headerlink" href="#text-tag-noalt" title="Link to this definition"></a></dt>
+<dd><p>noalt標籤將阻止文本被TTS系統使用。經常與 alt 標籤一起使用，提供可見選項。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"見到你真好！ </span><span class="si">{noalt}</span><span class="s2">&lt;3{/noalt}</span><span class="si">{alt}</span><span class="s2">heart{/alt}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-outlinecolor">
+<span class="sig-name descname"><span class="pre">outlinecolor</span></span><a class="headerlink" href="#text-tag-outlinecolor" title="Link to this definition"></a></dt>
+<dd><p>outlinecolor將文本的所有描邊(包括陰影)顏色改為指定顏色，顏色格式為 #rgb、#rgba、#rrggbb或#rrggbbaa。
+該文本標籤只能調整已存在的描邊而無法新增描邊。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"讓我們加一個{outlinecolor=#00ff00}綠色{/outlinecolor} 描邊。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-plain">
+<span class="sig-name descname"><span class="pre">plain</span></span><a class="headerlink" href="#text-tag-plain" title="Link to this definition"></a></dt>
+<dd><p>plain標籤保證文本沒有任何加粗、斜體、下劃線或刪除線樣式。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="si">{b}</span><span class="s2">加粗。</span><span class="si">{plain}</span><span class="s2">沒有效果。{/plain} 加粗。{/b}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-rb">
+<span class="sig-name descname"><span class="pre">rb</span></span><a class="headerlink" href="#text-tag-rb" title="Link to this definition"></a></dt>
+<dd><p>可選的下標字元標識了標籤自身及其閉合標籤範圍內文本。詳情參考 <a class="reference internal" href="#ruby-text"><span class="std std-ref">Ruby文本</span></a> 。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-rt">
+<span class="sig-name descname"><span class="pre">rt</span></span><a class="headerlink" href="#text-tag-rt" title="Link to this definition"></a></dt>
+<dd><p>可選的上標字元標識了標籤自身及其閉合標籤範圍內文本。詳情參考 <a class="reference internal" href="#ruby-text"><span class="std std-ref">Ruby文本</span></a> 。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-s">
+<span class="sig-name descname"><span class="pre">s</span></span><a class="headerlink" href="#text-tag-s" title="Link to this definition"></a></dt>
+<dd><p>刪除線標籤在其自身及其閉合標籤之間的文本上畫一條刪除線。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"很高興 </span><span class="si">{s}</span><span class="s2">見到你{/s}。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-shader">
+<span class="sig-name descname"><span class="pre">shader</span></span><a class="headerlink" href="#text-tag-shader" title="Link to this definition"></a></dt>
+<dd><p>將shader標籤內的一段文本應用文本著色器。</p>
+<p>參數為使用的著色器名稱。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"文本是 {shader=jitter:u__jitter=1.0, 3.0}jittery{/shader}。"</span>
+</pre></div>
+</div>
+<p>詳見 <a class="reference internal" href="textshaders.html"><span class="doc">文本著色器</span></a>。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-size">
+<span class="sig-name descname"><span class="pre">size</span></span><a class="headerlink" href="#text-tag-size" title="Link to this definition"></a></dt>
+<dd><p>字號標籤改變了其自己及其閉合標籤內的文本字號。入參應該是一個整數，可前綴+或者-。如果入參只是一個整數，那麼字體高度就是那個整數的值，單位為像素。如果帶有+或者-的話，字號在原值基礎上進行增縮。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{size=+10}變大{/size} {size=-10}變小{/size} {size=24}24 px{/size}."</span>
+</pre></div>
+</div>
+<p>還可以在字號後面加一個星號 * 和一個浮點數，表示字號乘以一個係數並向下取整。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{size=*2}兩倍大{/size} {size=*0.5}一半大{/size}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-space">
+<span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#text-tag-space" title="Link to this definition"></a></dt>
+<dd><p>空白標籤是一個自閉合標籤，在一行文本內內插一段水平的空白。入參是一個整數，表示內插的空白寬度，單位為像素。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"空白之前。{space=30}空白之後。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-u">
+<span class="sig-name descname"><span class="pre">u</span></span><a class="headerlink" href="#text-tag-u" title="Link to this definition"></a></dt>
+<dd><p>下劃線標籤在其自身及其閉合標籤之間的文本添加下劃線。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"很高興 </span><span class="si">{u}</span><span class="s2">見到{/u} 你。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-vspace">
+<span class="sig-name descname"><span class="pre">vspace</span></span><a class="headerlink" href="#text-tag-vspace" title="Link to this definition"></a></dt>
+<dd><p>垂直空白標籤是一個自閉合標籤，在文本的兩行之間內插一段豎直的空白。入參是一個整數，表示內插的空白高度，單位為像素。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"第一行{vspace=30}第二行"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-0">
+<span class="sig-name descname"><span class="pre">#</span></span><a class="headerlink" href="#text-tag-0" title="Link to this definition"></a></dt>
+<dd><p>以#符號開頭的文本標籤會被忽略，可以用於腳本除錯。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"New{#playlist}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="dialogue-text-tags">
+<span id="id6"></span><h3>對話文本標籤<a class="headerlink" href="#dialogue-text-tags" title="Link to this heading"></a></h3>
+<p>只能應用於對話的文本標籤如下：</p>
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-w">
+<span class="sig-name descname"><span class="pre">w</span></span><a class="headerlink" href="#text-tag-w" title="Link to this definition"></a></dt>
+<dd><p>等待標籤是一個自閉合的標籤，等待用戶點擊後繼續顯示後面的內容。如果標籤中帶有一個入參，入參是一個數值，代表等待用戶點擊的時間(單位為秒)。等待期間用戶沒有點擊行為的話，等待時間結束後也會自動進入後續內容。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Line 1</span><span class="si">{w}</span><span class="s2"> Line 1{w=1.0} Line 1"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-p">
+<span class="sig-name descname"><span class="pre">p</span></span><a class="headerlink" href="#text-tag-p" title="Link to this definition"></a></dt>
+<dd><p>段落暫停標籤是一個自閉合標籤，在當前文本段落中內插一個終止標記，等待用戶點擊後繼續顯示後面的內容。如果標籤中帶有一個入參，入參是一個數值，代表等待用戶點擊的時間(單位為秒)。等待期間用戶沒有點擊行為的話，等待時間結束後也會自動進入後續內容。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Line 1</span><span class="si">{p}</span><span class="s2">Line 2{p=1.0}Line 3"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-nw">
+<span class="sig-name descname"><span class="pre">nw</span></span><a class="headerlink" href="#text-tag-nw" title="Link to this definition"></a></dt>
+<dd><p>“不等待”標籤是一個自閉合標籤，該標籤前的那行文本內容在顯示到一行結尾後立刻消失。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"看起來他們</span><span class="si">{nw}</span><span class="s2">"</span>
+<span class="k">show</span> <span class="n">trebuchet</span>
+<span class="n">g</span> <span class="s2">"看起來他們</span><span class="si">{fast}</span><span class="s2"> 又在玩投石機。"</span>
+</pre></div>
+</div>
+<p>如果標籤內出現參數，該參數是一個數字，表示等待對應的時間後再執行文本消失，單位為秒。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"I'm gonna fall in a few seconds!{nw=2}"</span>
+<span class="k">show</span> <span class="n">g_gone</span>
+</pre></div>
+</div>
+<p>“不等待”標籤依然會等待自動語音播放完再讓文本消失。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-fast">
+<span class="sig-name descname"><span class="pre">fast</span></span><a class="headerlink" href="#text-tag-fast" title="Link to this definition"></a></dt>
+<dd><p>如果一行文本中出現了fast標籤，在該標籤前面的文本內容會立即顯示，即使文本顯示速度被設置為低速模式。fast標籤是一個自閉合的標籤。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"看起來他們</span><span class="si">{nw}</span><span class="s2">"</span>
+<span class="k">show</span> <span class="n">trebuchet</span>
+<span class="n">g</span> <span class="s2">"看起來他們</span><span class="si">{fast}</span><span class="s2"> 又在玩投石機。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-done">
+<span class="sig-name descname"><span class="pre">done</span></span><a class="headerlink" href="#text-tag-done" title="Link to this definition"></a></dt>
+<dd><p>在done標籤後面的文本不會顯示。那麼你為什麼會要這段文本？
+當 <a class="reference internal" href="style_properties.html#style-property-adjust_spacing"><code class="xref std std-propref docutils literal notranslate"><span class="pre">adjust_spacing</span></code></a> 設置為True時，可以避免文本字間距異常。</p>
+<p>done標籤出現後，該行對話不會添加到歷史快取中。如果nw標籤出現，必須用在done標籤之前。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"看起來他們 </span><span class="si">{nw}{done}</span><span class="s2"> 又在玩投石機。"</span>
+<span class="k">show</span> <span class="n">trebuchet</span>
+<span class="n">g</span> <span class="s2">"看起來他們</span><span class="si">{fast}</span><span class="s2"> 又在玩投石機。"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><a class="headerlink" href="#text-tag-clear" title="Link to this definition"></a></dt>
+<dd><p>只有在 <a class="reference internal" href="nvl_mode.html#nvl-monologue-mode"><span class="std std-ref">NVL獨白模式</span></a> 下，使用clear文本標籤才是合理的。
+其作用與 <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> 語句相同，但不限於用在某段文本結尾。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="sd">"""</span>
+<span class="sd">第一頁第一段。</span>
+
+<span class="sd">第一頁第二段。</span>
+
+<span class="sd">{clear}</span>
+
+<span class="sd">第二頁第一段。</span>
+
+<span class="sd">其他。</span>
+<span class="sd">"""</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p>也可以使用Python定義出 <a class="reference internal" href="custom_text_tags.html"><span class="doc">訂製文本標籤</span></a> 。</p>
+</section>
+<section id="style-text-tags">
+<span id="id7"></span><h3>樣式文本標籤<a class="headerlink" href="#style-text-tags" title="Link to this heading"></a></h3>
+<p>Ren’Py支持文本標籤使用各種樣式。需要使用的話，標籤的入參被用作樣式名稱。例如，{=mystyle}標籤就會使用 <code class="docutils literal notranslate"><span class="pre">mystyle</span></code> 樣式。</p>
+<p>在標籤和其對應的閉合標籤之間的文本，將會擁有定義在樣式中的以下特性(property)：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="style_properties.html#style-property-antialias"><code class="xref std std-propref docutils literal notranslate"><span class="pre">antialias</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-axis"><code class="xref std std-propref docutils literal notranslate"><span class="pre">axis</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-black_color"><code class="xref std std-propref docutils literal notranslate"><span class="pre">black_color</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-bold"><code class="xref std std-propref docutils literal notranslate"><span class="pre">bold</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-color"><code class="xref std std-propref docutils literal notranslate"><span class="pre">color</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-font"><code class="xref std std-propref docutils literal notranslate"><span class="pre">font</span></code></a>  (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-font_features"><code class="xref std std-propref docutils literal notranslate"><span class="pre">font_features</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-hinting"><code class="xref std std-propref docutils literal notranslate"><span class="pre">hinting</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-instance"><code class="xref std std-propref docutils literal notranslate"><span class="pre">instance</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-italic"><code class="xref std std-propref docutils literal notranslate"><span class="pre">italic</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-kerning"><code class="xref std std-propref docutils literal notranslate"><span class="pre">kerning</span></code></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-size"><code class="xref std std-propref docutils literal notranslate"><span class="pre">size</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-slow_cps"><code class="xref std std-propref docutils literal notranslate"><span class="pre">slow_cps</span></code></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-slow_cps_multiplier"><code class="xref std std-propref docutils literal notranslate"><span class="pre">slow_cps_multiplier</span></code></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-strikethrough"><code class="xref std std-propref docutils literal notranslate"><span class="pre">strikethrough</span></code></a></p></li>
+<li><p><code class="xref std std-propref docutils literal notranslate"><span class="pre">textshader</span></code> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-underline"><code class="xref std std-propref docutils literal notranslate"><span class="pre">underline</span></code></a></p></li>
+</ul>
+<p>如果文本樣式中的某個欄位是None，就從父文本的樣式中獲取實際的值。</p>
+</section>
+</section>
+<section id="non-english-languages">
+<span id="id8"></span><h2>非英語<a class="headerlink" href="#non-english-languages" title="Link to this heading"></a></h2>
+<p>Ren’Py包含英語和很多其他語言的默認字體。考慮到字體庫大小問題，Ren’Py沒有包含需要渲染的語種，包括中日韓語。如果需要支持那些語言，在項目開頭就需要更改使用的字體。</p>
+<p>Ren’Py在之後的版本可能會支持世界上絕大多數的語言，而不需要做特別配置。韓語是在各個字之間不帶空格書寫的語言。Ren’Py有一個特殊模式可以支持帶空格的韓語，可以做如下設置啟用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">language</span> <span class="o">=</span> <span class="s2">"korean-with-spaces"</span>
+</pre></div>
+</div>
+<p>這也可以通過修改gui.rpy文件中“unicode”項的預設值實現。</p>
+<p>日語在換行方面有許多規則。我們推薦開始先設置為“japanese-normal”，進階使用“japanese-loose”或者“japanese-strict”，分別對應換行比較多或者比較少的情況。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">language</span> <span class="o">=</span> <span class="s2">"japanese-loose"</span>
+</pre></div>
+</div>
+<p>表意文字語言經常含有大量換行。要啟用更快但運算量更少的換行算法的話，使用如下配置：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">language</span> <span class="o">=</span> <span class="s2">"greedy"</span>
+</pre></div>
+</div>
+<p>這種更快的換行算法並不是必要的，除非遊戲中需要一次顯示巨量文本，例如在NVL模式下。</p>
+<p>後續也可以使用
+<a class="reference internal" href="other.html#renpy.language_tailor" title="renpy.language_tailor"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.language_tailor()</span></code></a> 函數配置換行算法。</p>
+<section id="vertical-text">
+<span id="id9"></span><h3>垂直文本<a class="headerlink" href="#vertical-text" title="Link to this heading"></a></h3>
+<p>當配置了 <a class="reference internal" href="style_properties.html#style-property-vertical"><code class="xref std std-propref docutils literal notranslate"><span class="pre">vertical</span></code></a> 樣式特性，Ren’Py就能生成原生的垂直文本。垂直文本的書寫順序是從上到下，從右往左。</p>
+<p>這裡有兩個文本標籤與垂直文本相關。</p>
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-horiz">
+<span class="sig-name descname"><span class="pre">horiz</span></span><a class="headerlink" href="#text-tag-horiz" title="Link to this definition"></a></dt>
+<dd><p>在垂直文本中包含原生水平文本。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-vert">
+<span class="sig-name descname"><span class="pre">vert</span></span><a class="headerlink" href="#text-tag-vert" title="Link to this definition"></a></dt>
+<dd><p>在水平文本中包含原生的垂直文本。(該標籤不會旋轉原生垂直文本內容。)</p>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>如果字體中沒有包含垂直文本的字元間隔資訊，Ren’Py會嘗試從水平文本資訊自動計算出垂直文本的字元間隔。在不同的Ren’Py版本中，實際的字元間隔可能並不一致。</p>
+</div>
+</section>
+</section>
+<section id="ruby">
+<span id="ruby-text"></span><h2>Ruby文本<a class="headerlink" href="#ruby" title="Link to this heading"></a></h2>
+<p>Ruby文本(較常用來標明振假名或者注音)是一種在某個字元或單字上方顯示小號文本的文本。以下是幾個步驟可以讓你的遊戲支持Ruby文本。</p>
+<p>首先，你必須配置Ruby文本的樣式(style)。需要修改以下樣式特性：</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="style_properties.html#style-property-line_leading"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_leading</span></code></a> 或 <a class="reference internal" href="style_properties.html#style-property-ruby_line_leading"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ruby_line_leading</span></code></a> 特性必須為Ruby文本預留足夠的高度。</p></li>
+<li><p>創建一個新的自訂名的樣式(style)。該樣式的特性，比如 <a class="reference internal" href="style_properties.html#style-property-size"><code class="xref std std-propref docutils literal notranslate"><span class="pre">size</span></code></a> 需要適合Ruby文本。</p></li>
+<li><p>新樣式的 <a class="reference internal" href="style_properties.html#style-property-yoffset"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yoffset</span></code></a> 必須額外設置，這是為了將Ruby文本升到一般文本基線之上。</p></li>
+<li><p>無論是在對話還是歷史記錄中，文本樣式的 <a class="reference internal" href="style_properties.html#style-property-ruby_style"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ruby_style</span></code></a> 欄位都應該被設置為上面新創建的樣式。</p></li>
+</ol>
+<p>新建樣式中可以設置下列標籤：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="style_properties.html#style-property-antialias"><code class="xref std std-propref docutils literal notranslate"><span class="pre">antialias</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-axis"><code class="xref std std-propref docutils literal notranslate"><span class="pre">axis</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-black_color"><code class="xref std std-propref docutils literal notranslate"><span class="pre">black_color</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-bold"><code class="xref std std-propref docutils literal notranslate"><span class="pre">bold</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-color"><code class="xref std std-propref docutils literal notranslate"><span class="pre">color</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-font"><code class="xref std std-propref docutils literal notranslate"><span class="pre">font</span></code></a>  (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-font_features"><code class="xref std std-propref docutils literal notranslate"><span class="pre">font_features</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-hinting"><code class="xref std std-propref docutils literal notranslate"><span class="pre">hinting</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-instance"><code class="xref std std-propref docutils literal notranslate"><span class="pre">instance</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-italic"><code class="xref std std-propref docutils literal notranslate"><span class="pre">italic</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-kerning"><code class="xref std std-propref docutils literal notranslate"><span class="pre">kerning</span></code></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-size"><code class="xref std std-propref docutils literal notranslate"><span class="pre">size</span></code></a> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-slow_cps"><code class="xref std std-propref docutils literal notranslate"><span class="pre">slow_cps</span></code></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-slow_cps_multiplier"><code class="xref std std-propref docutils literal notranslate"><span class="pre">slow_cps_multiplier</span></code></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-strikethrough"><code class="xref std std-propref docutils literal notranslate"><span class="pre">strikethrough</span></code></a></p></li>
+<li><p><code class="xref std std-propref docutils literal notranslate"><span class="pre">textshader</span></code> (可以是None)</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-underline"><code class="xref std std-propref docutils literal notranslate"><span class="pre">underline</span></code></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-yoffset"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yoffset</span></code></a></p></li>
+</ul>
+<p>如果文本樣式中的某個特性是None，就從父文本的樣式中獲取實際的值。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="na">ruby_style</span> <span class="k">is</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">size</span> <span class="mi">12</span>
+    <span class="na">yoffset</span> <span class="o">-</span><span class="mi">20</span>
+    <span class="na">color</span> <span class="kc">None</span> <span class="c1"># 使用父文本相同的顏色。</span>
+    <span class="na">font</span> <span class="kc">None</span> <span class="c1">#使用父文本相同的字體。</span>
+
+<span class="k">style</span> <span class="n">say_dialogue</span><span class="p">:</span>
+    <span class="n">ruby_line_leading</span> <span class="mi">12</span>
+    <span class="na">ruby_style</span> <span class="k">style</span><span class="o">.</span><span class="na">ruby_style</span>
+
+<span class="k">style</span> <span class="n">history_text</span><span class="p">:</span>
+    <span class="n">ruby_line_leading</span> <span class="mi">12</span>
+    <span class="na">ruby_style</span> <span class="k">style</span><span class="o">.</span><span class="na">ruby_style</span>
+</pre></div>
+</div>
+<p>(使用 <code class="docutils literal notranslate"><span class="pre">style.style_name</span></code> 格式指定需要的樣式)</p>
+<p>完成Ren’Py的相關配置後，我們就可以使用rt和rb文本標籤，在腳本中包含Ruby文本了。rt標籤用於標識一些字元將被顯示為Ruby文本。如果在Ruby文本前面出現了rb標籤，Ruby文本會與rb標籤內的所有文本中央對齊。如果沒有rb標籤，Ruby文本會與對應的字元左對齊。</p>
+<p>完成Ren’Py的相關配置後，我們有兩種方式在腳本中包含Ruby文本。</p>
+<p><strong>方頭凹型括號</strong>。 Ruby文本可以寫在一對方頭凹型括號(【】)中，搭配全形或半形的豎線符號(｜或|)用來分隔Ruby文本的下部與上部內容。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Ruby 可以用來標識振假名(【東｜とう】 【京｜きょう】)。"</span>
+
+<span class="n">e</span> <span class="s2">"也可以用來翻譯 (【東京｜Tokyo】)."</span>
+</pre></div>
+</div>
+<p>只有在檢測到豎線符號時，才會檢測Ruby文本。連續兩個左方頭凹形括號表示轉義。
+方頭凹形括號中不能包含其他文本標籤(tag)。</p>
+<p><strong>{rt} 和 {rb} 文本標籤</strong>。 {rt} 標籤用於標識一些字元將以Ruby文本形式顯示。
+如果在Ruby文本前面出現了 {rb} 標籤，Ruby文本會與rb標籤內的所有文本居中對齊。如果沒有rb標籤，Ruby文本會與前一個字元居中對齊。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Ruby 可以用來標識振假名(東</span><span class="si">{rt}</span><span class="s2">とう{/rt} 京</span><span class="si">{rt}</span><span class="s2">きょう{/rt})。"</span>
+
+<span class="n">e</span> <span class="s2">"也可以用來翻譯(</span><span class="si">{rb}</span><span class="s2">東京{/rb}</span><span class="si">{rt}</span><span class="s2">Tokyo{/rt})."</span>
+</pre></div>
+</div>
+<p>確保Ruby文本不會與其他文本內容重疊是創作者的職責。為了防止這種問題的出現，最好在文本上方多預留一些空間。</p>
+</section>
+<section id="fonts">
+<span id="id10"></span><h2>字體<a class="headerlink" href="#fonts" title="Link to this heading"></a></h2>
+<p>Ren’Py支持TrueType/OpenType字體和字體集，以及基於圖形的字體。</p>
+<p>TrueType或OpenType字體會給定字體檔案名。那個字體檔案必須被放在game文件夾裡，或者某個歸檔文件中。</p>
+<p>Ren’Py也支持TrueType/OpenType字體集。一個字體集中定義了多種字體。當我們接入一個字體集時，使用從0開始的字體下標，後面跟@符號和檔案名。例如，“<a class="reference external" href="mailto:0%40font.ttc">0<span>@</span>font<span>.</span>ttc</a>”是字體集font的第一種字體，“<a class="reference external" href="mailto:1%40font.ttc">1<span>@</span>font<span>.</span>ttc</a>”是字體集font的第二種字體，以此類推。</p>
+<p>如果Ren’Py在根目錄沒有找到某個字體檔案，會在 <code class="file docutils literal notranslate"><span class="pre">game/fonts</span></code> 再次搜索。
+例如，使用一個名為test.ttf的文件時，Ren’Py會先搜索 <code class="file docutils literal notranslate"><span class="pre">game/test.ttf</span></code>，然後搜索 <code class="file docutils literal notranslate"><span class="pre">game/fonts/test.ttf</span></code>。</p>
+<section id="font-replacement">
+<span id="id11"></span><h3>字體替換<a class="headerlink" href="#font-replacement" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="config.html#var-config.font_replacement_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_replacement_map</span></code></a> 配置項用於字體map圖。字體檔案、加粗和斜體會使用map圖捆綁為一個組合。這個組合就用指定的斜體效果代替系統自動生成的斜體。</p>
+<p>這種替換可以實現將“Deja Vu Sans”版本的斜體換成官方的“oblique”版本。(當然你需要先在網路上下載“oblique”字體。)</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">font_replacement_map</span><span class="p">[</span><span class="s2">"DejaVuSans.ttf"</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"DejaVuSans-Oblique.ttf"</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>完成替換後可以提升斜體文本的感官效果。</p>
+</section>
+<section id="font-names-and-aliases">
+<span id="id12"></span><h3>字體名稱與別名：<a class="headerlink" href="#font-names-and-aliases" title="Link to this heading"></a></h3>
+<p>配置項 <a class="reference internal" href="config.html#var-config.font_name_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_name_map</span></code></a> 用於建立字體與別名間的對應關係。
+字體別名有兩個用於：首先，對話中使用的 <code class="docutils literal notranslate"><span class="pre">{font}</span></code> 文本標籤(tag)可以更簡短；
+其次，可以在文本標籤中使用 <a class="reference internal" href="#fontgroup"><span class="std std-ref">字體組</span></a>。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">font_name_map</span><span class="p">[</span><span class="s2">"jap"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"electroharmonix.ttf"</span>
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">font_name_map</span><span class="p">[</span><span class="s2">"tjap"</span><span class="p">]</span> <span class="o">=</span> <span class="n">FontGroup</span><span class="p">()</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"OrthodoxHerbertarian.ttf"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">)</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"electroharmonix.ttf"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">yamato</span><span class="p">:</span>
+    <span class="n">e</span> <span class="s2">"Sorry, what does {font=jap}Black holes and revelations{/font} mean ?"</span>
+    <span class="n">y</span> <span class="s2">"You pronounce it {font=tjap}Black Holes And Revelations{/font}."</span> <span class="c1"># 只用OrthodoxHerbertarian字體的大寫字母</span>
+</pre></div>
+</div>
+<p>(譯者註：electroharmonix是從日文中選取了一些假名和符號替換 <em>英文字母</em> 的一套字體。OrthodoxHerbertarian也是一套英文字體。這兩種字體都不支持漢字，所以文本內容就不翻譯了。)</p>
+</section>
+<section id="image-based-fonts">
+<span id="id13"></span><h3>基於圖形的字體<a class="headerlink" href="#image-based-fonts" title="Link to this heading"></a></h3>
+<p>透過調用以下字體註冊函數之一，可以註冊基於圖形的字體。註冊時，需要指定字體的名稱、字號、粗體、斜體和下劃線。當所有特性都匹配時，註冊後的字體才可以使用。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_bmfont">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_bmfont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">italics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">underline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_bmfont" title="Link to this definition"></a></dt>
+<dd><p>該函數註冊了一個給定明細的BMFont(點陣圖字體)。請注意，字號、粗體、斜體和下劃線入參只是詢問性質的(用於特性匹配)，並不會改變字體的實際效果。</p>
+<p>請查看 <a class="reference external" href="http://www.angelcode.com/products/bmfont/">BMFont首頁</a> 可以找到創建BMFonts的工具。Ren’Py需要filename參數是BMFont文本格式的，其描述了一個32比特字體的資訊。alpha通道應該包含字體資訊，而紅綠藍顏色通道應該被設置為1。圖形文件、字偶距和其他控制資訊都可以從BMFont文件中讀取。</p>
+<p>我們推薦，創建的BMFont中包含拉丁字母和主要的標點符號，並確保在Ren’Py的介面上可以正確渲染。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>一個字串，註冊的字體名稱。</p>
+</dd>
+<dt><cite>size</cite></dt><dd><p>一個整數，註冊字體的字號。</p>
+</dd>
+<dt><cite>bold</cite></dt><dd><p>一個布林值，標識註冊字體是否為粗體。</p>
+</dd>
+<dt><cite>italics</cite></dt><dd><p>一個布林值，標識註冊字體是否為斜體。</p>
+</dd>
+<dt><cite>underline</cite></dt><dd><p>可以忽略的參數。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>包含BMFont控制資訊的文件。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_mudgefont">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_mudgefont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">italics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">underline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xml</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacewidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_kern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kerns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_mudgefont" title="Link to this definition"></a></dt>
+<dd><p>該函數註冊了一個給定明細的MudgeFont。請注意，字號、粗體、斜體和下劃線入參只是詢問性質的(用於特性匹配)，並不會改變字體的實際效果。</p>
+<p>請查看 <a class="reference external" href="http://www.larryhastings.com/programming/mudgefont/">MudgeFont首頁</a> 可以找到創建BMFonts的工具。Ren’Py假設MudgeFont的xml文件中的字元帶都unicode字元數值，並會忽略所有負值。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>一個字串，註冊的字體名稱。</p>
+</dd>
+<dt><cite>size</cite></dt><dd><p>一個整數，註冊字體的字號。</p>
+</dd>
+<dt><cite>bold</cite></dt><dd><p>一個布林值，標識註冊字體是否為粗體。</p>
+</dd>
+<dt><cite>italics</cite></dt><dd><p>一個布林值，標識註冊字體是否為斜體。</p>
+</dd>
+<dt><cite>underline</cite></dt><dd><p>可以忽略的參數。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>一個字串，表示包含MudgeFont圖形的文件。該圖形通常是一個TGA文件，也可能是一個PNG或者其他Ren’Py支持的圖片格式。</p>
+</dd>
+<dt><cite>xml</cite></dt><dd><p>包含MudgeFont工具生成資訊的xml文件。</p>
+</dd>
+<dt><cite>spacewidth</cite></dt><dd><p>表示空格字元的寬度的整數，單位是像素。</p>
+</dd>
+<dt><cite>default_kern</cite></dt><dd><p>字元間距的預設值，單位是像素。</p>
+</dd>
+<dt><cite>kerns</cite></dt><dd><p>兩字型字串中字元間距的值。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_sfont">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_sfont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">italics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">underline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacewidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_kern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kerns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">charset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">u'!"#$%&amp;'()*+</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">-./0123456789</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">;&lt;</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_sfont" title="Link to this definition"></a></dt>
+<dd><p>該函數註冊了一個給定明細的SFont。請注意，字號、粗體、斜體和下劃線入參只是詢問性質的(用於特性匹配)，並不會改變字體的實際效果。</p>
+<p><a class="reference external" href="http://www.linux-games.com/sfont/">關於SFont的更多詳情</a> 。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>一個字串，註冊的字體名稱。</p>
+</dd>
+<dt><cite>size</cite></dt><dd><p>一個整數，註冊字體的字號。</p>
+</dd>
+<dt><cite>bold</cite></dt><dd><p>一個布林值，標識註冊字體是否為粗體。</p>
+</dd>
+<dt><cite>italics</cite></dt><dd><p>一個布林值，標識註冊字體是否為斜體。</p>
+</dd>
+<dt><cite>underline</cite></dt><dd><p>可以忽略的參數。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>一個字串，包含SFont圖形的檔案名。</p>
+</dd>
+<dt><cite>spacewidth</cite></dt><dd><p>表示空格字元的寬度的整數，單位是像素。</p>
+</dd>
+<dt><cite>default_kern</cite></dt><dd><p>字元間距的預設值，單位是像素。</p>
+</dd>
+<dt><cite>kerns</cite></dt><dd><p>兩字型字串中字元間距的值。</p>
+</dd>
+<dt><cite>charset</cite></dt><dd><p>字體的字元集。這是一個字串，可以按照字串中包含的字元順序在圖像文件中找到對應的字元。more的SFont字元集如下：</p>
+</dd>
+</dl>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>! " # $ % &amp; ' ( ) * + , - . / 0 1 2 3 4 5 6 7 8 9 : ; &lt; = &gt; ?
+@ A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ \\ ] ^ _
+` a b c d e f g h i j k l m n o p q r s t u v w x y z { | } ~
+</pre></div>
+</div>
+</dd></dl>
+
+<p>由於BMFont是Ren’Py支持的所有三種圖形文字中完成度最高的，所以我們推薦新建項目使用BMFont。一個BMFont的使用樣例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_bmfont</span><span class="p">(</span><span class="s2">"bmfont"</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">"bmfont.fnt"</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">ebf</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Eileen'</span><span class="p">,</span> <span class="n">what_font</span><span class="o">=</span><span class="s2">"bmfont"</span><span class="p">,</span> <span class="n">what_size</span><span class="o">=</span><span class="mi">22</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">demo_bmfont</span><span class="p">:</span>
+
+    <span class="n">ebf</span> <span class="s2">"Finally, Ren'Py supports BMFonts."</span>
+</pre></div>
+</div>
+</section>
+<section id="fontgroup">
+<span id="id14"></span><h3>字體組<a class="headerlink" href="#fontgroup" title="Link to this heading"></a></h3>
+<p>創建一個多語言遊戲時，有時無法找到單一的字體能夠包含所有文字並保持創作者想要表現的氛圍。
+因此，Ren’Py支持將“字體組”的形式，將兩種或更多字體合併為一種字體。</p>
+<p>創建字體組時，需要創建一個 :class:FontGroup 對象並調用逐次調用 <code class="docutils literal notranslate"><span class="pre">.add</span></code> 方法。FontGroup對象可以直接當作字體使用。
+add方法會查看指定範圍內的unicode字元，並採用最先能匹配到的unicode字元範圍對應的字體。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">font</span> <span class="n">FontGroup</span><span class="p">()</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"english.ttf"</span><span class="p">,</span> <span class="mh">0x0020</span><span class="p">,</span> <span class="mh">0x007f</span><span class="p">)</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"japanese.ttf"</span><span class="p">,</span> <span class="mh">0x0000</span><span class="p">,</span> <span class="mh">0xffff</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="FontGroup">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FontGroup</span></span><a class="headerlink" href="#FontGroup" title="Link to this definition"></a></dt>
+<dd><p>可以將一組字體當作一種字體使用。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="FontGroup.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">font</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_increment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#FontGroup.add" title="Link to this definition"></a></dt>
+<dd><p>將某個範圍內的字元與字體 <em>font</em> 關聯。</p>
+<dl class="simple">
+<dt><cite>start</cite></dt><dd><p>字元範圍起點。可以是一個單字元的字串，也可以是一個unicode字元對應的整數值。如果該入參為None，使用font入參的字體作為預設值。</p>
+</dd>
+<dt><cite>end</cite></dt><dd><p>字元範圍終點。可以是一個單字元的字串，也可以是一個unicode字元對應的整數值。如果 <em>start</em> 入參為None，該參數值將忽略。</p>
+</dd>
+<dt><cite>target</cite></dt><dd><p>若給定該入參，將根target_increment的值，將指定範圍的字元與指定的字體做關聯。
+可以是一個單字元的字串，也可以是一個unicode字元對應的整數值。
+如果指定的字元已經在添加了關聯，則忽略此參數。</p>
+</dd>
+<dt><cite>target_increment</cite></dt><dd><p>若該值為True，[start, end]範圍內的字元將映射到[target, target+end-start]範圍。
+若該值為False，指定範圍內的字元直接與目標字元做關聯。</p>
+</dd>
+</dl>
+<p>當多個 <code class="docutils literal notranslate"><span class="pre">.add()</span></code> 調用中包含同一個字元時，使用第一個包含該字元的add方法中的字體。</p>
+<p>這個方法會返回FontGroup對象，所以能多個 <code class="docutils literal notranslate"><span class="pre">.add()</span></code> 串聯使用。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="FontGroup.remap">
+<span class="sig-name descname"><span class="pre">remap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#FontGroup.remap" title="Link to this definition"></a></dt>
+<dd><p>將一個或一組字元重映射為某一個目標字元。</p>
+<dl class="simple">
+<dt><cite>cha</cite></dt><dd><p>需要映射的源字元或源字元集。該值可以是一個單字元的字串，或unicode字元對應的整數值，或前兩者的疊代器對象(iterable)。</p>
+</dd>
+<dt><cite>target</cite></dt><dd><p>需要映射的目標字元。該值可以是一個單字元的字串，或unicode字元對應的整數值。</p>
+</dd>
+</dl>
+<p>已經(使用add或remap方法)重映射過的字元將被忽略。如果FontGroup對象沒有默認字體，必須指定每一個字元映射或關聯關係。</p>
+<p>與add方法一樣，返回FontGroup對象。</p>
+</dd></dl>
+
+</dd></dl>
+
+<p>注意，FontGroup類可以使用 <a class="reference internal" href="config.html#var-config.font_name_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_name_map</span></code></a> 獲取字體，但FontGroup對象只會獲取字體路徑，
+並不會識別配置項中的字體名或別名。</p>
+</section>
+</section>
+<section id="text-displayables">
+<span id="id15"></span><h2>文本組件<a class="headerlink" href="#text-displayables" title="Link to this heading"></a></h2>
+<p>文本也可以用作一個 <a class="reference internal" href="displayables.html"><span class="doc">可視組件</span></a>，這意味著你可以在文本上應用各種變換(transform)，可以當作一個圖片顯示並在界面上移動它的位置。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.ParameterizedText">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">ParameterizedText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">`properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.ParameterizedText" title="Link to this definition"></a></dt>
+<dd><p>該函數創建一個可視組件對象，可以帶一個字串做為入參，根據入參字串生成的對象能當作圖像顯示。常用作預定義的 <code class="docutils literal notranslate"><span class="pre">文本</span></code> 圖片的一部分。</p>
+<p>舉例，我們可以這樣寫：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">text</span> <span class="s2">"Hello, World"</span> <span class="k">at</span> <span class="n">truecenter</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+<span class="k">pause</span> <span class="mi">1</span>
+<span class="k">hide</span> <span class="k">text</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>你可以使用ParameterizedText函數，採用不同的樣式特性，直接定義出一些類似的圖片。舉例，我們可以這樣寫：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">top_text</span> <span class="o">=</span> <span class="n">ParameterizedText</span><span class="p">(</span><span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">top_text</span> <span class="s2">"這段文字顯示在界面正中"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ParameterizedText">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ParameterizedText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ParameterizedText" title="Link to this definition"></a></dt>
+<dd><p>可以在顯示時為此可顯示物件額外傳入一個字符串參數，將該字符串當作圖像顯示。通常用在預定義的 <code class="docutils literal notranslate"><span class="pre">text</span></code> 圖像中。</p>
+<p>例如，可以這樣寫。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">text</span> <span class="s2">"Hello, World"</span> <span class="k">at</span> <span class="n">truecenter</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+<span class="k">pause</span> <span class="mi">1</span>
+<span class="k">hide</span> <span class="k">text</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>可以直接使用 ParameterizedText 定義采用不同樣式屬性的類似圖像，例如下面這樣。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">top_text</span> <span class="o">=</span> <span class="n">ParameterizedText</span><span class="p">(</span><span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">top_text</span> <span class="s2">"This text is shown at the center-top of the screen"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Text">
+<span class="sig-name descname"><span class="pre">Text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">substitute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slow_done</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Text" title="Link to this definition"></a></dt>
+<dd><p>創建一個可視組件，在界面上顯示文本。</p>
+<dl class="simple">
+<dt><cite>text</cite></dt><dd><p>在界面上顯示的文本內容。該參數可以是一個字串，或者一個字串和可視組件的列表。</p>
+</dd>
+<dt><cite>slow</cite></dt><dd><p>決定文本是否緩慢顯示，即在界面上逐個顯示出每個字元。若為None，緩慢文本模式取決於slow_cps樣式特性。否則，是否啟用緩慢文本模式由此處參數slow決定。</p>
+</dd>
+<dt><cite>scope</cite></dt><dd><p>若不為None，該值應該是一個字典型數值，提供了額外的作用域(scope)供文本內插(interpolation)的使用。</p>
+</dd>
+<dt><cite>substitute</cite></dt><dd><p>若該值為True，則應用文本內插(interpolation)。若該值為False，不應用文本內插。若該值為None，由 <a class="reference internal" href="config.html#var-config.new_substitutions"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.new_substitutions</span></code></a> 控制文本內插表現。</p>
+</dd>
+<dt><cite>slow_done</cite></dt><dd><p>若非None，並且啟用了慢速文本模式(參見 <cite>slow</cite> 參數)，該參數應該是一個無參數的函數或可調用對象。
+當文本完成顯示後調用參數對應的函數或可調用對象。</p>
+</dd>
+<dt><cite>tokenized</cite></dt><dd><p>若為True，<cite>text</cite> 參數需要是一個token列表而不是一個字串。token內容參見 <a class="reference internal" href="custom_text_tags.html"><span class="doc">訂製文本標籤</span></a> 頁面。</p>
+</dd>
+<dt><cite>**properties</cite></dt><dd><p>與其他可視組件類似，文本組件可以使用樣式特性，包括 <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> 。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="text-utility-functions">
+<span id="id16"></span><h2>文本功能函數<a class="headerlink" href="#text-utility-functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.filter_text_tags">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">filter_text_tags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deny</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.filter_text_tags" title="Link to this definition"></a></dt>
+<dd><p>返回入參s的一個拷貝，其是文本標籤過濾後的結果。allow和deny關鍵字參數至少需要給出1個。</p>
+<dl class="simple">
+<dt><cite>allow</cite></dt><dd><p>允許通過的標籤的集。如果某個標籤不在該列表中，將會被移除。</p>
+</dd>
+<dt><cite>deny</cite></dt><dd><p>禁止通過的標籤的集。如果某個標籤不在該列表中，將會保留在字串中。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.substitute">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">translate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.substitute" title="Link to this definition"></a></dt>
+<dd><p>對字串 <cite>s</cite> 啟用多語言和新樣式格式。</p>
+<dl class="simple">
+<dt><cite>scope</cite></dt><dd><p>若不是None，用作格式化的作用域，加入到默認儲存區。</p>
+</dd>
+<dt><cite>translate</cite></dt><dd><p>決定是否啟用多語言支持。</p>
+</dd>
+</dl>
+<p>返回翻譯為其他語言且是新格式的字串。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.transform_text">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">transform_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.transform_text" title="Link to this definition"></a></dt>
+<dd><p>轉換字串s，但保留s的文本標籤和內插文本不變。</p>
+<dl class="simple">
+<dt><cite>function</cite></dt><dd><p>一個轉換函數，將文本進行轉換並返迴轉換後的文本。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">upper</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="k">$</span> <span class="n">upper_string</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">transform_text</span><span class="p">(</span><span class="s2">"</span><span class="si">{b}</span><span class="s2">Not Upper{/b}"</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="slow-text-concerns">
+<span id="id17"></span><h2>慢速文本的顧慮<a class="headerlink" href="#slow-text-concerns" title="Link to this heading"></a></h2>
+<p>Ren’Py允許創作者或者用於指示某些文本以慢速顯示。這種情況下，Ren’Py會將文本渲染至某個紋理(texture)，然後將紋理的矩形區域繪製到界面上。</p>
+<p>不幸的是，這意味著字元間的重疊區域渲染後會出現瑕疵。為了盡可能減少這種渲染瑕疵，需要盡可能保證 <a class="reference internal" href="style_properties.html#style-property-line_leading"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_leading</span></code></a> 和
+<a class="reference internal" href="style_properties.html#style-property-line_spacing"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_spacing</span></code></a> 值足夠大，各行之間沒有覆蓋的區域。如果首行縮進文本，特別是line_spacing為負值的情況，我們需要考慮增大
+<a class="reference internal" href="style_properties.html#style-property-line_overlap_split"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_overlap_split</span></code></a> 的值。</p>
+<p>水平方向的瑕疵也可能由於字偶距原因而擠在一起，不過這不是什麼嚴重的問題，畢竟相鄰字元之間顯示的時間差不過1幀而已。</p>
+<p>對於靜態文本來說存在瑕疵不是什麼問題，比如菜單等用戶界面部分。</p>
+</section>
+<section id="text-overflow-logging">
+<span id="id18"></span><h2>文本溢出日誌<a class="headerlink" href="#text-overflow-logging" title="Link to this heading"></a></h2>
+<p>Ren’Py可以記錄文本溢出所在區域的日誌。要啟用文本溢出日誌功能的話，需要經過以下步驟：</p>
+<ol class="arabic simple">
+<li><p>將 <a class="reference internal" href="config.html#var-config.debug_text_overflow"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.debug_text_overflow</span></code></a> 配置項設為True。</p></li>
+<li><p>設置 <a class="reference internal" href="style_properties.html#style-property-xmaximum"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xmaximum</span></code></a> 和 <a class="reference internal" href="style_properties.html#style-property-ymaximum"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ymaximum</span></code></a> 樣式特性，該樣式特性配置在文本組件上，或者包含文本組件的容器上。</p></li>
+<li><p>運行遊戲。</p></li>
+</ol>
+<p>一旦文本顯示溢出了可用區域，Ren’Py就會把錯誤記錄在 text_overflow.txt 文件中。</p>
+</section>
+<section id="variable-fonts">
+<span id="id19"></span><h2>可變字體<a class="headerlink" href="#variable-fonts" title="Link to this heading"></a></h2>
+<p>Ren’Py支持OpenType可變字體。這些字體可能會支持多個axe，比如字重和寬度。
+基於這些axe的不同值，同一個字體可以顯示出不同的形態。可變字體也可能會對不同axe值的實例直接採用不同名稱。
+例如，“bold”為名的實力會提供某個字體的粗體版，而“regular”則是某個字體的普通版。</p>
+<p>可變字體要求設置 <a class="reference internal" href="style_properties.html#style-property-shaper"><code class="xref std std-propref docutils literal notranslate"><span class="pre">shaper</span></code></a> 樣式特性為harfbuzz文本渲染器。
+設置完成後，<a class="reference internal" href="style_properties.html#style-property-instance"><code class="xref std std-propref docutils literal notranslate"><span class="pre">instance</span></code></a> 特性選擇實例名，<a class="reference internal" href="style_properties.html#style-property-axis"><code class="xref std std-propref docutils literal notranslate"><span class="pre">axis</span></code></a> 特性設置各axe的值。</p>
+<p>可變字體也可以用在GUI中。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_font</span> <span class="o">=</span> <span class="s2">"nunito.ttf"</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_instance</span> <span class="o">=</span> <span class="s2">"light"</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_axis</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"width"</span> <span class="p">:</span> <span class="mi">125</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>可以使用“light”型字體，並設置文字寬度。</p>
+<p>若不指定實例名，Ren’Py預設使用“regular”顯示非加粗文本，使用“bold”顯示加粗文本。</p>
+<p>有兩種文本標籤可以用於可變字體。</p>
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-instance">
+<span class="sig-name descname"><span class="pre">instance</span></span><a class="headerlink" href="#text-tag-instance" title="Link to this definition"></a></dt>
+<dd><p>instance標籤更改當前使用的字體實例。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"This is {instance=heavy}heavy{/instance} text."</span>
+</pre></div>
+</div>
+<p>instance標籤會覆蓋axis特性。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-axis">
+<span class="sig-name descname"><span class="pre">axis</span></span><a class="headerlink" href="#text-tag-axis" title="Link to this definition"></a></dt>
+<dd><p>axis標籤會修改一個或多個axe的值。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"This is {axis:width=125}wide{/axis} text."</span>
+</pre></div>
+</div>
+<p>axis標籤可以多層嵌套組合使用。</p>
+<blockquote>
+<div><p>“This is {axis:width=125}{axis:weight=200}wide and bold{/axis}{/axis} text.”</p>
+</div></blockquote>
+<p>標籤內參數賦值時，等號右邊的數會被當作浮點型數值處理。</p>
+</dd></dl>
+
+<p>若要獲取某個字體的實例和axe資訊，可以調用 <a class="reference internal" href="#renpy.variable_font_info" title="renpy.variable_font_info"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.variable_font_info()</span></code></a> 函數。
+該函數設計為從控制台調用。使用時，先用Shift+O打開控制台，然後輸入：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="n">variable_font_info</span><span class="p">(</span><span class="s2">"nunito.ttf"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>就能在控制台看到nunito.ttf字體資訊了。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.variable_font_info">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">variable_font_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">font</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.variable_font_info" title="Link to this definition"></a></dt>
+<dd><p>返回某個可變字體的資訊。若字體不是可變字體則返回None。</p>
+<dl class="simple">
+<dt><cite>font</cite></dt><dd><p>字體檔案名。</p>
+</dd>
+</dl>
+<p>返回對象具有下列欄位：</p>
+<dl>
+<dt><cite>instance</cite></dt><dd><p>該欄位是一個字典。字典的鍵(key)分別是該字體的所有實例名。(例如，“light”、“regular”、“bold”或“heavy”。)
+字典的各個值可以忽略。</p>
+</dd>
+<dt><cite>axis</cite></dt><dd><p>該欄位是一個字典，表示字體中各axe與下列欄位的映射關係：</p>
+<dl class="simple">
+<dt><cite>minimum</cite></dt><dd><p>axis的最小值。</p>
+</dd>
+<dt><cite>default</cite></dt><dd><p>axis的預設值。</p>
+</dd>
+<dt><cite>maximum</cite></dt><dd><p>axis的最大值。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>該函數返回對象和對象中的數據不能修改。</p>
+<p>只有Ren’Py的顯示部分完成初始化之後才能調用該函數。
+該函數被設計成透過控制台調用，並以人類能閱讀的形式列印返回結果。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="voice.html" class="btn btn-neutral float-left" title="語音" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="translation.html" class="btn btn-neutral float-right" title="多語言支持" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>rpkrkr 插件开发指南 &mdash; rpkrkr</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="rpkrkr-plugin-guide.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+     
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空间
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 说明文档首页</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 插件开发</span></p>
+<ul class="current"><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 插件快速入门</a></li>
+<li class="toctree-l1 current"><a class="reference internal current" href="rpkrkr-plugin-guide.html" aria-current="page">rpkrkr 插件开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 插件 API 参考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(图形用户接口)定制化指导</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py语言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">编程语言基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">脚本标签(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">对话(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">显示图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">游戏内菜单</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音频</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音频滤波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可视组件、变换和转场</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多语言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">变换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">变换特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">转场(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">层叠式图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">定制化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">样式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">样式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面语言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行为(action)、值(value)和函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名称</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面语言优化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置项变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">环境设定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">存储区配置项</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">定制鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可视组件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本着色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">启动器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">开发者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">交互式编导器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自动化测试</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">气泡式台词</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本输入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">头像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">画廊、音乐空间和场景回放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精灵(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">定制按键映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">对话历史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色对话</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">启动界面和加载等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py游戏的生命周期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存档、读档和回滚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高级GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面与Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">创作者定义的可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">创作者定义的语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">定制文本标签</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回调函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件读写</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color类</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基于模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函数和配置变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP请求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截图</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪贴板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用户年龄</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分发版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">构建发行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome浏览器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">树莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序内购</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手机端下载大容量游戏</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手势</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">终端用户文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">处理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">环境变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自动语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">库和开发工具文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">项目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行交互界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎开发者文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本编辑器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮肤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多语言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">变更、许可和制作人员</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">变更日志(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">变更日志 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不兼容的变更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">许可证</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">制作人员</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py开发赞助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文档语言"><a lang="en" href="../rpkrkr-plugin-guide.html">English</a> <span lang="zh-CN" aria-current="true">简体中文</span> <a lang="zh-TW" href="../zh-TW/rpkrkr-plugin-guide.html">繁體中文</a> <a lang="ja" href="../ja/rpkrkr-plugin-guide.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">rpkrkr 插件开发指南</li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+<section id="rpkrkr-plugin-guide">
+<h1>rpkrkr 插件开发指南</h1>
+<ul class="simple"><li><a href="#discovery">插件发现与启动加载</a></li><li><a href="#kag-tags">添加 KAG 标签</a></li><li><a href="#porting">移植已有的吉里吉里插件</a></li><li><a href="#platforms">多平台支持与打包</a></li><li><a href="#troubleshooting">排查与验证</a></li></ul>
+<p>如果还没链接过插件，先完成<a href="rpkrkr-plugin-quickstart.html">快速入门</a>。编写插件时，可随时查阅 <a href="rpkrkr-plugin-api.html">API 参考</a>。</p>
+<section id="discovery">
+<h2>插件发现与启动加载</h2>
+<ul>
+<li>把源码直接放在 <code>game/python-packages/rpkrkr/plugins/</code> 下。文件主名必须是合法的 Python 标识符，以下划线开头或以 <code>_ren</code> 结尾的主名会被跳过。在模块顶层用元组或列表声明 <code>PLUGINS</code>，其中每一项都是 <code>PythonPlugin</code>。把资源初始化放在 <code>install(context)</code>，平台专用依赖按需导入。</li>
+<li>兼容层用文件名匹配插件，忽略大小写。多个模块声明同名插件时，按模块名排序，最先发现的生效。在注册表创建前，旧式 <code>register_python_plugin()</code> 可覆盖模块声明。通常由游戏使用 <code>Plugins.link()</code> 或 KAG 的 <code>loadplugin</code> 按需加载。</li>
+<li>需要在 <code>startup.tjs</code> 前加载时，声明 <code>autoload=True</code>。导入带 TPM 的游戏时，启动器会把发现的文件写入 <code>game/krkr/_rpkrkr_tpm_plugins.json</code>。扫描范围包括主包所在目录及其子目录、上一级的散装 TPM 和 <code>plugin/</code> 目录，以及解包时遇到的 TPM。运行时优先查同名 TPM 声明，找不到再查同主名的 DLL 声明。缺少实现时会记日志。链接名对应的是已注册的 Python 实现，原 Windows DLL 或 TPM 二进制不会执行。</li>
+</ul>
+</section>
+<section id="kag-tags">
+<h2>添加 KAG 标签</h2>
+<p>把下面的代码存为同一插件目录里的 <code>rpkrkr_tag.py</code>。<a href="data:application/octet-stream;base64,ZnJvbSBycGtya3IucGx1Z2lucyBpbXBvcnQgUHl0aG9uUGx1Z2luCmZyb20gcnBrcmtyLnBsdWdpbnMudGpzIGltcG9ydCB0b19zdHIKCgpkZWYgaW5zdGFsbChjb250ZXh0KToKICAgIGRlZiBhbm5vdW5jZShrYWcsIGF0dHJzKToKICAgICAgICBtZXNzYWdlID0gY29udGV4dC50anMuZ2V0X21lbWJlcihhdHRycywgIm1lc3NhZ2UiLCBtaXNzaW5nPSIiKQogICAgICAgIGNvbnRleHQuY2FsbCgibWVzc2FnZSIsIHRvX3N0cihtZXNzYWdlKSwgdGhpcz1jb250ZXh0LnRqcy5nZXRfZ2xvYmFsKCJEZWJ1ZyIpKQogICAgICAgIHJldHVybiAwCgogICAgY29udGV4dC5rYWdfdGFnKCJycGtya3Jhbm5vdW5jZSIsIGFubm91bmNlKQoKClBMVUdJTlMgPSAoUHl0aG9uUGx1Z2luKCJycGtya3ItdGFnLmRsbCIsIGluc3RhbGwpLCkK" download="rpkrkr_tag.py">下载示例源码</a>。标签名只能包含小写 ASCII 字母和数字，必须用字母开头，并避开已有标签。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre>from rpkrkr.plugins import PythonPlugin
+from rpkrkr.plugins.tjs import to_str
+
+
+def install(context):
+    def announce(kag, attrs):
+        message = context.tjs.get_member(attrs, "message", missing="")
+        context.call("message", to_str(message), this=context.tjs.get_global("Debug"))
+        return 0
+
+    context.kag_tag("rpkrkrannounce", announce)
+
+
+PLUGINS = (PythonPlugin("rpkrkr-tag.dll", install),)
+</pre></div></div>
+<p>在标准 KAG3 的场景里执行以下代码。标签会记录 <code>ready</code> 并返回 <code>0</code>，让标准 Conductor 继续读取场景。自定义 KAG 实现需要使用绑定给兼容层的标签处理器表。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre>[loadplugin module="rpkrkr-tag.dll"]
+[rpkrkrannounce message="ready"]
+</pre></div></div>
+</section>
+<section id="porting">
+<h2>移植已有的吉里吉里插件</h2>
+<ol>
+<li>保留原链接名和游戏使用的 TJS 接口，核对参数转换、返回类型、错误行为和回调顺序。Python 的 <code>None</code> 对应 TJS 的 <code>void</code>，<code>NULL</code> 对应 TJS 的 <code>null</code>。</li>
+<li>新增函数用 <code>context.function()</code>。扩展原生对象或类时，根据目标使用 <code>context.method()</code> 或 <code>context.property()</code>。替换已有原生调用用 <code>context.intercept()</code>，仍需执行原行为时调用 <code>next_call(args)</code>。</li>
+<li>复用宿主的资源、像素和媒体接口。接管异步操作时，要发送脚本预期的完成事件。例如视频自然播放结束时，要向游戏交付状态为 <code>"stop"</code> 的 <code>onStatusChanged</code>。</li>
+<li>取得资源后立即用 <code>context.defer()</code> 登记清理。用 <code>context.state</code> 保存本次链接的临时状态，必要时在 <code>restore</code> 或 <code>rollback</code> 后重建。取消过期任务，后台工作通过 <code>context.schedule()</code> 把脚本或图层更新投递到游戏线程。</li>
+</ol>
+</section>
+<section id="platforms">
+<h2>多平台支持与打包</h2>
+<ul>
+<li>用 <code>context.storage</code> 读取打包资源，将逻辑游戏文件写到平台可写的存档位置。大文件优先使用二进制流分块处理。访问桌面宿主路径前先检查能力。macOS 的应用包内只读。</li>
+<li>导入 Win32、COM、<code>winreg</code> 等依赖前，先判断 <code>supports_windows_host()</code>。桌面文件访问可判断 <code>supports_desktop_host()</code>。Android、iOS 和 Web 可以访问逻辑游戏存储，桌面宿主文件操作会跳过。按原接口约定返回各自的降级值。</li>
+<li>检查 <code>run_in_background()</code> 的返回值。没有后台线程时，能分步的工作应分步处理。纯计算可用 <code>pure(..., steps=...)</code> 在 Web 上分步准备。回调、写文件和图层更新仍放在正常调用流程中。</li>
+<li>发行包要保留插件 Python 源码和所需资源。SDK 的默认文件分类会收录 <code>game/python-packages/</code> 下的 <code>.py</code> 文件。自定义打包规则时要检查收录结果。插件有可选依赖或平台专用能力时，应在各目标平台上测试打包后的游戏。</li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h2>排查与验证</h2>
+<ul>
+<li><strong>提示找不到插件</strong>。检查项目目录、文件名、模块顶层声明和链接名。修改 Python 模块后重启游戏。导入异常和重复声明可在 Python 日志中查找。</li>
+<li><strong>KAG 标签无法识别</strong>。确认运行标签前已加载插件，检查标签冲突，并确认该 KAG 版本用的是已绑定的处理器表。</li>
+<li><strong>游戏一直等待</strong>。检查状态及完成回调是否交付到游戏线程，也检查停止、读档和回滚时的行为。</li>
+<li><strong>发行前验证</strong>。覆盖正常调用、错误参数、链接与卸载、重新链接、读档、适用的平台降级和实际发行包启动。可以调用 <code>context.log(message)</code> 记录诊断信息。</li>
+</ul>
+</section>
+
+<p><a href="rpkrkr-plugin-quickstart.html">rpkrkr 插件快速入门</a> · <a href="rpkrkr-plugin-api.html">rpkrkr 插件 API 参考</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

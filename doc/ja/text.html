@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>テキスト — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../text.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="翻訳" href="translation.html">
+    <link rel="prev" title="ボイス" href="voice.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">テキスト</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#escape-characters">エスケープ文字</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#interpolating-data">データの置換</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#styling-and-text-tags">スタイリングとテキストタグ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#general-text-tags">全体のテキストタグ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dialogue-text-tags">台詞のテキストタグ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#style-text-tags">スタイルテキストタグ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#non-english-languages">英語以外の言語</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#vertical-text">縦書き</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#ruby-text">ルビテキスト</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#fonts">フォント</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#font-replacement">フォントの置き換え</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#font-names-and-aliases">フォント名とエイリア</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#font-groups">フォントグループ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#FontGroup"><code class="docutils literal notranslate"><span class="pre">FontGroup</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#image-based-fonts">画像ベースのフォント</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.register_bmfont"><code class="docutils literal notranslate"><span class="pre">renpy.register_bmfont()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.register_mudgefont"><code class="docutils literal notranslate"><span class="pre">renpy.register_mudgefont()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.register_sfont"><code class="docutils literal notranslate"><span class="pre">renpy.register_sfont()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#text-displayables">Text Displayables</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ParameterizedText"><code class="docutils literal notranslate"><span class="pre">ParameterizedText</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Text"><code class="docutils literal notranslate"><span class="pre">Text</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#text-utility-functions">テキストユーソリティー関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.filter_text_tags"><code class="docutils literal notranslate"><span class="pre">renpy.filter_text_tags()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.substitute"><code class="docutils literal notranslate"><span class="pre">renpy.substitute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.transform_text"><code class="docutils literal notranslate"><span class="pre">renpy.transform_text()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#slow-text-concerns">低速テキストについて</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#text-overflow-logging">テキストオーバーフローの記録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#variable-fonts">Variable フォント</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.variable_font_info"><code class="docutils literal notranslate"><span class="pre">renpy.variable_font_info()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../text.html">English</a> <a lang="zh-CN" href="../zh-CN/text.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/text.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">テキスト</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/text.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../text.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="text">
+<span id="id1"></span><h1>テキスト<a class="headerlink" href="#text" title="Link to this heading"> link</a></h1>
+<p>Ren'Py にはテキストを表示する方法がいくつかあります。ユーザーにテキストを表示する方法としてまず考えられるのは <a class="reference internal" href="dialogue.html#say-statement"><span class="std std-ref">say</span></a> や <a class="reference internal" href="menus.html"><span class="doc">menu</span></a> ステートメントです。スクリーン言語ステートメント <a class="reference internal" href="screens.html#sl-text"><span class="std std-ref">text</span></a>, <a class="reference internal" href="screens.html#sl-textbutton"><span class="std std-ref">textbutton</span></a>, や <a class="reference internal" href="screens.html#sl-label"><span class="std std-ref">label</span></a> を使ってユーザーインタフェースにテキストを表示することもよくあります。これらやその他の関数は <a class="reference internal" href="#Text" title="Text"><code class="xref py py-func docutils literal notranslate"><span class="pre">Text()</span></code></a> displayable を作成し、それをスクリーンに表示します。</p>
+<p>テキスト displayable の役割はユーザーにテキストを表示する工程の管理です。テキスト displayable は次の順序にそって処理されます:</p>
+<ol class="arabic simple">
+<li><p>テキストを翻訳する。</p></li>
+<li><p>データをテキストに置換する。</p></li>
+<li><p>スタイルとテキストタグを使ってテキストの体裁を整える。</p></li>
+<li><p>整えられたテキストをレイアウトする。</p></li>
+<li><p>テキストをスクリーンに描画する。</p></li>
+</ol>
+<p>この章では Ren'Py のテキスト表示に焦点を当てます。</p>
+<section id="escape-characters">
+<h2>エスケープ文字<a class="headerlink" href="#escape-characters" title="Link to this heading"> link</a></h2>
+<p>Ren'Py のテキスト表示を制御する文字が 3 つあります。クリエータはこれらの文字がエンジンに誤解釈されないよう気をつける必要があります。</p>
+<dl>
+<dt>\(バックスラッシュ)</dt><dd><p>バックスラッシュ文字は Ren'Py 、または Python の文字列を書くときの導入に使われます。よく使うエスケープコードは:</p>
+<dl class="simple">
+<dt>\" (バックスラッシュ-ダブルクォート)</dt><dd><p>ダブルクオートで囲まれた文字列にダブルクオートを含めます。</p>
+</dd>
+<dt>\' (バックスラッシュ-クォート)</dt><dd><p>シングルクオートで囲まれた文字列にシングルクオートを含めます。</p>
+</dd>
+<dt>\ (バックスラッシュ-スペース)</dt><dd><p>Ren'Py の文字列にスペースを含めます。デフォルトの Ren'Py スクリプトのテキストでは、連続する空白は一つのスペース文字に折りたたまれます。</p>
+</dd>
+<dt>\n (バックスラッシュ-n)</dt><dd><p>テキストに改行文字を含めます。</p>
+</dd>
+<dt>\\ (バックスラッシュ-バックスラッシュ)</dt><dd><p>テキストにバックスラッシュ文字を含めます。</p>
+</dd>
+<dt>\% (バックスラッシュ-パーセント)</dt><dd><p>テキストに保護されたパーセント文字を含めます。 %% としても書けます。 :どちらの保護でも、最終的に1つ % 文字が書かれます。</p>
+</dd>
+</dl>
+</dd>
+<dt>[ (左角括弧)</dt><dd><p>左角括弧はテキストへ値の置換を導入するために使われます。テキストに左角括弧自体を含めるには二重にして、 <code class="docutils literal notranslate"><span class="pre">[[</span></code> と書いてください。</p>
+</dd>
+<dt>{ (左波括弧)</dt><dd><p>左波括弧はテキストタグを導入するために使われます。テキストに左波括弧自体を含めるには二重にして、 <code class="docutils literal notranslate"><span class="pre">{{</span></code> と書いてください。</p>
+</dd>
+<dt>[ (左角括弧)</dt><dd><p>左角括弧を使用してルビ/ふりがなテキストを導入します。テキストに左角括弧自体を含めるには二重にして、 <code class="docutils literal notranslate"><span class="pre">【【</span></code> と書いてください。</p>
+</dd>
+</dl>
+</section>
+<section id="interpolating-data">
+<span id="text-interpolation"></span><h2>データの置換<a class="headerlink" href="#interpolating-data" title="Link to this heading"> link</a></h2>
+<p>Ren'Py ではテキスト文字列が表示される前にデータを置換できます。例えば、プレイヤー名が <code class="docutils literal notranslate"><span class="pre">playername</span></code> 変数に保存されているとすると、台詞をこのように書けます:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Welcome to the Nekomimi Institute, [playername]!"</span>
+</pre></div>
+</div>
+<p>Ren'Py では次の順で変数を検索します。 :</p>
+<ul class="simple">
+<li><p>スクリーンで使用されるときはスクリーン変数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">interpolate</span></code> 名前空間で見つかる変数</p></li>
+<li><p>グローバル名前空間で見つかる変数</p></li>
+</ul>
+<p>Ren'Py の置換は単なる変数に限りません。どのような妥当な python 式も置換できます。ですから、次のコードも書けます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"My first name is [player.names[0]]."</span>
+</pre></div>
+</div>
+<p>数を表示するときにはフォーマット化コードを適用できます。次のコードは、浮動小数点数を小数第 2 位まで表示します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"I like you [100.0 * points / max_points:.2] percent!"</span>
+</pre></div>
+</div>
+<p>Ren'Py の文字列フォーマットは <span class="target" id="index-2"></span><a class="pep reference external" href="https://peps.python.org/pep-3101/"><strong>PEP 3101</strong></a> 文字列フォーマット化構文を引き継いでいます。Ren'Py では { をテキストタグに使うので、文字列フォーマットには [ を使います。</p>
+<p>Python でサポートされている <code class="docutils literal notranslate"><span class="pre">!s</span></code> や <code class="docutils literal notranslate"><span class="pre">!r</span></code> 変換フラグに加え、 Ren'Py は他にもいくつかのフラグをサポートします。 <code class="docutils literal notranslate"><span class="pre">!q</span></code> 変換フラグはテキストタグが適切にクォートされていることを保証し、表示する文字列を望まない形式の構造にしません。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Don't pull a fast one on me, [playername!q]."</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">!t</span></code> 変換フラグは置換した文字列を翻訳します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">points</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"happy"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">mood</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"annoyed"</span><span class="p">)</span>
+
+<span class="n">g</span> <span class="s2">"I'm [mood!t] to see you."</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">!i</span></code> 変換フラグは置換された文字列をさらに置換します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">earned_points_info</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"[points]{image=points.png} earned points"</span><span class="p">)</span>
+<span class="n">g</span> <span class="s2">"I'm happy to see you you have [earned_points_info!ti]."</span>
+</pre></div>
+</div>
+<p>これは置換を含むテキストを置換するのに使用するべきです。スクリーン言語で役立つでしょう。 <a class="reference internal" href="screen_optimization.html#const-text"><span class="std std-ref">Const Text</span></a> も参照してください。</p>
+<p><code class="docutils literal notranslate"><span class="pre">!u</span></code> フラグはテキストを大文字に、 <code class="docutils literal notranslate"><span class="pre">!l</span></code> フラグは小文字にします。 <code class="docutils literal notranslate"><span class="pre">!c</span></code> フラグは最初の一文字にのみ作用し、大文字にします。これらのフラグは組み合わせ可能で、 <code class="docutils literal notranslate"><span class="pre">!cl</span></code> は最初の文字を大文字、残りを小文字にします。</p>
+<p>注意点として :</p>
+<ul class="simple">
+<li><p>フラグの指定順は結果を変更しません。 : <code class="docutils literal notranslate"><span class="pre">!cl</span></code> は <code class="docutils literal notranslate"><span class="pre">!lc</span></code> と同じく動作します。</p></li>
+<li><p>また、感嘆符は無視されるので前のルールを回避できません : <code class="docutils literal notranslate"><span class="pre">!l!c</span></code> は <code class="docutils literal notranslate"><span class="pre">!c!l</span></code> や <code class="docutils literal notranslate"><span class="pre">!cl</span></code> と同じです。</p></li>
+</ul>
+<p>変換は次の順で実施されます。 :</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">r</span></code>/<code class="docutils literal notranslate"><span class="pre">s</span></code> (repr または str)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t</span></code> (translate)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">i</span></code>（再帰的な補間）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">q</span></code> (quoting)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">u</span></code> (uppercase)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">l</span></code> (lowercase)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">c</span></code> (capitalize)</p></li>
+</ol>
+</section>
+<section id="styling-and-text-tags">
+<h2>スタイリングとテキストタグ<a class="headerlink" href="#styling-and-text-tags" title="Link to this heading"> link</a></h2>
+<p>Ren'Py でテキストにスタイル情報を与える方法は 2 つあります。1 つめはテキストのブロック全体に適用されるスタイルを使う方法です。詳細は <a class="reference internal" href="style.html"><span class="doc">スタイルシステム</span></a> 、特に <a class="reference internal" href="style_properties.html#text-style-properties"><span class="std std-ref">テキストスタイルプロパティー</span></a> の節を参照してください。</p>
+<p>2 つ目はテキストタグを使う方法です。テキストタグはテキストブロックの一部にスタイルを適用するのに向いています。行ごとに同じテキストタグを適用しているようなら、代わりにスタイルの使用を考えてください。</p>
+<p>ここに2種類のテキストタグがあります。テキストタグには自動的に閉じるもの(訳注 自己終了タグ)と、閉じタグを指定できるものがあります。閉じタグはスラッシュ (/) で始まり、先入れ先出しの順で閉じられます。各閉じタグは対応するタグの開始と一致しなければなりません。そうでなければ Ren'Py は lint で警告を出します。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># This line is correct.</span>
+<span class="s2">"Plain </span><span class="si">{b}</span><span class="s2">Bold </span><span class="si">{i}</span><span class="s2">Bold-Italic{/i} Bold{/b} Plain"</span>
+
+<span class="c1"># This line is incorrect, and will cause incorrect behavior.</span>
+<span class="s2">"Plain </span><span class="si">{b}</span><span class="s2">Bold </span><span class="si">{i}</span><span class="s2">Bold-Italic{/b} Italic{/i} Plain"</span>
+</pre></div>
+</div>
+<p>すべてのテキストタグを閉じる必要はありません。 Ren'Py はそのテキストブロックの末尾ですべての開かれているタグを閉じます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{size=+20}This is big!"</span>
+</pre></div>
+</div>
+<p>テキストタグには引数を取るものがあります。この場合、タグ名に等号 (=)、引数が続きます。引数には右波括弧文字 (}) を含められません。引数の意味は、テキストタグによって変わります。</p>
+<section id="general-text-tags">
+<h3>全体のテキストタグ<a class="headerlink" href="#general-text-tags" title="Link to this heading"> link</a></h3>
+<p>以下のタグはテキスト全体に適用されます:</p>
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-a">
+<span class="sig-name descname"><span class="pre">a</span></span><a class="headerlink" href="#text-tag-a" title="Link to this definition"> link</a></dt>
+<dd><p>アンカータグは自身からその閉じタグまでの間にハイパーリンクを作成します。ハイパーリンクの働きは <a class="reference internal" href="style_properties.html#style-property-hyperlink_functions"><code class="xref std std-propref docutils literal notranslate"><span class="pre">hyperlink_functions</span></code></a> スタイルプロパティーで制御でき、デフォルトの処理は次のように働きます。</p>
+<ul class="simple">
+<li><p>引数が <code class="docutils literal notranslate"><span class="pre">jump:</span></code> で始まるなら、残りの引数はジャンプ先のラベルです。</p></li>
+<li><p>引数が <code class="docutils literal notranslate"><span class="pre">call:</span></code> で始まるなら、残りの引数は呼び出し先のラベルです。通常、呼び出しは現在の Ren'Py ステートメントを終わらせます。</p></li>
+<li><p>引数が <code class="docutils literal notranslate"><span class="pre">call_in_new_context:</span></code> で始まるなら、残りの引数は( <a class="reference internal" href="label.html#renpy.call_in_new_context" title="renpy.call_in_new_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.call_in_new_context()</span></code></a> を使用して)新しいコンテキストで呼び出すラベルです。</p></li>
+<li><p>引数が <code class="docutils literal notranslate"><span class="pre">show:</span></code> で始まるなら、残りの引数は表示するスクリーンです。</p></li>
+<li><p>引数が <code class="docutils literal notranslate"><span class="pre">showmenu:</span></code> で始まるなら、残りの引数は表示するゲーム内選択肢のスクリーンです。</p></li>
+<li><p>そうでなければ、引数はシステムのウェブブラウザで開かれるURLです。</p></li>
+</ul>
+<p>引数にプロトコルセクションはなく、 <a class="reference internal" href="config.html#var-config.hyperlink_protocol"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.hyperlink_protocol</span></code></a> がそのために用意されています。 config.hyperlink_protocol が  "jump" に設定されると、 {a=label} と {a=jump:label} は等しくなります。制作者は <a class="reference internal" href="config.html#var-config.hyperlink_handlers"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.hyperlink_handlers</span></code></a> を使って新しいプロトコルを定義できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">test</span><span class="p">:</span>
+
+    <span class="n">e</span> <span class="s2">"Why don't you visit {a=https://renpy.org}Ren'Py's home page{/a}?"</span>
+
+    <span class="n">e</span> <span class="s2">"Or {a=jump:more_text}here for more info{/a}."</span>
+
+    <span class="k">return</span>
+
+<span class="k">label</span> <span class="n">more_text</span><span class="p">:</span>
+
+    <span class="n">e</span> <span class="s2">"In Hot Springs, Arkansas, there's a statue of Al Capone you can take a picture with."</span>
+
+    <span class="n">e</span> <span class="s2">"That's more info, but not the kind you wanted, is it?"</span>
+
+    <span class="k">return</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#text-tag-alpha" title="Link to this definition"> link</a></dt>
+<dd><p>alpha テキストタグは自身と閉じたタグ間のテキストを指定の不透明度でレンダリングします。不透明度は 0.0から1.0までの値で、それぞれ完全な透明と不透明に対応します。値の接頭辞に+ または - があると、不透明度はその数だけ変更されます。値の接頭辞が * なら不透明度はその数で乗算されます。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{alpha=0.1}This text is barely readable!{/alpha}"</span>
+<span class="s2">"{alpha=-0.1}This text is 10 percent more transparent than the default.{/alpha}"</span>
+<span class="s2">"{alpha=*0.5}This text is half as opaque as the default.{/alpha}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-alt">
+<span class="sig-name descname"><span class="pre">alt</span></span><a class="headerlink" href="#text-tag-alt" title="Link to this definition"> link</a></dt>
+<dd><p>alt タグはテキストが表示されないようにする一方、読み上げ機能では利用可能にします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Good to see you! {image=heart.png}</span><span class="si">{alt}</span><span class="s2">heart{/alt}"</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="self_voicing.html#var-alt"><code class="xref std std-var docutils literal notranslate"><span class="pre">alt</span></code></a> 文字も参照してください。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-art">
+<span class="sig-name descname"><span class="pre">art</span></span><a class="headerlink" href="#text-tag-art" title="Link to this definition"> link</a></dt>
+<dd><p>代替ルビタグは自身からその閉じタグまでの間のテキストをルビの内容としてマークします。詳細は <a class="reference internal" href="#ruby-text"><span class="std std-ref">ルビテキスト</span></a> の節をご覧ください。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-b">
+<span class="sig-name descname"><span class="pre">b</span></span><a class="headerlink" href="#text-tag-b" title="Link to this definition"> link</a></dt>
+<dd><p>ボールドタグは自身からその閉じタグまでの間をボールドフォントでレンダリングします。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"An example of </span><span class="si">{b}</span><span class="s2">bold test{/b}."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-color">
+<span class="sig-name descname"><span class="pre">color</span></span><a class="headerlink" href="#text-tag-color" title="Link to this definition"> link</a></dt>
+<dd><p>カラーテキストタグは自身からその閉じタグまでの間を指定された色でレンダリングします。色は #rgb, #rgba, #rrggbb, または #rrggbbaa の形式にしてください。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{color=#f00}Red{/color}, {color=#00ff00}Green{/color}, {color=#0000ffff}Blue{/color}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-cps">
+<span class="sig-name descname"><span class="pre">cps</span></span><a class="headerlink" href="#text-tag-cps" title="Link to this definition"> link</a></dt>
+<dd><p>秒あたり文字数タグは自身からその閉じタグまでの間のテキストにおける、テキスト表示の速度を設定します。引数がアスタリスクで始まっていたら、それが現在のテキスト速度に乗ぜられます。そうでなければ、テキストを表示する速度を秒あたりの文字数で与えます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{cps=20}Fixed Speed{/cps} {cps=*2}Double Speed{/cps}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-feature">
+<span class="sig-name descname"><span class="pre">feature</span></span><a class="headerlink" href="#text-tag-feature" title="Link to this definition"> link</a></dt>
+<dd><p>feature タグは、OpenType レイアウト機能を有効または無効にします。 feature の名前はコロンで区切らたタグの一部です。引数は、機能を有効にする場合は 1 に、無効にするには 0 にする必要があります。たとえば、合字を無効にするには、次のようにします</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{feature:liga=0}Traffic{/feature} is light today."</span>
+</pre></div>
+</div>
+<p>レイアウト feature のリストは <a class="reference external" href="https://learn.microsoft.com/en-us/typography/opentype/spec/featuretags">こちら</a> にあります。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-font">
+<span class="sig-name descname"><span class="pre">font</span></span><a class="headerlink" href="#text-tag-font" title="Link to this definition"> link</a></dt>
+<dd><p>フォントタグは自身からその閉じタグまでの間を指定されたフォントでレンダリングします。引数は、使用するフォントのファイル名です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Try out the {font=mikachan.ttf}mikachan font{/font}."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-i">
+<span class="sig-name descname"><span class="pre">i</span></span><a class="headerlink" href="#text-tag-i" title="Link to this definition"> link</a></dt>
+<dd><p>イタリックタグは自身からその閉じタグまでの間をイタリック体でレンダリングします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Visit the </span><span class="si">{i}</span><span class="s2">leaning tower of Pisa{/i}."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-image">
+<span class="sig-name descname"><span class="pre">image</span></span><a class="headerlink" href="#text-tag-image" title="Link to this definition"> link</a></dt>
+<dd><p>イメージタグはテキストに画像を挿入する自己終了タグです。画像はテキスト一行の高さであるべきです。引数は画像のファイル名または、image ステートメントで定義された画像でなければなりません。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Good to see you! {image=heart.png}</span><span class="si">{alt}</span><span class="s2">heart{/alt}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-k">
+<span class="sig-name descname"><span class="pre">k</span></span><a class="headerlink" href="#text-tag-k" title="Link to this definition"> link</a></dt>
+<dd><p>カーニングタグは自身からその閉じタグまでの間の文字のカーニングを調整します。これは浮動小数点数の引数を取り、それが各カーニングペアに加えられるカーニングのピクセル数を与えます(負数にしてカーニングを減ずることもできます)。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{k=-.5}Negative{/k} Normal {k=.5}Positive{/k}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-noalt">
+<span class="sig-name descname"><span class="pre">noalt</span></span><a class="headerlink" href="#text-tag-noalt" title="Link to this definition"> link</a></dt>
+<dd><p>noalt タグはテキストが読み上げ機能で発話されないようにします。これは alt タグと共に使用され、アクセス可能な視覚的なオプションを提供します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Good to see you! </span><span class="si">{noalt}</span><span class="s2">&lt;3{/noalt}</span><span class="si">{alt}</span><span class="s2">heart{/alt}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-outlinecolor">
+<span class="sig-name descname"><span class="pre">outlinecolor</span></span><a class="headerlink" href="#text-tag-outlinecolor" title="Link to this definition"> link</a></dt>
+<dd><p>outlinecolor テキストタグは(影を含む)すべてのアウトラインを指定の色に変更します。色は #rgb, #rgba, #rrggbb, または #rrggbbaa の形式にしてください。これは既存のアウトラインの色を変更するのみで、追加はしません(訳注 なので、変更前にアウトラインがなければ機能しません。通常アウトラインを使用しない場合、このタグを使用するには予め透明なアウトラインを使用するなどの必要があります)。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Let's have a {outlinecolor=#00ff00}Green{/outlinecolor} outline."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-plain">
+<span class="sig-name descname"><span class="pre">plain</span></span><a class="headerlink" href="#text-tag-plain" title="Link to this definition"> link</a></dt>
+<dd><p>plain タグはテキストから太字、イタリック、下線、打ち消し線をなくします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"</span><span class="si">{b}</span><span class="s2">This is bold. </span><span class="si">{plain}</span><span class="s2">This is not.{/plain} This is bold.{/b}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-rb">
+<span class="sig-name descname"><span class="pre">rb</span></span><a class="headerlink" href="#text-tag-rb" title="Link to this definition"> link</a></dt>
+<dd><p>ルビ下部タグは自身からその閉じタグまでの間のテキストをルビをふる対象としてマークします。詳細は <a class="reference internal" href="#ruby-text"><span class="std std-ref">ルビテキスト</span></a> の節をご覧ください。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-rt">
+<span class="sig-name descname"><span class="pre">rt</span></span><a class="headerlink" href="#text-tag-rt" title="Link to this definition"> link</a></dt>
+<dd><p>ルビ上部タグは自身からその閉じタグまでの間のテキストをルビの内容としてマークします。詳細は <a class="reference internal" href="#ruby-text"><span class="std std-ref">ルビテキスト</span></a> の節をご覧ください。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-s">
+<span class="sig-name descname"><span class="pre">s</span></span><a class="headerlink" href="#text-tag-s" title="Link to this definition"> link</a></dt>
+<dd><p>打ち消し線タグは自身からその閉じタグまでの間のテキストに打ち消し線を引きます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"It's good </span><span class="si">{s}</span><span class="s2">to see you{/s}."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-shader">
+<span class="sig-name descname"><span class="pre">shader</span></span><a class="headerlink" href="#text-tag-shader" title="Link to this definition"> link</a></dt>
+<dd><p>shader タグは、テキストのセクションにテキストシェーダーを適用します。引数は、適用するシェーダーの名前です。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"This text is {shader=jitter:u__jitter=1.0, 3.0}jittery{/shader}."</span>
+</pre></div>
+</div>
+<p>詳細については、<a class="reference internal" href="textshaders.html"><span class="doc">テキストシェーダー</span></a> を参照してください。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-size">
+<span class="sig-name descname"><span class="pre">size</span></span><a class="headerlink" href="#text-tag-size" title="Link to this definition"> link</a></dt>
+<dd><p>サイズタグは自身からその閉じタグまでの間のテキストの大きさを変更します。引数は整数で、+ か - を前置できます。引数が整数だけなら、その大きさに設定されます。そうでなければ、大きさが指定された分だけ増減されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{size=+10}Bigger{/size} {size=-10}Smaller{/size} {size=24}24 px{/size}."</span>
+</pre></div>
+</div>
+<p>* が先頭にくる浮動小数も指定でき、この場合、サイズはその数を掛けられた上で丸められます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"{size=*2}Twice as big{/size} {size=*0.5}half as big.{/size}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-space">
+<span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="#text-tag-space" title="Link to this definition"> link</a></dt>
+<dd><p>スペースタグはテキストに水平スペースを挿入する自己終了タグです。引数として追加されるスペースのピクセル数を与える整数を取ります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Before the space.{space=30}After the space."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-u">
+<span class="sig-name descname"><span class="pre">u</span></span><a class="headerlink" href="#text-tag-u" title="Link to this definition"> link</a></dt>
+<dd><p>下線タグは自身からその閉じタグまでの間のテキストに下線を引きます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"It's good to </span><span class="si">{u}</span><span class="s2">see{/u} you."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-vspace">
+<span class="sig-name descname"><span class="pre">vspace</span></span><a class="headerlink" href="#text-tag-vspace" title="Link to this definition"> link</a></dt>
+<dd><p>vスペースタグはテキストの行間に垂直スペースを挿入する自己終了タグです。引数として追加されるスペースのピクセル数を与える整数を取ります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Line 1{vspace=30}Line 2"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-0">
+<span class="sig-name descname"><span class="pre">#</span></span><a class="headerlink" href="#text-tag-0" title="Link to this definition"> link</a></dt>
+<dd><p># で始まるテキストタグは無視されますが、これを加えて翻訳時に文字列を区別できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"New{#playlist}"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="dialogue-text-tags">
+<h3>台詞のテキストタグ<a class="headerlink" href="#dialogue-text-tags" title="Link to this heading"> link</a></h3>
+<p>台詞にのみ適用されるテキストタグです :</p>
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-w">
+<span class="sig-name descname"><span class="pre">w</span></span><a class="headerlink" href="#text-tag-w" title="Link to this definition"> link</a></dt>
+<dd><p>ウェイトタグはユーザーがクリックして読み進めるまで待機する自己終了タグです。引数を与えられると、その引数は数字と解釈され、待機はその秒数が経過後に自動的に終了します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Line 1</span><span class="si">{w}</span><span class="s2"> Line 1{w=1.0} Line 1"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-p">
+<span class="sig-name descname"><span class="pre">p</span></span><a class="headerlink" href="#text-tag-p" title="Link to this definition"> link</a></dt>
+<dd><p>段落ポーズタグは自己終了タグです。これは現在の段落を終了し、ユーザーがクリックして読み進めるのを待ちます。引数を与えられると、その引数が数字として解釈され、それだけの時間が経過すると自動的に待機が終了します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Line 1</span><span class="si">{p}</span><span class="s2">Line 2{p=1.0}Line 3"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-nw">
+<span class="sig-name descname"><span class="pre">nw</span></span><a class="headerlink" href="#text-tag-nw" title="Link to this definition"> link</a></dt>
+<dd><p>ノーウェイトタグは現在の行が最後まで表示されきった時点で台詞を自動的に消し去る自己終了タグです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Looks like they're</span><span class="si">{nw}</span><span class="s2">"</span>
+<span class="k">show</span> <span class="n">trebuchet</span>
+<span class="n">g</span> <span class="s2">"Looks like they're</span><span class="si">{fast}</span><span class="s2"> playing with their trebuchet again."</span>
+</pre></div>
+</div>
+<p>引数を与えられると、その引数は数字と解釈され、待機はその秒数が経過後に自動的に終了します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"I'm gonna fall in a few seconds!{nw=2}"</span>
+<span class="k">show</span> <span class="n">g_gone</span>
+</pre></div>
+</div>
+<p>no-wait タグはセルフボイスが完了するまで進行を待ちます。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-fast">
+<span class="sig-name descname"><span class="pre">fast</span></span><a class="headerlink" href="#text-tag-fast" title="Link to this definition"> link</a></dt>
+<dd><p>テキストの行内に fast タグがあると、低速テキストモードであっても、その前にあるテキストがすべて瞬間表示されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Looks like they're</span><span class="si">{nw}</span><span class="s2">"</span>
+<span class="k">show</span> <span class="n">trebuchet</span>
+<span class="n">g</span> <span class="s2">"Looks like they're</span><span class="si">{fast}</span><span class="s2"> playing with their trebuchet again."</span>
+</pre></div>
+</div>
+<p>あれば {fast} タグは以前の行からボイスを継続します。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-done">
+<span class="sig-name descname"><span class="pre">done</span></span><a class="headerlink" href="#text-tag-done" title="Link to this definition"> link</a></dt>
+<dd><p>doneタグ後のテキストは表示されません。これにより、 <a class="reference internal" href="style_properties.html#style-property-adjust_spacing"><code class="xref std std-propref docutils literal notranslate"><span class="pre">adjust_spacing</span></code></a> が True のときでもレイアウトが変化しないようにしてテキストが飛び回らないようにします。</p>
+<p>done タグがあると、その台詞の行はヒストリーバッファに追加されません。 nw タグがあるなら、 done タグより前にあるべきです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">g</span> <span class="s2">"Looks like they're</span><span class="si">{nw}{done}</span><span class="s2"> playing with their trebuchet again."</span>
+<span class="k">show</span> <span class="n">trebuchet</span>
+<span class="n">g</span> <span class="s2">"Looks like they're</span><span class="si">{fast}</span><span class="s2"> playing with their trebuchet again."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><a class="headerlink" href="#text-tag-clear" title="Link to this definition"> link</a></dt>
+<dd><p>clear テキストタグは <a class="reference internal" href="nvl_mode.html#nvl-monologue-mode"><span class="std std-ref">NVL モノローグモード</span></a> でのみ意味があります。テキストブロックを終了しない他は <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> ステートメントと同じことをします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="sd">"""</span>
+<span class="sd">Block 1 on page 1.</span>
+
+<span class="sd">Block 2 on page 1.</span>
+
+<span class="sd">{clear}</span>
+
+<span class="sd">Block 1 on page 2.</span>
+
+<span class="sd">etc.</span>
+<span class="sd">"""</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<p>Pythonを使用して <a class="reference internal" href="custom_text_tags.html"><span class="doc">カスタムテキストタグ</span></a> も定義出来ます。</p>
+</section>
+<section id="style-text-tags">
+<h3>スタイルテキストタグ<a class="headerlink" href="#style-text-tags" title="Link to this heading"> link</a></h3>
+<p>Ren'Py はスタイルにアクセス出来るテキストタグもサポートしています。これらは、タグ名が空であるようなテキストタグです。この場合、引数はスタイルの名前として解釈されます。 例えば {=mystyle} タグは <code class="docutils literal notranslate"><span class="pre">mystyle</span></code> スタイルにアクセスします。</p>
+<p>タグと対応する閉じタグとの間のテキストはそのスタイルで定義された次のプロパティーを持ちます。 :</p>
+<ul class="simple">
+<li><p>antialias</p></li>
+<li><p>font</p></li>
+<li><p>size</p></li>
+<li><p>bold</p></li>
+<li><p>italic</p></li>
+<li><p>underline</p></li>
+<li><p>strikethrough</p></li>
+<li><p>color</p></li>
+<li><p>black_color</p></li>
+<li><p>kerning</p></li>
+</ul>
+</section>
+</section>
+<section id="non-english-languages">
+<h2>英語以外の言語<a class="headerlink" href="#non-english-languages" title="Link to this heading"> link</a></h2>
+<p>Ren'Py のデフォルトフォントには、英語やその他多くの文字が含まれています。容量の都合から、中国語、日本語、韓国語などに必要な文字は含まれていません(訳注 付属の日本語フォントには常用漢字しか含まれません)。あるプロジェクトでこれらの言語をサポートするためには、まず使用するフォントを変更しなければなりません。</p>
+<p>これだけの設定で、Ren'Py は世界の殆どの言語をサポートするでしょう。しかし、韓国語は分かち書きをするかしないかを選べます。Ren'Py には韓国語の分かち書きをサポートする特別なモードがあり、このコードで有効にできます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">language</span> <span class="o">=</span> <span class="s2">"korean-with-spaces"</span>
+</pre></div>
+</div>
+<p>これは gui.rpy の "unicode" のデフォルトから変更可能です。</p>
+<p>日本語には複数の改行方法があります。「 japanese-normal 」から始めて、改行の機会を増やす、または減らすために、それぞれ 「 japanese-loose 」または「 japanese-strict 」への変更を勧めます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">language</span> <span class="o">=</span> <span class="s2">"japanese-loose"</span>
+</pre></div>
+</div>
+<p>表意文字の言語には改行が多いです。高速だが不正確な改行アルゴリズムを有効にするには、このコードを使ってください</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">language</span> <span class="o">=</span> <span class="s2">"greedy"</span>
+</pre></div>
+</div>
+<p>高速な改行アルゴリズムは、NVL モードのような莫大な量のテキストを表示するゲームでなければ必要有りません。</p>
+<p>改行アルゴリズムは <a class="reference internal" href="other.html#renpy.language_tailor" title="renpy.language_tailor"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.language_tailor()</span></code></a> 関数を使用して更に設定出来ます。</p>
+<section id="vertical-text">
+<h3>縦書き<a class="headerlink" href="#vertical-text" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="style_properties.html#style-property-vertical"><code class="xref std std-propref docutils literal notranslate"><span class="pre">vertical</span></code></a> スタイルが適切に設定されていると、Ren'Py は縦書きテキストを生成します。そのテキストは上から下。右から左に書かれます(訳注: 標準のsay, nvl スクリーンは縦書きをサポートしていません。 <a class="reference external" href="https://akakyouryuu.com/renpy/renpy%e3%81%a7%e7%b8%a6%e6%9b%b8%e3%81%8d%e3%82%92%e3%81%99%e3%82%8b/">参照</a>)。</p>
+<p>縦書きテキストに作用する2つのテキストタグがあります。</p>
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-horiz">
+<span class="sig-name descname"><span class="pre">horiz</span></span><a class="headerlink" href="#text-tag-horiz" title="Link to this definition"> link</a></dt>
+<dd><p>縦書きテキスト内に横書きテキストを含めます。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-vert">
+<span class="sig-name descname"><span class="pre">vert</span></span><a class="headerlink" href="#text-tag-vert" title="Link to this definition"> link</a></dt>
+<dd><p>横書きテキスト内に縦書きテキストを含めます(これは縦向きの回転を行いません)。</p>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>フォントが縦書きテキストの情報を含んでいない場合、Ren'Py は横書きテキストの情報から縦書き用の情報を生成しようとします。行間隔は Ren'Py のリリースごとに異なる可能性があります。</p>
+</div>
+</section>
+</section>
+<section id="ruby-text">
+<span id="id2"></span><h2>ルビテキスト<a class="headerlink" href="#ruby-text" title="Link to this heading"> link</a></h2>
+<p>ルビテキスト (ふりがな表記とも言います) は、文字や単語の上に小さなテキストを配置する方法です。貴方のゲームでルビテキストをサポートするためには必要な手順があります。</p>
+<p>まずは、ルビテキストのスタイルを設定します。次のスタイル変更が必要です:</p>
+<ol class="arabic simple">
+<li><p>ルビテキストに十分な垂直スペースを残すために、 <a class="reference internal" href="style_properties.html#style-property-line_leading"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_leading</span></code></a> や <a class="reference internal" href="style_properties.html#style-property-ruby_line_leading"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ruby_line_leading</span></code></a> プロパティーを使います。</p></li>
+<li><p>新しく名前をつけたスタイルを作ります。このスタイルの <a class="reference internal" href="style_properties.html#style-property-size"><code class="xref std std-propref docutils literal notranslate"><span class="pre">size</span></code></a> などのプロパティーは、ルビテキストに合うように設定します。</p></li>
+<li><p>新しいスタイル <code class="xref std std-propref docutils literal notranslate"><span class="pre">yoffse</span></code> を設定し、ルビテキストがベースラインの上に来るようにします。</p></li>
+<li><p>テキストスタイルの <a class="reference internal" href="style_properties.html#style-property-ruby_style"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ruby_style</span></code></a> フィールドは、 dialogue と history window text の両方で新しく作成されたスタイルに設定されるべきです。</p></li>
+</ol>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="na">ruby_style</span> <span class="k">is</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">size</span> <span class="mi">12</span>
+    <span class="na">yoffset</span> <span class="o">-</span><span class="mi">20</span>
+    <span class="na">color</span> <span class="kc">None</span> <span class="c1"># Use the same color as the parent text.</span>
+
+<span class="k">style</span> <span class="n">say_dialogue</span><span class="p">:</span>
+    <span class="n">ruby_line_leading</span> <span class="mi">12</span>
+    <span class="na">ruby_style</span> <span class="k">style</span><span class="o">.</span><span class="na">ruby_style</span>
+
+<span class="k">style</span> <span class="n">history_text</span><span class="p">:</span>
+    <span class="n">ruby_line_leading</span> <span class="mi">12</span>
+    <span class="na">ruby_style</span> <span class="k">style</span><span class="o">.</span><span class="na">ruby_style</span>
+</pre></div>
+</div>
+<p>(<code class="docutils literal notranslate"><span class="pre">style.style_name</span></code> を使用してこの目的でスタイルを参照します)</p>
+<p>一旦 Ren'Py が設定されると、ルビテキストが 2 つの方法で組み込めるようになります。</p>
+<p><strong>隅付きかっこ</strong> ルビテキストはそれを2バイトの隅付き括弧 (【】) で囲み、1バイトまたは2バイトの縦線 (｜ または |) で上下のテキストを分けて書けます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Ruby can be used for furigana (【東｜とう】 【京｜きょう】)."</span>
+
+<span class="n">e</span> <span class="s2">"It's also used for translations (【東京｜Tokyo】)."</span>
+</pre></div>
+</div>
+<p>ルビテキストは縦線があるときのみ実行されます。隅付き括弧自体は二重にして台詞に含められます。隅付き括弧のルビテキストは他のテキストタグを含みません。</p>
+<p><strong>{rt} と {rb} テキストタグ</strong> {rt} タグは、1文字以上の文字がルビテキストとして表示されるようにマークします。ルビテキストの前に {rb} タグで囲まれたテキストがあると、ルビはその上で中央寄せされます。そうでなければ、直前の一文字の上で中央寄せされます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Ruby can be used for furigana (東</span><span class="si">{rt}</span><span class="s2">とう{/rt} 京</span><span class="si">{rt}</span><span class="s2">きょう{/rt})."</span>
+
+<span class="n">e</span> <span class="s2">"It's also used for translations (</span><span class="si">{rb}</span><span class="s2">東京{/rb}</span><span class="si">{rt}</span><span class="s2">Tokyo{/rt})."</span>
+</pre></div>
+</div>
+<p>クリエータは、ルビテキストがテキストの境界を超えないようにしなければなりません。そのようなエラーが起こらないように、そのテキストの先頭や左右に文字間のスペースを開ける必要があるかもしれません。</p>
+<p>Ren'Py は代替テキストタグもサポートします。これは {rt} の代わりに {art} テキストタグで始まり、( <a class="reference internal" href="style_properties.html#style-property-ruby_style"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ruby_style</span></code></a> の代わりに) <a class="reference internal" href="style_properties.html#style-property-altruby_style"><code class="xref std std-propref docutils literal notranslate"><span class="pre">altruby_style</span></code></a> プロパティーを使用します。</p>
+</section>
+<section id="fonts">
+<h2>フォント<a class="headerlink" href="#fonts" title="Link to this heading"> link</a></h2>
+<p>Ren'Pyは、OpenType、TrueType、WOFF、およびWOFF2フォーマットの拡大縮小可能なフォントをサポートしています。</p>
+<p>拡大縮小可能なフォントは文字列としてそのフォントファイル名を与えて指定されます。フォントは <code class="file docutils literal notranslate"><span class="pre">game</span></code> ディレクトリーとアーカイブファイルで検索されます。フォントが見つからなければ <code class="file docutils literal notranslate"><span class="pre">fonts/</span></code> 接頭辞を使用します。例えば、 <code class="docutils literal notranslate"><span class="pre">test.ttf</span></code> を探すとき、 Ren'Py は <code class="file docutils literal notranslate"><span class="pre">game/test.ttf</span></code> を探し、次に <code class="file docutils literal notranslate"><span class="pre">game/fonts/test.ttf</span></code> を探します(アーカイブファイル内も検索します)。</p>
+<p>Ren'Py は、複数のフォントを定義している True/OpenType コレクションもサポートしています。コレクションにアクセスするときは、0 から始まるフォントインデクス、アットマーク、そしてファイル名の順に使ってください。例えば、 「0@font.ttc」 がコレクションの最初のフォントなら、次は「1@font.ttc」 などとなります。</p>
+<p>Ren'Pyはあらゆるサイズのフォントファイルをサポートしていますが(システムメモリの制限があります)、WOFF2圧縮ツールは非常に大きなフォントファイルで問題が発生する可能性があります。これについては <a class="reference external" href="https://github.com/renpy/renpy/issues/6605">github bug 6605</a> を参照してください。</p>
+<section id="font-replacement">
+<h3>フォントの置き換え<a class="headerlink" href="#font-replacement" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="config.html#var-config.font_replacement_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_replacement_map</span></code></a> 変数は、フォントを対応付けるのに使われます。フォントのファイル名、ボールド体、イタリック体の組合せをべつの同様の組合せと対応付けられます。これにより、自動的に生成されるイタリック体の代わりに適切なイタリック体を使用できます。</p>
+<p>このようなマッピングによって Deja Vu Sans font のイタリック版を公式の斜体版に置き換えます (web で斜体版をダウンロードする必要があります)。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">font_replacement_map</span><span class="p">[</span><span class="s2">"DejaVuSans.ttf"</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"DejaVuSans-Oblique.ttf"</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>このマッピングでイタリックテキストの見た目が向上します。</p>
+</section>
+<section id="font-names-and-aliases">
+<h3>フォント名とエイリア<a class="headerlink" href="#font-names-and-aliases" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="config.html#var-config.font_name_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_name_map</span></code></a> 変数を使用してフォントの名前やエイリアスを指定出来ます。これにより 2 つのことが可能になります : まず <code class="docutils literal notranslate"><span class="pre">{font}</span></code> タグを使用した台詞をより短く、簡単に使用できるようにします。 : 第二にそれらのタグで <a class="reference internal" href="#fontgroup"><span class="std std-ref">フォントグループ</span></a> が使用出来るようにします</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">font_name_map</span><span class="p">[</span><span class="s2">"jap"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"electroharmonix.ttf"</span>
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">font_name_map</span><span class="p">[</span><span class="s2">"tjap"</span><span class="p">]</span> <span class="o">=</span> <span class="n">FontGroup</span><span class="p">()</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"OrthodoxHerbertarian.ttf"</span><span class="p">,</span> <span class="s2">"A"</span><span class="p">,</span> <span class="s2">"Z"</span><span class="p">)</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"electroharmonix.ttf"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">yamato</span><span class="p">:</span>
+    <span class="n">e</span> <span class="s2">"Sorry, what does {font=jap}Black holes and revelations{/font} mean ?"</span>
+    <span class="n">y</span> <span class="s2">"You pronounce it {font=tjap}Black Holes And Revelations{/font}."</span> <span class="c1"># the capital letters appear in OrthodoxHerbertarian</span>
+</pre></div>
+</div>
+</section>
+<section id="font-groups">
+<span id="fontgroup"></span><h3>フォントグループ<a class="headerlink" href="#font-groups" title="Link to this heading"> link</a></h3>
+<p>マルチ言語のゲームを作成するとき、制作者が意図した雰囲気を保ちつつ、一つのフォントですべてのゲームが使用するシステムをカバーすることは多分不可能です。これをサポートするために、 Ren'Py はフォントグループをサポートして二つ以上のフォントから文字を受け取って一つのフォントに合成出来るようにします。</p>
+<p>フォントグループを作成するためには、 <a class="reference internal" href="#FontGroup" title="FontGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">FontGroup</span></code></a>  オブジェクトを作成し、その <code class="docutils literal notranslate"><span class="pre">.add</span></code> メソッドを一回以上呼び出してください。フォントグループはフォント名が使用可能などこででも使用できます。 add メソッドはユニコードの文字コードの最初と最後を引数に受け取って範囲とし、ある文字コードに対してはそれをカバーする最初の範囲が使用されます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">font</span> <span class="n">FontGroup</span><span class="p">()</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"english.ttf"</span><span class="p">,</span> <span class="mh">0x0020</span><span class="p">,</span> <span class="mh">0x007f</span><span class="p">)</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"japanese.ttf"</span><span class="p">,</span> <span class="mh">0x0000</span><span class="p">,</span> <span class="mh">0xffff</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="FontGroup">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">FontGroup</span></span><a class="headerlink" href="#FontGroup" title="Link to this definition"> link</a></dt>
+<dd><p>フォントグループは一つのフォントとして使用されます。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="FontGroup.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">font</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_increment</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#FontGroup.add" title="Link to this definition"> link</a></dt>
+<dd><p><cite>font</cite> と文字の範囲を関連づけます。</p>
+<dl class="simple">
+<dt><cite>start</cite></dt><dd><p>範囲の始まりです。これは一文字の文字列か、ユニコードのコードポイントの整数です。</p>
+</dd>
+<dt><cite>end</cite></dt><dd><p>範囲の終わりです。これは1文字の文字列か、ユニコードコードポイントの整数です。 start が None ならこれは無視されます。</p>
+</dd>
+<dt><cite>target</cite></dt><dd><p>与えられれば、特定の範囲の文字を、 target_increment の設定に合わせて指定のフォントの特定の文字に割り当てます。これは1文字の文字列またはユニコードコードポイントの整数です。その文字が既に追加されていればこれは無視されます。</p>
+</dd>
+<dt><cite>target_increment</cite></dt><dd><p>True なら、 [start, end] の範囲が [target, target+end-start] の範囲に対応付けられます。 False なら、その範囲の全ての文字がそのターゲット文字に関連づけられます。</p>
+</dd>
+</dl>
+<p>複数回の .add() 呼び出しが同じ文字を含めるときは最初の呼び出しが優先されます。</p>
+<p>これは FontGroup を返すので、何回も .add() を呼び出して数珠つなぎに出来ます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="FontGroup.remap">
+<span class="sig-name descname"><span class="pre">remap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cha</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#FontGroup.remap" title="Link to this definition"> link</a></dt>
+<dd><p>1つまたは複数の文字をある単一の文字にリマップします。</p>
+<dl class="simple">
+<dt><cite>cha</cite></dt><dd><p>リマップする文字または文字群です。これは一文字の文字列か、ユニコードコードポイントの整数、またはそのどちらかのイテレータです。</p>
+</dd>
+<dt><cite>target</cite></dt><dd><p>リマップ先の文字です。これは1文字の文字列又はユニコードコードポイントの整数です。</p>
+</dd>
+</dl>
+<p>(add や remap により)既にリマップされているどの指定の文字も無視されますが、その FontGroup にデフォルトフォントが無ければ、どんな文字も先に追加されていなければなりません。</p>
+<p>同じ理由で、このメソッドも FontGroup を返します。</p>
+</dd></dl>
+
+</dd></dl>
+
+<p>FontGroup には <a class="reference internal" href="config.html#var-config.font_name_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_name_map</span></code></a> を使用した名前は指定できますが、 フォントとしてファイルパスを受け取るのみで、変数を使用して定義された名前やエイリアスは認識しません。</p>
+</section>
+<section id="image-based-fonts">
+<h3>画像ベースのフォント<a class="headerlink" href="#image-based-fonts" title="Link to this heading"> link</a></h3>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>画像ベースのフォントは、新しいプロジェクトでの使用は推奨されません。フォントにグラフィック効果を適用するには、テキストシェーダーを使用します。</p>
+</div>
+<p>画像ベースのフォントは、次の登録関数の何れかを呼び出いて登録できます。画像ベースのフォントの登録には、名前、大きさ、ボールド体、イタリック体、下線付きを指定する必要があります。これらすべてのプロパティーが登録されたフォントに合致すれば、その登録されたフォントが使われます。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_bmfont">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_bmfont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">italics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">underline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_bmfont" title="Link to this definition"> link</a></dt>
+<dd><p>これは、与えられた詳細の BMFont を登録します。なお、size, bold, italic, および underline はすべて (マッチングに使われる) 助言的なものであり、フォントの外見を変えるものではありません。</p>
+<p>BMPFont を作成するツールは <a class="reference external" href="http://www.angelcode.com/products/bmfont/">BMFont home page</a> をご覧ください。Ren'Py は、filename パラメーターが BMFont テキストフォーマットのファイルであるとを想定しており、それは 32-bit フォントを記述するものです。アルファチャンネルにはフォント情報がなければならず、 Red, Green, および Blue チャンネルにはそれぞれの色が設定されているはず。画像ファイル、カーニング、その他の制御情報は BMPFont から読み取られます。</p>
+<p>Ren'Py の全てのインタフェースが確実にレンダリングできるように、BMFont にはラテン文字と一般的な句読点を含めることを推奨します。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>登録するフォントの名前で、文字列です。</p>
+</dd>
+<dt><cite>size</cite></dt><dd><p>登録するフォントのサイズで、整数です。</p>
+</dd>
+<dt><cite>bold</cite></dt><dd><p>登録するフォントがボールド体であるかどうかの 真偽値です。</p>
+</dd>
+<dt><cite>italics</cite></dt><dd><p>登録するフォントがイタリック体であるかどうかの 真偽値です。</p>
+</dd>
+<dt><cite>underline</cite></dt><dd><p>このパラメーターは無視されます。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>BMFont 制御情報を含むファイルです。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_mudgefont">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_mudgefont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">italics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">underline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xml</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacewidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_kern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kerns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_mudgefont" title="Link to this definition"> link</a></dt>
+<dd><p>これは、指定の書体で MudgeFont を登録します。なお、size, bold, italic, および underline はすべて (マッチングに使われる) 助言的なものであり、フォントの外見を変えるものではありません。</p>
+<p>MudgeFonts を作成するツールについては、 <a class="reference external" href="http://www.larryhastings.com/programming/mudgefont/">MudgeFont home page</a> をご覧ください。Ren'Py は、MudgeFont xml ファイルに見つかった文字コードが Unicode 文字番号であると想定しており、負の文字コードを無視します。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>登録するフォントの名前で、文字列です。</p>
+</dd>
+<dt><cite>size</cite></dt><dd><p>登録するフォントのサイズで、整数です。</p>
+</dd>
+<dt><cite>bold</cite></dt><dd><p>登録するフォントがボールド体であるかどうかの 真偽値です。</p>
+</dd>
+<dt><cite>italics</cite></dt><dd><p>登録するフォントがイタリック体であるかどうかの 真偽値です。</p>
+</dd>
+<dt><cite>underline</cite></dt><dd><p>このパラメーターは無視されます。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>MudgeFont 画像を含むファイルの文字列です。この画像は通常 TGA ファイルですが、PNG その他の Ren'Py がサポートするフォーマットにもできます。</p>
+</dd>
+<dt><cite>xml</cite></dt><dd><p>MudgeFont ツールによって生成された情報を含む xml ファイルです。</p>
+</dd>
+<dt><cite>spacewidth</cite></dt><dd><p>空白文字の幅で、整数のピクセル数です。</p>
+</dd>
+<dt><cite>default_kern</cite></dt><dd><p>文字間のデフォルトのカーニング間隔で、ピクセル数です。</p>
+</dd>
+<dt><cite>kerns</cite></dt><dd><p>二文字の文字列から、その文字間に使われるカーニング間隔へのマップです。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_sfont">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_sfont</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">italics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">underline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spacewidth</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">baseline</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default_kern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kerns</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">charset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'!"#$%&amp;\'()*+,-./0123456789:;&lt;=&gt;?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_sfont" title="Link to this definition"> link</a></dt>
+<dd><p>これは、指定の書体で SFont を登録します。なお、size, bold, italic, および underline はすべて (マッチングに使われる) 助言的なものであり、フォントの外見を変えるものではありません。</p>
+<p><a class="reference external" href="http://www.linux-games.com/sfont/">SFont についてのさらなる情報</a></p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>登録するフォントの名前で、文字列です。</p>
+</dd>
+<dt><cite>size</cite></dt><dd><p>登録するフォントのサイズで、整数です。</p>
+</dd>
+<dt><cite>bold</cite></dt><dd><p>登録するフォントがボールド体であるかどうかの 真偽値です。</p>
+</dd>
+<dt><cite>italics</cite></dt><dd><p>登録するフォントがイタリック体であるかどうかの 真偽値です。</p>
+</dd>
+<dt><cite>underline</cite></dt><dd><p>このパラメーターは無視されます。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>登録するフォントの名前で、文字列です。</p>
+</dd>
+<dt><cite>spacewidth</cite></dt><dd><p>空白文字の幅で、整数のピクセル数です。</p>
+</dd>
+<dt><cite>baseline</cite></dt><dd><p>フォントの上端からベースライン (文字を置く不可視のライン) までのピクセルの整数での距離です。このフォントが他のフォントと合成されるときには、ベースラインで合わせられます。負の値だと代わりにフォントの下端からの距離になり、 <code class="docutils literal notranslate"><span class="pre">None</span></code> だとベースラインとの距離は高さと同じになります(つまりフォントの最下端になります)。</p>
+</dd>
+<dt><cite>default_kern</cite></dt><dd><p>文字間のデフォルトのカーニング間隔で、ピクセル数です。</p>
+</dd>
+<dt><cite>kerns</cite></dt><dd><p>二文字の文字列から、その文字間に使われるカーニング間隔へのマップです。</p>
+</dd>
+<dt><cite>charset</cite></dt><dd><p>フォントの文字セットです。画像で見つかる順に文字を含む文字列です。SFont用のデフォルトの文字セットは次の通りです。</p>
+</dd>
+</dl>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>! " # $ % &amp; ' ( ) * + , - . / 0 1 2 3 4 5 6 7 8 9 : ; &lt; = &gt; ?
+@ A B C D E F G H I J K L M N O P Q R S T U V W X Y Z [ \ ] ^ _
+` a b c d e f g h i j k l m n o p q r s t u v w x y z { | } ~
+</pre></div>
+</div>
+</dd></dl>
+
+<p>BMFont の使用例は次のとおりです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_bmfont</span><span class="p">(</span><span class="s2">"bmfont"</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">filename</span><span class="o">=</span><span class="s2">"bmfont.fnt"</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">ebf</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'Eileen'</span><span class="p">,</span> <span class="n">what_font</span><span class="o">=</span><span class="s2">"bmfont"</span><span class="p">,</span> <span class="n">what_size</span><span class="o">=</span><span class="mi">22</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">demo_bmfont</span><span class="p">:</span>
+
+    <span class="n">ebf</span> <span class="s2">"Finally, Ren'Py supports BMFonts."</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="text-displayables">
+<span id="id3"></span><h2>テキストの Displayable<a class="headerlink" href="#text-displayables" title="Link to this heading"> link</a></h2>
+<p>テキストは <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> としても使えます。これによりテキストに transform を適用し、画像であるかのように transform して画面上を移動させられます。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="ParameterizedText">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ParameterizedText</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'default'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ParameterizedText" title="Link to this definition"> link</a></dt>
+<dd><p>これは追加の文字列パラメーターを表示可能な displayable で、文字列を画像のように表示出来ます。これは通常は予め定義された <code class="docutils literal notranslate"><span class="pre">text</span></code> 画像の内部で使用されます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">text</span> <span class="s2">"Hello, World"</span> <span class="k">at</span> <span class="n">truecenter</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+<span class="k">pause</span> <span class="mi">1</span>
+<span class="k">hide</span> <span class="k">text</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>ParameterizedText を直接使用して、別のスタイルプロパティーを持つ同じ画像を定義出来ます。例えば次のように書けます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">top_text</span> <span class="o">=</span> <span class="n">ParameterizedText</span><span class="p">(</span><span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">top_text</span> <span class="s2">"This text is shown at the center-top of the screen"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Text">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">substitute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">slow_done</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tokenized</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Text" title="Link to this definition"> link</a></dt>
+<dd><p>テキストを画面に表示する displayable です。</p>
+<dl class="simple">
+<dt><cite>text</cite></dt><dd><p>画面に表示するテキストです。これは文字列か、文字列または displayable のリストにできます。</p>
+</dd>
+<dt><cite>slow</cite></dt><dd><p>テキストの表示を低速にして一文字づつ打ち出されるようにするかを決定します。None であれば、低速テキストモードは <a class="reference internal" href="style_properties.html#style-property-slow_cps"><code class="xref std std-propref docutils literal notranslate"><span class="pre">slow_cps</span></code></a> スタイルプロパティーによって決定されます。そうでなければ、低速テキストモードを使用するかはこのパラメーターの真偽値によって決定されます。</p>
+</dd>
+<dt><cite>scope</cite></dt><dd><p>None を設定するか、テキスト置換を行うための追加のスコープを提供する辞書を指定します。</p>
+</dd>
+<dt><cite>substitute</cite></dt><dd><p>True なら、テキスト置換が行われます。 False なら行われません。None なら、 <a class="reference internal" href="config.html#var-config.new_substitutions"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.new_substitutions</span></code></a> で制御されます。</p>
+</dd>
+<dt><cite>slow_done</cite></dt><dd><p>None でなく、低速テキストモード (<cite>slow</cite> パラメーターを参照してください) が有効ならば、これはそのテキストの表示が完了したときに引数なしで呼び出される呼び出し可能オブジェクト、または関数です。</p>
+</dd>
+<dt><cite>tokenized</cite></dt><dd><p>True なら、 <cite>text</cite> には文字列ではなくトークンのリスト期待されます。トークンについてはは <a class="reference internal" href="custom_text_tags.html"><span class="doc">カスタムテキストタグ</span></a> を参照ください。</p>
+</dd>
+<dt><cite>**properties</cite></dt><dd><p>他の Displayable のように、 Text も (とりわけ) <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> プロパティーを含むスタイルプロパティーを受け取ります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="text-utility-functions">
+<h2>テキストユーソリティー関数<a class="headerlink" href="#text-utility-functions" title="Link to this heading"> link</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.filter_text_tags">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">filter_text_tags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deny</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.filter_text_tags" title="Link to this definition"> link</a></dt>
+<dd><p>テキストタグがフィルターされた <cite>s</cite>  のコピーを返します。 <cite>allow</cite> と <cite>deny</cite> キーワード引数のどちらかが指定されなければなりません。</p>
+<dl class="simple">
+<dt><cite>allow</cite></dt><dd><p>許可されたタグのセットです。タグがこのリストになければ、除去されます。</p>
+</dd>
+<dt><cite>deny</cite></dt><dd><p>拒否されるタグのセットです。タグがこのリストになければ、文字列に保持されます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.substitute">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">substitute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">translate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.substitute" title="Link to this definition"> link</a></dt>
+<dd><p>翻訳と新しいスタイルフォーマットを文字列 <cite>s</cite> に適用します。</p>
+<dl class="simple">
+<dt><cite>scope</cite></dt><dd><p>None またはフォーマットに使用されるデフォルトの store に追加するスコープです。</p>
+</dd>
+<dt><cite>translate</cite></dt><dd><p>翻訳するかを決定します。</p>
+</dd>
+</dl>
+<p>翻訳とフォーマットが終了した文字列を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.transform_text">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">transform_text</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.transform_text" title="Link to this definition"> link</a></dt>
+<dd><p>テキストタグと置換部分はそのままに、 <cite>s</cite> を変換します。</p>
+<dl class="simple">
+<dt><cite>function</cite></dt><dd><p>実行するテキストに対応する引数で呼び出される関数で、実行するテキストを置き換えた文字列を返すべきです。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">upper</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">s</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span>
+
+<span class="k">$</span> <span class="n">upper_string</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">transform_text</span><span class="p">(</span><span class="s2">"</span><span class="si">{b}</span><span class="s2">Not Upper{/b}"</span><span class="p">,</span> <span class="n">upper</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="slow-text-concerns">
+<h2>低速テキストについて<a class="headerlink" href="#slow-text-concerns" title="Link to this heading"> link</a></h2>
+<p>Ren'Py では、クリエータやユーザーがテキストの表示を低速にできます。この場合、Ren'Py はテキストをテクスチャにレンダリングし、そのテクスチャからスクリーンに長方形をレンダリングします。</p>
+<p>残念ながらこれにより、文字が重複するときにレンダリングが乱れることがあります。このレンダリングの乱れを最小限にするためには、 <a class="reference internal" href="style_properties.html#style-property-line_leading"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_leading</span></code></a> および <a class="reference internal" href="style_properties.html#style-property-line_spacing"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_spacing</span></code></a> を十分大きくとり、行が重複しないようにしてください。最初の行の文字の下部が切り捨てられている、特に line_spacing が負であるなら、 <a class="reference internal" href="style_properties.html#style-property-line_overlap_split"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_overlap_split</span></code></a> を増やすことも考えてください。</p>
+<p>字詰めをしても水平方向の乱れは起こりえますが、この乱れはたった 1 フレームだけなのでそれほど深刻ではありません。</p>
+<p>乱れはメニューやその他のユーザーインターフェースのテキストのような静的なテキストでは問題になりません。</p>
+</section>
+<section id="text-overflow-logging">
+<h2>テキストオーバーフローの記録<a class="headerlink" href="#text-overflow-logging" title="Link to this heading"> link</a></h2>
+<p>Ren'Py はテキストが許可されたエリアからあふれた場合に記録出来ます。テキストオーバーフローの記録を有効化するためには、次の手順が必要です。</p>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="config.html#var-config.debug_text_overflow"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.debug_text_overflow</span></code></a> 変数を True にしましょう。</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-xmaximum"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xmaximum</span></code></a> と <a class="reference internal" href="style_properties.html#style-property-ymaximum"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ymaximum</span></code></a> スタイルをテキストdisplayable かそれを囲むものに適切に設定しましょう。</p></li>
+<li><p>ゲームを起動します。</p></li>
+</ol>
+<p>利用可能なエリアを超えてテキストが表示されると、 Ren'Py は <code class="docutils literal notranslate"><span class="pre">text_overflow.txt</span></code> ファイルにエラーを記録します。</p>
+</section>
+<section id="variable-fonts">
+<span id="id4"></span><h2>Variable フォント<a class="headerlink" href="#variable-fonts" title="Link to this heading"> link</a></h2>
+<p>Ren'Py は OpenType の Variable フォントをサポートしています。これらのフォントは、太さや幅といった複数の軸をサポートしており、これらの軸の値に基づいてフォントの表示を変えられます。 Variable フォントは軸に対して異なる値を提供する名前付きインスタンスも持ちます。例えば、 "bold" という名前のインスタンスは、おそらくフォントの太字バージョンを提供し、 "regular" はより通常のバージョンになります。</p>
+<p>Variable フォントは <a class="reference internal" href="style_properties.html#style-property-shaper"><code class="xref std std-propref docutils literal notranslate"><span class="pre">shaper</span></code></a> スタイルプロパティーで制御される harfbuzz テキストシェイパーの使用を必要とします。これが設定されると、 <a class="reference internal" href="style_properties.html#style-property-instance"><code class="xref std std-propref docutils literal notranslate"><span class="pre">instance</span></code></a> プロパティーは指定されたインスタンスを選択し、 <a class="reference internal" href="style_properties.html#style-property-axis"><code class="xref std std-propref docutils literal notranslate"><span class="pre">axis</span></code></a> プロパティーは1つ以上の軸の値を設定します。</p>
+<p>これらは gui システムでも設定できます。例えば、次のように使えます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_font</span> <span class="o">=</span> <span class="s2">"nunito.ttf"</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_instance</span> <span class="o">=</span> <span class="s2">"light"</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_axis</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"width"</span> <span class="p">:</span> <span class="mi">125</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>これは light インスタンスを使用し、幅をワイドにします。</p>
+<p>インスタンスが指定されなければ、 Ren'Py のデフォルトは、太字でないテキストには "regular", 太字のテキストには "bold" となります。</p>
+<p>Variable フォントの使用をサポートするテキストタグが2つあります。</p>
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-instance">
+<span class="sig-name descname"><span class="pre">instance</span></span><a class="headerlink" href="#text-tag-instance" title="Link to this definition"> link</a></dt>
+<dd><p>インスタンスタグは使用されるインスタンスを変更します。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"This is {instance=heavy}heavy{/instance} text."</span>
+</pre></div>
+</div>
+<p>インスタンスタグが使用されると、 axis プロパティーは上書きされます。</p>
+</dd></dl>
+
+<dl class="std text-tag">
+<dt class="sig sig-object std" id="text-tag-axis">
+<span class="sig-name descname"><span class="pre">axis</span></span><a class="headerlink" href="#text-tag-axis" title="Link to this definition"> link</a></dt>
+<dd><p>axis タグは、1 つまたは複数の軸の値を変更します。例えば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"This is {axis:width=125}wide{/axis} text."</span>
+</pre></div>
+</div>
+<p>axis タグは複数回使用でき、その値は組み合わされます。</p>
+<blockquote>
+<div><p>"This is {axis:width=125}{axis:weight=200}wide and bold{/axis}{/axis} text."</p>
+</div></blockquote>
+<p>等号の右辺の値は浮動小数点数であることが期待されます。</p>
+</dd></dl>
+
+<p>フォントの利用可能なインスタンスと軸を取得するには、 <a class="reference internal" href="#renpy.variable_font_info" title="renpy.variable_font_info"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.variable_font_info()</span></code></a> 関数を使用します。この関数はコンソールからの呼び出しを想定しています。この関数にアクセスするには、shift+Oを押してコンソールを開き、次のように入力します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="n">variable_font_info</span><span class="p">(</span><span class="s2">"nunito.ttf"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これは nunito.ttf フォントの情報を表示します。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.variable_font_info">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">variable_font_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">font</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.variable_font_info" title="Link to this definition"> link</a></dt>
+<dd><p>Variable フォントに関する情報を返し、そのフォントが利用不能なら None を返します。</p>
+<dl class="simple">
+<dt><cite>font</cite></dt><dd><p>フォント名の文字列です。</p>
+</dd>
+</dl>
+<p>返り値は次のフィールドを持つオブジェクトです。 :</p>
+<dl>
+<dt><cite>instance</cite></dt><dd><p>キーがフォントの名前付きインスタンスの名前である辞書(例えば、 'light', 'regular', 'bold', 'heavy') です。値は無視できます。</p>
+</dd>
+<dt><cite>axis</cite></dt><dd><p>フォントの軸の名前を、以下のフィールドを持つオブジェクトにマッピングする辞書です :</p>
+<dl class="simple">
+<dt><cite>minimum</cite></dt><dd><p>軸の最小値です。</p>
+</dd>
+<dt><cite>default</cite></dt><dd><p>軸のデフォルト値です。</p>
+</dd>
+<dt><cite>maximum</cite></dt><dd><p>軸の最大値です。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p>この関数が返すオブジェクトとその中のデータを変更してはいけません。</p>
+<p>この関数は、Ren Pyの表示が初期化された後にコンソールから呼び出されることのみを想定しており、人が読める形式で出力されます。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="voice.html" class="btn btn-neutral float-left" title="ボイス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="translation.html" class="btn btn-neutral float-right" title="翻訳" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

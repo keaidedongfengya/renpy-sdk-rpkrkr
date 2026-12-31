@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>樣式特性(property) — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/style_properties.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="界面和界面語言" href="screens.html">
+    <link rel="prev" title="樣式(style)" href="style.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">樣式特性(property)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#style-property-prefixes">樣式特性前綴</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#style-property-values">樣式特性的值</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#absolute"><code class="docutils literal notranslate"><span class="pre">absolute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#position"><code class="docutils literal notranslate"><span class="pre">position()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#style-prefix-search">樣式前綴搜索</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#list-of-all-style-properties">所有樣式特性的列表</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#position-style-properties">位置樣式特性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text-style-properties">文本樣式特性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#window-style-properties">窗口樣式特性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#button-style-properties">按鈕樣式特性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bar">條(bar)樣式特性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#box">方框(box)樣式特性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#grid">網格(grid)樣式特性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fixed-style-properties">固定布局的樣式特性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#margin-style-properties">邊距樣式特性</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../style_properties.html">English</a> <a lang="zh-CN" href="../zh-CN/style_properties.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/style_properties.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">樣式特性(property)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/style_properties.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../style_properties.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="property">
+<span id="style-properties"></span><h1>樣式特性(property)<a class="headerlink" href="#property" title="Link to this heading"></a></h1>
+<p>(譯者註：property一詞通常翻譯成“屬性”。鑑於文件中的attribute也可以翻譯成“屬性”。為了防止混淆，將property翻譯為“特性”。)</p>
+<p>樣式特性與 <a class="reference internal" href="style.html"><span class="doc">樣式</span></a> 相關，控制可視組件的顯示方式。樣式特性出現時可以沒有前綴，這種情況下樣式特性應用於所有狀態的可視組件；帶前綴的樣式特性則限制了應用組件的狀態。</p>
+<section id="style-property-prefixes">
+<span id="id1"></span><h2>樣式特性前綴<a class="headerlink" href="#style-property-prefixes" title="Link to this heading"></a></h2>
+<p>增加前綴可以從樣式特性名稱上就能看出作用於哪些狀態的可視組件，比如得到焦點或者被選擇狀態。例如，某個按鈕可以在滑鼠懸停其上的時候改變顏色，或者提示按鈕對應的選項就是目前使用的選項。</p>
+<p>可視組件總共有5種狀態可用作樣式特性前綴。</p>
+<dl class="simple">
+<dt><em class="dfn">insensitive</em></dt><dd><p>當用戶與無法與可視組件互動時使用。</p>
+</dd>
+<dt><em class="dfn">idle</em></dt><dd><p>當可視組件即沒有獲得焦點也沒有被選中時使用。</p>
+</dd>
+<dt><em class="dfn">hover</em></dt><dd><p>當可視組件獲得焦點但沒有被選中時使用。</p>
+</dd>
+<dt><em class="dfn">selected_idle</em></dt><dd><p>當可視組件未獲得焦點但被選中時使用。</p>
+</dd>
+<dt><em class="dfn">selected_hover</em></dt><dd><p>當可視組件獲得焦點且被選中時使用。</p>
+</dd>
+</dl>
+<p>按鈕和條類可視組件(包括他們的各類變種)在收到事件消息後，會更新自身和子組件的狀態。例如，當用戶把滑鼠移動到某個未被選擇的按鈕上方，按鈕及其子組件都會把狀態改為hover。</p>
+<p>樣式特性前綴名允許外延。這裡是一個前綴狀態及其能外延的所有可視組件狀態映射關係。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>prefix</p></th>
+<th class="head"><p>前綴所對應的狀態</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>（無前綴）</p></td>
+<td><p>insensitive, idle, hover, selected_idle, selected_hover</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">idle_</span></code></p></td>
+<td><p>idle, selected_idle</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hover_</span></code></p></td>
+<td><p>hover, selected_hover</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selected_</span></code></p></td>
+<td><p>selected_idle, selected_hover</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">insensitive_</span></code></p></td>
+<td><p>insensitive</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selected_idle_</span></code></p></td>
+<td><p>selected_idle</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selected_hover_</span></code></p></td>
+<td><p>selected_hover</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selected_insensitive_</span></code></p></td>
+<td><p>selected_insensitive</p></td>
+</tr>
+</tbody>
+</table>
+<p>我們可以使用一個文本按鈕實際示範一下。文本按鈕使用兩個預設的樣式： <code class="docutils literal notranslate"><span class="pre">button</span></code> 用於按鈕本身， <code class="docutils literal notranslate"><span class="pre">button_text</span></code> 用於按鈕上的文本。 <a class="reference internal" href="#style-property-background"><code class="xref std std-propref docutils literal notranslate"><span class="pre">background</span></code></a> 樣式特性設置按鈕的背景， <a class="reference internal" href="#style-property-color"><code class="xref std std-propref docutils literal notranslate"><span class="pre">color</span></code></a> 特性設置文本顏色：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 當按鈕為insensitive狀態時，背景為灰色；hover狀態是，背景為淺藍；</span>
+<span class="c1"># 其他情況下，背景為深藍。</span>
+<span class="k">style</span> <span class="k">button</span><span class="p">:</span>
+    <span class="na">background</span> <span class="s2">"#006"</span>
+    <span class="na">insensitive_background</span> <span class="s2">"#444"</span>
+    <span class="na">hover_background</span> <span class="s2">"#00a"</span>
+
+<span class="c1"># 當按鈕為selected狀態時，文本為黃色；其他情況下為白色。</span>
+<span class="k">style</span> <span class="n">button_text</span><span class="p">:</span>
+    <span class="na">color</span> <span class="s2">"#fff"</span>
+    <span class="na">selected_color</span> <span class="s2">"#ff0"</span>
+</pre></div>
+</div>
+</section>
+<section id="style-property-values">
+<span id="id2"></span><h2>樣式特性的值<a class="headerlink" href="#style-property-values" title="Link to this heading"></a></h2>
+<p>每種樣式特性對應每種特定類型的數據。許多特性值都是標準的python數據類型，有一些是novel類型。這裡會對這些novel類型的數據進行詳細說明。</p>
+<dl class="glossary">
+<dt id="term-position">position<a class="headerlink" href="#term-position" title="Link to this term"></a></dt><dd><p>position用於指定以左上角為原點的坐標系中的位置。(對position來說，可用區域由可視組件所在的圖層給定，如果沒有圖層就是整個界面。對anchor來說，可用區域是其自身可視組件的大小。)</p>
+<p>position值的表示結果與數據類型有關：</p>
+<dl class="simple">
+<dt>int (比如 0、1、37或42)</dt><dd><p>整數的表示結果為像質數，從可用區域最左邊或頂邊算起。</p>
+</dd>
+<dt>float (比如 0.0、0.5或1.0)</dt><dd><p>浮點數的表示結果為可用區域的一個比例。例如，0.5表示區域內某條邊的中點，1.0表示右側邊或者底邊。</p>
+</dd>
+</dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="absolute">
+<span class="sig-name descname"><span class="pre">absolute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#absolute" title="Link to this definition"></a></dt>
+<dd><p>例如，當 <code class="docutils literal notranslate"><span class="pre">a</span></code> 和 <code class="docutils literal notranslate"><span class="pre">b</span></code> 類型相同，均為float或int型時，可以使用 <code class="docutils literal notranslate"><span class="pre">absolute(100.25)</span></code> 或 <code class="docutils literal notranslate"><span class="pre">absolute(a+b)</span></code> 。</p>
+<p>當啟用精確子像素(subpixel-precise)渲染時，<code class="docutils literal notranslate"><span class="pre">absolute</span></code> 類型的值表示以界面左上角開始計的像質數，</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="position">
+<span class="sig-name descname"><span class="pre">position</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">absolute</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">relative</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#position" title="Link to this definition"></a></dt>
+<dd><p>例如，<code class="docutils literal notranslate"><span class="pre">position(-10,</span> <span class="pre">.5)</span></code>。</p>
+<p><cite>absolute</cite> 表示絕對坐標，<cite>relative</cite> 表示相對比例。兩者(都換算成absolute類型後)相加的結果決定最後坐標。</p>
+<p>使用該函數時必須傳兩個參數，否則會產生不確定的結果。</p>
+</dd></dl>
+
+</dd>
+<dt id="term-displayable">displayable<a class="headerlink" href="#term-displayable" title="Link to this term"></a></dt><dd><p>任意可視組件。若某個可視組件名包含某個類似“[prefix_]”的子串，就會按照如下描述進行前綴搜索。</p>
+</dd>
+<dt id="term-color">color<a class="headerlink" href="#term-color" title="Link to this term"></a></dt><dd><p>Ren’Py中的color可以寫作以符號(#)開頭、後面接十六進制的字串。十六進制字串長度可以為3或4的整數倍，分別對應幾種顏色。</p>
+<p>十六進制字串為3的整數倍時，分別對應紅、綠、藍三種顏色。十六進制字串為4的整數倍時，分別對應紅、綠、藍和alpha通道值。舉例：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">"#f00"</span></code> 和 <code class="docutils literal notranslate"><span class="pre">"#ff0000"</span></code> 表現為不透明的純紅。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"#0f08"</span></code> 和 <code class="docutils literal notranslate"><span class="pre">#00ff0080"</span></code> 表現為某種半透明的綠色。</p></li>
+</ul>
+<p>顏色代碼規律和用於HTML的顏色代碼相同。</p>
+<p>color也可以用一個4元素的元組，每個元素都是介於0到255的整數，順序對應紅、綠、藍和alpha通道值。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">255,</span> <span class="pre">255)</span></code> 表現為完全不透明的藍色。</p></li>
+</ul>
+<p>最後，color可以是 <a class="reference internal" href="color_class.html#Color" title="Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a> 類的一個實例。</p>
+</dd>
+</dl>
+<section id="style-prefix-search">
+<span id="id3"></span><h3>樣式前綴搜索<a class="headerlink" href="#style-prefix-search" title="Link to this heading"></a></h3>
+<p>當某個樣式特性包含“[prefix_]”可替換前綴，就會進行前綴搜索。前綴搜索會尋找沒一種狀態前綴，根據原特性已經明確聲明過的資訊。</p>
+<p>舉例，如果我們有如下腳本：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">button</span><span class="p">:</span>
+    <span class="na">hover_background</span> <span class="s2">"[prefix_]background.png"</span>
+</pre></div>
+</div>
+<p>樣式前綴搜索會分別搜索hover和selected_hover狀態。前綴的搜索基於樣式特性定義語句中的state值。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>state</p></th>
+<th class="head"><p>搜尋順序</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>idle</p></td>
+<td><p>“idle_”, “”</p></td>
+</tr>
+<tr class="row-odd"><td><p>hover</p></td>
+<td><p>“hover_”, “”,</p></td>
+</tr>
+<tr class="row-even"><td><p>insensitive</p></td>
+<td><p>“insensitive_”, “”, “idle_”</p></td>
+</tr>
+<tr class="row-odd"><td><p>selected_idle</p></td>
+<td><p>“selected_idle_”, “idle_”, “selected_”, “”</p></td>
+</tr>
+<tr class="row-even"><td><p>selected_hover</p></td>
+<td><p>“selected_hover_”, “hover_”, “selected_”, “”</p></td>
+</tr>
+<tr class="row-odd"><td><p>selected_insensitive</p></td>
+<td><p>“selected_insensitive_”, “hover_”, “selected_”, “”, “selected_idle_”, “idle_”</p></td>
+</tr>
+</tbody>
+</table>
+<p>樣式前綴搜索按上面表格給出的順序進行。然後Ren’Py會堅持是否有符合那個名稱的可載入文件或者圖像存在。如果文件或圖像存在，樣式前綴搜索就會結束，並且使用找到的可視組件。否則，搜索會繼續嘗試下一個前綴。</p>
+<p>樣式前綴會傳給可視組件，不需要用戶輸入。</p>
+<p>這裡是一個樣例，示範這個功能如何使用。假設文件“idel_button.png”和“hover_button.png”存在(並且不存在其他以“button.png”字串結尾的其他文件)：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">button</span><span class="p">:</span>
+    <span class="na">background</span> <span class="s2">"[prefix_]button.png"</span>
+</pre></div>
+</div>
+<p>等效於：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">button</span><span class="p">:</span>
+    <span class="na">idle_background</span> <span class="s2">"idle_button.png"</span>
+    <span class="na">hover_background</span> <span class="s2">"hover_button.png"</span>
+    <span class="na">insensitive_background</span> <span class="s2">"idle_button.png"</span>
+
+    <span class="na">selected_idle_background</span> <span class="s2">"idle_button.png"</span>
+    <span class="na">selected_hover_background</span> <span class="s2">"hover_button.png"</span>
+    <span class="na">selected_insensitive_background</span> <span class="s2">"idle_button.png"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="list-of-all-style-properties">
+<span id="id4"></span><h2>所有樣式特性的列表<a class="headerlink" href="#list-of-all-style-properties" title="Link to this heading"></a></h2>
+<p>樣式特性控制各種可視組件的外觀。但並不是所有特性都能應用於所有可視組件，所以我們將特性分了幾個組。</p>
+<section id="position-style-properties">
+<span id="id5"></span><h3>位置樣式特性<a class="headerlink" href="#position-style-properties" title="Link to this heading"></a></h3>
+<p>這類特性可以應用於所有可視組件，大部分通過布局(layout)控制可視組件在區域內的位置，或者不使用布局(layout)時直接控制在整個界面的位置。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-alt">
+<span class="sig-name descname"><span class="pre">alt</span></span> <span class="pre">-</span>  <span class="pre">string</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-alt" title="Link to this definition"></a></dt>
+<dd><p>當self-voicing啟用時，備選文本會用於可視組件。詳見 <a class="reference internal" href="self_voicing.html"><span class="doc">自動語音</span></a> 章節內容。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xpos">
+<span class="sig-name descname"><span class="pre">xpos</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-xpos" title="Link to this definition"></a></dt>
+<dd><p>可視組件相對於可選區域左端的位置。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ypos">
+<span class="sig-name descname"><span class="pre">ypos</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-ypos" title="Link to this definition"></a></dt>
+<dd><p>可視組件相對於可選區域頂端的位置。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-pos">
+<span class="sig-name descname"><span class="pre">pos</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(position,</span> <span class="pre">position)</span><a class="headerlink" href="#style-property-pos" title="Link to this definition"></a></dt>
+<dd><p>將xpos和ypos放入一個元組，分別作為元組的第一個和第二個元素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xanchor">
+<span class="sig-name descname"><span class="pre">xanchor</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-xanchor" title="Link to this definition"></a></dt>
+<dd><p>錨點相對於可選區域左端的位置。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yanchor">
+<span class="sig-name descname"><span class="pre">yanchor</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-yanchor" title="Link to this definition"></a></dt>
+<dd><p>錨點相對於可選區域頂端的位置。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-anchor">
+<span class="sig-name descname"><span class="pre">anchor</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(position,</span> <span class="pre">position)</span><a class="headerlink" href="#style-property-anchor" title="Link to this definition"></a></dt>
+<dd><p>將xanchor和yanchor放入一個元組，分別作為元組的第一個和第二個元素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xalign">
+<span class="sig-name descname"><span class="pre">xalign</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-xalign" title="Link to this definition"></a></dt>
+<dd><p>將xpos和xanchor設置為相同值。根據該值將可視組件顯示在界面的某個相對位置上，0.0表示左對齊，0.5表示居中，1.0表示右對齊。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yalign">
+<span class="sig-name descname"><span class="pre">yalign</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-yalign" title="Link to this definition"></a></dt>
+<dd><p>將ypos和yanchor設置為相同值。根據該值將可視組件顯示在界面的某個相對位置上，0.0表示頂端對齊，0.5表示居中，1.0表示底端對齊。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-align">
+<span class="sig-name descname"><span class="pre">align</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(float,</span> <span class="pre">float)</span><a class="headerlink" href="#style-property-align" title="Link to this definition"></a></dt>
+<dd><p>將xalign和yalign放入一個元組，分別作為元組的第一個和第二個元素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xcenter">
+<span class="sig-name descname"><span class="pre">xcenter</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-xcenter" title="Link to this definition"></a></dt>
+<dd><p>將xpos設為該特性的值，將xanchor設為0.5。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ycenter">
+<span class="sig-name descname"><span class="pre">ycenter</span></span> <span class="pre">-</span>  <span class="pre">position</span><a class="headerlink" href="#style-property-ycenter" title="Link to this definition"></a></dt>
+<dd><p>將ypos設為該特性的值，將yanchor設為0.5。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xycenter">
+<span class="sig-name descname"><span class="pre">xycenter</span></span> <span class="pre">-</span>  <span class="pre">tupe</span> <span class="pre">of</span> <span class="pre">(position,</span> <span class="pre">position)</span><a class="headerlink" href="#style-property-xycenter" title="Link to this definition"></a></dt>
+<dd><p>將元祖的第一和第二元素分別設為xcenter和ycenter的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xoffset">
+<span class="sig-name descname"><span class="pre">xoffset</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xoffset" title="Link to this definition"></a></dt>
+<dd><p>給出了水平方向的偏移值，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yoffset">
+<span class="sig-name descname"><span class="pre">yoffset</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-yoffset" title="Link to this definition"></a></dt>
+<dd><p>給出了垂直方向的偏移值，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-offset">
+<span class="sig-name descname"><span class="pre">offset</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-offset" title="Link to this definition"></a></dt>
+<dd><p>將元祖的第一和第二元素分別設為xoffset和yoffset的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xmaximum">
+<span class="sig-name descname"><span class="pre">xmaximum</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xmaximum" title="Link to this definition"></a></dt>
+<dd><p>指定可視組件水平方向尺寸最大值，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ymaximum">
+<span class="sig-name descname"><span class="pre">ymaximum</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ymaximum" title="Link to this definition"></a></dt>
+<dd><p>指定可視組件垂直方向尺寸最大值，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-maximum">
+<span class="sig-name descname"><span class="pre">maximum</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-maximum" title="Link to this definition"></a></dt>
+<dd><p>使用元組指定可視組件尺寸最大值，水平和垂直方向分別使用元組的第一個和第二個元素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xminimum">
+<span class="sig-name descname"><span class="pre">xminimum</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xminimum" title="Link to this definition"></a></dt>
+<dd><p>設置可視組件的最小寬度，單位為像素。僅對可以改變尺寸的可視組件有效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yminimum">
+<span class="sig-name descname"><span class="pre">yminimum</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-yminimum" title="Link to this definition"></a></dt>
+<dd><p>設置可視組件的最小高度，單位為像素。僅對可以改變尺寸的可視組件有效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-minimum">
+<span class="sig-name descname"><span class="pre">minimum</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-minimum" title="Link to this definition"></a></dt>
+<dd><p>使用元組設置xminimum和yminimum。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xsize">
+<span class="sig-name descname"><span class="pre">xsize</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">float</span><a class="headerlink" href="#style-property-xsize" title="Link to this definition"></a></dt>
+<dd><p>將xminimum和xmaximum設置為相同值。該特性對可視組件的寬度生效。如果值是一個浮點數，表示區域寬度的一個比例值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ysize">
+<span class="sig-name descname"><span class="pre">ysize</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">float</span><a class="headerlink" href="#style-property-ysize" title="Link to this definition"></a></dt>
+<dd><p>將yminimum和ymaximum設置為相同值。該特性對可視組件的高度生效。如果值是一個浮點數，表示區域高度的一個比例值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xysize">
+<span class="sig-name descname"><span class="pre">xysize</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int</span> <span class="pre">or</span> <span class="pre">float,</span> <span class="pre">int</span> <span class="pre">or</span> <span class="pre">float)</span><a class="headerlink" href="#style-property-xysize" title="Link to this definition"></a></dt>
+<dd><p>使用元組第一個元素設置xminimum和xmaximum，使用元組的第二個元素設置yminimum和ymaximum。該特性對可視組件的尺寸生效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xfill">
+<span class="sig-name descname"><span class="pre">xfill</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-xfill" title="Link to this definition"></a></dt>
+<dd><p>若為True，可視組件會在水平方向填滿所有可用空間。若不為True，可視組件只占用包含所有子組件的空間。</p>
+<p>僅對可以改變尺寸的可視組件有效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yfill">
+<span class="sig-name descname"><span class="pre">yfill</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-yfill" title="Link to this definition"></a></dt>
+<dd><p>若為True，可視組件會在垂直方向填滿所有可用空間。若不為True，可視組件只占用包含所有子組件的空間。</p>
+<p>僅對可以改變尺寸的可視組件有效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-area">
+<span class="sig-name descname"><span class="pre">area</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int,</span> <span class="pre">int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-area" title="Link to this definition"></a></dt>
+<dd><p>元組內元素可解釋為 (<cite>xpos</cite>, <cite>ypos</cite>, <cite>width</cite>, <cite>height</cite>)。如果把某個可視組件的左上角放在 <cite>xpos</cite> 和 <cite>ypos</cite> 對應的位置，那麼它的尺寸就是 <cite>width</cite> 和 <cite>height</cite>。</p>
+<p>這個特性會把xpos、ypos、xanchor、yanchor、xmaximum、ymaximum、xminimum、yminimum、xfill和yfill自動設置為合適的值。</p>
+<p>但這個特性並不適用於所有的可視組件和布局(layout)。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-mipmap">
+<span class="sig-name descname"><span class="pre">mipmap</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">或</span> <span class="pre">None</span><a class="headerlink" href="#style-property-mipmap" title="Link to this definition"></a></dt>
+<dd><p>該特性控制可視組件創建的紋理是否使用mipmap。該特性只適用於某些可視組件，包括 <a class="reference internal" href="text.html#Text" title="Text"><code class="xref py py-func docutils literal notranslate"><span class="pre">Text()</span></code></a>，<a class="reference internal" href="movie.html#Movie" title="Movie"><code class="xref py py-func docutils literal notranslate"><span class="pre">Movie()</span></code></a> 和 dissolve。</p>
+<p>若非None，預設值從配置項 <a class="reference internal" href="config.html#var-config.mipmap_text"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mipmap_text</span></code></a>，<a class="reference internal" href="config.html#var-config.mipmap_movies"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mipmap_movies</span></code></a> 和
+<a class="reference internal" href="config.html#var-config.mipmap_dissolves"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mipmap_dissolves</span></code></a> 獲取。</p>
+</dd></dl>
+
+</section>
+<section id="text-style-properties">
+<span id="id6"></span><h3>文本樣式特性<a class="headerlink" href="#text-style-properties" title="Link to this heading"></a></h3>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-antialias">
+<span class="sig-name descname"><span class="pre">antialias</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-antialias" title="Link to this definition"></a></dt>
+<dd><p>若為True，默認情況，全真字體(truetype font)文本會使用反鋸齒渲染。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-adjust_spacing">
+<span class="sig-name descname"><span class="pre">adjust_spacing</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">str</span><a class="headerlink" href="#style-property-adjust_spacing" title="Link to this definition"></a></dt>
+<dd><p>若為True，Ren’Py會調整繪製解析度下文本間隙以匹配虛擬解析度下渲染的文本間隙，確保frame和其他容器類內的文本不會被改變。</p>
+<p>若設置為False，文本不會改變字號，但確保在任何窗口大小下布局文本都有足夠空間，這是創作者的職責。</p>
+<p>當字串設置為“horizontal”時，僅在水平方向調整文本。
+當字串設置為“vertical”時，僅在垂直方向調整文本。</p>
+<p>對大多數文本來說都是用預設值True，但在需要 <code class="docutils literal notranslate"><span class="pre">input</span></code> 輸入的情況下使用False。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-altruby_style">
+<span class="sig-name descname"><span class="pre">altruby_style</span></span> <span class="pre">-</span>  <span class="pre">style</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-altruby_style" title="Link to this definition"></a></dt>
+<dd><p>如果為值非None，這應是一個樣式對象。它會用作轉換的ruby文本樣式。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-axis">
+<span class="sig-name descname"><span class="pre">axis</span></span> <span class="pre">-</span>  <span class="pre">dict</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-axis" title="Link to this definition"></a></dt>
+<dd><p>該特性可以設置 <a class="reference internal" href="text.html#variable-fonts"><span class="std std-ref">可變字體</span></a> 的圓形區域軸線(axis)。
+若非None，其應是一個字典，可以根據軸線名尋找對應的值。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">font</span> <span class="s2">"VariableFont.ttf"</span>
+    <span class="na">axis</span> <span class="p">{</span> <span class="s2">"weight"</span> <span class="p">:</span> <span class="mi">500</span><span class="p">,</span> <span class="s2">"width"</span> <span class="p">:</span> <span class="mi">95</span> <span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-black_color">
+<span class="sig-name descname"><span class="pre">black_color</span></span> <span class="pre">-</span>  <span class="pre">color</span><a class="headerlink" href="#style-property-black_color" title="Link to this definition"></a></dt>
+<dd><p>當渲染某個基於圖像的字體時，黑色會被映射為需要的顏色。這個特性對truetype字體無效。</p>
+<p>在處理ruby/片假名文本時，該特性可以是None，表示使用主文本同樣的顏色。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bold">
+<span class="sig-name descname"><span class="pre">bold</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-bold" title="Link to this definition"></a></dt>
+<dd><p>若為True，使用粗體渲染。對全真(truetype)字體來說，這個特性會會綜合提升字體的重量(weight)。這個特性也可能會觸發字體映射，使用
+<a class="reference internal" href="config.html#var-config.font_replacement_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_replacement_map</span></code></a> 配置的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-caret">
+<span class="sig-name descname"><span class="pre">caret</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-caret" title="Link to this definition"></a></dt>
+<dd><p>若非None，其應是一個可視組件。輸入部件會使用這個可視組件顯示在文本的末尾。若為空，會有一條1像素寬的線在行尾閃爍。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-color">
+<span class="sig-name descname"><span class="pre">color</span></span> <span class="pre">-</span>  <span class="pre">color</span><a class="headerlink" href="#style-property-color" title="Link to this definition"></a></dt>
+<dd><p>文本渲染使用的色彩。當使用某個全真(truetype)字體時，字體會直接使用色彩渲染。當使用基於圖像的字體時，白色會映射為指定的色彩。</p>
+<p>在處理ruby/片假名文本時，該特性可以是None，表示使用主文本同樣的顏色。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-emoji_font">
+<span class="sig-name descname"><span class="pre">emoji_font</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-emoji_font" title="Link to this definition"></a></dt>
+<dd><p>該字體用作Emoji表情。遇到一個或多個Emoji表情時會自動替換，但不能使用文本標籤(text tag)。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-first_indent">
+<span class="sig-name descname"><span class="pre">first_indent</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-first_indent" title="Link to this definition"></a></dt>
+<dd><p>首行縮進量，單位是像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-font">
+<span class="sig-name descname"><span class="pre">font</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-font" title="Link to this definition"></a></dt>
+<dd><p>用於渲染文本的字體名稱字串。</p>
+<p>對於全真(truetype)字體檔案來說，該字串通常就是包含字體的檔案名(例如 <code class="docutils literal notranslate"><span class="pre">"DejaVuSans.ttf"</span></code>)。如果需要使用字體集的第二種字體，就在字體名前面加一個數字和@符號，(例如 <code class="docutils literal notranslate"><span class="pre">“0@font.ttc”</span></code> 或 <code class="docutils literal notranslate"><span class="pre">“1@font.ttc”</span></code>)。對於基於圖像的字體來說，該字串是字體註冊時使用的名稱。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-font_features">
+<span class="sig-name descname"><span class="pre">font_features</span></span> <span class="pre">-</span>  <span class="pre">dict</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-font_features" title="Link to this definition"></a></dt>
+<dd><p>若非None，該項是一個字典，對應OpenType布局功能特性的值。
+字典的鍵是OpenType功能特性的4字元標籤，值則是布爾型。</p>
+<p>樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">font</span> <span class="s2">"SomeFont.ttf"</span>
+    <span class="na">font_features</span> <span class="p">{</span> <span class="s2">"liga"</span> <span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"smcp"</span> <span class="p">:</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"calt"</span> <span class="p">:</span> <span class="kc">False</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>OpenType布局功能特性的列表可以參考 <a class="reference external" href="https://learn.microsoft.com/en-us/typography/opentype/spec/featuretags">這裡</a> 。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-hinting">
+<span class="sig-name descname"><span class="pre">hinting</span></span> <span class="pre">-</span>  <span class="pre">str</span><a class="headerlink" href="#style-property-hinting" title="Link to this definition"></a></dt>
+<dd><p>控制字體如何進行微調。可以是以下幾個字串之一：</p>
+<dl class="simple">
+<dt>“auto”</dt><dd><p>預設值，使用Freetype自動微調。</p>
+</dd>
+<dt>“auto-light”</dt><dd><p>在light模式下，強制使用Freetype自動在豎直方向上微調。</p>
+</dd>
+<dt>“bytecode”</dt><dd><p>使用字體中的bytecode微調資訊。</p>
+</dd>
+<dt>“none”</dt><dd><p>對字體不進行微調。</p>
+</dd>
+</dl>
+<p>若該項為True，則會尋找和應用 <a class="reference internal" href="config.html#var-config.font_hinting"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_hinting</span></code></a> 的配置。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-hyperlink_functions">
+<span class="sig-name descname"><span class="pre">hyperlink_functions</span></span> <span class="pre">-</span>  <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(function,</span> <span class="pre">function,</span> <span class="pre">function)</span><a class="headerlink" href="#style-property-hyperlink_functions" title="Link to this definition"></a></dt>
+<dd><p>這是由三個與超連結有關的函數構成的元組。</p>
+<p>第一個元素是超連結樣式函數。當使用一個入參(超連結)調用函數時，會返回得到用於該超連結的樣式對象，比如 <code class="docutils literal notranslate"><span class="pre">style.hyperlink_text</span></code> 。需要注意，樣式對象並不是一個字串。</p>
+<p>第二個元素是超連結點擊函數。當超連結被用戶選中的時候，該函數會被調用。如果該函數返回一個值並且不是None，這個值也會作為互動行為的返回值。</p>
+<p>第三個元素是超連結焦點函數。當超連結獲取焦點時，該函數會被調用，並將超連結作為入參；當超連結失去焦點時，該函數也會被調用，入參使用空值(None)。如果該函數返回一個值並且非空，這個值也會作為互動行為的返回值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-instance">
+<span class="sig-name descname"><span class="pre">instance</span></span> <span class="pre">-</span>  <span class="pre">string</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-instance" title="Link to this definition"></a></dt>
+<dd><p>該項是一個字串，指定 <a class="reference internal" href="text.html#variable-fonts"><span class="std std-ref">可變字體</span></a> 的字體實例。
+例如某個字體具有“Bold”(粗體)實例，就可以將該項設置為“Bold”，顯示的字體就是粗體。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-italic">
+<span class="sig-name descname"><span class="pre">italic</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-italic" title="Link to this definition"></a></dt>
+<dd><p>若為True，使用斜體渲染文本。對全真(truetype)字體來說，這個特性會會綜合提升字體的傾斜度(slant)。這個特性也可能會觸發字體映射，使用
+<a class="reference internal" href="config.html#var-config.font_replacement_map"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.font_replacement_map</span></code></a> 配置的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-justify">
+<span class="sig-name descname"><span class="pre">justify</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-justify" title="Link to this definition"></a></dt>
+<dd><p>若該值為True，單字之間會插入額外的空白，每行文字左右兩端的空白也會增加。段落最後一行的結尾不會發生變化。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-kerning">
+<span class="sig-name descname"><span class="pre">kerning</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-kerning" title="Link to this definition"></a></dt>
+<dd><p>字偶距調整，任意兩個字元之間的空白像質數會增加。(如果要縮小字元之間的空白，該值應該是負數。)</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-language">
+<span class="sig-name descname"><span class="pre">language</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-language" title="Link to this definition"></a></dt>
+<dd><p>控制語言文字族斷行。合法值如下：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">"unicode"</span></code> (default)</dt><dd><p>使用unicode斷行算法，大多數語言的默認項。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"japanese-strict"</span></code></dt><dd><p>使用“strict”法格式化日語文本。禁止在小寫的假名和延音記號前斷行。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"japanese-normal"</span></code></dt><dd><p>使用“normal”法格式化日語文本。允許在小寫的假名、延音標記和某些連字號號後斷行。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"japanese-loose"</span></code></dt><dd><p>使用“loose”法格式化日語文本。允許在小寫的假名、延音標記、疊字元號、不可分割字元、中心化標點符號和後綴的後面斷行；也允許在前綴的前面斷行。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"korean-with-spaces"</span></code></dt><dd><p>使用空白定界的韓語文本。防止臨近的韓語字元之間出現斷行。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"thaic90"</span></code></dt><dd><p>用於泰語文本，使用支持C90編碼的字體。將字元序列映射為PUA字形代碼點，以實現正確的字形位置。
+斷行使用Unicode算法。大多數情況下，泰語文本應該使用 <code class="docutils literal notranslate"><span class="pre">"unicode"</span></code> (預設值)。
+只有在使用Ren’Py 8.4之前的版本，或者使用 <code class="docutils literal notranslate"><span class="pre">"freetype"</span></code> 作為字體渲染器時才需要使用。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"western"</span></code></dt><dd><p>只循序在空白處斷行。適用於大多數語言。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"anywhere"</span></code></dt><dd><p>沒有ruby的任意地方都可以斷行。</p>
+</dd>
+</dl>
+<p>三種日語的斷行模式來源於 <a class="reference external" href="http://www.w3.org/TR/css3-text/#line-break">CSS3文本模組</a>。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-layout">
+<span class="sig-name descname"><span class="pre">layout</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-layout" title="Link to this definition"></a></dt>
+<dd><p>控制每行單字(字)的分配方式。合法值如下：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">"tex"</span></code> (default)</dt><dd><p>使用Knuth-Plass斷行算法。該算法能讓除最後一行之外，各行的長度差異盡可能小。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"subtitle"</span></code></dt><dd><p>使用Knuth-Plass斷行算法，但會使用空格盡可能讓每行長度一致。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"greedy"</span></code></dt><dd><p>每行盡可能多得放入單字(字)。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"nobreak"</span></code></dt><dd><p>不斷行。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-line_leading">
+<span class="sig-name descname"><span class="pre">line_leading</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-line_leading" title="Link to this definition"></a></dt>
+<dd><p>每行所占空間的像質數。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-line_overlap_split">
+<span class="sig-name descname"><span class="pre">line_overlap_split</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-line_overlap_split" title="Link to this definition"></a></dt>
+<dd><p>在慢速文本模式下兩行文本有重疊部分，這部分重疊像素分配給上面那行文本。如果上面那行文本的底部出現了被裁減的情況，就增加該特性的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-line_spacing">
+<span class="sig-name descname"><span class="pre">line_spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-line_spacing" title="Link to this definition"></a></dt>
+<dd><p>每一行下面空間的像質數。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-min_width">
+<span class="sig-name descname"><span class="pre">min_width</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-min_width" title="Link to this definition"></a></dt>
+<dd><p>設置每行的最小寬度。如果某行的寬度小於該值，會使用兩側留白填充至該值。<code class="docutils literal notranslate"><span class="pre">text_align</span></code> 用於指定填充方式。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-newline_indent">
+<span class="sig-name descname"><span class="pre">newline_indent</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-newline_indent" title="Link to this definition"></a></dt>
+<dd><p>若為True，  <a class="reference internal" href="#style-property-first_indent"><code class="xref std std-propref docutils literal notranslate"><span class="pre">first_indent</span></code></a> 的縮進量會應用於每個新行。否則使用 <a class="reference internal" href="#style-property-rest_indent"><code class="xref std std-propref docutils literal notranslate"><span class="pre">rest_indent</span></code></a>
+的縮進量。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-outlines">
+<span class="sig-name descname"><span class="pre">outlines</span></span> <span class="pre">-</span>  <span class="pre">list</span> <span class="pre">of</span> <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">color,</span> <span class="pre">int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-outlines" title="Link to this definition"></a></dt>
+<dd><p>這是一個文本後繪製的輪廓線列表。每個元組指定一種輪廓線，輪廓線從後往前繪製。</p>
+<p>列表中包含 (<cite>size</cite>, <cite>color</cite>, <cite>xoffset</cite>, <cite>yoffset</cite>)
+形式的元組。 <cite>Size</cite> 是字體外沿尺寸，單位為像素。 <cite>Color</cite> 是輪廓線色彩。 <cite>xoffset</cite> 和
+<cite>yoffset</cite> 是輪廓線的位移，單位為像素。</p>
+<p>輪廓線功能可以用於給字體添加投影，方法是將size設為0，偏移量設為非0。</p>
+<p>默認情況下， <cite>size</cite>, <cite>xoffset</cite> 和 <cite>yoffset</cite> 會隨文本一同拉伸。當我們給定absolute類型時，就能禁止拉伸。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">outlines</span> <span class="p">[</span> <span class="p">(</span><span class="n">absolute</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="s2">"#000"</span><span class="p">,</span> <span class="n">absolute</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">absolute</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>這段腳本產生了1像素寬的邊界。</p>
+<p>輪廓線只對全真(truetype)字體有效。
+輪廓線只能對整個文本組件應用時才生效。
+無法應該用在超連結、文本標籤和文本的部分內容。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-outline_scaling">
+<span class="sig-name descname"><span class="pre">outline_scaling</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-outline_scaling" title="Link to this definition"></a></dt>
+<dd><p>遊戲窗口縮放後，該特性決定文字輪廓線的大小和偏移如何縮放。</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">"linear"</span></code></dt><dd><p>預設值，粗輪廓線的最佳方案。窗口縮放係數直接乘以輪廓線大小的值，然後取整。
+輪廓線越粗越好，否則同心的相近粗細輪廓線可能會混在一起看不清。</p>
+<p>縮放後的輪廓線粗細值至少為1像素。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"step"</span></code></dt><dd><p>細輪廓線或多重輪廓線的最佳方案。
+窗口縮放係數向下取整，然後乘以輪廓線粗細和偏移值。
+這樣可以確保多重輪廓線可以同時縮放，不會發生互相遮擋。
+但在不同遊戲窗口尺寸條件下，視覺效果會略有不同。</p>
+<p>窗口縮放係數不小於1。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-prefer_emoji">
+<span class="sig-name descname"><span class="pre">prefer_emoji</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-prefer_emoji" title="Link to this definition"></a></dt>
+<dd><p>某些Unicode字元可以同時解釋為Emoji表情或其他文本。該樣式特性決定這種字元的優先顯示為Emoji表情。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-reading_order">
+<span class="sig-name descname"><span class="pre">reading_order</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-reading_order" title="Link to this definition"></a></dt>
+<dd><p>該特性控制啟用RTL(right-to-left)支持後的文本顯示方式，主要用於控制無法判斷左右閱讀順序的部分，
+比如完全由標點組成的一行。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">None</span></code></dt><dd><p>預設值，閱讀順序完全取決於文本。大多數無法判斷閱讀順序的行都會視為從左往右。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"ltr"</span></code></dt><dd><p>強制從左往右，即使一行中主要內容都是從右往左閱讀的文字。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"rtl"</span></code></dt><dd><p>強制從右往左，即使一行中主要內容都是從左往右閱讀的文字。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"wltr"</span></code></dt><dd><p>偏向於從左往右，但根據實際內容可能會切換為從右往左顯示。可以用在完全由標點組成的部分，例如 <code class="docutils literal notranslate"><span class="pre">"..!"</span></code>。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"wrtl"</span></code></dt><dd><p>偏向於從右往左，但根據實際內容可能會切換為從左往右顯示。可以用在完全由標點組成的部分，例如 <code class="docutils literal notranslate"><span class="pre">"..!"</span></code>。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-rest_indent">
+<span class="sig-name descname"><span class="pre">rest_indent</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-rest_indent" title="Link to this definition"></a></dt>
+<dd><p>指定段落首行之外的縮進量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ruby_line_leading">
+<span class="sig-name descname"><span class="pre">ruby_line_leading</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ruby_line_leading" title="Link to this definition"></a></dt>
+<dd><p>含有 <a class="reference internal" href="text.html#ruby-text"><span class="std std-ref">ruby文本</span></a> 的文本行間距，單位是像素。該項會加在 <a class="reference internal" href="#style-property-line_leading"><code class="xref std std-propref docutils literal notranslate"><span class="pre">line_leading</span></code></a> 上並產生最終效果。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ruby_style">
+<span class="sig-name descname"><span class="pre">ruby_style</span></span> <span class="pre">-</span>  <span class="pre">style</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-ruby_style" title="Link to this definition"></a></dt>
+<dd><p>如果非None，該值是一個樣式對象，用於ruby文本。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-shaper">
+<span class="sig-name descname"><span class="pre">shaper</span></span> <span class="pre">-</span>  <span class="pre">"harfbuzz"</span> <span class="pre">or</span> <span class="pre">"freetype".</span><a class="headerlink" href="#style-property-shaper" title="Link to this definition"></a></dt>
+<dd><p>文本渲染使用的字體引擎(shaper)。該項只能是“harfbuzz”和“freetype”兩者其中之一。
+harfbuzz用途更廣，但只能在Ren’Py 8上運行。而freetype還能在Ren’Py 7上運行。</p>
+<p>字體引擎(shaper)會將一系列字元轉為一串固定位置的字形(glyphs)。其用在連寫字符、印地/婆羅米文以及Emoji表情。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-size">
+<span class="sig-name descname"><span class="pre">size</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-size" title="Link to this definition"></a></dt>
+<dd><p>界面中字體的字號。通常字號大小就是字體高度的像素值，字體檔案中可能還會插入幾個像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-slow_abortable">
+<span class="sig-name descname"><span class="pre">slow_abortable</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-slow_abortable" title="Link to this definition"></a></dt>
+<dd><p>如果為True，能傳到文本對象的點擊事件會觸發退出慢速文本模式，這意味著後面部分的文本會立刻顯示。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-slow_cps">
+<span class="sig-name descname"><span class="pre">slow_cps</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">True</span><a class="headerlink" href="#style-property-slow_cps" title="Link to this definition"></a></dt>
+<dd><p>如果是一個整數，表示每秒顯示的字元速率。如果為True，使用個性化配置中的“文本速度”。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-slow_cps_multiplier">
+<span class="sig-name descname"><span class="pre">slow_cps_multiplier</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-slow_cps_multiplier" title="Link to this definition"></a></dt>
+<dd><p>文本顯示速度會乘上該值。可以用於表現某個角色的說話速度比正常速率略快的情況。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-strikethrough">
+<span class="sig-name descname"><span class="pre">strikethrough</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-strikethrough" title="Link to this definition"></a></dt>
+<dd><p>若為True，每行文字會添加刪除線。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-textalign">
+<span class="sig-name descname"><span class="pre">textalign</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-textalign" title="Link to this definition"></a></dt>
+<dd><p>當一行文本的寬度比文本組件的寬度小時，該項起作用。其決定文本左邊會有多少留白。(也就是文本的對齊。)</p>
+<p>0.0表示左對齊，0.5表示中央對齊，1.0表示右對齊。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-underline">
+<span class="sig-name descname"><span class="pre">underline</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-underline" title="Link to this definition"></a></dt>
+<dd><p>若為True，文本會添加下劃線。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-vertical">
+<span class="sig-name descname"><span class="pre">vertical</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-vertical" title="Link to this definition"></a></dt>
+<dd><p>若為True，文本內容會渲染為垂直文本。</p>
+<p>請留意下列限制。</p>
+<ul class="simple">
+<li><p>若 <a class="reference internal" href="#style-property-shaper"><code class="xref std std-propref docutils literal notranslate"><span class="pre">shaper</span></code></a> 的值是“freetype”。垂直文本會有問題。</p></li>
+<li><p>harfbuzz渲染器遇到字體中存在的格式(form)時，會從水平格式轉成垂直格式。</p></li>
+<li><p>字元會從按“從上到下，從右往左”的順序排列，而不會旋轉。即，各個字元會呈現疊羅漢似的排列方式。</p></li>
+<li><p>如果字體中沒有垂直文本的相關資訊，字體渲染器則會嘗試合成，但不保證結果正確。
+總體來說，表意文字的合成效果比非表意文字要好。</p></li>
+</ul>
+</dd></dl>
+
+</section>
+<section id="window-style-properties">
+<span id="id8"></span><h3>窗口樣式特性<a class="headerlink" href="#window-style-properties" title="Link to this heading"></a></h3>
+<p>窗口特性用於指定窗口、框架和按鈕的外觀。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-background">
+<span class="sig-name descname"><span class="pre">background</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-background" title="Link to this definition"></a></dt>
+<dd><p>用作窗口背景的可視組件。通常是一個 <a class="reference internal" href="displayables.html#Frame" title="Frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">Frame()</span></code></a>，能根據窗口大小拉伸背景的尺寸。</p>
+<p>若為None，不繪製背景。但其他特性函數會假設背景存在。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-foreground">
+<span class="sig-name descname"><span class="pre">foreground</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-foreground" title="Link to this definition"></a></dt>
+<dd><p>若不為None，該可視組件會在窗口內容上繪製並覆蓋。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_margin">
+<span class="sig-name descname"><span class="pre">left_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-left_margin" title="Link to this definition"></a></dt>
+<dd><p>背景左端的透明空間量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_margin">
+<span class="sig-name descname"><span class="pre">right_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-right_margin" title="Link to this definition"></a></dt>
+<dd><p>背景右端的透明空間量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xmargin">
+<span class="sig-name descname"><span class="pre">xmargin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xmargin" title="Link to this definition"></a></dt>
+<dd><p>等效於將left_margin和right_margin設置為相同的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_margin">
+<span class="sig-name descname"><span class="pre">top_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-top_margin" title="Link to this definition"></a></dt>
+<dd><p>背景頂端的透明空間量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_margin">
+<span class="sig-name descname"><span class="pre">bottom_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-bottom_margin" title="Link to this definition"></a></dt>
+<dd><p>背景底端的透明空間量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ymargin">
+<span class="sig-name descname"><span class="pre">ymargin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ymargin" title="Link to this definition"></a></dt>
+<dd><p>等效於將top_margin和bottom_margin設置為相同的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-margin">
+<span class="sig-name descname"><span class="pre">margin</span></span> <span class="pre">-</span>  <span class="pre">tuple</span><a class="headerlink" href="#style-property-margin" title="Link to this definition"></a></dt>
+<dd><p>如果出現的是2個元素的元組，分別將xmargin和ymargin設置為對應的兩個元素值。如果出現的是4元素元組，分別將left_margin、top_margin、right_margin和bottom_margin設置為對應的4個元素值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_padding">
+<span class="sig-name descname"><span class="pre">left_padding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-left_padding" title="Link to this definition"></a></dt>
+<dd><p>背景與窗口內容左邊的空間量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_padding">
+<span class="sig-name descname"><span class="pre">right_padding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-right_padding" title="Link to this definition"></a></dt>
+<dd><p>背景與窗口內容右邊的空間量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xpadding">
+<span class="sig-name descname"><span class="pre">xpadding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xpadding" title="Link to this definition"></a></dt>
+<dd><p>等效於將left_padding和right_padding設置為相同的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_padding">
+<span class="sig-name descname"><span class="pre">top_padding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-top_padding" title="Link to this definition"></a></dt>
+<dd><p>背景與窗口內容頂邊的空間量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_padding">
+<span class="sig-name descname"><span class="pre">bottom_padding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-bottom_padding" title="Link to this definition"></a></dt>
+<dd><p>背景與窗口內容底邊的空間量，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ypadding">
+<span class="sig-name descname"><span class="pre">ypadding</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ypadding" title="Link to this definition"></a></dt>
+<dd><p>等效於將top_padding和bottom_padding設置為相同的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-padding">
+<span class="sig-name descname"><span class="pre">padding</span></span> <span class="pre">-</span>  <span class="pre">tuple</span><a class="headerlink" href="#style-property-padding" title="Link to this definition"></a></dt>
+<dd><p>如果出現的是2個元素的元組，分別將xpadding和ypadding設置為對應的兩個元素值。如果出現的是4元素元組，分別將left_padding、top_padding、right_padding和bottom_padding設置為對應的4個元素值</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-size_group">
+<span class="sig-name descname"><span class="pre">size_group</span></span> <span class="pre">-</span>  <span class="pre">string</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-size_group" title="Link to this definition"></a></dt>
+<dd><p>若非None，該值是一個字串。Ren’Py會使用size_group值相同的尺寸渲染所有窗口。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-modal">
+<span class="sig-name descname"><span class="pre">modal</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">callable</span><a class="headerlink" href="#style-property-modal" title="Link to this definition"></a></dt>
+<dd><p>若為True，窗口設為模態。滑鼠點擊事件值對當前窗口內的window或按鈕組件有效，不會廣播穿透。
+若為False，窗口設為非模態。</p>
+<p>該項也可以是一個可調用的函數。
+其為函數時，入參使用(ev, x, y, w, h)形式的四元元組。其中ev是pygame事件消息，也可能是None籠統表示一個滑鼠事件；x和y表示窗口坐標，w和h表示窗口的寬和高。函數返回為True時，窗口視為模態，否則視為非模態。</p>
+</dd></dl>
+
+</section>
+<section id="button-style-properties">
+<span id="id9"></span><h3>按鈕樣式特性<a class="headerlink" href="#button-style-properties" title="Link to this heading"></a></h3>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-child">
+<span class="sig-name descname"><span class="pre">child</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-child" title="Link to this definition"></a></dt>
+<dd><p>若非None，給出的可視組件會替換按鈕的子組件。例如，該可視組件(作為insensitive_child)可以用於替換insensitive的按鈕圖片內容，insensitive表示按鈕被鎖住無法使用。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-hover_sound">
+<span class="sig-name descname"><span class="pre">hover_sound</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-hover_sound" title="Link to this definition"></a></dt>
+<dd><p>當按鈕獲取焦點時，將播放一個音效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-activate_sound">
+<span class="sig-name descname"><span class="pre">activate_sound</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-activate_sound" title="Link to this definition"></a></dt>
+<dd><p>當按鈕被點擊時，將播放一個音效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-hover_sound_alt">
+<span class="sig-name descname"><span class="pre">hover_sound</span></span> <span class="pre">-</span>  <span class="pre">-</span> <span class="pre">string</span><a class="headerlink" href="#style-property-hover_sound_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕獲得焦點時，將播放一個音效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-activate_sound_alt">
+<span class="sig-name descname"><span class="pre">activate_sound</span></span> <span class="pre">-</span> <a class="headerlink" href="#style-property-activate_sound_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕被啟用(點擊)時，將播放一個音效。
+也會在條(bar)和拖拽組件啟用時播放該音效。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-mouse">
+<span class="sig-name descname"><span class="pre">mouse</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-mouse" title="Link to this definition"></a></dt>
+<dd><p>滑鼠樣式用於按鈕獲得焦點狀態。這是定義在 <a class="reference internal" href="config.html#var-config.mouse"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mouse</span></code></a> 中的樣式之一。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-focus_mask">
+<span class="sig-name descname"><span class="pre">focus_mask</span></span> <span class="pre">-</span>  <span class="pre">multiple</span><a class="headerlink" href="#style-property-focus_mask" title="Link to this definition"></a></dt>
+<dd><p>一個mask遮罩，用於控制按鈕哪些區域可以獲得焦點，哪些區域不響應點擊。該特性的類型決定了其如何被解釋。</p>
+<dl>
+<dt>Displayable</dt><dd><p>可視組件的不透明區域，可以讓按鈕獲得焦點。</p>
+</dd>
+<dt>True</dt><dd><p>按鈕自身用作可視組件(按鈕的非透明區域可以讓按鈕獲得焦點)。</p>
+</dd>
+<dt>callable</dt><dd><p>如果一個不可視組件被調用(像函數、方法或者帶有__call__方法的對象)，該該函數被使用兩個入參調用，從對應可視組件左上角算起，x和y軸的兩個偏移量。</p>
+<p>如果使用兩個入參調用該函數，則函數返回一個可調用對象。
+返回對象可以使用4個參數調用，x和y的偏移值，以及可視組件的寬度和高度。</p>
+<p>若函數返回結果為True，可視組件獲得焦點。</p>
+</dd>
+<dt>None</dt><dd><p>如果該值為None，整個按鈕都可以獲得焦點。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-keyboard_focus">
+<span class="sig-name descname"><span class="pre">keyboard_focus</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-keyboard_focus" title="Link to this definition"></a></dt>
+<dd><p>若為True，也是預設值，按鈕可以通過鍵盤的焦點機制獲得焦點，前提是這個按鈕本身允許獲得焦點。若為False，鍵盤焦點機制會跳過這個按鈕。(鍵盤焦點機制使用鍵盤或者類似鍵盤的設備，比如遊戲手把。)</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-keyboard_focus_insets">
+<span class="sig-name descname"><span class="pre">keyboard_focus_insets</span></span> <span class="pre">-</span>  <span class="pre">(int,</span> <span class="pre">int,</span> <span class="pre">int,</span> <span class="pre">int)</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-keyboard_focus_insets" title="Link to this definition"></a></dt>
+<dd><p>若不是None，該項應該是一個包含4個整數的元組，表示一個矩形區域4個角能收縮的像質數。
+當使用鍵盤讓組件獲取焦點時，將會用到該特性。</p>
+<p>在有按鈕相互覆蓋的情況下，該特性會有用。處理鍵盤來控制焦點的算法，無法處理按鈕相互覆蓋的情況。
+如果使用該特性提前在內部處理，就能解決類似問題。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-key_events">
+<span class="sig-name descname"><span class="pre">key_events</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-key_events" title="Link to this definition"></a></dt>
+<dd><p>若為True，鍵盤生成的事件消息會傳給鍵盤的子組件。若為False，這些事件就不會向下廣播。默認樣式中，按鈕上有滑鼠懸停時該值為True，其他情況下該值為False。</p>
+<p>將這個值設置為True可以用於廣播鍵盤事件消息至某個按鈕內的輸入框，而那個按鍵並不需要獲得焦點。</p>
+</dd></dl>
+
+</section>
+<section id="bar">
+<span id="bar-style-properties"></span><h3>條(bar)樣式特性<a class="headerlink" href="#bar" title="Link to this heading"></a></h3>
+<p>條(bar)是一個左右兩邊帶有溝槽的組件，點擊後觸發滑塊在條內平移一小段距離。滑塊與左右兩端的間隔就是還允許移動的距離。</p>
+<p>滑塊是條(bar)中允許用戶拖拽的部分。</p>
+<p>當繪製一個條(bar)後，滑塊的陰影首先被繪製。然後是滑塊本身，最後是條(bar)的左/底邊和右/頂邊。</p>
+<p>需要注意條(bar)的邊取決於bar_vertical特性的值。若bar_vertical為True，頂邊和底邊會實際繪製。否則，只有左邊和右邊。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bar_vertical">
+<span class="sig-name descname"><span class="pre">bar_vertical</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-bar_vertical" title="Link to this definition"></a></dt>
+<dd><p>若為True，縱向條(bar)。若為False，橫向條(bar)。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bar_invert">
+<span class="sig-name descname"><span class="pre">bar_invert</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-bar_invert" title="Link to this definition"></a></dt>
+<dd><p>若為True，條(bar)上滑塊對應的值顯示在右/上側；否則，顯示在左/下側。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bar_resizing">
+<span class="sig-name descname"><span class="pre">bar_resizing</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-bar_resizing" title="Link to this definition"></a></dt>
+<dd><p>若為True，重新調整條(bar)的尺寸。若為False，使用全尺寸渲染各條邊，然後裁剪。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_gutter">
+<span class="sig-name descname"><span class="pre">left_gutter</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-left_gutter" title="Link to this definition"></a></dt>
+<dd><p>左邊溝槽尺寸，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_gutter">
+<span class="sig-name descname"><span class="pre">right_gutter</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-right_gutter" title="Link to this definition"></a></dt>
+<dd><p>右邊溝槽尺寸，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_gutter">
+<span class="sig-name descname"><span class="pre">top_gutter</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-top_gutter" title="Link to this definition"></a></dt>
+<dd><p>頂邊溝槽尺寸，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_gutter">
+<span class="sig-name descname"><span class="pre">bottom_gutter</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-bottom_gutter" title="Link to this definition"></a></dt>
+<dd><p>底邊溝槽尺寸，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_bar">
+<span class="sig-name descname"><span class="pre">left_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-left_bar" title="Link to this definition"></a></dt>
+<dd><p>用於左邊的可視組件。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_bar">
+<span class="sig-name descname"><span class="pre">right_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-right_bar" title="Link to this definition"></a></dt>
+<dd><p>用於右邊的可視組件。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_bar">
+<span class="sig-name descname"><span class="pre">top_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-top_bar" title="Link to this definition"></a></dt>
+<dd><p>用於頂邊的可視組件。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_bar">
+<span class="sig-name descname"><span class="pre">bottom_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-bottom_bar" title="Link to this definition"></a></dt>
+<dd><p>用於底邊的可視組件。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-base_bar">
+<span class="sig-name descname"><span class="pre">base_bar</span></span> <span class="pre">-</span>  <span class="pre">displayable</span><a class="headerlink" href="#style-property-base_bar" title="Link to this definition"></a></dt>
+<dd><p>單個可視組件用於left_bar/right_bar或者top_bar/bottom_bar，自動適配。(帶滑塊的情況下，還可以用作滑動條或者滑動欄。)</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-thumb">
+<span class="sig-name descname"><span class="pre">thumb</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-thumb" title="Link to this definition"></a></dt>
+<dd><p>若非None，這是一個繪製在條(bar)的各條邊空間內的可視組件。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-thumb_align">
+<span class="sig-name descname"><span class="pre">thumb_align</span></span> <span class="pre">-</span>  <span class="pre">float</span><a class="headerlink" href="#style-property-thumb_align" title="Link to this definition"></a></dt>
+<dd><p>滑塊與條(bar)的對齊方式。
+如果條(bar)和滑塊的尺寸不同——例如，滑塊比水平條(bar)還要高——可以把thumb_align設置為0.5，使滑塊與條(bar)居中對齊。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-thumb_shadow">
+<span class="sig-name descname"><span class="pre">thumb_shadow</span></span> <span class="pre">-</span>  <span class="pre">displayable</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-thumb_shadow" title="Link to this definition"></a></dt>
+<dd><p>若非None，這是一個繪製在條(bar)的各條邊空間內的可視組件。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-thumb_offset">
+<span class="sig-name descname"><span class="pre">thumb_offset</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">tuple</span> <span class="pre">of</span> <span class="pre">(int,</span> <span class="pre">int)</span><a class="headerlink" href="#style-property-thumb_offset" title="Link to this definition"></a></dt>
+<dd><p>滑塊與條(bar)重疊部分的大小，單位為像素。如果想讓條(bar)的左右兩邊看起來不像被截斷的樣子，就把該值設為滑塊(thumb)寬度的一半。
+該值也可以是一個(int, int)元組。第一個元素用於滑塊向左/向上的偏移量，第二個元素用於滑塊向右/向下的偏移量。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-mouse_alt">
+<span class="sig-name descname"><span class="pre">mouse</span></span> <span class="pre">-</span>  <span class="pre">string</span><a class="headerlink" href="#style-property-mouse_alt" title="Link to this definition"></a></dt>
+<dd><p>滑鼠樣式，用於按鈕獲得焦點時。該字串應是 <a class="reference internal" href="config.html#var-config.mouse"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mouse</span></code></a> 定義的樣式之一。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-unscrollable">
+<span class="sig-name descname"><span class="pre">unscrollable</span></span> <span class="pre">-</span>  <span class="pre">string</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-unscrollable" title="Link to this definition"></a></dt>
+<dd><p>當無法滾動時，控制條(bar)的行為表現(如果滾動範圍設置為0，視點範圍內的可視組件小於其自身)。總共有3種可能的值：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">None</span></code></dt><dd><p>正常渲染條(bar)。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"insensitive"</span></code></dt><dd><p>渲染insensitive狀態下條(bar)。這個值允許條(bar)改變自身樣式，儘管那很少使用。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"hide"</span></code></dt><dd><p>不渲染條(bar)。但是空間會預留給條(bar)，但該空間內不會繪製任何東西。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-keyboard_focus_alt">
+<span class="sig-name descname"><span class="pre">keyboard_focus</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-keyboard_focus_alt" title="Link to this definition"></a></dt>
+<dd><p>若為True，也是預設值，按鈕可以通過鍵盤的焦點機制獲得焦點，前提是這個按鈕本身允許獲得焦點。若為False，鍵盤焦點機制會跳過這個按鈕。(鍵盤焦點機制使用鍵盤或者類似鍵盤的設備，比如遊戲手把。)</p>
+</dd></dl>
+
+</section>
+<section id="box">
+<span id="box-style-properties"></span><h3>方框(box)樣式特性<a class="headerlink" href="#box" title="Link to this heading"></a></h3>
+<p>這些樣式特性用於橫向和縱向的方塊布局。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-spacing">
+<span class="sig-name descname"><span class="pre">spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-spacing" title="Link to this definition"></a></dt>
+<dd><p>方塊內成員之間的空間距離，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-first_spacing">
+<span class="sig-name descname"><span class="pre">first_spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-first_spacing" title="Link to this definition"></a></dt>
+<dd><p>若非None，表示，方框內的第一個跟第二個成員間的空間距離，單位為像素。該值覆蓋spacing特性。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_reverse">
+<span class="sig-name descname"><span class="pre">box_reverse</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-box_reverse" title="Link to this definition"></a></dt>
+<dd><p>若為True，方塊內物品位置將被翻轉。hbox左右鏡像翻轉，vbox上下鏡像翻轉。默認情況下的值為False。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_wrap">
+<span class="sig-name descname"><span class="pre">box_wrap</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-box_wrap" title="Link to this definition"></a></dt>
+<dd><p>若為True，當到達方塊最後一行或列時會發生扭轉(warp)。若為False，會在每一行的結尾擴展。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_wrap_spacing">
+<span class="sig-name descname"><span class="pre">box_wrap_spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-box_wrap_spacing" title="Link to this definition"></a></dt>
+<dd><p>當box_wrap為True時，box_wrap_spacing項用於指定被wrap的行或列的間距。
+(行間距就是被warp的hbox在垂直方向空間，列間距就是被warp的vbox在水平方向的空間。)</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_align">
+<span class="sig-name descname"><span class="pre">box_align</span></span> <span class="pre">-</span>  <span class="pre">float</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-box_align" title="Link to this definition"></a></dt>
+<dd><p>該特性決定了box組件內行或列的對齊方式。
+若為預設值0.0，列使用左對齊，行使用上對齊。
+若為0.5，則居中對齊。</p>
+<p>若該特性值為None，且設置了 <a class="reference internal" href="#style-property-xfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xfill</span></code></a> 或 <a class="reference internal" href="#style-property-yfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yfill</span></code></a> 的值，則不會給子組件添加額外的空白，
+並忽略box主方向內子組件的坐標值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-order_reverse">
+<span class="sig-name descname"><span class="pre">order_reverse</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-order_reverse" title="Link to this definition"></a></dt>
+<dd><p>若為False，也就是預設值，方框內元素會從前往後繪製，第一個元素下面是第二個元素。若為True，順序會倒過來，第一個元素會在方框最底層。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-box_justify">
+<span class="sig-name descname"><span class="pre">box_justify</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">"first"</span> <span class="pre">or</span> <span class="pre">"all"</span><a class="headerlink" href="#style-property-box_justify" title="Link to this definition"></a></dt>
+<dd><p>若不為False，box中的內容兩端對齊——即一行中的各元素間會被添加合適的空間，使首尾正好充滿一行。
+若為True，則除了最後一行都將兩端對齊。
+若為“first”，則只有首行兩端對齊。
+若為“all”，則每一行都兩端對齊，包括最後一行。
+設置兩端對齊後，其他對齊效果不再生效，除非某行只有一個元素。</p>
+<p>若該特性值不為False，且設置了 <a class="reference internal" href="#style-property-xfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xfill</span></code></a> 或 <a class="reference internal" href="#style-property-yfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yfill</span></code></a> 的值，則不會給子組件添加額外的空白，
+並忽略box主方向內子組件的坐標值。</p>
+</dd></dl>
+
+</section>
+<section id="grid">
+<span id="grid-style-properties"></span><h3>網格(grid)樣式特性<a class="headerlink" href="#grid" title="Link to this heading"></a></h3>
+<p>這些特性用於網格(grid)和虛擬樣機網格(vpgrid)可視組件中。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-spacing_alt">
+<span class="sig-name descname"><span class="pre">spacing</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-spacing_alt" title="Link to this definition"></a></dt>
+<dd><p>各網格單元之間的空間，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xspacing">
+<span class="sig-name descname"><span class="pre">xspacing</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-xspacing" title="Link to this definition"></a></dt>
+<dd><p>各網格單元之間水平方向的空間，單位為像素。當這個值不是None時，優先度比spacing特性高。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yspacing">
+<span class="sig-name descname"><span class="pre">yspacing</span></span> <span class="pre">-</span>  <span class="pre">int</span> <span class="pre">or</span> <span class="pre">None</span><a class="headerlink" href="#style-property-yspacing" title="Link to this definition"></a></dt>
+<dd><p>各網格單元之間垂直方向的空間，單位為像素。當這個值不是None時，優先度比spacing特性高。</p>
+</dd></dl>
+
+</section>
+<section id="fixed-style-properties">
+<span id="id10"></span><h3>固定布局的樣式特性<a class="headerlink" href="#fixed-style-properties" title="Link to this heading"></a></h3>
+<p>這些特性用於固定布局(layout)。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-fit_first">
+<span class="sig-name descname"><span class="pre">fit_first</span></span> <span class="pre">-</span>  <span class="pre">boolean</span> <span class="pre">or</span> <span class="pre">"width"</span> <span class="pre">or</span> <span class="pre">"height"</span><a class="headerlink" href="#style-property-fit_first" title="Link to this definition"></a></dt>
+<dd><p>若為True，固定寬度的布局所有單元尺寸都會嚴格等於第一個單元內元素的尺寸。如果是“width”，只有單元格寬度能改變(固定布局會在垂直方向上填滿界面)。類似的，“height”值能改變單元跟高度。</p>
+<p>由於 fit_first 的原因，子組件的位置將被忽略。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xfit">
+<span class="sig-name descname"><span class="pre">xfit</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-xfit" title="Link to this definition"></a></dt>
+<dd><p>若為True，固定布局的尺寸在水平方向會嚴格匹配最右側子組件的尺寸。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-yfit">
+<span class="sig-name descname"><span class="pre">yfit</span></span> <span class="pre">-</span>  <span class="pre">boolean</span><a class="headerlink" href="#style-property-yfit" title="Link to this definition"></a></dt>
+<dd><p>若為True，固定布局的尺寸在垂直方向會嚴格匹配最底部子組件的尺寸。</p>
+</dd></dl>
+
+<p>提供了以上特性時，固定布局的子組件們會首先根據指定整塊區域。一旦獲得子組件的尺寸和位置，再根據固定布局的尺寸應該對應的特性。</p>
+</section>
+<section id="margin-style-properties">
+<span id="id11"></span><h3>邊距樣式特性<a class="headerlink" href="#margin-style-properties" title="Link to this heading"></a></h3>
+<p>邊距(margin)樣式特性用於增加某些可視組件周圍的透明空間。可用於：window、frame、button、grid和vpgrid。</p>
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-left_margin_alt">
+<span class="sig-name descname"><span class="pre">left_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-left_margin_alt" title="Link to this definition"></a></dt>
+<dd><p>可視組件左邊距，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-right_margin_alt">
+<span class="sig-name descname"><span class="pre">right_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-right_margin_alt" title="Link to this definition"></a></dt>
+<dd><p>可視組件右邊距，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-xmargin_alt">
+<span class="sig-name descname"><span class="pre">xmargin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-xmargin_alt" title="Link to this definition"></a></dt>
+<dd><p>等效於，將左邊距和右邊距設置為相同的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-top_margin_alt">
+<span class="sig-name descname"><span class="pre">top_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-top_margin_alt" title="Link to this definition"></a></dt>
+<dd><p>可視組件上邊距，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-bottom_margin_alt">
+<span class="sig-name descname"><span class="pre">bottom_margin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-bottom_margin_alt" title="Link to this definition"></a></dt>
+<dd><p>可視組件下邊距，單位為像素。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-ymargin_alt">
+<span class="sig-name descname"><span class="pre">ymargin</span></span> <span class="pre">-</span>  <span class="pre">int</span><a class="headerlink" href="#style-property-ymargin_alt" title="Link to this definition"></a></dt>
+<dd><p>等效於，將上邊距和下邊距設置為相同的值。</p>
+</dd></dl>
+
+<dl class="std style-property">
+<dt class="sig sig-object std" id="style-property-margin_alt">
+<span class="sig-name descname"><span class="pre">margin</span></span> <span class="pre">-</span>  <span class="pre">tuple</span><a class="headerlink" href="#style-property-margin_alt" title="Link to this definition"></a></dt>
+<dd><p>該值可以是一個2元元組，分別設置xmargin和ymargin。
+該值也可以是一個4元元組，分別設置left_margin、top_margin、right_margin和bottom_margin。</p>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="style.html" class="btn btn-neutral float-left" title="樣式(style)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="screens.html" class="btn btn-neutral float-right" title="界面和界面語言" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

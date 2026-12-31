@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ラベルと制御フロー — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../label.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="台詞とナレーション" href="dialogue.html">
+    <link rel="prev" title="言語の基本" href="language_basics.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ラベルと制御フロー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#label-statement">label ステートメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#jump-statement">jump ステートメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#call-statement">call ステートメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#return-statement">return ステートメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#special-labels">特別なラベル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#labels-control-flow-functions">ラベルと制御フロー関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.call_stack_depth"><code class="docutils literal notranslate"><span class="pre">renpy.call_stack_depth()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.dynamic"><code class="docutils literal notranslate"><span class="pre">renpy.dynamic()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_all_labels"><code class="docutils literal notranslate"><span class="pre">renpy.get_all_labels()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_return_stack"><code class="docutils literal notranslate"><span class="pre">renpy.get_return_stack()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.has_label"><code class="docutils literal notranslate"><span class="pre">renpy.has_label()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.mark_label_seen"><code class="docutils literal notranslate"><span class="pre">renpy.mark_label_seen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.mark_label_unseen"><code class="docutils literal notranslate"><span class="pre">renpy.mark_label_unseen()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.pop_call"><code class="docutils literal notranslate"><span class="pre">renpy.pop_call()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.seen_label"><code class="docutils literal notranslate"><span class="pre">renpy.seen_label()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.set_return_stack"><code class="docutils literal notranslate"><span class="pre">renpy.set_return_stack()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#contexts">コンテキスト</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.call_in_new_context"><code class="docutils literal notranslate"><span class="pre">renpy.call_in_new_context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.context"><code class="docutils literal notranslate"><span class="pre">renpy.context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.context_dynamic"><code class="docutils literal notranslate"><span class="pre">renpy.context_dynamic()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.context_nesting_level"><code class="docutils literal notranslate"><span class="pre">renpy.context_nesting_level()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.invoke_in_new_context"><code class="docutils literal notranslate"><span class="pre">renpy.invoke_in_new_context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.jump_out_of_context"><code class="docutils literal notranslate"><span class="pre">renpy.jump_out_of_context()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.reset_all_contexts"><code class="docutils literal notranslate"><span class="pre">renpy.reset_all_contexts()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../label.html">English</a> <a lang="zh-CN" href="../zh-CN/label.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/label.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ラベルと制御フロー</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/label.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../label.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="labels-control-flow">
+<h1>ラベルと制御フロー<a class="headerlink" href="#labels-control-flow" title="Link to this heading"> link</a></h1>
+<section id="label-statement">
+<span id="id1"></span><h2>label ステートメント<a class="headerlink" href="#label-statement" title="Link to this heading"> link</a></h2>
+<p>label ステートメントは指定された名前にプログラム的な位置を代入します。それらは単に Ren'Py スクリプトや python 関数、スクリーンから呼び出されたり、ジャンプされたりするために存在します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">sample1</span><span class="p">:</span>
+    <span class="s2">"Here is 'sample1' label."</span>
+
+<span class="k">label</span> <span class="n">sample2</span><span class="p">(</span><span class="n">a</span><span class="o">=</span><span class="s2">"default"</span><span class="p">):</span>
+    <span class="s2">"Here is 'sample2' label."</span>
+    <span class="s2">"a = [a]"</span>
+</pre></div>
+</div>
+<p>label ステートメントはそれに関連づけられたブロックを持つでしょう。その場合その labe ステートメントに到達すると制御はそのブロックに入り、そのブロックの終端に到達すると label ステートメントの次のステートメントに移ります。: 次のコードでは、 "origin" ラベルへジャンプしたのち、 "a, b, c" を順に表示します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">origin</span><span class="p">:</span>
+<span class="s2">"a"</span>
+<span class="k">label</span> <span class="n">hasblock</span><span class="p">:</span>
+    <span class="s2">"b"</span>
+<span class="s2">"c"</span>
+<span class="k">return</span>
+</pre></div>
+</div>
+<p>二種類のラベル <em>global</em> と <em>local</em> があります。グローバルラベルはプロジェクトファイルのすべてに渡るグローバル名前空間に置かれ、ゲーム毎に固有な名前を持つべきです。一方ローカルラベルはグローバルラベルを参照するため、異なるグローバルラベルに関連付けられていればゲーム内のいくつかのローカルラベルが同じ名前を持てます。それが宣言されたグローバルラベルのスコープ内部に論理的に配置されます。local label を宣言するには接頭辞 <code class="docutils literal notranslate"><span class="pre">.</span></code> を名前につけて参加するグローバルラベルの下に置いてください。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">global_label</span><span class="p">:</span>
+    <span class="s2">"Under a global label.."</span>
+<span class="k">label</span> <span class="o">.</span><span class="n">local_label</span><span class="p">:</span>
+    <span class="s2">"..resides a local one."</span>
+    <span class="k">jump</span> <span class="o">.</span><span class="n">another_local</span>
+<span class="k">label</span> <span class="o">.</span><span class="n">another_local</span><span class="p">:</span>
+    <span class="s2">"And another!"</span>
+    <span class="k">jump</span> <span class="o">.</span><span class="n">local_label</span>
+</pre></div>
+</div>
+<p>ローカル ラベルは、グローバルラベル名の後にドットで区切られたローカルラベル名から成るフルネームでも宣言できます。こちらはローカルラベルを宣言します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">global_label</span><span class="o">.</span><span class="n">yet_another_local</span><span class="p">:</span>
+    <span class="s2">"Yet another!"</span>
+    <span class="k">jump</span> <span class="o">.</span><span class="n">local_label</span>
+</pre></div>
+</div>
+<p>ローカルラベルはそれが宣言されたのと同じグローバルラベル内なら直接に、そうでなければグローバルとローカルネームからなるフルネームで参照出来ます。 :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">another_global</span><span class="p">:</span>
+    <span class="s2">"Now lets jump inside a local label located somewhere else."</span>
+    <span class="k">jump</span> <span class="n">global_label</span><span class="o">.</span><span class="n">local_name</span>
+</pre></div>
+</div>
+<p>label ステートメントは任意でパラメーターのリストを受け取ります。これらのパラメーターは <span class="target" id="index-4"></span><a class="pep reference external" href="https://peps.python.org/pep-0570/"><strong>PEP 570</strong></a> で記述されたとおりに処理されますが、2つの例外があります :</p>
+<p>最初に、デフォルトパラメーターの値は呼び出し時に評価されます。</p>
+<p>第 2 に、変数のスコープは静的ではなく動的です。つまり、変数がラベルパラメータからその値を取得したときは、 return ステートメントに到達するとその変数は ( 変数の以前の値がある場合はその値に、そうでない場合は変数が存在しないように ) 戻されます。また、特定の変数を使用するステートメントが与えられた場合、その変数は、ステートメントに到達した方法に応じて、ラベルパラメーターから値を取得する場合と取得しない場合があります。これは純粋な Python コードでは不可能です。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">a</span> <span class="o">=</span> <span class="mi">3</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">menu</span><span class="p">:</span>
+        <span class="s2">"Call"</span><span class="p">:</span>
+            <span class="k">call</span> <span class="n">label_with_params</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+        <span class="s2">"Jump"</span><span class="p">:</span>
+            <span class="k">jump</span> <span class="n">label_without_params</span>
+    <span class="k">jump</span> <span class="n">start</span>
+
+<span class="k">label</span> <span class="n">label_with_params</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>
+<span class="k">label</span> <span class="n">label_without_params</span><span class="p">:</span>
+    <span class="n">e</span> <span class="s2">"a = [a]"</span> <span class="c1"># displays 5 or 3 depending on what path was taken</span>
+    <span class="k">return</span>
+</pre></div>
+</div>
+<p>基本的にジャンプや前のステートメントから到達するラベルのパラメーターは無効です。パラメーターつきラベルの例として、 <a class="reference internal" href="#call-statement"><span class="std std-ref">call statement</span></a> を参照してください。</p>
+</section>
+<section id="jump-statement">
+<span id="id2"></span><h2>jump ステートメント<a class="headerlink" href="#jump-statement" title="Link to this heading"> link</a></h2>
+<p>jump ステートメントを使用して指定のラベルに制御を移します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">expression</span></code> キーワードがあればそれに続く式が評価され、算出された文字列がジャンプ先のラベル名に使用されます。 <code class="docutils literal notranslate"><span class="pre">expression</span></code> キーワードがなければジャンプ先のラベル名は明示的に指定されなければなりません。</p>
+<p>ローカルラベル名は <code class="docutils literal notranslate"><span class="pre">expression</span></code> と一緒に渡すか、 <code class="docutils literal notranslate"><span class="pre">expression</span></code> なしでグローバルラベルの接頭辞("global_label.local_label") またはドット( . )をつけて (".local_label") 渡せます。</p>
+<p>call とは異なり、jump は次のステートメントをスタックにプッシュしません。このため、ジャンプ元に戻る方法はありません。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">loop_start</span><span class="p">:</span>
+
+    <span class="n">e</span> <span class="s2">"Oh no! It looks like we're trapped in an infinite loop."</span>
+
+    <span class="k">jump</span> <span class="n">loop_start</span>
+</pre></div>
+</div>
+</section>
+<section id="call-statement">
+<span id="id3"></span><h2>call ステートメント<a class="headerlink" href="#call-statement" title="Link to this heading"> link</a></h2>
+<p>call ステートメントを使用して指定のラベルに制御を移します。これは同時に次のステートメントをコールスタックにプッシュし、 return ステートメントで制御を call ステートメントの次のステートメントに返せるようにします。</p>
+<p><code class="docutils literal notranslate"><span class="pre">expression</span></code> キーワードが与えられると、それに続く式が評価され、結果の文字列をラベルの名前として呼び出します。 <code class="docutils literal notranslate"><span class="pre">expression</span></code> キーワードが与えられない場合は、呼び出すラベルの名前を明示的に指定する必要があります。</p>
+<p>ローカルラベル名は <code class="docutils literal notranslate"><span class="pre">expression</span></code> と一緒に渡すか、 <code class="docutils literal notranslate"><span class="pre">expression</span></code> なしでグローバルラベルの接頭辞("global_label.local_label") またはドット( . )をつけて (".local_label") 渡せます。</p>
+<p>オプションである <code class="docutils literal notranslate"><span class="pre">from</span></code> 節が与えられていれば、指定された名前のラベルステートメントをその call ステートメントの直後に続くステートメントとします。ラベルの明示はコールスタックを保存したゲームデータがスクリプトを変更した後にロードされても適切な場所に返れるようにします。</p>
+<p>call ステートメントには引数も受け取られ、それらは <span class="target" id="index-5"></span><a class="pep reference external" href="https://peps.python.org/pep-0448/"><strong>PEP 448</strong></a> に記述されたとおりに処理されます。</p>
+<p>引数リストつきの call expression を使用するには <code class="docutils literal notranslate"><span class="pre">pass</span></code> キーワードが式と引数リストの間に入らなければなりません。そうでなければ引数リストは call ステートメントではなく式の一部と解釈されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="n">e</span> <span class="s2">"First, we will call a subroutine."</span>
+
+    <span class="k">call</span> <span class="n">subroutine</span>
+
+    <span class="k">call</span> <span class="n">subroutine</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="k">call</span> <span class="k">expression</span> <span class="s2">"sub"</span> <span class="o">+</span> <span class="s2">"routine"</span> <span class="k">pass</span> <span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+
+    <span class="k">return</span>
+
+<span class="c1"># ...</span>
+
+<span class="k">label</span> <span class="n">subroutine</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+
+    <span class="n">e</span> <span class="s2">"I came here [count] time(s)."</span>
+    <span class="n">e</span> <span class="s2">"Next, we will return from the subroutine."</span>
+
+    <span class="k">return</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>後でゲームの更新を公開するつもりならば、各 <code class="docutils literal notranslate"><span class="pre">call</span></code> ステートメントに対して <code class="docutils literal notranslate"><span class="pre">from</span></code> 節なしでゲームを公開するのは危険です。そのような節が追加されていないと、 その``call`` を含むファイルを編集すると呼び出されたラベル内で作成されたセーブが壊れる可能性があります。</p>
+<p>"Add from clauses to calls" オプションを使用して、ゲームの配布物をビルドするときにその問題を解決できます。</p>
+</div>
+</section>
+<section id="return-statement">
+<span id="id4"></span><h2>return ステートメント<a class="headerlink" href="#return-statement" title="Link to this heading"> link</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">return</span></code> ステートメントはコールスタックの一番上のステートメントをポップし、制御をそのステートメントに移します。コールスタックが空の場合、return ステートメントは Ren'Py をリセットしてメインメニューに戻します。</p>
+<p>任意の式が return に指定されると、それは評価され、その結果が _return 変数に保存されます。この変数は各コンテキストに対して動的スコープに属します。</p>
+</section>
+<section id="special-labels">
+<span id="id5"></span><h2>特別なラベル<a class="headerlink" href="#special-labels" title="Link to this heading"> link</a></h2>
+<p>以下のラベルは Ren'Py 本体で使用されます。 :</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">start</span></code></dt><dd><p>デフォルトでは Ren'Py はゲーム開始時にこのラベルにジャンプします。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">quit</span></code></dt><dd><p>存在すればこのラベルはユーザーがゲーム終了時に新しいコンテキストで呼び出されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">after_load</span></code></dt><dd><p>このラベルがあれば、ゲームのロード時に呼び出されます。ゲームが更新されたときにデータを修正するために使用できます。このラベルでデータを変更するなら、 <a class="reference internal" href="save_load_rollback.html#renpy.block_rollback" title="renpy.block_rollback"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.block_rollback()</span></code></a> を呼び出してプレーヤーがロード位置を越えてロールバックしてもこれらの変更が元に戻らないようにする必要があります。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">before_load</span></code></dt><dd><p>存在すればこのラベルはゲームがロードされる前に新しいコンテキストで呼び出されます。音楽やアニメーションの変更でロードの準備に使えます。</p>
+<p>このラベルから戻ったら、 Ren'Py はロードを進めます。画面はロード完了まで更新されないため、アニメーションは実行されません。ロードが完了すると、ゲームの状態はロード先の状態に置き換えられるため、このラベルで変更されたものは失われます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">splashscreen</span></code></dt><dd><p>存在すればこのラベルはゲームが起動されるたときにメインメニューより前に呼び出されます。 <a class="reference internal" href="splashscreen_presplash.html#adding-a-splashscreen"><span class="std std-ref">スプラッシュスクリーン追加</span></a> も参照してください。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">before_main_menu</span></code></dt><dd><p>存在すればこのラベルはメインメニューより前に呼び出されます。メインメニューを用意、例えばバックグラウンドでムービーを再生するような特別な場合に使用されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">main_menu</span></code></dt><dd><p>もし存在すればこのラベルはメインメニューの代わりに呼び出されます。制御を返すと Ren'Py は <code class="docutils literal notranslate"><span class="pre">start</span></code> ラベルからゲームを開始します。例えば以下のコードではメインメニューを表示せずに即座にゲームを開始します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">main_menu</span><span class="p">:</span>
+    <span class="k">return</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">after_warp</span></code></dt><dd><p>存在すればこのラベルはワープ後にワープ先のステートメントが実行される前に呼び出されます。 <a class="reference internal" href="developer_tools.html#warping-to-a-line"><span class="std std-ref">行ワープ</span></a> を参照してください。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hide_windows</span></code></dt><dd><p>存在すればこのラベルはプレイヤーが右クリックや H キーででウィンドウを非表示したときに呼び出されます。これが True を返せば、その非表示は (非表示が既に実行された後) キャンセルされ、そうで無ければその非表示が続きます。</p>
+</dd>
+</dl>
+<p>Ren'Py は、 <a class="reference internal" href="screen_special.html"><span class="doc">特別なスクリーン</span></a> のうち一部を表示するのに以下のラベルも使用します。 :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">main_menu_screen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">load_screen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">save_screen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">preferences_screen</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">joystick_preferences_screen</span></code></p></li>
+</ul>
+</section>
+<section id="labels-control-flow-functions">
+<h2>ラベルと制御フロー関数<a class="headerlink" href="#labels-control-flow-functions" title="Link to this heading"> link</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.call_stack_depth">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">call_stack_depth</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.call_stack_depth" title="Link to this definition"> link</a></dt>
+<dd><p>現在のコンテキストのコールスタックの深さ、つまり呼び出し先から返らないでいるか、コールスタックからポップされた呼び出しの数を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.dynamic">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">dynamic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">variables</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.dynamic" title="Link to this definition"> link</a></dt>
+<dd><p>これには 1つ以上の変数名が引数として指定できます。これによりそれらの変数を動的に現在の呼び出しに対するスコープにします。その呼び出しが返ると、変数はこの関数が呼び出されたときの値にリセットされます。</p>
+<p><a class="reference internal" href="python.html#named-stores"><span class="std std-ref">名前つきの store</span></a> 内の変数がサポートされます。</p>
+<p>変数はキーワード引数として渡され、引数の値はその変数名に代入されました。</p>
+<p>呼び出し例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="s2">"mystore.serial_number"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">dynamic</span><span class="p">(</span><span class="n">players</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">score</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_all_labels">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_all_labels</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_all_labels" title="Link to this definition"> link</a></dt>
+<dd><p>ライブラリー内部で使用するために定義されたラベルを含め、プログラムで定義されたすべてのラベルを返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_return_stack">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_return_stack</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_return_stack" title="Link to this definition"> link</a></dt>
+<dd><p>現在のリターンスタックのリストを返します。リターンスタックはステートメント名のリストです。</p>
+<p>ステートメント名は文字列 (ラベル) か不明瞭なタプル ( ラベルのないステートメント ) です。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.has_label">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">has_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.has_label" title="Link to this definition"> link</a></dt>
+<dd><p><cite>name</cite> がそのプログラム内での正しいラベルなら True を、そうでなければ False を返します。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>ラベルの存在をチェックするためには文字列であるべきです。ラベルのないステートメントの名前を指定する不明瞭なタプルも可能です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.mark_label_seen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">mark_label_seen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.mark_label_seen" title="Link to this definition"> link</a></dt>
+<dd><p>その名前のラベルを現在のユーザーがすでに実行しているものとしてマークします。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.mark_label_unseen">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">mark_label_unseen</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.mark_label_unseen" title="Link to this definition"> link</a></dt>
+<dd><p>その名前のラベルを現在のユーザーではまだ実行していないものとしてマークします。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.pop_call">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">pop_call</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.pop_call" title="Link to this definition"> link</a></dt>
+<dd><p>元の場所には戻らずにコールスタックから現在の呼び出しを捨てます。Ren'Py の return ステートメントと同じように、 <a class="reference internal" href="#renpy.dynamic" title="renpy.dynamic"><code class="xref py py-func docutils literal notranslate"><span class="pre">dynamic</span></code></a> 変数の値も戻します。</p>
+<p>これは呼び出されたラベルからその呼び出し元に返らないときに利用出来ます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.seen_label">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">seen_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.seen_label" title="Link to this definition"> link</a></dt>
+<dd><p>その名前のラベルが現在のユーザーに一度でも実行されていると True が、そうでなければ False が返されます。これは例えばシーンギャラリーをアンロックするために使用出来ます。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.set_return_stack">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">set_return_stack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stack</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.set_return_stack" title="Link to this definition"> link</a></dt>
+<dd><p>現在のリターンスタックを設定します。リターンスタックはステートメント名のリストです。</p>
+<p>ステートメント名は文字列 (ラベル) か不明瞭なタプル ( ラベルのないステートメント ) です。</p>
+<p>最も一般的な使い方は、次のように使うことです</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">renpy</span><span class="o">.</span><span class="n">set_return_stack</span><span class="p">([])</span>
+</pre></div>
+</div>
+<p>リターンスタックをクリアします。</p>
+</dd></dl>
+
+</section>
+<section id="contexts">
+<span id="context"></span><h2>コンテキスト<a class="headerlink" href="#contexts" title="Link to this heading"> link</a></h2>
+<p>コンテキストは、 Ren'Py がゲームの状態の変更可能な物や保存可能な物を管理するために内部的に使用します。コンテキストには以下のものがあります :</p>
+<ul class="simple">
+<li><p>現在実行中のRen'Pyのステートメント</p></li>
+<li><p>上述のように、コールスタックと <a class="reference internal" href="#renpy.dynamic" title="renpy.dynamic"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.dynamic()</span></code></a> によって作成された動的変数の名前と以前の値を返します</p></li>
+<li><p>現在表示されている画像（およびその属性や適用されている transform などの情報）</p></li>
+<li><p>表示されている screen とその中の変数</p></li>
+<li><p>再生中またはキューされている音声</p></li>
+</ul>
+<p>ほとんどの場合、プレイ中にコンテキストは1つしかなく、これらの要素のインスタンスはそれぞれ1つしか存在しません。これはメインメニューやゲームメニューに入るときに変化します。上記のすべてが変更され可能性があり、メニューコンテキストを出るときに元に戻ります。これらの変化のいくつかはコンテキストに入るとスクリーンレイヤーがクリアされるように自動で変更されます。</p>
+<p>Ren'Py は <a class="reference internal" href="rooms.html#replay"><span class="std std-ref">リプレイ</span></a> や <a class="reference internal" href="screen_actions.html#HideInterface" title="HideInterface"><code class="xref py py-func docutils literal notranslate"><span class="pre">hiding</span> <span class="pre">interface</span></code></a> のときにも新しいコンテキストを作成します。</p>
+<p><a class="reference internal" href="screens.html#screens"><span class="std std-ref">screen language</span></a> によりコンテキストを作る必要性は顕著に減りました。</p>
+<p>ロールバックは基本コンテキストでのみ有効であり（つまり、コンテキストが1つしかない場合）、基本コンテキストのみが保存されます。このためにゲームメニューでは別のコンテキストを使用します。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.call_in_new_context">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">call_in_new_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.call_in_new_context" title="Link to this definition"> link</a></dt>
+<dd><p>このコードは新しいコンテキストを作成し、新しいコンテキストでそのラベルからコードを実行します。ロールバックは新しいコンテキストでは無効化され、セーブ/ロードは一番上のコンテキストで行われます。</p>
+<p>これを使用してインタラクション中に 2 つ目のインタラクションを開始します。</p>
+<p>これは任意のキーワード引数を取ります。</p>
+<dl class="simple">
+<dt><cite>_clear_layers</cite></dt><dd><p>True (デフォルト)の場合、新しいインタラクションが開始される前にレイヤーがクリアされます。 False の場合、レイヤーはクリアされません。リストの場合、リスト内のレイヤーのみがクリアされます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.context">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">context</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.context" title="Link to this definition"> link</a></dt>
+<dd><p>現在のコンテキストに対してユニークなオブジェクトを返します。新しいコンテキストに入るとそのオブジェクトはコピーされますが、コピーへの変更はオリジナルに影響を与えません。</p>
+<p>オブジェクトは保存され、ロールバックに参加します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.context_dynamic">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">context_dynamic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">variables</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.context_dynamic" title="Link to this definition"> link</a></dt>
+<dd><p>1つ以上の変数名をこれの引数として指定できます。これによりそれらの変数を動的に現在の呼び出しに対するスコープにします。前のコンテキストに帰ると、変数はこの関数が呼び出されたときの値にリセットされます。</p>
+<p><a class="reference internal" href="python.html#named-stores"><span class="std std-ref">名前つきの store</span></a> 内の変数がサポートされます。</p>
+<p>呼び出し例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">context_dynamic</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">context_dynamic</span><span class="p">(</span><span class="s2">"mystore.serial_number"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.context_nesting_level">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">context_nesting_level</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.context_nesting_level" title="Link to this definition"> link</a></dt>
+<dd><p>現在のコンテキストのネストレベルを返します。これは (セーブロード、ロールバックされる) 最も外側のコンテキストに対しては 0 で、メニューや回想のような他のコンテキストでは 0 ではありません。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.invoke_in_new_context">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">invoke_in_new_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callable</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.invoke_in_new_context" title="Link to this definition"> link</a></dt>
+<dd><p>新しいコンテキストを作成し、指定された python callable(関数)をそのコンテキストで実行します。その関数が結果を返すか例外を出力すると、制御は元のコンテキストに戻ります。一般的に、(確認プロンプトのように)イベントハンドラー内部から、プレイヤーに情報を表示する必要のある python 関数を呼び出すために使用されます。</p>
+<p>追加の引数とキーワード引数はその呼び出し可能オブジェクトに渡されます。</p>
+<p>この関数で作成されたコンテキストは Ren'Py スクリプトを実行できません。 <a class="reference internal" href="statement_equivalents.html#renpy.jump" title="renpy.jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.jump()</span></code></a> のような Ren'Py スクリプトの流れを変える変更をする関数はコンテキスト外で扱われます。 Python 関数ではなく Ren'Py スクリプトを呼び出したいなら、 <a class="reference internal" href="#renpy.call_in_new_context" title="renpy.call_in_new_context"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.call_in_new_context()</span></code></a> を代わりに使ってください。</p>
+<p>これは任意のキーワード引数を取ります。</p>
+<dl class="simple">
+<dt><cite>_clear_layers</cite></dt><dd><p>True (デフォルト)の場合、新しいインタラクションが開始される前にレイヤーがクリアされます。 False の場合、レイヤーはクリアされません。リストの場合、リスト内のレイヤーのみがクリアされます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.jump_out_of_context">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">jump_out_of_context</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.jump_out_of_context" title="Link to this definition"> link</a></dt>
+<dd><p>現在のコンテキストを終了し、親のコンテキストで指定されたラベルに制御を移動します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.reset_all_contexts">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">reset_all_contexts</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.reset_all_contexts" title="Link to this definition"> link</a></dt>
+<dd><p>これにより、すべてのコンテキストがコンテキストスタックからポップされ、動的変数がリセットされます。これが終わると、新しいコンテキストが作成され、現在のステートメントは終了し、次のステートメントからゲームが続行されます。これによりデータと開始位置を除いて Ren'Py は起動時の状態に戻ります。</p>
+<p>これにより、表示されている画像、再生中の音楽など、ゲームに関するすべてをゲームが最初から開始したかのようにリセットできます。</p>
+<p>Ren'Py を完全にリセットするため、この関数は現在のステートメントを即座に終了します。</p>
+<p>これは主に after_load ラベルでの使用を想定しており、ゲームを開始時の状態に戻せます。その後、シーンや音楽などを再構築して続行したいラベルにジャンプできます。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="language_basics.html" class="btn btn-neutral float-left" title="言語の基本" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="dialogue.html" class="btn btn-neutral float-right" title="台詞とナレーション" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

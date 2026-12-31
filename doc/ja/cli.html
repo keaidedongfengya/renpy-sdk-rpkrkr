@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>コマンドラインインターフェイス — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../cli.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="エディターとの統合" href="editor.html">
+    <link rel="prev" title="テンプレートプログラム" href="template_projects.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">コマンドラインインターフェイス</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#check-and-test-commands">チェックおよびテストコマンド</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#check-script-lint">スクリプトのチェック (lint)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-testcases">テストケースの実行</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#build-commands">ビルドコマンド</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#android-build">Android ビルド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#add-from-to-call">From を Call に追加する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#compile">コンパイル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distribute">配布</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ios-create">iOS での制作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ios-populate">iOS 移植</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#update-old-game">古いゲームの更新</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#web-build">Web ビルド</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#launcher-commands">ランチャーコマンド</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#set-projects-directory">プロジェクトディレクトリーの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#set-project">プロジェクト設定</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../cli.html">English</a> <a lang="zh-CN" href="../zh-CN/cli.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/cli.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">コマンドラインインターフェイス</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/cli.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../cli.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="command-line-interface">
+<h1>コマンドラインインターフェイス<a class="headerlink" href="#command-line-interface" title="Link to this heading"> link</a></h1>
+<section id="add-from-to-calls">
+<span id="cli-add-from"></span><h3>call への from 節の追加<a class="headerlink" href="#add-from-to-calls" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">from</span></code> 節のないすべての <a class="reference internal" href="label.html#call-statement"><span class="std std-ref">call statement</span></a> に節を追加します。ゲームの変更後も Ren'Py が呼び出し元の戻り位置を見つけられるよう、通常はリリース前に実行します。</p>
+<p><a class="reference internal" href="#cmdoption-compile"><code class="xref std std-option docutils literal notranslate"><span class="pre">--compile</span></code></a> も指定したものとして扱います。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-14-14-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-14-14-0" name="14-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-14-14-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-14-14-1" name="14-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-14-14-0" class="sphinx-tabs-panel" id="panel-14-14-0" name="14-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>add_from
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-14-14-1" class="sphinx-tabs-panel" hidden="true" id="panel-14-14-1" name="14-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> add_from
+</pre></div>
+</div>
+</div></div>
+<div class="admonition warning">
+<p class="admonition-title">注意</p>
+<p>このコマンドはゲームのスクリプトファイルを書き換えます。</p>
+</div>
+</section>
+<section id="remove-persistent-data">
+<span id="cli-rmpersistent"></span><h3>永続データの削除<a class="headerlink" href="#remove-persistent-data" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="persistent.html"><span class="doc">Persistent Data</span></a> を削除します。永続データが複数の場所にある場合に便利です。</p>
+<ul class="simple">
+<li><p>ゲームのセーブディレクトリ。</p></li>
+<li><p><a class="reference internal" href="config.html#var-config.save_directory"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_directory</span></code></a> が指定する場所。</p></li>
+</ul>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-10-10-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-10-10-0" name="10-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-10-10-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-10-10-1" name="10-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-10-10-0" class="sphinx-tabs-panel" id="panel-10-10-0" name="10-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>rmpersistent
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-10-10-1" class="sphinx-tabs-panel" hidden="true" id="panel-10-10-1" name="10-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> rmpersistent
+</pre></div>
+</div>
+</div></div>
+<div class="admonition warning">
+<p class="admonition-title">注意</p>
+<p>解放済みの項目、既読メッセージ、設定を含む、ゲームのすべての進行状況がリセットされます。</p>
+</div>
+</section>
+<section id="interactive-director">
+<span id="cli-director"></span><h3>インタラクティブディレクター<a class="headerlink" href="#interactive-director" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="director.html"><span class="doc">Interactive Director</span></a> を起動してからゲームを実行します。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-9-9-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-9-9-0" name="9-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-9-9-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-9-9-1" name="9-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-9-9-0" class="sphinx-tabs-panel" id="panel-9-9-0" name="9-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>director
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-9-9-1" class="sphinx-tabs-panel" hidden="true" id="panel-9-9-1" name="9-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> director
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="quit">
+<span id="cli-quit"></span><h3>終了<a class="headerlink" href="#quit" title="Link to this heading"></a></h3>
+<p>ゲームを直ちに終了します。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-7-7-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-7-7-0" name="7-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-7-7-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-7-7-1" name="7-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-7-7-0" class="sphinx-tabs-panel" id="panel-7-7-0" name="7-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>quit
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-7-7-1" class="sphinx-tabs-panel" hidden="true" id="panel-7-7-1" name="7-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> quit
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="cli-run">
+<span id="id1"></span><h3>プロジェクトの実行<a class="headerlink" href="#cli-run" title="Link to this heading"></a></h3>
+<p>現在のプロジェクトを通常どおり実行します。コマンドを指定しない場合の既定の動作です。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-6-6-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-6-6-0" name="6-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-6-6-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-6-6-1" name="6-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-6-6-0" class="sphinx-tabs-panel" id="panel-6-6-0" name="6-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-6-6-1" class="sphinx-tabs-panel" hidden="true" id="panel-6-6-1" name="6-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> run [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-profile-display">
+<span class="sig-name descname"><span class="pre">--profile-display</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-profile-display" title="Link to this definition"></a></dt>
+<dd><p>画面の描画に要した時間を報告します。</p>
+<p><a class="reference internal" href="config.html#var-config.profile"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.profile</span></code></a> を True にすることと同じです。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-debug-image-cache">
+<span class="sig-name descname"><span class="pre">--debug-image-cache</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-debug-image-cache" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="displayables.html#images"><span class="std std-ref">image cache</span></a> の情報を image_cache.txt に書き込みます。</p>
+<p><a class="reference internal" href="config.html#var-config.debug_image_cache"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.debug_image_cache</span></code></a> を True にすることと同じです。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-warp">
+<span class="sig-name descname"><span class="pre">--warp</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;filename:linenumber&gt;</span></span><a class="headerlink" href="#cmdoption-warp" title="Link to this definition"></a></dt>
+<dd><p>指定行の直前にワープします。引数には <code class="docutils literal notranslate"><span class="pre">filename:linenumber</span></code> の組を渡します。</p>
+<p><a class="reference internal" href="developer_tools.html#warping-to-a-line"><span class="std std-ref">warp feature</span></a> を利用するには <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> が True である必要があります。</p>
+</dd></dl>
+
+</section>
+<section id="syntax">
+<h2>構文<a class="headerlink" href="#syntax" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">注記</p>
+<p>このページでは次の表記を使います。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> はプロジェクトのパスや言語コードなど、置き換えて使う値です。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[item]</span></code> は省略できます。</p></li>
+</ul>
+</div>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-3-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-3-3-0" name="3-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-3-3-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-3-3-1" name="3-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-3-3-0" class="sphinx-tabs-panel" id="panel-3-3-0" name="3-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span><span class="o">[</span>global<span class="w"> </span>options...<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;basedir&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;command&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="nb">command</span><span class="w"> </span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-3-1" class="sphinx-tabs-panel" hidden="true" id="panel-3-3-1" name="3-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py [global options...] [<span class="p">&lt;</span>basedir<span class="p">&gt;</span>] [command] [command options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;basedir&gt;</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ren'Py の実行ファイル（ランチャー）があるディレクトリ。</p>
+</dd>
+</dl>
+<p>以下のコマンドの説明では、&lt;basedir&gt; はプロジェクトのベースディレクトリのパスを表します。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;command&gt;</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">run</span></code></p>
+</dd>
+</dl>
+<p>実行するコマンドを指定します。</p>
+</dd></dl>
+
+<section id="global-options">
+<h3>グローバルオプション<a class="headerlink" href="#global-options" title="Link to this heading"></a></h3>
+<p>以下のオプションは、どのコマンドにも指定できます。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-savedir">
+<span class="sig-name descname"><span class="pre">--savedir</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-savedir" title="Link to this definition"></a></dt>
+<dd><p>セーブデータと永続データの保存先ディレクトリを指定します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-trace">
+<span class="sig-name descname"><span class="pre">--trace</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;level&gt;</span></span><a class="headerlink" href="#cmdoption-trace" title="Link to this definition"></a></dt>
+<dd><p>trace.txt に出力するトレースの粒度を指定します。1 は呼び出し単位、2 は行単位です。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-version">
+<span class="sig-name descname"><span class="pre">--version</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-version" title="Link to this definition"></a></dt>
+<dd><p>使用中の Ren'Py のバージョンを表示します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-compile">
+<span class="sig-name descname"><span class="pre">--compile</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-compile" title="Link to this definition"></a></dt>
+<dd><p>続行する前に、すべての .rpy スクリプトを強制的に再コンパイルします。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-compile-python">
+<span class="sig-name descname"><span class="pre">--compile-python</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-compile-python" title="Link to this definition"></a></dt>
+<dd><p><code class="file docutils literal notranslate"><span class="pre">game/cache/bytecode-*.rpyb</span></code> のキャッシュを読み込まず、すべての Python ファイルを再コンパイルします。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="syntax-cmdoption-keep-orphan-rpyc">
+<span class="sig-name descname"><span class="pre">--keep-orphan-rpyc</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#syntax-cmdoption-keep-orphan-rpyc" title="Link to this definition"></a></dt>
+<dd><p>コンパイル時に、同名の <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> または <code class="file docutils literal notranslate"><span class="pre">_ren.py</span></code> ファイルがない <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> ファイルを残します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-errors-in-editor">
+<span class="sig-name descname"><span class="pre">--errors-in-editor</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-errors-in-editor" title="Link to this definition"></a></dt>
+<dd><p>エラーをテキストエディターで開きます。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-safe-mode">
+<span class="sig-name descname"><span class="pre">--safe-mode</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-safe-mode" title="Link to this definition"></a></dt>
+<dd><p>Ren'Py を強制的にセーフモードで起動し、プレイヤーがグラフィックスを設定できるようにします。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-help">
+<span id="cmdoption-h"></span><span class="sig-name descname"><span class="pre">--help</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-help" title="Link to this definition"></a></dt>
+<dd><p>現在のバージョンのコマンドと構文のヘルプを表示して終了します。</p>
+</dd></dl>
+
+<p>Ren'Py はゲームの情報を JSON に出力できます。これらのオプションで出力ファイルと内容を選べます。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-json-dump">
+<span class="sig-name descname"><span class="pre">--json-dump</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;file&gt;</span></span><a class="headerlink" href="#cmdoption-json-dump" title="Link to this definition"></a></dt>
+<dd><p>JSON ファイルの名前を指定します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-json-dump-private">
+<span class="sig-name descname"><span class="pre">--json-dump-private</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-json-dump-private" title="Link to this definition"></a></dt>
+<dd><p>アンダースコア _ で始まる非公開名も出力します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-json-dump-common">
+<span class="sig-name descname"><span class="pre">--json-dump-common</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-json-dump-common" title="Link to this definition"></a></dt>
+<dd><p>common ディレクトリで定義された名前も出力します。</p>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">注記</p>
+<p>CLI はバージョンによって変わる場合があります。現在のコマンドとオプションを確認するには、次を実行します。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-4-4-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-4-4-0" name="4-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-4-4-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-4-4-1" name="4-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-4-4-0" class="sphinx-tabs-panel" id="panel-4-4-0" name="4-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>--help
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-4-4-1" class="sphinx-tabs-panel" hidden="true" id="panel-4-4-1" name="4-1" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.<span class="se">\l</span>ib<span class="se">\p</span>y3-windows-x86_64<span class="se">\p</span>ython.exe<span class="w"> </span>renpy.py<span class="w"> </span>--help
+</pre></div>
+</div>
+</div></div>
+<p>特定のコマンドで現在使用できるオプションは、次を実行して確認します。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-5-5-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-5-5-0" name="5-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-5-5-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-5-5-1" name="5-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-5-5-0" class="sphinx-tabs-panel" id="panel-5-5-0" name="5-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>&lt;command&gt;<span class="w"> </span>--help
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-5-5-1" class="sphinx-tabs-panel" hidden="true" id="panel-5-5-1" name="5-1" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.<span class="se">\l</span>ib<span class="se">\p</span>y3-windows-x86_64<span class="se">\p</span>ython.exe<span class="w"> </span>renpy.py<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>&lt;command&gt;<span class="w"> </span>--help
+</pre></div>
+</div>
+</div></div>
+</div>
+</section>
+</section>
+<section id="quick-tasks">
+<h2>よく使う操作<a class="headerlink" href="#quick-tasks" title="Link to this heading"></a></h2>
+<p>次のコマンドをコピーして使えます。パスや言語コードは必要に応じて変更してください。</p>
+<section id="run-project">
+<h3>プロジェクトの実行<a class="headerlink" href="#run-project" title="Link to this heading"></a></h3>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/renpy
+./renpy.sh<span class="w"> </span>/path/to/project<span class="w"> </span>run
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> C:\path\to\renpy
+.\lib\py3-windows-x86_64\python.exe renpy.py C:\path\to\project run
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="build-distributions">
+<h3>配布ファイルのビルド<a class="headerlink" href="#build-distributions" title="Link to this heading"></a></h3>
+<p>ランチャーツールで Windows・macOS・Linux 向けの配布ファイルをビルドします。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-1-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-1-1-0" name="1-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-1-1-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-1-1-1" name="1-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-1-1-0" class="sphinx-tabs-panel" id="panel-1-1-0" name="1-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/renpy
+./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>distribute<span class="w"> </span>/path/to/project<span class="w"> </span>--destination<span class="w"> </span>/path/to/output
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-1-1" class="sphinx-tabs-panel" hidden="true" id="panel-1-1-1" name="1-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> C:\path\to\renpy
+.\lib\py3-windows-x86_64\python.exe renpy.py launcher distribute C:\path\to\project --destination C:\path\to\output
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="generate-update-translations">
+<h3>翻訳の生成・更新<a class="headerlink" href="#generate-update-translations" title="Link to this heading"></a></h3>
+<p>翻訳ファイルを生成・更新し、翻訳者向けに台詞や文字列を書き出します。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-2-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-2-2-0" name="2-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-2-2-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-2-2-1" name="2-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-2-2-0" class="sphinx-tabs-panel" id="panel-2-2-0" name="2-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/renpy
+./renpy.sh<span class="w"> </span>/path/to/project<span class="w"> </span>translate<span class="w"> </span>french
+./renpy.sh<span class="w"> </span>/path/to/project<span class="w"> </span>dialogue<span class="w"> </span>french<span class="w"> </span>--strings
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-2-1" class="sphinx-tabs-panel" hidden="true" id="panel-2-2-1" name="2-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> C:\path\to\renpy
+.\lib\py3-windows-x86_64\python.exe renpy.py C:\path\to\project translate french
+.\lib\py3-windows-x86_64\python.exe renpy.py C:\path\to\project dialogue french --strings
+</pre></div>
+</div>
+</div></div>
+</section>
+</section>
+<p>Ren'Py にはコマンドラインインターフェイス(CLI)があり、開発タスクの一部自動化や継続的インテグレーション、リリーススクリプトの作成に利用できます。ほとんどの目的ではこれは必要ありません が、これらのタスクはすべてRen'Pyランチャーから実行できます。</p>
+<p>このページの例は、Ren'Py SDKのディレクトリ（renpy.py、renpy.sh、renpy.exeが含まれるディレクトリ）からの CLI 実行を前提としています。また、 Linux か macOS での行を前提としています。Windowsの場合は、<code class="docutils literal notranslate"><span class="pre">./renpy.sh</span></code> を <code class="docutils literal notranslate"><span class="pre">lib\\py3-windows-x86_64\\python.exe</span> <span class="pre">renpy.py</span></code> に置き換える必要があります。</p>
+<p>CLIは安定したインターフェースではなく、必要に応じてRen'Pyのリリース間で変更される可能性があります。</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;base&gt;</span></span></dt>
+<dd><p>以下のコマンドの説明では、 &lt;base&gt; はプロジェクトのベースディレクトリへのパスです。</p>
+</dd></dl>
+
+<section id="check-and-test-commands">
+<h2>チェックおよびテストコマンド<a class="headerlink" href="#check-and-test-commands" title="Link to this heading"> link</a></h2>
+<section id="check-script-lint">
+<h3>スクリプトのチェック (lint)<a class="headerlink" href="#check-script-lint" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh &lt;base&gt; lint [ filename ] [ options... ]
+</pre></div>
+</div>
+<p>これにより、ゲームに関する lint レポートが実行されます。これは、ランチャーの「スクリプトチェック(lint)」ボタンに相当します。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-filename">
+<span class="sig-name descname"><span class="pre">filename</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-filename" title="Link to this definition"> link</a></dt>
+<dd><p>指定すると、 lint レポートは標準出力に出力されるのではなく、このファイルに書き込まれます。</p>
+</dd></dl>
+
+<p>lint には多くのオプションがあり、リリースごとに変更される可能性があります。それらを表示するには、次のコマンドを実行します。 :</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh &lt;base&gt; lint --help
+</pre></div>
+</div>
+</section>
+<section id="run-testcases">
+<span id="cli-test"></span><h3>テストケースの実行<a class="headerlink" href="#run-testcases" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh &lt;base&gt; test [ testcase ] [ options... ]
+</pre></div>
+</div>
+<p>これはゲームの <code class="file docutils literal notranslate"><span class="pre">自動テスト</span> <span class="pre">&lt;testcases&gt;</span></code> を実行します。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-testcase">
+<span class="sig-name descname"><span class="pre">testcase</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-testcase" title="Link to this definition"> link</a></dt>
+<dd><p>実行するテストケースまたはテストスイートの名前です。未指定なら、 <code class="docutils literal notranslate"><span class="pre">global</span></code> テストスイートが実行されます。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-enable_all">
+<span class="sig-name descname"><span class="pre">--enable_all</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-enable_all" title="Link to this definition"> link</a></dt>
+<dd><p>提供されれば、すべてのテストケースおよびテストスイートは <code class="docutils literal notranslate"><span class="pre">enabled</span></code> プロパティーに関わらず実行されます。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-overwrite_screenshots">
+<span class="sig-name descname"><span class="pre">--overwrite_screenshots</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-overwrite_screenshots" title="Link to this definition"> link</a></dt>
+<dd><p>提供されれば、 <a class="reference internal" href="testcases.html#test-screenshot-statement"><span class="std std-ref">screenshot statement</span></a> が実行されると既存のスクリーンショットが上書きされます。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-header">
+<span class="sig-name descname"><span class="pre">--hide-header</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-hide-header" title="Link to this definition"> link</a></dt>
+<dd><p>提供されれば、テスト実行開始時のヘッダーは無効化されます。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-execution">
+<span class="sig-name descname"><span class="pre">--hide-execution</span></span><span class="sig-prename descclassname"> <span class="pre">[no|hooks|testcases|all]</span></span><a class="headerlink" href="#cmdoption-hide-execution" title="Link to this definition"> link</a></dt>
+<dd><p>提供されれれば、テスト実行出力は非表示になります。 <code class="docutils literal notranslate"><span class="pre">hooks</span></code> はフックを隠し、 <code class="docutils literal notranslate"><span class="pre">testcases</span></code> はテストケースとフックを隠し、 <code class="docutils literal notranslate"><span class="pre">all</span></code> はすべてを隠します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-summary">
+<span class="sig-name descname"><span class="pre">--hide-summary</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-hide-summary" title="Link to this definition"> link</a></dt>
+<dd><p>提供されれば、テスト実行終了時のサマリーは無効になります。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-report-detailed">
+<span class="sig-name descname"><span class="pre">--report-detailed</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-report-detailed" title="Link to this definition"> link</a></dt>
+<dd><p>提供されれば、各テストの詳細情報が実行中に表示されます。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-report-skipped">
+<span class="sig-name descname"><span class="pre">--report-skipped</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-report-skipped" title="Link to this definition"> link</a></dt>
+<dd><p>提供されれば、スキップされたテストに関する情報が表示されます。このオプションは <code class="docutils literal notranslate"><span class="pre">--report-detailed</span></code> と組み合わせて使うべきです。</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="build-commands">
+<h2>ビルドコマンド<a class="headerlink" href="#build-commands" title="Link to this heading"> link</a></h2>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>ビルド処理の一環として、 Ren'Py はゲームをロードするための情報を含む .rpyc ファイルを作成します。継続的インテグレーションシステムでは、ビルド後にこれらの .rpyc ファイルを保存し、次のビルドで直接、もしくは old-game ディレクトリから提供するべきです。これを怠ると、セーブをロードできないゲームになるかもしれません。</p>
+</div>
+<section id="android-build">
+<h3>Android ビルド<a class="headerlink" href="#android-build" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh launcher android_build &lt;base&gt; [ options... ]
+</pre></div>
+</div>
+<p>これは Android 用のゲームのリリースをビルドします。ランチャーは、 Android SDK のインストール、キーの生成、プロジェクトの設定に使用されたことがあるとします。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-destination">
+<span class="sig-name descname"><span class="pre">--destination</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-destination" title="Link to this definition"> link</a></dt>
+<dd><p>出力を置くディレクトリーです。デフォルトはカレントディレクトリの "<cite>name</cite>-<cite>version</cite>-dists" という名前のディレクトリーで、 <a class="reference internal" href="build.html#var-build.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.name</span></code></a> と <a class="reference internal" href="build.html#var-build.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.version</span></code></a> から情報を取得します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-bundle">
+<span class="sig-name descname"><span class="pre">--bundle</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-bundle" title="Link to this definition"> link</a></dt>
+<dd><p>指定されると、 Ren'Py は .aab バンドルを生成します。指定しない場合、 Ren'Py は .apk ファイルを生成します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-install">
+<span class="sig-name descname"><span class="pre">--install</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-install" title="Link to this definition"> link</a></dt>
+<dd><p>指定されると、 Ren'Py は接続されたデバイスに .apk または .aab ファイルをインストールします。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-launch">
+<span class="sig-name descname"><span class="pre">--launch</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-launch" title="Link to this definition"> link</a></dt>
+<dd><p>指定されると、Ren'Py は接続されたデバイスでゲームを起動します。これは <code class="docutils literal notranslate"><span class="pre">--install</span></code> を意味します。</p>
+</dd></dl>
+
+</section>
+<section id="add-from-to-call">
+<h3>From を Call に追加する<a class="headerlink" href="#add-from-to-call" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh &lt;base&gt; add_from
+</pre></div>
+</div>
+<p>このコマンドは、<code class="docutils literal notranslate"><span class="pre">from</span></code> 節を持たない各 <code class="docutils literal notranslate"><span class="pre">call</span></code> ステートメントに <code class="docutils literal notranslate"><span class="pre">from</span></code> 節を追加します。一般的にはリリース前に行うべきであり、 Ren'Py が変更後のゲームでの呼び出しから戻り位置を見つけやすくします。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>ゲームのスクリプトファイルを変更し、あなたがその変更をゲームに含めることを前提としています。</p>
+</div>
+</section>
+<section id="compile">
+<h3>コンパイル<a class="headerlink" href="#compile" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh &lt;base&gt; compile [ --keep-orphan-rpyc ]
+</pre></div>
+</div>
+<p>このコマンドはゲームをコンパイルし、.rpy ファイルから .rpyc ファイルを作成します。Ren'Py ランチャーの "Force Recompile" ボタンに相当します。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-keep-orphan-rpyc">
+<span class="sig-name descname"><span class="pre">--keep-orphan-rpyc</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-keep-orphan-rpyc" title="Link to this definition"> link</a></dt>
+<dd><p>デフォルトでは、Ren'Py は同じ名前の .rpy や _ren.py のファイルに紐付けられていない .rpyc ファイルを削除します。このオプションが指定されると、 Ren'Py はこれらのファイルを削除しません。</p>
+</dd></dl>
+
+</section>
+<section id="distribute">
+<h3>配布<a class="headerlink" href="#distribute" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh launcher distribute &lt;base&gt; [ options... ]
+</pre></div>
+</div>
+<p>Windows、macOS、およびLinux用のゲームの配布物がビルドされます。このコマンドが取るオプションには、次のようなものがあります。 :</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-0">
+<span class="sig-name descname"><span class="pre">--destination</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-0" title="Link to this definition"> link</a></dt>
+<dd><p>配布物を配置するディレクトリーです。デフォルトは現在のディレクトリーの "'<cite>name</cite>-<cite>version</cite>-dists" という名前のディレクトリーで、 <a class="reference internal" href="build.html#var-build.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.name</span></code></a> と <a class="reference internal" href="build.html#var-build.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.version</span></code></a> から情報を取得します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-no-update">
+<span class="sig-name descname"><span class="pre">--no-update</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-no-update" title="Link to this definition"> link</a></dt>
+<dd><p>指定されると、Ren'Py は更新ファイルをビルドしません。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-package">
+<span class="sig-name descname"><span class="pre">--package</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;package&gt;</span></span><a class="headerlink" href="#cmdoption-package" title="Link to this definition"> link</a></dt>
+<dd><p>これにより、ビルドするパッケージの名前が与えられます (パッケージは "pc"、"mac"、"markets" などのパッケージ名です)。このオプションは、複数のパッケージをビルドするために複数回指定できます。デフォルトでは、すべてのパッケージがビルドされます。</p>
+</dd></dl>
+
+<p>(Ren'Py 自体をビルドするのに便利な他のオプションもあります)</p>
+</section>
+<section id="ios-create">
+<h3>iOS での制作<a class="headerlink" href="#ios-create" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh launcher ios_create &lt;base&gt; &lt;destination&gt;
+</pre></div>
+</div>
+<p>ゲームの iOS バージョンをビルドするために使用できる Xcode プロジェクトを作成します。ランチャーが一度は iOS のサポートをインストールしたことを前提としています。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-destination">
+<span class="sig-name descname"><span class="pre">destination</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-destination" title="Link to this definition"> link</a></dt>
+<dd><p>Xcode プロジェクトを配置するディレクトリー。</p>
+</dd></dl>
+
+</section>
+<section id="ios-populate">
+<h3>iOS 移植<a class="headerlink" href="#ios-populate" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh launcher ios_populate &lt;base&gt; &lt;destination&gt;
+</pre></div>
+</div>
+<p>ゲームを <strong class="command">ios_create</strong> によって作成された Xcode プロジェクトにコピーします。これによって同じバージョンの Ren'Py で作成されたプロジェクトを更新します。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-0">
+<span class="sig-name descname"><span class="pre">destination</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-0" title="Link to this definition"> link</a></dt>
+<dd><p>更新するディレクトリ。</p>
+</dd></dl>
+
+</section>
+<section id="update-old-game">
+<h3>古いゲームの更新<a class="headerlink" href="#update-old-game" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh launcher update_old_game &lt;base&gt;
+</pre></div>
+</div>
+<p>このコマンドは .rpyc ファイルを &lt;base&gt;/game から &lt;base&gt;/old-game にコピーします 。</p>
+</section>
+<section id="web-build">
+<h3>Web ビルド<a class="headerlink" href="#web-build" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh launcher web_build &lt;base&gt; [ options... ]
+</pre></div>
+</div>
+<p>これは Web 用のゲームのリリースをビルドします。ランチャーは、一度は web サポートをインストールしており、(<code class="docutils literal notranslate"><span class="pre">progressive_download.txt</span></code> のような)設定ファイルがあることを前提としています。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-1">
+<span class="sig-name descname"><span class="pre">--destination</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-1" title="Link to this definition"> link</a></dt>
+<dd><p>web root を配置するディレクトリーです。</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="launcher-commands">
+<h2>ランチャーコマンド<a class="headerlink" href="#launcher-commands" title="Link to this heading"> link</a></h2>
+<p>これらのコマンドは、コマンドラインから Ren'Py ランチャーを制御するために使用されます。</p>
+<section id="set-projects-directory">
+<h3>プロジェクトディレクトリーの設定<a class="headerlink" href="#set-projects-directory" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh launcher set_projects_directory &lt;directory&gt;
+</pre></div>
+</div>
+<p>これは Ren'Py ランチャーがプロジェクトを保存するディレクトリーを設定します。これは、プロジェクトディレクトリーを選択するためのオプションが使用できない最小限のシステムでの使用を意図しています。</p>
+<p>これは、ランチャーが実行されていない場合にのみ実行できます。</p>
+</section>
+<section id="set-project">
+<h3>プロジェクト設定<a class="headerlink" href="#set-project" title="Link to this heading"> link</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>./renpy.sh launcher set_project &lt;base&gt;
+</pre></div>
+</div>
+<p>現在のプロジェクトを指定されたプロジェクトに設定します。この目的を達成するために、プロジェクト・ディレクトリーとランチャーで現在選択されているプロジェクトを変更します。</p>
+<p>これは、ランチャーが実行されていない場合にのみ実行できます。</p>
+</section>
+</section>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.arguments.register_command">
+<span class="sig-prename descclassname"><span class="pre">renpy.arguments.</span></span><span class="sig-name descname"><span class="pre">register_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uses_display</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.arguments.register_command" title="Link to this definition"></a></dt>
+<dd><p>Ren'Py をコマンドラインから実行する際に使えるコマンドを登録します。コマンド実行時に function が引数なしで呼び出されます。</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">name</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+<p>コマンドラインで使うコマンド名を指定します。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">function</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>function</p>
+</dd>
+</dl>
+<p>コマンドが実行されたときに呼び出す関数です。function は引数なしで呼び出されます。</p>
+<p>function が追加のコマンドライン引数を必要とする場合は <code class="xref py py-class docutils literal notranslate"><span class="pre">renpy.arguments.ArgumentParser</span></code> を作成し、<code class="xref py py-func docutils literal notranslate"><span class="pre">parse_args()</span></code> を呼び出します。追加の引数が不要な場合は <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.arguments.takes_no_arguments()</span></code> を呼び出します。</p>
+<p>function が True を返すと Ren'Py は通常の手順で起動を続けます。それ以外の場合は <code class="docutils literal notranslate"><span class="pre">function()</span></code> が戻ると終了します。</p>
+<div class="admonition seealso">
+<p class="admonition-title">関連項目</p>
+<p>コマンドライン解析の詳細は <a class="reference external" href="https://docs.python.org/3/library/argparse.html">ArgumentParser documentation</a> を参照してください。</p>
+</div>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">uses_display</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+<p>True の場合は Ren'Py が画面を初期化します。False の場合はダミーの映像・音声ドライバーを使用します。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="template_projects.html" class="btn btn-neutral float-left" title="テンプレートプログラム" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="editor.html" class="btn btn-neutral float-right" title="エディターとの統合" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

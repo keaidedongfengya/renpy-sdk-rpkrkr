@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>對話(dialogue)和旁白(narration) — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/dialogue.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="顯示圖像" href="displaying_images.html">
+    <link rel="prev" title="腳本標籤(label)和主控流程" href="label.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">對話(dialogue)和旁白(narration)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#say">say語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#character">定義角色(character)對象</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Character"><code class="docutils literal notranslate"><span class="pre">Character()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#attribute-say">帶有圖像屬性(attribute)的say語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-characters">樣例角色</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#special-characters">特殊角色</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dialogue-window-management">對話窗口管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#say-with-arguments">帶有參數的say語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#monologue-mode">獨白模式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-character-store"><code class="docutils literal notranslate"><span class="pre">character</span></code> 儲存區</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#alternative-presentations">其他表現形式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">其他參考</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../dialogue.html">English</a> <a lang="zh-CN" href="../zh-CN/dialogue.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/dialogue.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">對話(dialogue)和旁白(narration)</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/dialogue.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../dialogue.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="dialogue-narration">
+<span id="dialogue-and-narration"></span><h1>對話(dialogue)和旁白(narration)<a class="headerlink" href="#dialogue-narration" title="Link to this heading"></a></h1>
+<p>文本是視覺系小說的根本，對以故事情節為主的遊戲來說更是重中之重。這裡說的文本可能包括使用人物名字作為標籤(label)的對話，以及不存在任何主體的旁白。(為了偷懶，我們把對話和旁白統稱為對話，除非某些場合下兩者有重大區別。)由於對話如此重要，創作者需要能夠訂製化對話的某些特性使其符合製作遊戲的特色。</p>
+<p>在Ren’Py中，大多數對話使用say語句編寫。透過使用角色(character)對象，對話外觀可以針對每一個角色實行訂製化。</p>
+<section id="say">
+<span id="say-statement"></span><h2>say語句<a class="headerlink" href="#say" title="Link to this heading"></a></h2>
+<p>say語句被用在對話和旁白場景中。由於在Ren’Py腳本中say語句出現如此之頻繁，所以在編寫say語句的語法是一個最小化後的語法結構。這是一些樣例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="s2">"這是一句旁白。"</span>
+
+    <span class="s2">"艾琳"</span> <span class="s2">"這是一句對話，用了完整的角色名。"</span>
+
+    <span class="n">e</span> <span class="s2">"這是一句對話，使用了角色對象。"</span>
+
+    <span class="s2">"嘭!!"</span> <span class="k">with</span> <span class="n">vpunch</span>
+</pre></div>
+</div>
+<p>say語句的第一種形式是一個其自身組成的整個字串。這種形式用於陳述，陳述內容就是字串內容。</p>
+<p>say語句的第二種形式是由兩個字串組成。第一個字串是發言角色的名字，第二個字串是該角色正在說的內容。</p>
+<p>say語句的第三種形式是一個簡單表達式後接一個字串。簡單表達式應該等同於一個角色名字或者一個角色(character)對象。在後面的例子中，角色對象被用於控制對話展現。</p>
+<p>say語句的最後一種形式是一個字串及with分句的一個轉場(transition)效果。在上面的例子中，字串會顯示為對話內容，螢幕會同步抖動。</p>
+<p>儘管say語句所處理對話的具體細節實際是由角色(character)對象所控制，say語句的通常用處是在界面上展現一個對話，直到用戶點擊滑鼠後取消對話，並在界面上移除對話內容。</p>
+<p>某些字元對Ren’Py有特殊含義，所以不能用在對話字串中。左花括號 <code class="docutils literal notranslate"><span class="pre">{</span></code> 開啟一個文本標籤(tag)，左方括號 <code class="docutils literal notranslate"><span class="pre">[</span></code> 開啟一個替換(substitution)。若需要在對話中使用這些字元，需要連續出現兩次。而轉移雙引號則需要使用反斜槓符號，不然字串會在那個引號處截斷。應用舉例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"I walked past a sign saying, </span><span class="se">\"</span><span class="s2">Let's give it 100</span><span class="si">%%</span><span class="s2">!</span><span class="se">\"</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>也可以使用代理函數代替角色對象。詳見 <a class="reference internal" href="statement_equivalents.html#say-proxy"><span class="std std-ref">此章節</span></a>。</p>
+</section>
+<section id="character">
+<span id="defining-character-objects"></span><h2>定義角色(character)對象<a class="headerlink" href="#character" title="Link to this heading"></a></h2>
+<p>透過創建一個角色對象並在say語句中使用該角色對象，你可以訂製化對話窗口外觀(甚至行為)。角色對象透過使用define語句，將角色(character)聲明為一個變數。舉例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>完成了這步工作後，定義的角色就可以使用在say語句中。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span>
+</pre></div>
+</div>
+<p>角色(Character)是一個python函數，該函數包含一大串的關鍵字參數。這些關鍵字參數控制著角色行為。</p>
+<p>define語句會計算其自身的表達式，並聲明為一個給定的變數名。若 <code class="docutils literal notranslate"><span class="pre">define</span></code> 語句不在 <code class="docutils literal notranslate"><span class="pre">init</span></code> 語句塊(block)中，其會自動以與初始化相同的最高優先度(0)運行。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Character">
+<span class="sig-name descname"><span class="pre">Character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">adv</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Character" title="Link to this definition"></a></dt>
+<dd><p>創建並返回了一個角色對象，其控制了對話和旁白的觀感。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>如果該參數是一個字串，則成為對話中角色的名字。如果 <em>name</em> 參數是 <code class="docutils literal notranslate"><span class="pre">None</span></code> ，名字不會顯示，用於旁白。</p>
+</dd>
+<dt><cite>kind</cite></dt><dd><p>新建角色的基底角色。當使用該參數時，新建角色沒有顯示賦值的參數，均使用對應基底角色的屬性作為預設值。這個設計常用來定義模板(template)角色，然後繼承模板角色屬性並修改。</p>
+</dd>
+</dl>
+<p><strong>連結圖片</strong> 與某個角色關聯的圖像標籤(tag)名。這種設計，允許一個包含角色的say語句使用標籤(tag)名來展現角色圖片，也同時允許角色說話時Ren’Py自動選擇並展現一個頭像。</p>
+<dl class="simple">
+<dt><cite>image</cite></dt><dd><p>與角色關聯的圖像標籤(tag)名的字串。</p>
+</dd>
+</dl>
+<p><strong>語音標籤(tag)</strong> 若某個聲音標籤(tag)被指定為某個角色所有，標籤下對應的聲音文件將會與該角色關聯，這些聲音文件可以在自訂設置界面被靜音或者被播放。</p>
+<dl class="simple">
+<dt><cite>voice_tag</cite></dt><dd><p>voice_tag是一個字串，在“voice”頻道內可以voice_tag可以控制關聯角色聲音文件的靜音或者播放。</p>
+</dd>
+</dl>
+<p><strong>前綴和後綴</strong> 這個設計允許在角色名字或者展現文本上添加前綴和後綴。前綴和後綴可以用在每一行對話的前後添加引用內容。</p>
+<dl class="simple">
+<dt><cite>what_prefix</cite></dt><dd><p>顯示對話內容之前，添加的前綴字串。</p>
+</dd>
+<dt><cite>what_suffix</cite></dt><dd><p>顯示對話內容之前，添加的後綴字串。</p>
+</dd>
+<dt><cite>who_prefix</cite></dt><dd><p>顯示角色名字之前，添加的前綴字串。</p>
+</dd>
+<dt><cite>who_suffix</cite></dt><dd><p>顯示角色名字之前，添加的後綴字串。</p>
+</dd>
+</dl>
+<p><strong>改變角色顯示名</strong> 該可選項用於控制顯示角色名。</p>
+<dl class="simple">
+<dt><cite>dynamic</cite></dt><dd><p>該參數若為True，角色名 <cite>name</cite> 應是一個包含python表達式的字串。該字串會在每行對話執行前先演算，將演算結果用作角色名。</p>
+</dd>
+</dl>
+<p><strong>互動控制</strong> 這些可選項在“對話展示、發生互動、模式輸入”情況下控制顯示效果。</p>
+<dl class="simple">
+<dt><cite>condition</cite></dt><dd><p>若給定，該參數應是一個包含python表達式的字串。若表達式結果為False，對話不會發生，即say語句不會執行。</p>
+</dd>
+<dt><cite>interact</cite></dt><dd><p>若該值為True，默認情況下無論對話何時被展現，都會發生一項互動。若該值為False，則互動不會發生，而一些額外元素可以被添加到界面上。</p>
+</dd>
+<dt><cite>advance</cite></dt><dd><p>若該值為True，默認情況下用戶可以快進語句執行，還有一些其他的快進方式(比如跳過skip和auto-forward mode自動前進模式)也將生效。若該值為False，用戶不能跳過say語句，除非腳本中出現某些替換方法(比如跳轉超連結)。</p>
+</dd>
+<dt><cite>callback</cite></dt><dd><p>角色發言時，若有事件(event)發生則會被調用的函數。詳見 <a class="reference internal" href="character_callbacks.html#character-callbacks"><span class="std std-ref">角色(character)回調(callback)</span></a> 章節。</p>
+</dd>
+</dl>
+<p><strong>點擊繼續</strong> “點擊繼續”提示是在(一段內容)所有文本均已展示完的情況下，通常出現一次，提醒用戶進入下一部分內容。</p>
+<dl class="simple">
+<dt><cite>ctc</cite></dt><dd><p>一個用做“點擊繼續”提示的可展現部件，若有其他特殊提示被使用時可能不會展現。</p>
+</dd>
+<dt><cite>ctc_pause</cite></dt><dd><p>當文本顯示被{p}或{w}標籤(tag)暫停時，用作“點擊繼續”提示的一個可視組件。</p>
+</dd>
+<dt><cite>ctc_timedpause</cite></dt><dd><p>當文本顯示被{p=}或{w=}標籤(tag)暫停時，用作“點擊繼續”提示的一個可視組件。當該值為None時，會使用 <cite>ctc_pause</cite> 的值作為預設值。若你想要使用 <cite>ctc_pause</cite> 而不是 <cite>ctc_timedpause</cite> ，請使用 <code class="docutils literal notranslate"><span class="pre">Null()</span></code> 。</p>
+</dd>
+<dt><cite>ctc_position</cite></dt><dd><p>該參數控制“點擊繼續”提示的位置。若值為 <code class="docutils literal notranslate"><span class="pre">"nestled"</span></code> ，該提示會作為目前展示文本的一部分出現，在最後一個字元顯示後立即出現相應提示。若值為 <code class="docutils literal notranslate"><span class="pre">"fixed"</span></code> ，提示會被直接添加到界面上，其在界面上的位置由位置樣式屬性控制。</p>
+</dd>
+</dl>
+<p><strong>界面</strong> 顯示對話使用到一個 <a class="reference internal" href="screens.html#screens"><span class="std std-ref">界面</span></a> 。該入參允許你選擇界面(screen)，並傳入參數。</p>
+<dl class="simple">
+<dt><cite>screen</cite></dt><dd><p>顯示對話時使用的界面名。</p>
+</dd>
+</dl>
+<p>關鍵字參數以前綴 <code class="docutils literal notranslate"><span class="pre">show_</span></code> 開頭，去掉前綴後傳參給界面(screen)。例如， <code class="docutils literal notranslate"><span class="pre">show_myflag</span></code> 的值會改為變數 <code class="docutils literal notranslate"><span class="pre">myflag</span></code> 並傳參給界面(screen)。(myflag變數並不是預設會用參數，但可以被一個訂製對話界面使用。)</p>
+<p>鑑於某些歷史原因，show系列變數由Ren’Py引擎處理：</p>
+<dl class="simple">
+<dt><cite>show_layer</cite></dt><dd><p>若給定了這個參數，其應該是一個字串，這個字串給定了展現“說話”界面所在圖層的名字。</p>
+</dd>
+</dl>
+<p><strong>樣式化文本和窗口</strong> 以 <code class="docutils literal notranslate"><span class="pre">who_</span></code> 、 <code class="docutils literal notranslate"><span class="pre">what_</span></code> 和 <code class="docutils literal notranslate"><span class="pre">window_</span></code> 開頭的關鍵字參數，會去掉前綴後分別用於 doc:<cite>樣式 &lt;styles&gt;</cite> 角色名、對話文本和窗口內容。</p>
+<p>例如，若一個角色被給定了關鍵字參數 <code class="docutils literal notranslate"><span class="pre">who_color="#c8ffc8"</span></code> ，角色名的顏色就被改變，這裡的例子中會被改成綠色。 <code class="docutils literal notranslate"><span class="pre">window_background="frame.png"</span></code> 是把包含該角色的對話窗口背景設置為圖片frame.png。</p>
+<p>應用於角色名、對話文本和窗口的樣式化，也可以使用這種方式進行設置：分別對應使用 <code class="docutils literal notranslate"><span class="pre">who_style</span></code> ， <code class="docutils literal notranslate"><span class="pre">what_style</span></code> 和 <code class="docutils literal notranslate"><span class="pre">window_style</span></code> 參數。</p>
+<p>設置 <a class="reference internal" href="config.html#var-config.character_id_prefixes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.character_id_prefixes</span></code></a> 後，就可以樣式化其他可視組件了。例如，如果使用了預設的GUI配置，帶有前綴 <cite>namebox_</cite> 的樣式將會應用在發言角色名上。</p>
+</dd></dl>
+
+</section>
+<section id="attribute-say">
+<span id="say-with-image-attributes"></span><h2>帶有圖像屬性(attribute)的say語句<a class="headerlink" href="#attribute-say" title="Link to this heading"></a></h2>
+<p>當一個角色與一個圖像標籤(tab)關聯，包含對應角色的say語句將在角色名和第二個字串之間就可以插入圖像屬性(attribute)。</p>
+<p>在這中情況下，如果帶有給定標籤(tag)的某個圖片需要顯示，Ren’Py會定位一條包含角色標籤(tag)和屬性(attribute)的show命令。如果圖片未顯示，Ren’Py會保存屬性(attribute)並用於頭像，但依然不會顯示圖片。</p>
+<p>舉例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+    <span class="n">e</span> <span class="s2">"我對你有點失望。"</span>
+
+    <span class="n">e</span> <span class="n">happy</span> <span class="s2">"不過這都是過去的事了。"</span>
+</pre></div>
+</div>
+<p>等價於:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+    <span class="n">e</span> <span class="s2">"我對你有點失望。"</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+    <span class="n">e</span> <span class="s2">"不過這都是過去的事了。"</span>
+</pre></div>
+</div>
+<p>在上面的例子中，<code class="docutils literal notranslate"><span class="pre">concerned</span></code> 和 <code class="docutils literal notranslate"><span class="pre">happy</span></code> 會互相替換。
+不過也可以可以直接從 <code class="docutils literal notranslate"><span class="pre">happy</span></code> 恢復而不用指定 <code class="docutils literal notranslate"><span class="pre">concerned</span></code> 屬性。
+辦法是使用減號(-)，具體請參考 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show語句</span></a>。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">show</span> <span class="n">eileen</span>
+    <span class="n">e</span> <span class="n">concerned</span> <span class="s2">"我對你有點失望。"</span>
+
+    <span class="n">e</span> <span class="n">happy</span> <span class="s2">"雖然還挺有趣的。"</span>
+
+    <span class="n">e</span> <span class="o">-</span><span class="n">happy</span> <span class="s2">"我不清楚現在該怎麼看了。"</span>
+</pre></div>
+</div>
+<p>如果在圖像屬性前面加一個 <code class="docutils literal notranslate"><span class="pre">@</span></code> 符號，圖像屬性的改變將是臨時性的，在執行完這行對話腳本後會恢復成上一個圖像屬性。</p>
+<p>舉例：</p>
+<blockquote>
+<div><p>define e = Character(“艾琳”, image=“eileen”)</p>
+<p>label start:</p>
+<blockquote>
+<div><p>show eileen concerned
+e “我對你有點失望。”</p>
+<p>e @ happy “雖然還挺有趣的。”</p>
+<p>e “我不清楚現在該怎麼看了。”</p>
+</div></blockquote>
+</div></blockquote>
+<p>兩種語法可以混用，在 <code class="docutils literal notranslate"><span class="pre">@</span></code> 符號之前表示永久改變，符號後面表示臨時改變一次。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="n">happy</span> <span class="o">@</span> <span class="n">vhappy</span> <span class="s2">"真的！一切都改變了。"</span>
+</pre></div>
+</div>
+<p>減號也可以與 <code class="docutils literal notranslate"><span class="pre">@</span></code> 符號混用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="o">@</span> <span class="n">right</span> <span class="o">-</span><span class="n">concerned</span> <span class="s2">"我的怒火暫時得到了平息……"</span>
+<span class="n">e</span> <span class="s2">"但是！"</span>
+</pre></div>
+</div>
+<p>使用這個方式，若需要在圖片改變時觸發一個轉場(transition)效果的話，將config.say_attribute_transition設置為一種轉場(transition)即可。
+若要設置更多控制項，可以使用 <a class="reference internal" href="config.html#var-config.say_attribute_transition_callback"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_attribute_transition_callback</span></code></a> 。</p>
+</section>
+<section id="example-characters">
+<span id="id1"></span><h2>樣例角色<a class="headerlink" href="#example-characters" title="Link to this heading"></a></h2>
+<p>這是一些樣例角色:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 角色的對話內容包含在一對圓括號中。</span>
+<span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">,</span> <span class="n">what_prefix</span><span class="o">=</span><span class="s1">'('</span><span class="p">,</span> <span class="n">what_suffix</span><span class="o">=</span><span class="s1">')'</span><span class="p">)</span>
+
+<span class="c1"># 從一個變數中獲取角色名稱。</span>
+<span class="k">define</span> <span class="n">p</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"player_name"</span><span class="p">,</span> <span class="n">dynamic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="special-characters">
+<span id="id2"></span><h2>特殊角色<a class="headerlink" href="#special-characters" title="Link to this heading"></a></h2>
+<p>一些角色名是系統預定義的，並會在某些場合自動啟動。有意地重定義這些角色可以改變Ren’Py引擎的行為，但意外使用的話很可能會引發問題。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">adv</span></code></dt><dd><p>使用角色(character)定義生成的默認角色類型。這種類型的角色在界面上同一時間只能顯示一行文本。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">nvl</span></code></dt><dd><p>在 <a class="reference internal" href="nvl_mode.html"><span class="doc">NVL模式教學</span></a> 下可以引發對話的角色類型。這種類型的角色可以在界面上一次顯示多行文本。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">narrator</span></code></dt><dd><p>旁白角色，不需要角色名的say語句中使用。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">name_only</span></code></dt><dd><p>給定一個字串，該字串用作對話中顯示角色名。這種角色可以被複製為一個給定名字的新角色，而新角色在顯示的對話中使用同樣的名字。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">centered</span></code></dt><dd><p>該類型角色的台詞會顯示在界面正中間，在所有窗口外面。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vcentered</span></code></dt><dd><p>該類型角色的台詞會豎直顯示在界面正中間，在所有窗口外面。</p>
+</dd>
+</dl>
+<dl id="extend">
+<dt><code class="docutils literal notranslate"><span class="pre">extend</span></code></dt><dd><p>使用最近一個發言角色，在原有對話內容後追加一行台詞。快速擴展對話。這可以用於界面變更後的對話內容延續。</p>
+<p>擴展(extend)能識別NVL模式，並正確處理該模式下的內容。
+但在NVL模式下修改語言設定，則extend內容將無法正確顯示。</p>
+</dd>
+</dl>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 展現對話的第一行台詞，等待一個點擊事件，變更角色表情，然後展示其餘台詞。</span>
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+<span class="n">e</span> <span class="s2">"有時候，我會感到憂傷。"</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+<span class="n">extend</span> <span class="s2">" 但是我通常很快就能恢復過來！"</span>
+
+<span class="c1"># 與上面類似，不同之處在於，當第一行台詞結束後自動變更角色表情。</span>
+<span class="c1"># 只有當用戶始終沒有自己設置文本顯示速度的情況下，這種設計才是合理的。</span>
+
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+<span class="n">e</span> <span class="s2">"有時候，我會感到憂傷。</span><span class="si">{nw}</span><span class="s2">"</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+<span class="n">extend</span> <span class="s2">" 但是我通常很快就能恢復過來！"</span>
+</pre></div>
+</div>
+</section>
+<section id="dialogue-window-management">
+<span id="id3"></span><h2>對話窗口管理<a class="headerlink" href="#dialogue-window-management" title="Link to this heading"></a></h2>
+<p>Ren’Py中包括幾種語句，允許管理對話窗口。由於對話窗口在對話中一直是展現的，這些窗口控制語句在非對話互動的情況下控制窗口的出現或者消失。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code></dt><dd><p>window show語句觸發窗口展現。該語句接受一個可選入參，入參為transition，用於窗口出現的轉場效果。如果transition參數為空，將使用定義在  <a class="reference internal" href="config.html#var-config.window_show_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_show_transition</span></code></a> 的值。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code></dt><dd><p>window hide語句觸發窗口隱藏。該語句接受一個可選入參，入參為transition，用於窗口隱藏的轉場效果。如果transition參數為空，將使用定義在  <a class="reference internal" href="config.html#var-config.window_hide_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_hide_transition</span></code></a> 的值。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span> <span class="pre">True</span></code></dt><dd><p>該語句啟用了窗口自動管理。在 <a class="reference internal" href="config.html#var-config.window_auto_show"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_auto_show</span></code></a> 中列出的語句——預設是say語句前，窗口會自動展現。在 <a class="reference internal" href="config.html#var-config.window_auto_hide"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_auto_hide</span></code></a> 中列出的語句——預設是 <code class="docutils literal notranslate"><span class="pre">scene</span></code> 和 <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 以及帶標題的 <code class="docutils literal notranslate"><span class="pre">menu</span></code> 語句前，窗口會自動隱藏。(只有直接顯式使用該語句才有效，而函數返回該語句內容相同的字串不生效。)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span> <span class="pre">False</span></code></dt><dd><p>該語句關閉自動管理對話窗口的功能。對話窗口不會自動顯示或隱藏。</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span></code> 語句分別使用 <a class="reference internal" href="config.html#var-config.window_show_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_show_transition</span></code></a> 和 <a class="reference internal" href="config.html#var-config.window_hide_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_hide_transition</span></code></a> 作為顯示和隱藏窗口的轉場效果。 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span></code> 啟用的自動化管理可以被 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code> 或者 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code> 語句關閉。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">window</span> <span class="k">show</span> <span class="c1"># 使用默認轉場效果顯示窗口</span>
+<span class="k">pause</span>       <span class="c1"># 在暫停中依然顯示窗口</span>
+<span class="k">window</span> <span class="k">hide</span> <span class="c1"># 隱藏窗口</span>
+<span class="k">pause</span>       <span class="c1"># 在暫停中依然隱藏窗口</span>
+
+<span class="k">window</span> <span class="k">show</span> <span class="n">dissolve</span> <span class="c1"># 使用融化(dissolve)效果顯示窗口</span>
+<span class="k">pause</span>                <span class="c1"># 在暫停中依然顯示窗口</span>
+<span class="k">window</span> <span class="k">hide</span> <span class="n">dissolve</span> <span class="c1"># 使用融化(dissolve)效果隱藏窗口</span>
+<span class="k">pause</span>                <span class="c1"># 在暫停中依然隱藏窗口</span>
+
+<span class="k">window</span> <span class="k">auto</span> <span class="kc">True</span>
+
+<span class="s2">"The window is automatically shown before this line of dialogue."</span>
+<span class="k">pause</span>                <span class="c1"># 在暫停中依然顯示窗口</span>
+
+<span class="k">scene</span> <span class="n">bg</span> <span class="n">washington</span>  <span class="c1"># 在場景(scene)切換前隱藏窗口</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+
+<span class="k">window</span> <span class="k">show</span>     <span class="c1"># 在窗口自動顯示之前強行要求顯示</span>
+
+<span class="k">show</span> <span class="n">eileen</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+
+<span class="s2">"Without window show, the window would have been shown here."</span>
+</pre></div>
+</div>
+<p>對話窗口管理是
+<a class="reference internal" href="screen_actions.html#Preference" title="Preference"><code class="xref py py-func docutils literal notranslate"><span class="pre">Preference()</span></code></a> 特性構造器“show empty window”一項的主題。若“show empty window”特性被關閉，以上語句均不會產生任何效果。</p>
+</section>
+<section id="say-with-arguments">
+<span id="id4"></span><h2>帶有參數的say語句<a class="headerlink" href="#say-with-arguments" title="Link to this heading"></a></h2>
+<p>使用語句後面圓括號包含的入參值可以傳給say語句。舉例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span> <span class="p">(</span><span class="n">what_color</span><span class="o">=</span><span class="s2">"#8c8"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>傳入say語句的參數首先會被 var:<cite>config.say_arguments_callback</cite> 回調函數處理，前提是入參不是None。若有回調函數無法處理的參數，將會被傳給角色(character)，因為這些參數會被看作定義角色所需。上面的樣例會將對話顯示為綠色。</p>
+<p>特殊關鍵字 <cite>_with_node</cite> 將在本次互動中角色的 <cite>with_none</cite> 屬性(attribute)。</p>
+<p><cite>interact</cite> 參數是個特殊情況：當定義角色對象時就把該參數設置為False後，即使後面再次傳入 <code class="docutils literal notranslate"><span class="pre">interact=True</span></code> 也依然不能覆蓋原設置，也就是說角色依然不會對互動有反應。</p>
+<p>注意，<a class="reference internal" href="config.html#var-config.say_arguments_callback"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_arguments_callback</span></code></a> 配置的回調函數並不會在傳入參時調用，而且也並不是每條say語句執行時都被調用。
+該配置項可以用來實現角色面對不同情況時的不同反應。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">say_arguments_callback</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">colorblind_mode</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"what_color"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"#000"</span>
+        <span class="k">return</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span>
+
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">say_arguments_callback</span> <span class="o">=</span> <span class="n">say_arguments_callback</span>
+</pre></div>
+</div>
+</section>
+<section id="monologue-mode">
+<span id="id5"></span><h2>獨白模式<a class="headerlink" href="#monologue-mode" title="Link to this heading"></a></h2>
+<p>某些視覺小說會有大段連續的旁白，或者同一個角色的多段會話內容。這種情況下，腳本裡反覆寫入角色名稱和引號就顯得很累贅。</p>
+<p>為了應對這些情況，Ren’Py提供了獨白模式。將對話內容放入成對的3個雙引號中，Ren’Py會根據對話內容中的空行自動分段。
+分段後的每一段內容，都會創建自身的say語句。這裡的一個樣例，包含3段旁白，將分為3段對話。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="sd">"""</span>
+<span class="sd">這是第一行旁白。第一行比其他兩行都長，所以它將換行</span>
+<span class="sd">(補足字數補足字數補足字數補足字數)。</span>
+
+<span class="sd">這是第二行旁白。</span>
+
+<span class="sd">這是第三行旁白。</span>
+<span class="sd">"""</span>
+
+<span class="n">e</span> <span class="s2">"""</span>
+<span class="s2">這是對話的第一行。第一行比其他兩行都長，所以它將換行</span>
+<span class="s2">(補足字數補足字數補足字數補足字數)。</span>
+
+<span class="s2">這是對話的第二行。</span>
+
+<span class="s2">這是對話的第三行。</span>
+<span class="s2">"""</span>
+</pre></div>
+</div>
+<p>say語句後面可能會有分句，並帶上入參或者屬性(attribute)。這些入參或者屬相將在獨白中分配給每一行。</p>
+<p>如果創作者想要忽略段落之間的空行，可以在腳本文件最外層，並且第一行獨白之前寫一條 <code class="docutils literal notranslate"><span class="pre">rpy</span> <span class="pre">monologue</span> <span class="pre">single</span></code> 。
+(譯者註：即，不使用空行自動分段。)</p>
+<p>如果想要禁用該設置，或者混用三重雙引號與單條對話的形式，可以使用 <code class="docutils literal notranslate"><span class="pre">rpy</span> <span class="pre">monologue</span> <span class="pre">none</span></code> 標記獨白模式的結尾位置。</p>
+</section>
+<section id="the-character-store">
+<span id="id6"></span><h2><code class="docutils literal notranslate"><span class="pre">character</span></code> 儲存區<a class="headerlink" href="#the-character-store" title="Link to this heading"></a></h2>
+<p><em>主要內容在</em> <a class="reference internal" href="python.html#named-stores"><span class="std std-ref">其他的命名儲存區</span></a> 。</p>
+<p>say語句會在默認儲存區之前先搜索 <code class="docutils literal notranslate"><span class="pre">character</span></code> 命名儲存區。
+如果你想要默認儲存區中保存一個與角色名字相同的變數，需要這樣定義：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">character</span><span class="o">.</span><span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>該角色就可以在默認儲存區中像一般變數一樣使用了：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">e</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="c1"># 這依然是一個糟糕的變數名。</span>
+    <span class="k">$</span> <span class="n">e</span> <span class="o">=</span> <span class="mi">100</span>
+
+    <span class="n">e</span> <span class="s2">"我們現在還有 [e] 個單位的能量。"</span>
+</pre></div>
+</div>
+<p>這在管理某個角色相關的變數資訊方面很有用，不會跟say語句發生衝突。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">character</span><span class="o">.</span><span class="n">naomi</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Naomi Nagata"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#8c8"</span><span class="p">)</span>
+<span class="k">default</span> <span class="n">naomi</span> <span class="o">=</span> <span class="n">PersonClass</span><span class="p">(</span><span class="n">engineering</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">max_g_force</span><span class="o">=</span><span class="mf">.7</span><span class="p">)</span> <span class="c1"># 可以是一個對象</span>
+<span class="k">define</span> <span class="n">character</span><span class="o">.</span><span class="n">fred</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Fred Johnson"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#72f"</span><span class="p">)</span>
+<span class="k">default</span> <span class="n">fred</span><span class="o">.</span><span class="n">money</span> <span class="o">=</span> <span class="mi">1000</span> <span class="c1"># 可以是一個自訂命名空間中的變數</span>
+<span class="k">default</span> <span class="n">fred</span><span class="o">.</span><span class="n">rank</span> <span class="o">=</span> <span class="s2">"Colonel"</span>
+
+<span class="k">label</span> <span class="n">traded</span><span class="p">:</span>
+    <span class="n">fred</span> <span class="s2">"這個給你。"</span>
+    <span class="k">$</span> <span class="n">fred</span><span class="o">.</span><span class="n">money</span> <span class="o">-=</span> <span class="mi">50</span>
+    <span class="k">$</span> <span class="n">naomi</span><span class="o">.</span><span class="n">money</span> <span class="o">+=</span> <span class="mi">50</span>
+    <span class="n">naomi</span> <span class="s2">"Thanks ! I knew you would value my class-[naomi.engineering] engineering skills."</span>
+    <span class="n">naomi</span> <span class="s2">"感謝！我就知道你會意識到我 [naomi.engineering] 級工程技能的價值。"</span>
+</pre></div>
+</div>
+</section>
+<section id="alternative-presentations">
+<span id="id7"></span><h2>其他表現形式<a class="headerlink" href="#alternative-presentations" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="nvl_mode.html"><span class="doc">NVL模式教學</span></a> ：在整個螢幕顯示對話內容的模式。</p>
+<p><a class="reference internal" href="bubble.html"><span class="doc">氣泡式台詞</span></a> ：使用台詞氣泡來顯示對話內容，並且使用可互動的方式調整氣泡位置。</p>
+</section>
+<section id="see-also">
+<span id="id8"></span><h2>其他參考<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="statement_equivalents.html"><span class="doc">等效語句</span></a> ：如何在Python中使用本章節描述的大多數功能特性，雖然有一些制約條件。</p>
+<p><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.last_say()</span></code> ：提供最後一條say語句的資訊。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="label.html" class="btn btn-neutral float-left" title="腳本標籤(label)和主控流程" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="displaying_images.html" class="btn btn-neutral float-right" title="顯示圖像" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

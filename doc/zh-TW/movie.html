@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>影片 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/movie.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="語音" href="voice.html">
+    <link rel="prev" title="音訊濾波器" href="audio_filters.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">影片</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#fullscreen-movies">全螢幕播放影片</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sprite">影片組件和影片精靈(sprite)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python">python函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.movie_cutscene"><code class="docutils literal notranslate"><span class="pre">renpy.movie_cutscene()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Movie"><code class="docutils literal notranslate"><span class="pre">Movie</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../movie.html">English</a> <a lang="zh-CN" href="../zh-CN/movie.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/movie.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">影片</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/movie.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../movie.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="movie">
+<span id="id1"></span><h1>影片<a class="headerlink" href="#movie" title="Link to this heading"></a></h1>
+<p>Ren’Py可以使用FFmpeg解碼器(已內建)播放以下影片編碼格式的影片：</p>
+<ul class="simple">
+<li><p>AV1</p></li>
+<li><p>VP9</p></li>
+<li><p>VP8</p></li>
+<li><p>Theora</p></li>
+<li><p>MPEG-4 part 2 (包括Xvid和DivX)</p></li>
+<li><p>MPEG-2</p></li>
+<li><p>MPEG-1</p></li>
+</ul>
+<p>及以下編碼格式的音訊：</p>
+<ul class="simple">
+<li><p>OPUS</p></li>
+<li><p>Vorbis</p></li>
+<li><p>MP3</p></li>
+<li><p>MP2</p></li>
+<li><p>FLAC</p></li>
+<li><p>PCM</p></li>
+</ul>
+<p>還支持以下容器格式：</p>
+<ul class="simple">
+<li><p>WebM</p></li>
+<li><p>Matroska</p></li>
+<li><p>Ogg</p></li>
+<li><p>Avi</p></li>
+<li><p>多種MPEG編碼串流。</p></li>
+</ul>
+<p>(注意某些格式可能需要專利許可證書。沒有把握的情況下，我們推薦使用AV1、VP9、VP8或者Theora、Opus、Vorbis，以及WebM、Matroska或者Ogg。)</p>
+<p>影片可以全螢幕播放，也可以在一個可視組件內播放。全螢幕播放更省事。
+YUV444不能使用硬體加速，需要使用YUV420或YUV422。</p>
+<p>Ren’Py的影片解碼器不支持alpha通道，但使用可視組件 <a class="reference internal" href="#Movie" title="Movie"><code class="xref py py-func docutils literal notranslate"><span class="pre">Movie()</span></code></a> 的 <cite>side_mask</cite> 參數可以實現同樣效果。
+下面的例子展示了如何利用ffmpeg庫，使用帶alpha通道的mov文件創建webm文件的四邊對齊(side-by-side)mask。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">ffmpeg</span> <span class="o">-</span><span class="n">i</span> <span class="n">original</span><span class="o">.</span><span class="n">mov</span> <span class="o">-</span><span class="nb">filter</span><span class="p">:</span><span class="n">v</span> <span class="n">alphaextract</span> <span class="na">mask</span><span class="o">.</span><span class="n">mov</span>
+<span class="n">ffmpeg</span> <span class="o">-</span><span class="n">i</span> <span class="n">original</span><span class="o">.</span><span class="n">mov</span> <span class="o">-</span><span class="n">i</span> <span class="na">mask</span><span class="o">.</span><span class="n">mov</span> <span class="o">-</span><span class="n">filter_complex</span> <span class="s2">"hstack"</span> <span class="o">-</span><span class="n">codec</span><span class="p">:</span><span class="n">v</span> <span class="n">vp8</span> <span class="o">-</span><span class="n">crf</span> <span class="mi">10</span> <span class="n">output</span><span class="o">.</span><span class="n">webm</span>
+</pre></div>
+</div>
+<p>(譯者注，ffmpeg命令用於在操作系統shell或命令行模式中運行，對影片檔案重編碼。而不是用於Ren’Py腳本中。)</p>
+<p>WebP平台可以播放影片，但各個瀏覽器支持的編碼格式會有差別。最常見的跨瀏覽器相容的組合是用H.264編碼影片用MP3(或AAC)編碼音訊封裝在MP4中。
+不過，Ren’Py不支持H.264(或AAC)編碼，所以不能使用該組合。</p>
+<section id="fullscreen-movies">
+<span id="id2"></span><h2>全螢幕播放影片<a class="headerlink" href="#fullscreen-movies" title="Link to this heading"></a></h2>
+<p>全螢幕播放影片最簡單有效的辦法是，使用 <a class="reference internal" href="#renpy.movie_cutscene" title="renpy.movie_cutscene"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.movie_cutscene()</span></code></a> 函數。該函數會全螢幕播放影片直到影片結尾。用戶也可以點擊直接跳過播放。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">movie_cutscene</span><span class="p">(</span><span class="s2">"On_Your_Mark.webm"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>在行動端平台，例如安卓和iOS，默認情況下配置項 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.hw_video</span></code> 設為True，此時會啟用硬體影片解碼。硬體影片解碼效率更高，但具體支持的影片格式需要視具體平台而定。
+這裡可以查看 <a class="reference external" href="https://developer.android.com/guide/topics/media/media-formats">安卓支持的媒體格式</a>。
+一個快速測試的辦法是，直接把影片檔案複製到手機上，然後使用預設的影片播放器看看能否播放。</p>
+<p>Web平台不支持播放影片。</p>
+</section>
+<section id="sprite">
+<span id="movie-displayables-and-movie-sprites"></span><h2>影片組件和影片精靈(sprite)<a class="headerlink" href="#sprite" title="Link to this heading"></a></h2>
+<p>任何可展示可視組件的地方，Ren’Py都可以使用影片組件實現影片的播放。例如，可以在菜單界面播放一個影片作為背景。</p>
+<p>影片組件也能用於定義一個影片精靈(sprite)。影片精靈(sprite)由兩段影片組成。主影片提供精靈(sprite)的各種顏色資訊。次影片是一個遮罩影片，提供alpha通道資訊，白色表示完全不透明而黑色表示完全透明。</p>
+<p>使用影片組件會自動循環播放。</p>
+<p>影片組件有兩個參數：</p>
+<dl>
+<dt><cite>play</cite></dt><dd><p>該值是一個字串，給定了需要播放的影片檔案名。</p>
+<p>必須提供的這個值。</p>
+</dd>
+<dt><cite>mask</cite></dt><dd><p>該值是一個字串，給定了alpha遮罩影片檔案名。它需要與 <cite>play</cite> 原影片的大小，時長，幀率相同。</p>
+</dd>
+</dl>
+<p>這裡有一個定義影片精靈(sprite)的樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">movie</span> <span class="o">=</span> <span class="n">Movie</span><span class="p">(</span><span class="k">play</span><span class="o">=</span><span class="s2">"eileen_movie.webm"</span><span class="p">,</span> <span class="n">side_mask</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>影片精靈可以使用show語句顯示，並自動啟動影片播放。如果可視組件被隱藏時，影片播放會自動停止。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">movie</span>
+
+<span class="n">e</span> <span class="s2">"我感覺自己今天很活躍。"</span>
+
+<span class="k">hide</span> <span class="n">eileen</span>
+
+<span class="n">e</span> <span class="s2">"不過在我不出現的時候沒必要浪費力氣。"</span>
+</pre></div>
+</div>
+<p>影片組件也能被用作某個界面的一部分，在初始化階段定義即可(然後就可作為某個image語句的一部分)。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">main_menu</span> <span class="o">=</span> <span class="n">Movie</span><span class="p">(</span><span class="k">play</span><span class="o">=</span><span class="s2">"main_menu.ogv"</span><span class="p">)</span>
+
+<span class="k">screen</span> <span class="n">main_menu</span><span class="p">:</span>
+    <span class="k">add</span> <span class="s2">"main_menu"</span>
+    <span class="k">textbutton</span> <span class="s2">"Start"</span> <span class="na">action</span> <span class="n">Start</span><span class="p">()</span> <span class="na">xalign</span> <span class="mf">0.5</span> <span class="na">yalign</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>在同一個界面的同一時間可以顯示多個影片組件或影片精靈(sprite)。受到系統性能限制，多個影片播放時使用相同的幀率。Ren’Py中沒有定義過使用不同幀率播放影片的行為，很可能會導致很嚴重的掉幀。</p>
+</section>
+<section id="python">
+<span id="movie-python-functions"></span><h2>python函數<a class="headerlink" href="#python" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.movie_cutscene">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">movie_cutscene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loops</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_music</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.movie_cutscene" title="Link to this definition"></a></dt>
+<dd><p>該函數會播放一個影片過場動畫。用戶可以使用點擊跳過該過場動畫。頂層元素overlay和底層元素underlay在過場中不會顯示。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>Ren’Py可播放的影片的檔案名。</p>
+</dd>
+<dt><cite>delay</cite></dt><dd><p>過場結束前等待(用戶交互行為)的時間，單位為秒。通常就是影片長度，以秒計。若該值為None，delay值會被自動計算，使用循環總次數(即入參loop+1)乘以影片總時長。若該值為-1，則會一直等待用戶點擊。</p>
+</dd>
+<dt><cite>loops</cite></dt><dd><p>該值表示，除了首次播放之外，額外循環播放的次數。若值為-1表示始終循環播放。</p>
+</dd>
+</dl>
+<p>若影片播放被用戶停止則返回True，若在delay定義的預計時間內由於其他原因中斷播放則返回False。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Movie">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Movie</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'movie'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">play</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">side_mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask_channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">play_callback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Movie" title="Link to this definition"></a></dt>
+<dd><p>該類是一個可視組件，用於顯示影片。</p>
+<dl>
+<dt><cite>size</cite></dt><dd><p>該參數有兩種情況：指定一個包含指定影片寬度和高度的元組，或空值(None)自適應影片原尺寸。
+(如果這裡設置為None，可視組件在不播放影片時的值就是(0, 0)。)</p>
+</dd>
+<dt><cite>channel</cite></dt><dd><p>與播放影片相關聯的音訊通道名。當某個影片在該通道上播放時，就會在對應的影片組件上顯示。
+如果該參數為預設值“movie”，並且 <cite>play</cite> 參數提供了播放檔案名的情況下，
+會根據 <a class="reference internal" href="config.html#var-config.single_movie_channel"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.single_movie_channel</span></code></a> 和 var:<cite>config.auto_movie_channel</cite> 自動選擇可用的通道名。</p>
+</dd>
+<dt><cite>play</cite></dt><dd><p>若給定入參play，其應該是某個影片檔案的路徑。顯示影片時，入參channel通道上的影片檔案將會自動播放。當影片被隱藏時，影片檔案會自動停止播放。</p>
+</dd>
+<dt><cite>side_mask</cite></dt><dd><p>若為True，Ren’Py會將該Movie對象設置為水平並排(side-by-side)mask模式。
+Movie對象將被對等分割為兩部分。左半為顏色資訊，右半為alpha通道資訊。對應的可視組件寬度也為該影片檔案的一半。</p>
+<p>盡可能使用 <cite>mask</cite> 而不是 <cite>side_mask</cite> ，除非有幀同步問題。</p>
+</dd>
+<dt><cite>mask</cite></dt><dd><p>若給定入參mask，其應是某個影片檔案的路徑，而這個影片用作可視組件的alpha通道。影片被顯示時，在mask_channel通道上的影片檔案將會自動播放。當影片被隱藏時，影片檔案會自動停止播放。</p>
+</dd>
+<dt><cite>mask_channel</cite></dt><dd><p>alpha遮罩影片播放使用的通道。若未給定，預設會在入參channel後面加上 <code class="docutils literal notranslate"><span class="pre">_mask</span></code> 後綴，註冊一個新的通道。(例如，若入參channel名為“sprite”，那麼自動生成的mask_channel值就是“sprite_mask”。)</p>
+</dd>
+<dt><cite>start_image</cite></dt><dd><p>當影片開始播放，但第一幀畫面還未解碼時，會使用此圖像頂替。</p>
+</dd>
+<dt><cite>image</cite></dt><dd><p>若給定了參數play的值，但文件可能並不存在或不能播放的情況下，則會顯示入參image給定的圖片文件。(例如，這個功能可以用於創建一個精簡的行動版本，其不包含影片精靈。)當用戶遇到系統負荷過重時，也能在特性中選擇降低為顯示圖片而不是播放影片。</p>
+</dd>
+<dt><cite>play_callback</cite></dt><dd><p>若不是None，這個函數用於啟動影片的播放。(函數的工作可能是將一個轉場加入到各個sprite之間。)調用函數時使用下列入參：</p>
+<dl class="simple">
+<dt><cite>old</cite></dt><dd><p>舊的Movie對象，如果沒有播放影片則為None。</p>
+</dd>
+<dt><cite>new</cite></dt><dd><p>新的Movie對象。</p>
+</dd>
+</dl>
+<p>Movie對象中的 <cite>play</cite> 參數值如果為 <code class="docutils literal notranslate"><span class="pre">_play</span></code> ，則 <code class="docutils literal notranslate"><span class="pre">channel</span></code>、<code class="docutils literal notranslate"><span class="pre">loop</span></code>、<code class="docutils literal notranslate"><span class="pre">mask</span></code> 和 <code class="docutils literal notranslate"><span class="pre">mask_channel</span></code> 欄位則與同名參數一一對應。</p>
+<p>如果想要使用 <a class="reference internal" href="audio.html#renpy.music.play" title="renpy.music.play"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.music.play()</span></code></a> 在指定的通道啟動影片播放的話，帶上synchro_start=True。最小化實現代碼如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">play_callback</span><span class="p">(</span><span class="k">old</span><span class="p">,</span> <span class="k">new</span><span class="p">):</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="k">music</span><span class="o">.</span><span class="k">play</span><span class="p">(</span><span class="k">new</span><span class="o">.</span><span class="n">_play</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="k">new</span><span class="o">.</span><span class="n">channel</span><span class="p">,</span> <span class="n">loop</span><span class="o">=</span><span class="k">new</span><span class="o">.</span><span class="n">loop</span><span class="p">,</span> <span class="n">synchro_start</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="k">new</span><span class="o">.</span><span class="na">mask</span><span class="p">:</span>
+        <span class="n">renpy</span><span class="o">.</span><span class="k">music</span><span class="o">.</span><span class="k">play</span><span class="p">(</span><span class="k">new</span><span class="o">.</span><span class="na">mask</span><span class="p">,</span> <span class="n">channel</span><span class="o">=</span><span class="k">new</span><span class="o">.</span><span class="n">mask_channel</span><span class="p">,</span> <span class="n">loop</span><span class="o">=</span><span class="k">new</span><span class="o">.</span><span class="n">loop</span><span class="p">,</span> <span class="n">synchro_start</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt><cite>loop</cite></dt><dd><p>若為False，不會循環播放影片。如果 <cite>image</cite> 已定義，影片播放結束後將顯示對應圖片。否則，影片播放結束後將變成透明畫面。</p>
+</dd>
+<dt><cite>group</cite></dt><dd><p>若不是None，此入參應該是一個字串。當某個影片還未開始播放時，
+如果前一幀同組的其他影片還處於播放狀態，那就會把前一幀的畫面作為當前影片的初始畫面。
+該功能用於避免影片切換時導致的透明閃爍。</p>
+</dd>
+<dt><cite>keep_last_frame</cite></dt><dd><p>若為True，在影片播放結束後，將顯示最後一幀畫面，而不是隱藏影片。前提需要把 <cite>loop</cite> 設置為False。
+(<cite>group</cite> 設置為非None值後也能生效。)</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="audio_filters.html" class="btn btn-neutral float-left" title="音訊濾波器" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="voice.html" class="btn btn-neutral float-right" title="語音" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

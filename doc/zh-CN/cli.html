@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>命令行交互界面 — Ren'Py 中文文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/cli.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/tabs.js?v=3030b3cb"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="集成文本编辑器" href="editor.html">
+    <link rel="prev" title="项目模板" href="template_projects.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空间
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 说明文档首页</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 插件开发</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 插件快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 插件开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 插件 API 参考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(图形用户接口)定制化指导</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py语言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">编程语言基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">脚本标签(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">对话(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">显示图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">游戏内菜单</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音频</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音频滤波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可视组件、变换和转场</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多语言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">变换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">变换特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">转场(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">层叠式图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">定制化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">样式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">样式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面语言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行为(action)、值(value)和函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名称</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面语言优化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置项变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">环境设定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">存储区配置项</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">定制鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可视组件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本着色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">启动器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">开发者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">交互式编导器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自动化测试</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">气泡式台词</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本输入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">头像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">画廊、音乐空间和场景回放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精灵(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">定制按键映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">对话历史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色对话</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">启动界面和加载等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py游戏的生命周期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存档、读档和回滚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高级GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面与Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">创作者定义的可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">创作者定义的语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">定制文本标签</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回调函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件读写</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color类</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基于模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函数和配置变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP请求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截图</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪贴板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用户年龄</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分发版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">构建发行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome浏览器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">树莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序内购</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手机端下载大容量游戏</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手势</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">终端用户文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">处理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">环境变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自动语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">库和开发工具文档</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">项目模板</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">命令行交互界面</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quick-tasks">快速任务</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#run-project">运行项目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build-distributions">构建发行版</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generate-update-translations">生成/更新翻译文件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#syntax">语法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#global-options">全局可选项</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#core-workflow-commands">核心工作流命令</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#run">run命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#quit">quit命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#compile">compile命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#director">director命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#rmpersistent">rmpersistent命令删除持久化数据</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#update">update命令</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#validation-and-testing">验证与测试命令</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#lint">lint命令检查脚本</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#run-testcases">运行测试案例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#build-commands">构建与发布</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#add-from">add_from命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#distribute">distribute命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#android-build">android_build命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ios-create">ios_create命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ios-populate">ios_populate命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cli-web-build">web_build命令</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#translation-and-localization">多语言支持和本地化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#translate">translate命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dialogue">dialogue命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#extract-strings">extract_strings命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#merge-strings">merge_strings命令</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#launcher-commands">启动器命令</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#generate-gui">generate_gui命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#gui-images">gui_images命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#get-projects-directory">get_projects_directory命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#set-projects-directory">set_projects_directory命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#set-project">set_project命令</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#update-old-game">update_old_game命令</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#custom-commands">自定义命令</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.arguments.register_command"><code class="docutils literal notranslate"><span class="pre">renpy.arguments.register_command()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cli-custom-commands-example">样例</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎开发者文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本编辑器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮肤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多语言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">变更、许可和制作人员</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">变更日志(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">变更日志 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不兼容的变更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">许可证</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">制作人员</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py开发赞助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文档语言"><a lang="en" href="../cli.html">English</a> <span lang="zh-CN" aria-current="true">简体中文</span> <a lang="zh-TW" href="../zh-TW/cli.html">繁體中文</a> <a lang="ja" href="../ja/cli.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">命令行交互界面</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/cli.rst" class="fa fa-git-square"> 文档捉虫</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此译本保留了已有译文，部分章节已按随 SDK 附带的 Ren’Py 8.6.2 修订。 <a href="../cli.html" lang="zh-CN">查看本页完整的 8.6.2 英文原文</a></p><section id="command-line-interface">
+<span id="id1"></span><h1>命令行交互界面<a class="headerlink" href="#command-line-interface" title="Link to this heading"></a></h1>
+<section id="add-from-to-calls">
+<span id="add-from-to-calls-cli-add-from"></span><h3>为 call 添加 from 子句<a class="headerlink" href="#add-from-to-calls" title="Link to this heading"></a></h3>
+<p>为所有缺少 <code class="docutils literal notranslate"><span class="pre">from</span></code> 子句的 <a class="reference internal" href="label.html#call-statement"><span class="std std-ref">call statement</span></a> 补上此子句。通常应在发布前操作，以便 Ren'Py 在游戏脚本改动后仍能定位调用的返回位置。</p>
+<p>隐含 <a class="reference internal" href="#cmdoption-compile"><code class="xref std std-option docutils literal notranslate"><span class="pre">--compile</span></code></a>。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="add-from-to-calls-panel-14-14-0" aria-selected="true" class="sphinx-tabs-tab" id="add-from-to-calls-tab-14-14-0" name="14-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="add-from-to-calls-panel-14-14-1" aria-selected="false" class="sphinx-tabs-tab" id="add-from-to-calls-tab-14-14-1" name="14-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="add-from-to-calls-tab-14-14-0" class="sphinx-tabs-panel" id="add-from-to-calls-panel-14-14-0" name="14-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>add_from
+</pre></div>
+</div>
+</div><div aria-labelledby="add-from-to-calls-tab-14-14-1" class="sphinx-tabs-panel" hidden="true" id="add-from-to-calls-panel-14-14-1" name="14-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> add_from
+</pre></div>
+</div>
+</div></div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>该命令会修改游戏脚本文件。</p>
+</div>
+</section>
+<p>Ren’Py包含一个命令行交互界面(CLI)，可用于自动处理某些开发任务，允许持续集成和脚本打包。
+但对于大多数需求，都不必用到CLI——Ren’Py启动器就可以完成大部分任务。</p>
+<p>本页文档中的例子，都假设创作者在Ren’Py SDK目录下运行CLI(即包含renpy.py、renpy.sh和renpy.exe的目录)。
+后续内容分别为Linux、macOS和Windows操作系统提供了样例。</p>
+<p>CLI目前还不稳定。不同版本Ren’Py的CLI可能会有很大差异。本页内容基于Ren’Py 8.5.3。</p>
+<section id="quick-tasks">
+<h2>快速操作<a class="headerlink" href="#quick-tasks" title="Link to this heading"></a></h2>
+<p>以下命令可以复制后使用。请按需替换路径和语言代码。</p>
+<section id="run-project">
+<h3>运行项目<a class="headerlink" href="#run-project" title="Link to this heading"></a></h3>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/renpy
+./renpy.sh<span class="w"> </span>/path/to/project<span class="w"> </span>run
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> C:\path\to\renpy
+.\lib\py3-windows-x86_64\python.exe renpy.py C:\path\to\project run
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="build-distributions">
+<h3>构建发行包<a class="headerlink" href="#build-distributions" title="Link to this heading"></a></h3>
+<p>通过启动器工具为 Windows、macOS 和 Linux 构建桌面发行包。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-1-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-1-1-0" name="1-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-1-1-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-1-1-1" name="1-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-1-1-0" class="sphinx-tabs-panel" id="panel-1-1-0" name="1-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/renpy
+./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>distribute<span class="w"> </span>/path/to/project<span class="w"> </span>--destination<span class="w"> </span>/path/to/output
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-1-1" class="sphinx-tabs-panel" hidden="true" id="panel-1-1-1" name="1-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> C:\path\to\renpy
+.\lib\py3-windows-x86_64\python.exe renpy.py launcher distribute C:\path\to\project --destination C:\path\to\output
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="generate-update-translations">
+<h3>生成或更新译文<a class="headerlink" href="#generate-update-translations" title="Link to this heading"></a></h3>
+<p>先生成或更新翻译文件，再导出对话和字符串供译者使用。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-2-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-2-2-0" name="2-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-2-2-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-2-2-1" name="2-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-2-2-0" class="sphinx-tabs-panel" id="panel-2-2-0" name="2-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/renpy
+./renpy.sh<span class="w"> </span>/path/to/project<span class="w"> </span>translate<span class="w"> </span>french
+./renpy.sh<span class="w"> </span>/path/to/project<span class="w"> </span>dialogue<span class="w"> </span>french<span class="w"> </span>--strings
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-2-2-1" class="sphinx-tabs-panel" hidden="true" id="panel-2-2-1" name="2-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> C:\path\to\renpy
+.\lib\py3-windows-x86_64\python.exe renpy.py C:\path\to\project translate french
+.\lib\py3-windows-x86_64\python.exe renpy.py C:\path\to\project dialogue french --strings
+</pre></div>
+</div>
+</div></div>
+</section>
+</section>
+<section id="syntax">
+<h2>语法<a class="headerlink" href="#syntax" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>本页使用以下记号。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> 代表要替换的值，例如项目路径或语言代码。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">[item]</span></code> 是可以省略的可选项。</p></li>
+</ul>
+</div>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-3-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-3-3-0" name="3-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-3-3-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-3-3-1" name="3-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-3-3-0" class="sphinx-tabs-panel" id="panel-3-3-0" name="3-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span><span class="o">[</span>global<span class="w"> </span>options...<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;basedir&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>&lt;command&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span><span class="nb">command</span><span class="w"> </span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-3-3-1" class="sphinx-tabs-panel" hidden="true" id="panel-3-3-1" name="3-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py [global options...] [<span class="p">&lt;</span>basedir<span class="p">&gt;</span>] [command] [command options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;basedir&gt;</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Ren'Py 可执行文件（启动器）所在的目录。</p>
+</dd>
+</dl>
+<p>下面的命令说明中，&lt;basedir&gt; 表示项目根目录的路径。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;command&gt;</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p><code class="docutils literal notranslate"><span class="pre">run</span></code></p>
+</dd>
+</dl>
+<p>指定要执行的命令。</p>
+</dd></dl>
+
+<section id="global-options">
+<h3>全局选项<a class="headerlink" href="#global-options" title="Link to this heading"></a></h3>
+<p>下列选项可以与任意命令一起使用。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-savedir">
+<span class="sig-name descname"><span class="pre">--savedir</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-savedir" title="Link to this definition"></a></dt>
+<dd><p>指定存档和持久数据的保存目录。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-trace">
+<span class="sig-name descname"><span class="pre">--trace</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;level&gt;</span></span><a class="headerlink" href="#cmdoption-trace" title="Link to this definition"></a></dt>
+<dd><p>指定 Ren'Py 向 trace.txt 写入的跟踪级别，1 为按调用记录，2 为逐行记录。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-version">
+<span class="sig-name descname"><span class="pre">--version</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-version" title="Link to this definition"></a></dt>
+<dd><p>显示当前使用的 Ren'Py 版本。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-compile">
+<span class="sig-name descname"><span class="pre">--compile</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-compile" title="Link to this definition"></a></dt>
+<dd><p>继续操作前强制重新编译所有 .rpy 脚本。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-compile-python">
+<span class="sig-name descname"><span class="pre">--compile-python</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-compile-python" title="Link to this definition"></a></dt>
+<dd><p>强制重新编译所有 Python 文件，跳过 <code class="file docutils literal notranslate"><span class="pre">game/cache/bytecode-*.rpyb</span></code> 中的缓存。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-keep-orphan-rpyc">
+<span class="sig-name descname"><span class="pre">--keep-orphan-rpyc</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-keep-orphan-rpyc" title="Link to this definition"></a></dt>
+<dd><p>如果正在编译，保留没有同名 <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> 或 <code class="file docutils literal notranslate"><span class="pre">_ren.py</span></code> 源文件的 <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> 文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-errors-in-editor">
+<span class="sig-name descname"><span class="pre">--errors-in-editor</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-errors-in-editor" title="Link to this definition"></a></dt>
+<dd><p>在文本编辑器中打开错误信息。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-safe-mode">
+<span class="sig-name descname"><span class="pre">--safe-mode</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-safe-mode" title="Link to this definition"></a></dt>
+<dd><p>强制 Ren'Py 以安全模式启动，允许玩家调整图形设置。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-help">
+<span id="cmdoption-h"></span><span class="sig-name descname"><span class="pre">--help</span></span><span class="sig-prename descclassname"></span><span class="sig-prename descclassname"><span class="pre">,</span> </span><span class="sig-name descname"><span class="pre">-h</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-help" title="Link to this definition"></a></dt>
+<dd><p>显示当前版本的命令与语法帮助，然后退出。</p>
+</dd></dl>
+
+<p>Ren'Py 可将游戏信息导出到 JSON 文件。这些选项指定输出文件和要导出的内容。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-json-dump">
+<span class="sig-name descname"><span class="pre">--json-dump</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;file&gt;</span></span><a class="headerlink" href="#cmdoption-json-dump" title="Link to this definition"></a></dt>
+<dd><p>指定 JSON 文件的名称。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-json-dump-private">
+<span class="sig-name descname"><span class="pre">--json-dump-private</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-json-dump-private" title="Link to this definition"></a></dt>
+<dd><p>同时导出私有名称，即以下划线 _ 开头的名称。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-json-dump-common">
+<span class="sig-name descname"><span class="pre">--json-dump-common</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-json-dump-common" title="Link to this definition"></a></dt>
+<dd><p>同时导出 common 目录中定义的名称。</p>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">说明</p>
+<p>命令行接口可能随版本变化。要查看当前版本的命令和选项，请运行以下命令。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-4-4-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-4-4-0" name="4-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-4-4-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-4-4-1" name="4-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-4-4-0" class="sphinx-tabs-panel" id="panel-4-4-0" name="4-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>--help
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-4-4-1" class="sphinx-tabs-panel" hidden="true" id="panel-4-4-1" name="4-1" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.<span class="se">\l</span>ib<span class="se">\p</span>y3-windows-x86_64<span class="se">\p</span>ython.exe<span class="w"> </span>renpy.py<span class="w"> </span>--help
+</pre></div>
+</div>
+</div></div>
+<p>要查看某条命令当前支持的选项，请运行以下命令。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-5-5-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-5-5-0" name="5-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-5-5-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-5-5-1" name="5-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-5-5-0" class="sphinx-tabs-panel" id="panel-5-5-0" name="5-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>&lt;command&gt;<span class="w"> </span>--help
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-5-5-1" class="sphinx-tabs-panel" hidden="true" id="panel-5-5-1" name="5-1" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>.<span class="se">\l</span>ib<span class="se">\p</span>y3-windows-x86_64<span class="se">\p</span>ython.exe<span class="w"> </span>renpy.py<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>&lt;command&gt;<span class="w"> </span>--help
+</pre></div>
+</div>
+</div></div>
+</div>
+</section>
+</section>
+<section id="core-workflow-commands">
+<span id="id8"></span><h2>核心工作流命令<a class="headerlink" href="#core-workflow-commands" title="Link to this heading"></a></h2>
+<section id="run">
+<section id="cli-run">
+<span id="cli-run-id1"></span><h3>运行项目<a class="headerlink" href="#cli-run" title="Link to this heading"></a></h3>
+<p>正常运行当前项目。未指定命令时，默认运行此命令。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="cli-run-panel-6-6-0" aria-selected="true" class="sphinx-tabs-tab" id="cli-run-tab-6-6-0" name="6-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="cli-run-panel-6-6-1" aria-selected="false" class="sphinx-tabs-tab" id="cli-run-tab-6-6-1" name="6-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="cli-run-tab-6-6-0" class="sphinx-tabs-panel" id="cli-run-panel-6-6-0" name="6-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="cli-run-tab-6-6-1" class="sphinx-tabs-panel" hidden="true" id="cli-run-panel-6-6-1" name="6-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> run [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cli-run-cmdoption-profile-display">
+<span class="sig-name descname"><span class="pre">--profile-display</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cli-run-cmdoption-profile-display" title="Link to this definition"></a></dt>
+<dd><p>报告绘制画面所花的时间。</p>
+<p>等效于将 <a class="reference internal" href="config.html#var-config.profile"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.profile</span></code></a> 设为 True。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cli-run-cmdoption-debug-image-cache">
+<span class="sig-name descname"><span class="pre">--debug-image-cache</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cli-run-cmdoption-debug-image-cache" title="Link to this definition"></a></dt>
+<dd><p>将 <a class="reference internal" href="displayables.html#images"><span class="std std-ref">image cache</span></a> 的信息写入 image_cache.txt。</p>
+<p>等效于将 <a class="reference internal" href="config.html#var-config.debug_image_cache"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.debug_image_cache</span></code></a> 设为 True。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cli-run-cmdoption-warp">
+<span class="sig-name descname"><span class="pre">--warp</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;filename:linenumber&gt;</span></span><a class="headerlink" href="#cli-run-cmdoption-warp" title="Link to this definition"></a></dt>
+<dd><p>尝试跳转到指定行的前一刻。参数为 <code class="docutils literal notranslate"><span class="pre">filename:linenumber</span></code>。</p>
+<p><a class="reference internal" href="developer_tools.html#warping-to-a-line"><span class="std std-ref">warp feature</span></a> 只有在 <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> 为 True 时可用。</p>
+</dd></dl>
+
+</section>
+<h3>run命令<a class="headerlink" href="#run" title="Link to this heading"></a></h3>
+<p>正常运行当前项目的命令。在没有其他命令的情况下，这是默认会执行的命令。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-6-6-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-6-6-0" name="6-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-6-6-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-6-6-1" name="6-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-6-6-0" class="sphinx-tabs-panel" id="panel-6-6-0" name="6-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-6-6-1" class="sphinx-tabs-panel" hidden="true" id="panel-6-6-1" name="6-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> run [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-profile-display">
+<span class="sig-name descname"><span class="pre">--profile-display</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-profile-display" title="Link to this definition"></a></dt>
+<dd><p>汇报绘制整个屏幕的耗时。</p>
+<p>等效于 <a class="reference internal" href="config.html#var-config.profile"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.profile</span></code></a> 设置为True。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-debug-image-cache">
+<span class="sig-name descname"><span class="pre">--debug-image-cache</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-debug-image-cache" title="Link to this definition"></a></dt>
+<dd><p>将 <a class="reference internal" href="displayables.html#images"><span class="std std-ref">image cache</span></a> 信息写入 image_cache.txt 文件。</p>
+<p>等效于 <a class="reference internal" href="config.html#var-config.debug_image_cache"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.debug_image_cache</span></code></a> 设置为True。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-warp">
+<span class="sig-name descname"><span class="pre">--warp</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;filename:linenumber&gt;</span></span><a class="headerlink" href="#cmdoption-warp" title="Link to this definition"></a></dt>
+<dd><p>尝试跳转到指定的某一行。需要的参数是一对 <code class="docutils literal notranslate"><span class="pre">filename:linenumber</span></code> (文件名:行号)。</p>
+<p>The <a class="reference internal" href="developer_tools.html#warping-to-a-line"><span class="std std-ref">warp feature</span></a> requires <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> to be True to operate.
+需要将 <a class="reference internal" href="config.html#var-config.developer"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.developer</span></code></a> 设置为True才能执行 <a class="reference internal" href="developer_tools.html#warping-to-a-line"><span class="std std-ref">跳转</span></a> 命令。</p>
+</dd></dl>
+
+</section>
+<section id="quit">
+<span id="cli-quit"></span><h3>退出<a class="headerlink" href="#quit" title="Link to this heading"></a></h3>
+<p>立刻退出游戏。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-7-7-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-7-7-0" name="7-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-7-7-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-7-7-1" name="7-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-7-7-0" class="sphinx-tabs-panel" id="panel-7-7-0" name="7-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>quit
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-7-7-1" class="sphinx-tabs-panel" hidden="true" id="panel-7-7-1" name="7-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> quit
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="compile">
+<span id="cli-compile"></span><h3>compile命令<a class="headerlink" href="#compile" title="Link to this heading"></a></h3>
+<p>编译游戏，根据 .rpy 文件创建 .rpyc 文件。
+等效于Ren’Py启动器中的“强制重新编译”按钮。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-8-8-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-8-8-0" name="8-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-8-8-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-8-8-1" name="8-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-8-8-0" class="sphinx-tabs-panel" id="panel-8-8-0" name="8-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>compile<span class="w"> </span><span class="o">[</span>--keep-orphan-rpyc<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-8-8-1" class="sphinx-tabs-panel" hidden="true" id="panel-8-8-1" name="8-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> compile [--keep-orphan-rpyc]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-0">
+<span class="sig-name descname"><span class="pre">--keep-orphan-rpyc</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-0" title="Link to this definition"></a></dt>
+<dd><p>编译时，若存在与 <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> 或 <code class="file docutils literal notranslate"><span class="pre">_ren.py</span></code> 文件名不同的 <code class="file docutils literal notranslate"><span class="pre">.rpyc</span></code> 文件，则要求Ren’Py保留这些文件。</p>
+</dd></dl>
+
+</section>
+<section id="interactive-director">
+<span id="director"></span><span id="cli-director"></span><h3>交互式导演<a class="headerlink" href="#interactive-director" title="Link to this heading"></a></h3>
+<p>启用 <a class="reference internal" href="director.html"><span class="doc">Interactive Director</span></a>，随后运行游戏。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-9-9-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-9-9-0" name="9-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-9-9-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-9-9-1" name="9-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-9-9-0" class="sphinx-tabs-panel" id="panel-9-9-0" name="9-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>director
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-9-9-1" class="sphinx-tabs-panel" hidden="true" id="panel-9-9-1" name="9-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> director
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="remove-persistent-data">
+<span id="rmpersistent"></span><span id="cli-rmpersistent"></span><h3>移除持久数据<a class="headerlink" href="#remove-persistent-data" title="Link to this heading"></a></h3>
+<p>删除 <a class="reference internal" href="persistent.html"><span class="doc">Persistent Data</span></a>。持久数据可能在多个位置，此命令有助于一并清理。</p>
+<ul class="simple">
+<li><p>游戏的存档目录。</p></li>
+<li><p><a class="reference internal" href="config.html#var-config.save_directory"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.save_directory</span></code></a> 指定的位置。</p></li>
+</ul>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-10-10-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-10-10-0" name="10-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-10-10-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-10-10-1" name="10-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-10-10-0" class="sphinx-tabs-panel" id="panel-10-10-0" name="10-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>rmpersistent
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-10-10-1" class="sphinx-tabs-panel" hidden="true" id="panel-10-10-1" name="10-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> rmpersistent
+</pre></div>
+</div>
+</div></div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>这会重置所有游戏进度，包括已解锁项目、已读消息和偏好设置。</p>
+</div>
+</section>
+<section id="update">
+<span id="cli-update"></span><h3>update命令<a class="headerlink" href="#update" title="Link to this heading"></a></h3>
+<p>从某个web服务器下载和安装Ren’Py游戏更新内容。详见 <a class="reference internal" href="updater.html"><span class="doc">HTTPS/HTTP更新器</span></a> 。</p>
+<p>此命令使用的参数与 <a class="reference internal" href="updater.html#updater.update" title="updater.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">updater.update()</span></code></a> 方法的参数一致。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-11-11-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-11-11-0" name="11-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-11-11-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-11-11-1" name="11-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-11-11-0" class="sphinx-tabs-panel" id="panel-11-11-0" name="11-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>update<span class="w"> </span>&lt;url&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-11-11-1" class="sphinx-tabs-panel" hidden="true" id="panel-11-11-1" name="11-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> update <span class="p">&lt;</span>url<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-url">
+<span class="sig-name descname"><span class="pre">&lt;url&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-url" title="Link to this definition"></a></dt>
+<dd><p>指定 updates.json 文件的URL。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-base">
+<span class="sig-name descname"><span class="pre">--base</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-base" title="Link to this definition"></a></dt>
+<dd><p>指定待更新游戏的基础目录。默认值为当前游戏。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-force">
+<span class="sig-name descname"><span class="pre">--force</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-force" title="Link to this definition"></a></dt>
+<dd><p>即使版本号相同也强制更新。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-key">
+<span class="sig-name descname"><span class="pre">--key</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;key&gt;</span></span><a class="headerlink" href="#cmdoption-key" title="Link to this definition"></a></dt>
+<dd><p>用于更新的公钥文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-simulate">
+<span class="sig-name descname"><span class="pre">--simulate</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;option&gt;</span></span><a class="headerlink" href="#cmdoption-simulate" title="Link to this definition"></a></dt>
+<dd><p>运行模拟模式，用于测试更新GUI，实际不执行更新。
+该项的可选值包括，<code class="docutils literal notranslate"><span class="pre">available</span></code>、 <code class="docutils literal notranslate"><span class="pre">not_available</span></code> 和 <code class="docutils literal notranslate"><span class="pre">error</span></code>。</p>
+</dd></dl>
+
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>更新会修改游戏内的文件。使用时请谨慎。</p>
+</div>
+</section>
+</section>
+<section id="validation-and-testing">
+<span id="id9"></span><h2>验证与测试命令<a class="headerlink" href="#validation-and-testing" title="Link to this heading"></a></h2>
+<section id="lint">
+<span id="check-script-lint"></span><h3>lint命令检查脚本<a class="headerlink" href="#lint" title="Link to this heading"></a></h3>
+<p>该命令会在当前游戏项目运行 <a class="reference internal" href="developer_tools.html#lint"><span class="std std-ref">Lint</span></a> 并产生报告。运行lint会检查脚本错误并打印统计信息。
+等效于启动器的“使用Lint检查脚本”功能。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-12-12-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-12-12-0" name="12-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-12-12-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-12-12-1" name="12-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-12-12-0" class="sphinx-tabs-panel" id="panel-12-12-0" name="12-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>lint<span class="w"> </span><span class="o">[</span>&lt;filename&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-12-12-1" class="sphinx-tabs-panel" hidden="true" id="panel-12-12-1" name="12-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> lint [<span class="p">&lt;</span>filename<span class="p">&gt;</span>] [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-filename">
+<span class="sig-name descname"><span class="pre">&lt;filename&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-filename" title="Link to this definition"></a></dt>
+<dd><p>若指定该参数，lint会将检查结果写入指定文件，而不使用标准输出打印结果。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-error-code">
+<span class="sig-name descname"><span class="pre">--error-code</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-error-code" title="Link to this definition"></a></dt>
+<dt class="sig sig-object std" id="cmdoption-arg-lint-1-CI-Lint">
+<span class="sig-name descname"><span class="pre">若出现lint报错，则退出并返回错误代码1。在使用持续集成(CI)系统中使用Lint时，该项会很有用。</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-lint-1-CI-Lint" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-no-orphan-tl">
+<span class="sig-name descname"><span class="pre">--no-orphan-tl</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-no-orphan-tl" title="Link to this definition"></a></dt>
+<dd><p>不报告在翻译文件中存在但找不到对应主语言文本的翻译条目。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-reserved-parameters">
+<span class="sig-name descname"><span class="pre">--reserved-parameters</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-reserved-parameters" title="Link to this definition"></a></dt>
+<dd><p>报告Ren’Py语句参数中使用Ren’Py或Python预留的变量名。</p>
+<p>主要用于寻找 <a class="reference internal" href="label.html"><span class="doc">label</span></a>、 <a class="reference internal" href="screens.html"><span class="doc">screen</span></a> 和 <a class="reference internal" href="transforms.html#atl"><span class="std std-ref">ATL</span></a> 语句中可能误用预留变量名的情况。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-by-character">
+<span class="sig-name descname"><span class="pre">--by-character</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-by-character" title="Link to this definition"></a></dt>
+<dd><p>报告每个角色对话的段落、(英语)单词和字符的总数。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-check-unclosed-tags">
+<span class="sig-name descname"><span class="pre">--check-unclosed-tags</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-check-unclosed-tags" title="Link to this definition"></a></dt>
+<dd><p>报告未闭合的text文本标签。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-all-problems">
+<span class="sig-name descname"><span class="pre">--all-problems</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-all-problems" title="Link to this definition"></a></dt>
+<dd><p>报告某个类型的全部问题，而不是默认的仅限前10个问题。</p>
+</dd></dl>
+
+</section>
+<section id="run-testcases">
+<span id="cli-test"></span><span id="id10"></span><h3>运行测试案例<a class="headerlink" href="#run-testcases" title="Link to this heading"></a></h3>
+<p>test命令可以对某个游戏进行 <a class="reference internal" href="testcases.html"><span class="doc">自动化测试</span></a>。</p>
+<dl class="simple">
+<dt>样例脚本：</dt><dd><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/tutorial/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/tutorial/game/testcases.rpy</a></p></li>
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/gui/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/gui/game/testcases.rpy</a></p></li>
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/launcher/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/launcher/game/testcases.rpy</a></p></li>
+</ul>
+</dd>
+</dl>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-13-13-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-13-13-0" name="13-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-13-13-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-13-13-1" name="13-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-13-13-0" class="sphinx-tabs-panel" id="panel-13-13-0" name="13-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="o">[</span>&lt;testcase&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-13-13-1" class="sphinx-tabs-panel" hidden="true" id="panel-13-13-1" name="13-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> test [<span class="p">&lt;</span>testcase<span class="p">&gt;</span>] [options...]
+</pre></div>
+</div>
+</div></div>
+<p>这条命令可以让游戏运行 <code class="file docutils literal notranslate"><span class="pre">自动测试样例</span> <span class="pre">&lt;testcases&gt;</span></code> 文件。</p>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-testcase">
+<span class="sig-name descname"><span class="pre">&lt;testcase&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-testcase" title="Link to this definition"></a></dt>
+<dd><p>运行的测试样例或测试套件名称。若未指定，默认运行“global”测试套件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-enable_all">
+<span class="sig-name descname"><span class="pre">--enable_all</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-enable_all" title="Link to this definition"></a></dt>
+<dd><p>若启用该项，将忽略 <code class="docutils literal notranslate"><span class="pre">enable</span></code> 特性并执行所有测试样例和测试套件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-overwrite_screenshots">
+<span class="sig-name descname"><span class="pre">--overwrite_screenshots</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-overwrite_screenshots" title="Link to this definition"></a></dt>
+<dd><p>若启用该项，运行 <a class="reference internal" href="testcases.html#test-screenshot-statement"><span class="std std-ref">screenshot语句</span></a> 产生的截图将覆盖已存在的截图文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-header">
+<span class="sig-name descname"><span class="pre">--hide-header</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-hide-header" title="Link to this definition"></a></dt>
+<dd><p>若启用该项，测试样例的开头部分会被禁用。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-execution">
+<span class="sig-name descname"><span class="pre">--hide-execution</span></span><span class="sig-prename descclassname"> <span class="pre">[no|hooks|testcases|all]</span></span><a class="headerlink" href="#cmdoption-hide-execution" title="Link to this definition"></a></dt>
+<dd><p>若启用该项，测试结果会被隐藏。<code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">hooks</span></code> 会隐藏hooks部分，<code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">testcases</span></code> 会隐藏测试样例和hooks部分， <code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">all</span></code> 则隐藏所有结果。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-summary">
+<span class="sig-name descname"><span class="pre">--hide-summary</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-hide-summary" title="Link to this definition"></a></dt>
+<dd><p>若启用该项，测试结果结尾的总结将会被禁用。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-report-detailed">
+<span class="sig-name descname"><span class="pre">--report-detailed</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-report-detailed" title="Link to this definition"></a></dt>
+<dd><p>若启用该项，运行测试时每条测试明细都会被显示。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-report-skipped">
+<span class="sig-name descname"><span class="pre">--report-skipped</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-report-skipped" title="Link to this definition"></a></dt>
+<dd><p>若启用该项，被跳过的测试信息会被显示。该项应与 <code class="docutils literal notranslate"><span class="pre">--report-detailed</span></code> 一起使用。</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="build-commands">
+<span id="build-and-distribution"></span><span id="id11"></span><h2>构建与发布<a class="headerlink" href="#build-commands" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>作为构建流程的一部分，Ren’Py会创建包含游戏加载信息的 .rpyc 文件。
+一个持续集成系统应该在生成完成后保留这些 .rpyc 文件，在下个生成中直接应用这些文件，或移动到old-game目录里。
+不这样做可能会导致游戏无法读档。</p>
+</div>
+<section id="add-from">
+<span id="cli-add-from"></span><h3>add_from命令<a class="headerlink" href="#add-from" title="Link to this heading"></a></h3>
+<p>向每个不包含 <code class="docutils literal notranslate"><span class="pre">from</span></code> 从句的 <a class="reference internal" href="label.html#call-statement"><span class="std std-ref">call语句</span></a> 添加一个 <code class="docutils literal notranslate"><span class="pre">from</span></code> 从句。
+一般情况下，这步应该在生成正式版(release版)之前完成，这会修改游戏程序，以帮助Ren’Py准确定位到每个call语句的返回点。</p>
+<p>可选项为 <a class="reference internal" href="#cmdoption-compile"><code class="xref std std-option docutils literal notranslate"><span class="pre">--compile</span></code></a>。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-14-14-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-14-14-0" name="14-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-14-14-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-14-14-1" name="14-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-14-14-0" class="sphinx-tabs-panel" id="panel-14-14-0" name="14-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>add_from
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-14-14-1" class="sphinx-tabs-panel" hidden="true" id="panel-14-14-1" name="14-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> add_from
+</pre></div>
+</div>
+</div></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>这条命令会修改游戏脚本文件。</p>
+</div>
+</section>
+<section id="distribute">
+<span id="cli-distribute"></span><h3>distribute命令<a class="headerlink" href="#distribute" title="Link to this heading"></a></h3>
+<p>为Windows、macOS和Linux系统 <a class="reference internal" href="build.html"><span class="doc">构建发行版</span></a>。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-15-15-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-15-15-0" name="15-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-15-15-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-15-15-1" name="15-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-15-15-0" class="sphinx-tabs-panel" id="panel-15-15-0" name="15-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>distribute<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-15-15-1" class="sphinx-tabs-panel" hidden="true" id="panel-15-15-1" name="15-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher distribute <span class="p">&lt;</span>basedir<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-destination">
+<span class="sig-name descname"><span class="pre">--destination</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-destination" title="Link to this definition"></a></dt>
+<dd><p>指定发布目录。默认使用当前目录下名为 “<cite>name</cite>-<cite>version</cite>-dists” 的子目录，其中的name和version分别使用 <a class="reference internal" href="build.html#var-build.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.name</span></code></a> 和 <a class="reference internal" href="build.html#var-build.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.version</span></code></a>。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-format">
+<span class="sig-name descname"><span class="pre">--format</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;format&gt;</span></span><a class="headerlink" href="#cmdoption-format" title="Link to this definition"></a></dt>
+<dd><p>强制使用指定的格式进行构建。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-macapp">
+<span class="sig-name descname"><span class="pre">--macapp</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;app&gt;</span></span><a class="headerlink" href="#cmdoption-macapp" title="Link to this definition"></a></dt>
+<dd><p>指定用于签署Mac软件包的macapp路径，而非Ren’Py自带的macapp。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-no-archive">
+<span class="sig-name descname"><span class="pre">--no-archive</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-no-archive" title="Link to this definition"></a></dt>
+<dd><p>不会将文件添加到 <a class="reference internal" href="build.html#archives"><span class="std std-ref">归档文件</span></a> 中。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-no-update">
+<span class="sig-name descname"><span class="pre">--no-update</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-no-update" title="Link to this definition"></a></dt>
+<dd><p>不生成更新文件，即禁用 <a class="reference internal" href="updater.html"><span class="doc">HTTPS/HTTP更新器</span></a>。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-package">
+<span class="sig-name descname"><span class="pre">--package</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;package&gt;</span></span><a class="headerlink" href="#cmdoption-package" title="Link to this definition"></a></dt>
+<dd><p>指定打包类型，package参数可以是“pc”、“mac”或“markets”。该选项可以有多个参数，依次生成不同类型的打包文件。
+默认则会生成所有类型的打包文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-packagedest">
+<span class="sig-name descname"><span class="pre">--packagedest</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;package&gt;</span></span><a class="headerlink" href="#cmdoption-packagedest" title="Link to this definition"></a></dt>
+<dd><p>指定输出包体名称(不包含扩展名)。需要先指定1个 <a class="reference internal" href="#cmdoption-package"><code class="xref std std-option docutils literal notranslate"><span class="pre">--package</span></code></a>.</p>
+</dd></dl>
+
+</section>
+<section id="android-build">
+<span id="cli-android-build"></span><h3>android_build命令<a class="headerlink" href="#android-build" title="Link to this heading"></a></h3>
+<p>该命令会生成一个游戏的 <a class="reference internal" href="android.html"><span class="doc">安卓(Android)</span></a> 版本。需要启动器已经安装了安卓SDK，生成了密钥并合理配置过整个项目。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-16-16-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-16-16-0" name="16-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-16-16-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-16-16-1" name="16-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-16-16-0" class="sphinx-tabs-panel" id="panel-16-16-0" name="16-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>android_build<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-16-16-1" class="sphinx-tabs-panel" hidden="true" id="panel-16-16-1" name="16-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher android_build <span class="p">&lt;</span>basedir<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-1">
+<span class="sig-name descname"><span class="pre">--destination</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-1" title="Link to this definition"></a></dt>
+<dd><p>输出目录。默认目录为当前目录下名为 “<cite>name</cite>-<cite>version</cite>-dists” 的子目录。
+版本号version从 <a class="reference internal" href="build.html#var-build.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.name</span></code></a> 和 <a class="reference internal" href="build.html#var-build.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.version</span></code></a> 获取。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-bundle">
+<span class="sig-name descname"><span class="pre">--bundle</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-bundle" title="Link to this definition"></a></dt>
+<dd><p>使用该选项后，Ren’Py会生成一个 <code class="file docutils literal notranslate"><span class="pre">.aab</span></code> 包。如果不使用该选项，Ren’Py会生成 <code class="file docutils literal notranslate"><span class="pre">.apk</span></code> 文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-install">
+<span class="sig-name descname"><span class="pre">--install</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-install" title="Link to this definition"></a></dt>
+<dd><p>使用该选项后，Ren’Py会在连接设备上直接安装 <code class="file docutils literal notranslate"><span class="pre">.apk</span></code> 或 <code class="file docutils literal notranslate"><span class="pre">.aab</span></code> 文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-launch">
+<span class="sig-name descname"><span class="pre">--launch</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-launch" title="Link to this definition"></a></dt>
+<dd><p>使用该选项后，Ren’Py会在连接设备上运行游戏。该选项会与 <a class="reference internal" href="#cmdoption-install"><code class="xref std std-option docutils literal notranslate"><span class="pre">--install</span></code></a>  一起使用。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-2">
+<span class="sig-name descname"><span class="pre">--package</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;package&gt;</span></span><a class="headerlink" href="#cmdoption-2" title="Link to this definition"></a></dt>
+<dd><p>指定构建的包名称。默认构建的包名为“android”。</p>
+</dd></dl>
+
+</section>
+<section id="ios-create">
+<span id="cli-ios-create"></span><h3>ios_create命令<a class="headerlink" href="#ios-create" title="Link to this heading"></a></h3>
+<p>创建一个Xcode项目，用于构建游戏的 <a class="reference internal" href="ios.html"><span class="doc">iOS</span></a> 版本。此命令执行前需要在启动器上安装iOS的相关支持。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-17-17-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-17-17-0" name="17-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-17-17-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-17-17-1" name="17-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-17-17-0" class="sphinx-tabs-panel" id="panel-17-17-0" name="17-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>ios_create<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>&lt;destination&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-17-17-1" class="sphinx-tabs-panel" hidden="true" id="panel-17-17-1" name="17-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher ios_create <span class="p">&lt;</span>basedir<span class="p">&gt;</span> &lt;destination&gt;
+</pre></div>
+</div>
+</div></div>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;basedir&gt;</span></span></dt>
+<dd><p>指定Ren’Py项目路径。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;destination&gt;</span></span></dt>
+<dd><p>指定创建iOS项目(Xcode)的路径。</p>
+</dd></dl>
+
+</section>
+<section id="ios-populate">
+<span id="cli-ios-populate"></span><span id="id12"></span><h3>ios_populate命令<a class="headerlink" href="#ios-populate" title="Link to this heading"></a></h3>
+<p>将游戏复制到某个使用 <a class="reference internal" href="#cli-ios-create"><span class="std std-ref">ios_create</span></a> 生成的Xcode项目。
+在使用相同Ren’Py版本的前提下，该命令可用于项目更新。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-18-18-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-18-18-0" name="18-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-18-18-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-18-18-1" name="18-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-18-18-0" class="sphinx-tabs-panel" id="panel-18-18-0" name="18-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>ios_populate<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>&lt;destination&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-18-18-1" class="sphinx-tabs-panel" hidden="true" id="panel-18-18-1" name="18-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher ios_populate <span class="p">&lt;</span>basedir<span class="p">&gt;</span> &lt;destination&gt;
+</pre></div>
+</div>
+</div></div>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;basedir&gt;</span></span></dt>
+<dd><p>指定Ren’Py项目路径。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;destination&gt;</span></span></dt>
+<dd><p>指定待更新的项目目录。</p>
+</dd></dl>
+
+</section>
+<section id="cli-web-build">
+<span id="web-build"></span><span id="id13"></span><h3>web_build命令<a class="headerlink" href="#cli-web-build" title="Link to this heading"></a></h3>
+<p>生成一个游戏的Web发布版。
+此命令执行前需要在启动器上安装web的相关支持，并且所有配置文件(例如 <code class="file docutils literal notranslate"><span class="pre">progressive_download.txt</span></code>)都已放在合适位置。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-19-19-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-19-19-0" name="19-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-19-19-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-19-19-1" name="19-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-19-19-0" class="sphinx-tabs-panel" id="panel-19-19-0" name="19-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>web_build<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-19-19-1" class="sphinx-tabs-panel" hidden="true" id="panel-19-19-1" name="19-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher web_build <span class="p">&lt;</span>basedir<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-3">
+<span class="sig-name descname"><span class="pre">--destination</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-3" title="Link to this definition"></a></dt>
+<dd><p>指定Web版包文件目录位置。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-4">
+<span class="sig-name descname"><span class="pre">--launch</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-4" title="Link to this definition"></a></dt>
+<dd><p>构建完成后启动一个web服务器并启动游戏。</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="translation-and-localization">
+<span id="id14"></span><h2>多语言支持和本地化<a class="headerlink" href="#translation-and-localization" title="Link to this heading"></a></h2>
+<div class="admonition seealso">
+<p class="admonition-title">另请参阅</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="translation.html"><span class="doc">多语言支持</span></a></p></li>
+</ul>
+</div>
+<section id="translate">
+<span id="cli-translate"></span><h3>translate命令<a class="headerlink" href="#translate" title="Link to this heading"></a></h3>
+<p>为某个项目创建或更新 <code class="docutils literal notranslate"><span class="pre">tl/&lt;language&gt;</span></code> 目录中的翻译文件。
+该命令会在保留已存在的多语言入口(entry)的情况下添加缺少的对话和字符串入口。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-20-20-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-20-20-0" name="20-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-20-20-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-20-20-1" name="20-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-20-20-0" class="sphinx-tabs-panel" id="panel-20-20-0" name="20-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>translate<span class="w"> </span>&lt;language&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-20-20-1" class="sphinx-tabs-panel" hidden="true" id="panel-20-20-1" name="20-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> translate <span class="p">&lt;</span>language<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-language">
+<span class="sig-name descname"><span class="pre">&lt;language&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-language" title="Link to this definition"></a></dt>
+<dd><p>指定生成翻译文件的语言名。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-count">
+<span class="sig-name descname"><span class="pre">--count</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-count" title="Link to this definition"></a></dt>
+<dd><p>不生成文件，只打印缺少的翻译入口统计数。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-rot13">
+<span class="sig-name descname"><span class="pre">--rot13</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-rot13" title="Link to this definition"></a></dt>
+<dd><p>生成翻译文件时使用rot13加密。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-piglatin">
+<span class="sig-name descname"><span class="pre">--piglatin</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-piglatin" title="Link to this definition"></a></dt>
+<dd><p>生成翻译文件时使用pig latin加密。该项会被 <a class="reference internal" href="#cmdoption-rot13"><code class="xref std std-option docutils literal notranslate"><span class="pre">--rot13</span></code></a> 覆盖。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-empty">
+<span class="sig-name descname"><span class="pre">--empty</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-empty" title="Link to this definition"></a></dt>
+<dd><p>生成翻译文件时内部只填写空字符串。该项会被 <a class="reference internal" href="#cmdoption-rot13"><code class="xref std std-option docutils literal notranslate"><span class="pre">--rot13</span></code></a> 和 <a class="reference internal" href="#cmdoption-piglatin"><code class="xref std std-option docutils literal notranslate"><span class="pre">--piglatin</span></code></a> 覆盖。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-min-priority">
+<span class="sig-name descname"><span class="pre">--min-priority</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;int&gt;</span></span><a class="headerlink" href="#cmdoption-min-priority" title="Link to this definition"></a></dt>
+<dd><p>翻译文件内的字符串优先级将大于该值。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-max-priority">
+<span class="sig-name descname"><span class="pre">--max-priority</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;int&gt;</span></span><a class="headerlink" href="#cmdoption-max-priority" title="Link to this definition"></a></dt>
+<dd><p>若 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.translate_launcher</span></code> 为True，该项使用默认值499。
+否则该项的值为299。</p>
+<p>翻译文件内的字符串优先级将小于该值。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-strings-only">
+<span class="sig-name descname"><span class="pre">--strings-only</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-strings-only" title="Link to this definition"></a></dt>
+<dd><p>翻译文件内只有字符串(没有对话)。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-common-only">
+<span class="sig-name descname"><span class="pre">--common-only</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-common-only" title="Link to this definition"></a></dt>
+<dd><p>翻译文件内只有正常编码的字符串。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-no-todo">
+<span class="sig-name descname"><span class="pre">--no-todo</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-no-todo" title="Link to this definition"></a></dt>
+<dd><p>生成的翻译文件开头没有TODO标识内容。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-string">
+<span class="sig-name descname"><span class="pre">--string</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;string&gt;</span></span><a class="headerlink" href="#cmdoption-string" title="Link to this definition"></a></dt>
+<dd><p>指定翻译文件中的一个字符串。该选项可以出现多次，分别指定不同的字符串。</p>
+</dd></dl>
+
+</section>
+<section id="dialogue">
+<span id="cli-dialogue"></span><h3>dialogue命令<a class="headerlink" href="#dialogue" title="Link to this heading"></a></h3>
+<p>默认情况下将对话导出到 <code class="file docutils literal notranslate"><span class="pre">dialogue.tab</span></code> 文件。如果使用了选项 <a class="reference internal" href="#cmdoption-text"><code class="xref std std-option docutils literal notranslate"><span class="pre">--text</span></code></a> 则导出到 <code class="file docutils literal notranslate"><span class="pre">dialogue.txt</span></code> 文件。</p>
+<p>如果选择了目标语言，输出中会有对应语言的文本。否则只输出源语言。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-21-21-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-21-21-0" name="21-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-21-21-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-21-21-1" name="21-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-21-21-0" class="sphinx-tabs-panel" id="panel-21-21-0" name="21-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>dialogue<span class="w"> </span>&lt;language&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-21-21-1" class="sphinx-tabs-panel" hidden="true" id="panel-21-21-1" name="21-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> dialogue <span class="p">&lt;</span>language<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>该命令是一个导出/报告式命令，本身不会创建 <code class="file docutils literal notranslate"><span class="pre">tl/&lt;language&gt;</span></code> 文件。</p>
+</div>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;language&gt;</span></span></dt>
+<dd><p>指定生成对话的源语言。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-text">
+<span class="sig-name descname"><span class="pre">--text</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-text" title="Link to this definition"></a></dt>
+<dd><p>将对话输出为纯文本。若未指定该项，则输出制表符分隔的文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-strings">
+<span class="sig-name descname"><span class="pre">--strings</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-strings" title="Link to this definition"></a></dt>
+<dd><p>输出对话和所有待翻译的字符串。
+此处输出的大多数字符串多是在 <a class="reference internal" href="translation.html#id0" title="_"><code class="xref py py-func docutils literal notranslate"><span class="pre">_()</span></code></a> 和 <a class="reference internal" href="translation.html#id17" title="__"><code class="xref py py-func docutils literal notranslate"><span class="pre">__()</span></code></a> 开头的函数以及 <a class="reference internal" href="menus.html"><span class="doc">分支选项菜单</span></a> 中定义的。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-notags">
+<span class="sig-name descname"><span class="pre">--notags</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-notags" title="Link to this definition"></a></dt>
+<dd><p>剔除对话中的文本标签。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-escape">
+<span class="sig-name descname"><span class="pre">--escape</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-escape" title="Link to this definition"></a></dt>
+<dd><p>转义引号等特殊字符。</p>
+</dd></dl>
+
+</section>
+<section id="extract-strings">
+<span id="cli-extract-strings"></span><h3>extract_strings命令<a class="headerlink" href="#extract-strings" title="Link to this heading"></a></h3>
+<p>将游戏中已存在的多语言导出到一个Json文件中。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-22-22-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-22-22-0" name="22-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-22-22-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-22-22-1" name="22-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-22-22-0" class="sphinx-tabs-panel" id="panel-22-22-0" name="22-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>extract_strings<span class="w"> </span>&lt;language&gt;<span class="w"> </span>&lt;destination&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-22-22-1" class="sphinx-tabs-panel" hidden="true" id="panel-22-22-1" name="22-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> extract_strings <span class="p">&lt;</span>language<span class="p">&gt;</span> &lt;destination<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-0">
+<span class="sig-name descname"><span class="pre">&lt;language&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-0" title="Link to this definition"></a></dt>
+<dd><p>指定生成待翻译字符串的源语言。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-destination">
+<span class="sig-name descname"><span class="pre">&lt;destination&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-destination" title="Link to this definition"></a></dt>
+<dd><p>指定输出的Json文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-merge">
+<span class="sig-name descname"><span class="pre">--merge</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-merge" title="Link to this definition"></a></dt>
+<dd><p>输出结果与当前文件的内容合并，不覆盖已有内容。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-5">
+<span class="sig-name descname"><span class="pre">--force</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-5" title="Link to this definition"></a></dt>
+<dd><p>如果源语言不存在时不抛异常。</p>
+</dd></dl>
+
+</section>
+<section id="merge-strings">
+<span id="cli-merge-strings"></span><h3>merge_strings命令<a class="headerlink" href="#merge-strings" title="Link to this heading"></a></h3>
+<p>从Json文件导入多语言到游戏中。</p>
+<p>可选项 <a class="reference internal" href="#cmdoption-compile"><code class="xref std std-option docutils literal notranslate"><span class="pre">--compile</span></code></a> 。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-23-23-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-23-23-0" name="23-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-23-23-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-23-23-1" name="23-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-23-23-0" class="sphinx-tabs-panel" id="panel-23-23-0" name="23-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>merge_strings<span class="w"> </span>&lt;language&gt;<span class="w"> </span>&lt;source&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-23-23-1" class="sphinx-tabs-panel" hidden="true" id="panel-23-23-1" name="23-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> merge_strings <span class="p">&lt;</span>language<span class="p">&gt;</span> &lt;source<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-1">
+<span class="sig-name descname"><span class="pre">&lt;language&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-1" title="Link to this definition"></a></dt>
+<dd><p>指定待合并的目标语言。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-source">
+<span class="sig-name descname"><span class="pre">&lt;source&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-source" title="Link to this definition"></a></dt>
+<dd><p>指定读取的Json文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-reverse">
+<span class="sig-name descname"><span class="pre">--reverse</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-reverse" title="Link to this definition"></a></dt>
+<dd><p>反转Json文件中的源语言和目标语言关系。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-replace">
+<span class="sig-name descname"><span class="pre">--replace</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-replace" title="Link to this definition"></a></dt>
+<dd><p>替换非平凡(non-trivial)的语言。平凡(trivial)语言是指，不存在的语言类型或与主语言相同的语言类型。</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="launcher-commands">
+<span id="id15"></span><h2>启动器命令<a class="headerlink" href="#launcher-commands" title="Link to this heading"></a></h2>
+<p>这些命令可用于在CLI中控制Ren’Py启动器。</p>
+<section id="generate-gui">
+<span id="cli-generate-gui"></span><h3>generate_gui命令<a class="headerlink" href="#generate-gui" title="Link to this heading"></a></h3>
+<p>为某个已存在的Ren’Py游戏项目生成一套GUI。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-24-24-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-24-24-0" name="24-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-24-24-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-24-24-1" name="24-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-24-24-0" class="sphinx-tabs-panel" id="panel-24-24-0" name="24-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>generate_gui<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-24-24-1" class="sphinx-tabs-panel" hidden="true" id="panel-24-24-1" name="24-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher generate_gui <span class="p">&lt;</span>basedir<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-width">
+<span class="sig-name descname"><span class="pre">--width</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;width&gt;</span></span><a class="headerlink" href="#cmdoption-width" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1280</p>
+</dd>
+</dl>
+<p>指定GUI的画面宽度。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-height">
+<span class="sig-name descname"><span class="pre">--height</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;height&gt;</span></span><a class="headerlink" href="#cmdoption-height" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>720</p>
+</dd>
+</dl>
+<p>指定GUI的画面高度。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-accent">
+<span class="sig-name descname"><span class="pre">--accent</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;color&gt;</span></span><a class="headerlink" href="#cmdoption-accent" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>#00B8C3</p>
+</dd>
+</dl>
+<p>指定GUI的高亮颜色。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-boring">
+<span class="sig-name descname"><span class="pre">--boring</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;color&gt;</span></span><a class="headerlink" href="#cmdoption-boring" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>#000000</p>
+</dd>
+</dl>
+<p>指定GUI背景的单色。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-light">
+<span class="sig-name descname"><span class="pre">--light</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-light" title="Link to this definition"></a></dt>
+<dd><p>采用亮色主题。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-template">
+<span class="sig-name descname"><span class="pre">--template</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;directory&gt;</span></span><a class="headerlink" href="#cmdoption-template" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>“gui”</p>
+</dd>
+</dl>
+<p>指定一个包含模板源代码的目录。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-language">
+<span class="sig-name descname"><span class="pre">--language</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;language&gt;</span></span><a class="headerlink" href="#cmdoption-language" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Default<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None</p>
+</dd>
+</dl>
+<p>指定一种语言作为内置字符串和注释的默认语言。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-start">
+<span class="sig-name descname"><span class="pre">--start</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-start" title="Link to this definition"></a></dt>
+<dd><p>创建一个新项目，替换当前图片和代码。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-replace-images">
+<span class="sig-name descname"><span class="pre">--replace-images</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-replace-images" title="Link to this definition"></a></dt>
+<dd><p>覆盖已存在的图片。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-replace-code">
+<span class="sig-name descname"><span class="pre">--replace-code</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-replace-code" title="Link to this definition"></a></dt>
+<dd><p>覆盖已存在的 gui.rpy 文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-update-code">
+<span class="sig-name descname"><span class="pre">--update-code</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-update-code" title="Link to this definition"></a></dt>
+<dd><p>更新已存在的 gui.rpy 文件。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-minimal">
+<span class="sig-name descname"><span class="pre">--minimal</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-minimal" title="Link to this definition"></a></dt>
+<dd><p>值更新 option.rpy 和多语言支持部分。</p>
+</dd></dl>
+
+</section>
+<section id="gui-images">
+<span id="cli-gui-images"></span><h3>gui_images命令<a class="headerlink" href="#gui-images" title="Link to this heading"></a></h3>
+<p>基于 <a class="reference internal" href="gui.html"><span class="doc">GUI变量</span></a> 生成图片(例如按钮、条、多选按钮等)。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-25-25-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-25-25-0" name="25-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-25-25-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-25-25-1" name="25-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-25-25-0" class="sphinx-tabs-panel" id="panel-25-25-0" name="25-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>gui_images<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-25-25-1" class="sphinx-tabs-panel" hidden="true" id="panel-25-25-1" name="25-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher gui_images <span class="p">&lt;</span>basedir<span class="p">&gt;</span> [options...]
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="get-projects-directory">
+<span id="cli-get-projects-directory"></span><h3>get_projects_directory命令<a class="headerlink" href="#get-projects-directory" title="Link to this heading"></a></h3>
+<p>打印Ren’Py启动器用于存放项目的目录。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-26-26-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-26-26-0" name="26-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-26-26-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-26-26-1" name="26-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-26-26-0" class="sphinx-tabs-panel" id="panel-26-26-0" name="26-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>get_projects_directory
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-26-26-1" class="sphinx-tabs-panel" hidden="true" id="panel-26-26-1" name="26-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher get_projects_directory
+</pre></div>
+</div>
+</div></div>
+</section>
+<section id="set-projects-directory">
+<span id="cli-set-projects-directory"></span><h3>set_projects_directory命令<a class="headerlink" href="#set-projects-directory" title="Link to this heading"></a></h3>
+<p>设置Ren’Py启动器存储项目的目录。该选项适用于某些简化的系统上运行Ren’Py，那些系统上可能无法通过其他方式选择项目目录。</p>
+<p>只有未运行启动器时，此命令才会生效。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-27-27-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-27-27-0" name="27-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-27-27-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-27-27-1" name="27-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-27-27-0" class="sphinx-tabs-panel" id="panel-27-27-0" name="27-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>set_projects_directory<span class="w"> </span>&lt;projects&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-27-27-1" class="sphinx-tabs-panel" hidden="true" id="panel-27-27-1" name="27-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher set_projects_directory <span class="p">&lt;</span>projects&gt;
+</pre></div>
+</div>
+</div></div>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;projects&gt;</span></span></dt>
+<dd><p>指定项目目录的路径。</p>
+</dd></dl>
+
+</section>
+<section id="set-project">
+<span id="cli-set-project"></span><h3>set_project命令<a class="headerlink" href="#set-project" title="Link to this heading"></a></h3>
+<p>将当前项目设置为指定项目。该命令会项目目录改为启动器当前选中的目录。</p>
+<p>只有未运行启动器时，此命令才会生效。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-28-28-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-28-28-0" name="28-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-28-28-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-28-28-1" name="28-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-28-28-0" class="sphinx-tabs-panel" id="panel-28-28-0" name="28-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>set_project<span class="w"> </span>&lt;project&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-28-28-1" class="sphinx-tabs-panel" hidden="true" id="panel-28-28-1" name="28-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher set_project <span class="p">&lt;</span>project&gt;
+</pre></div>
+</div>
+</div></div>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;project&gt;</span></span></dt>
+<dd><p>需要设置为当前项目的项目完整路径。</p>
+</dd></dl>
+
+</section>
+<section id="update-old-game">
+<span id="cli-update-old-game"></span><h3>update_old_game命令<a class="headerlink" href="#update-old-game" title="Link to this heading"></a></h3>
+<p>将 <code class="file docutils literal notranslate"><span class="pre">&lt;basedir&gt;/game</span></code> 中的 .rpyc 文件复制到 <code class="file docutils literal notranslate"><span class="pre">&lt;basedir&gt;/old-game</span></code> 。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-29-29-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-29-29-0" name="29-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-29-29-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-29-29-1" name="29-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-29-29-0" class="sphinx-tabs-panel" id="panel-29-29-0" name="29-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>launcher<span class="w"> </span>update_old_game<span class="w"> </span>&lt;basedir&gt;
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-29-29-1" class="sphinx-tabs-panel" hidden="true" id="panel-29-29-1" name="29-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py launcher update_old_game <span class="p">&lt;</span>basedir&gt;
+</pre></div>
+</div>
+</div></div>
+<div class="admonition seealso">
+<p class="admonition-title">另请参阅</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="build.html#old-game"><span class="std std-ref">old-game目录</span></a></p></li>
+</ul>
+</div>
+</section>
+</section>
+<section id="custom-commands">
+<span id="id16"></span><h2>自定义命令<a class="headerlink" href="#custom-commands" title="Link to this heading"></a></h2>
+<p>除了上述预定义的命令之外，还可以针对特定项目使用 <a class="reference internal" href="#renpy.arguments.register_command" title="renpy.arguments.register_command"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.arguments.register_command()</span></code></a> 函数创建自定义命令。</p>
+<p>当需要运行一条命令时，<a class="reference internal" href="lifecycle.html"><span class="doc">游戏首先需要初始化</span></a>，然后再实际运行对应的命令。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.arguments.register_command">
+<span class="sig-prename descclassname"><span class="pre">renpy.arguments.</span></span><span class="sig-name descname"><span class="pre">register_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uses_display</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.arguments.register_command" title="Link to this definition"></a></dt>
+<dd><p>注册一条命令，可以在Ren’Py命令行模式下调用该命令。
+命令运行时，讲以无参数形式调用 <cite>function</cite>。</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">name</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+<p>指定命令名称。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">function</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>function</p>
+</dd>
+</dl>
+<p>指定命令运行时调用的函数。以无参形式调用 <cite>function</cite> 。</p>
+<p>如果 <cite>function</cite> 需要命令行中传入参数，就要生成一个 <code class="xref py py-class docutils literal notranslate"><span class="pre">renpy.arguments.ArgumentParser</span></code> 实例对象并调用
+<code class="xref py py-func docutils literal notranslate"><span class="pre">parse_args()</span></code> 处理该实例对象。若不需要传入参数，默认调用 <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.arguments.takes_no_arguments()</span></code>。</p>
+<p>如果 <cite>function</cite> 返回结果为True，Ren’Py会继续正常流程。否则，Ren’Py命令行会退出。</p>
+<div class="admonition seealso">
+<p class="admonition-title">另请参阅</p>
+<p>关于命令行的处理，详见 <a class="reference external" href="https://docs.python.org/3/library/argparse.html">ArgumentParser文档</a>。</p>
+</div>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">uses_display</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+<p>若为True，Ren’Py会初始化显示设置。若为False，Ren’Py会启动模拟音视频驱动。</p>
+</dd></dl>
+
+</dd></dl>
+
+<section id="cli-custom-commands-example">
+<span id="id17"></span><h3>样例<a class="headerlink" href="#cli-custom-commands-example" title="Link to this heading"></a></h3>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">compute_area_command</span><span class="p">():</span>
+        <span class="n">ap</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="na">arguments</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="s1">'Compute the area of various shapes.'</span><span class="p">)</span>
+        <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"dimensions"</span><span class="p">,</span> <span class="n">nargs</span><span class="o">=</span><span class="s2">"*"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"The dimension of the shape."</span><span class="p">)</span>
+        <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--square"</span><span class="p">,</span> <span class="na">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"If given, compute the area as a square."</span><span class="p">)</span>
+        <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--rectangle"</span><span class="p">,</span> <span class="na">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"If given, compute the area as a rectangle."</span><span class="p">)</span>
+        <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--circle"</span><span class="p">,</span> <span class="na">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"If given, compute the area as a circle."</span><span class="p">)</span>
+
+        <span class="n">args</span> <span class="o">=</span> <span class="n">ap</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">square</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Square: </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="mi">2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">rectangle</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Rectangle: </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">args</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="n">args</span><span class="o">.</span><span class="n">circle</span><span class="p">:</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Circle: </span><span class="si">{</span><span class="mf">3.14</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">args</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">**</span><span class="w"> </span><span class="mi">2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Terminate and do not run Ren'Py normally</span>
+        <span class="k">return</span> <span class="kc">False</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="na">arguments</span><span class="o">.</span><span class="n">register_command</span><span class="p">(</span><span class="s2">"compute_area"</span><span class="p">,</span> <span class="n">compute_area_command</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>注册的命令可以按下列方式调用：</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-30-30-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-30-30-0" name="30-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-30-30-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-30-30-1" name="30-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-30-30-0" class="sphinx-tabs-panel" id="panel-30-30-0" name="30-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>&gt;<span class="w"> </span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>compute_area<span class="w"> </span><span class="m">3</span><span class="w"> </span>--square
+
+Square:<span class="w"> </span><span class="m">9</span>.0
+
+&gt;<span class="w"> </span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>compute_area<span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="m">2</span><span class="w"> </span>--rectangle
+
+Rectangle:<span class="w"> </span><span class="m">6</span>.0
+
+&gt;<span class="w"> </span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>compute_area<span class="w"> </span><span class="m">1</span><span class="w"> </span>--circle
+
+Circle:<span class="w"> </span><span class="m">3</span>.14
+
+&gt;<span class="w"> </span>./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span>compute_area<span class="w"> </span>--help
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-30-30-1" class="sphinx-tabs-panel" hidden="true" id="panel-30-30-1" name="30-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="p">&gt;</span> .\lib\py3-windows-x86_64\python.exe renpy.py basedir compute_area 3 --square
+
+Square: 9.0
+
+<span class="p">&gt;</span> .\lib\py3-windows-x86_64\python.exe renpy.py basedir compute_area 3 2 --rectangle
+
+Rectangle: 6.0
+
+<span class="p">&gt;</span> .\lib\py3-windows-x86_64\python.exe renpy.py basedir compute_area 1 --circle
+
+Circle: 3.14
+
+<span class="p">&gt;</span> .\lib\py3-windows-x86_64\python.exe renpy.py basedir compute_area --help
+</pre></div>
+</div>
+</div></div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="template_projects.html" class="btn btn-neutral float-left" title="项目模板" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="editor.html" class="btn btn-neutral float-right" title="集成文本编辑器" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

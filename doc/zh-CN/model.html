@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基于模型的渲染器 — Ren'Py 中文文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/model.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="其他函数和配置变量" href="other.html">
+    <link rel="prev" title="Matrix" href="matrix.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空间
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 说明文档首页</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 插件开发</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 插件快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 插件开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 插件 API 参考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(图形用户接口)定制化指导</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py语言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">编程语言基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">脚本标签(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">对话(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">显示图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">游戏内菜单</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音频</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音频滤波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可视组件、变换和转场</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多语言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">变换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">变换特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">转场(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">层叠式图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">定制化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">样式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">样式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面语言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行为(action)、值(value)和函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名称</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面语言优化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置项变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">环境设定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">存储区配置项</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">定制鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可视组件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本着色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">启动器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">开发者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">交互式编导器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自动化测试</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">气泡式台词</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本输入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">头像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">画廊、音乐空间和场景回放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精灵(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">定制按键映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">对话历史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色对话</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">启动界面和加载等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py游戏的生命周期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存档、读档和回滚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高级GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面与Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">创作者定义的可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">创作者定义的语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">定制文本标签</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回调函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件读写</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color类</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">基于模型的渲染器</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#modles-renders-and-drawing-oprations">模型，渲染和绘图操作</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-models-are-created">模型对象在哪里创建的</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shader-program-generation">生成着色器程序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#custom-shaders">创建自定义着色器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.register_shader"><code class="docutils literal notranslate"><span class="pre">renpy.register_shader()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#shader-local-variables">着色器本地变量</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transform">Transform类和基于模型的渲染</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#blend-functions">遮罩函数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#floatsamplervectoruniform">float、sampler和vector类型uniform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#uniform">矩阵类型uniform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#attribute">attribute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gl-property">GL特性(property)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gltf">GLTF模型可视组件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#GLTFModel"><code class="docutils literal notranslate"><span class="pre">GLTFModel</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#model-limitations">限制</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#model-displayable">模型可视组件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Model"><code class="docutils literal notranslate"><span class="pre">Model</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Model.grid_mesh"><code class="docutils literal notranslate"><span class="pre">Model.grid_mesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.texture"><code class="docutils literal notranslate"><span class="pre">Model.texture()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.child"><code class="docutils literal notranslate"><span class="pre">Model.child()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.shader"><code class="docutils literal notranslate"><span class="pre">Model.shader()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.uniform"><code class="docutils literal notranslate"><span class="pre">Model.uniform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.property"><code class="docutils literal notranslate"><span class="pre">Model.property()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#model-displayable-examples">模型可视组件样例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#animated-shaders">带动画的着色器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shader-parts">Shader Parts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#model-default-shader-parts">默认着色器名称</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy-geometry-priority-100">renpy.geometry (priority 100)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy-blur-priority-200">renpy.blur (priority 200)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy-dissolve-priority-200">renpy.dissolve (priority 200)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy-imagedissolve-priority-200">renpy.imagedissolve (priority 200)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy-solid-priority-200">renpy.solid (priority 200)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy-texture-priority-200">renpy.texture (priority 200)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy-matrixcolor-priority-400">renpy.matrixcolor (priority 400)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy-alpha-priority-500">renpy.alpha (priority 500)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函数和配置变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP请求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截图</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪贴板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用户年龄</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分发版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">构建发行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome浏览器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">树莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序内购</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手机端下载大容量游戏</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手势</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">终端用户文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">处理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">环境变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自动语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">库和开发工具文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">项目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行交互界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎开发者文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本编辑器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮肤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多语言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">变更、许可和制作人员</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">变更日志(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">变更日志 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不兼容的变更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">许可证</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">制作人员</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py开发赞助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文档语言"><a lang="en" href="../model.html">English</a> <span lang="zh-CN" aria-current="true">简体中文</span> <a lang="zh-TW" href="../zh-TW/model.html">繁體中文</a> <a lang="ja" href="../ja/model.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">基于模型的渲染器</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/model.rst" class="fa fa-git-square"> 文档捉虫</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此译本保留了已有译文，部分章节已按随 SDK 附带的 Ren’Py 8.6.2 修订。 <a href="../model.html" lang="zh-CN">查看本页完整的 8.6.2 英文原文</a></p><section id="model-based-rendering">
+<span id="id1"></span><h1>基于模型的渲染器<a class="headerlink" href="#model-based-rendering" title="Link to this heading"></a></h1>
+<p>尽管Ren’Py在视觉小说中主要使用二维矩形图形，但为了利用各类主流GPU的功能特性其实Ren’Py内置了一个基于模型的渲染器。
+使用该渲染器可以实现很多视觉特效。</p>
+<p>事先预警，该渲染器是Ren’Py最新添加的功能。很多情况下，不需要理解基于模型渲染器在后台的工作原理，就可以使用
+新增的特性，比如 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> 和Live2D的支持。Ren’Py后续也会添加类似的功能。
+本页文档主要面向最前沿的创作者，以及尝试在Ren’Py中添加新功能的开发人员。</p>
+<p>基于模型渲染器是Ren’Py中最新的功能特性，如果事先没有看过OpenGL、OpenGL ES、GLSL和GLSL ES手册的话，理解本页文档可能十分困难。
+此外，不同图形处理单元驱动对输入模型数据的要求可能略有不同，需要事先检查硬件信息。</p>
+<section id="modles-renders-and-drawing-oprations">
+<span id="id2"></span><h2>模型，渲染和绘图操作<a class="headerlink" href="#modles-renders-and-drawing-oprations" title="Link to this heading"></a></h2>
+<p>Ren’Py绘制到屏幕上的内容，本质上是一个模型。该模型包含以下内容：</p>
+<ul class="simple">
+<li><p>由一个或多个三角形组成的网格(mesh)。
+一个三角形包含三个顶点(vertice)。
+每个顶点包含二维或三维空间中的位置信息，还可能包含其他信息，比如最常见的是纹理(texture)坐标。</p></li>
+<li><p>0个或若干个纹理(texture)，最大数量受限于游戏实际运行平台的图形处理单元(GPU)。所有的图形处理单元都至少需要支持每个模型3个纹理。
+纹理是一个含有图像数据的矩形，可以直接或渲染加工后，加载进图形处理单元中。</p></li>
+<li><p>着色器(shader)名称的一个列表。Ren’Py使用该列表创建着色器。着色器是在图形处理单元中运行的程序，用于渲染模型。
+着色器名称前缀为 “-” 表示禁用此着色器。</p></li>
+<li><p>uniform型变量值。uniform型变量保存添加到模型中的数据。比如，要使某个模型显示为某个纯色，指定的颜色就需要是一个uniform型。</p></li>
+<li><p>GL特性(property)。GL特性是控制渲染方式的标识型数据，比如模型的缩放模式以及颜色蒙版(mask)。</p></li>
+</ul>
+<p>Ren’Py通常会在屏幕上同时绘制好几样东西，并创建一棵 <code class="xref py py-class docutils literal notranslate"><span class="pre">Render</span></code> 对象树。
+树上的Render对象的子对象可能是模型或其他Render对象。(后面会提到，Render对象也可以转为模型。)
+一个Render对象包含：</p>
+<ul class="simple">
+<li><p>子对象列表，包括每个子对象的二维偏移量。</p></li>
+<li><p>一个  <a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> 对象，用于描述各子对象变换到三维空间的方法。</p></li>
+<li><p>模型绘制时需要用到的着色器名称、uniform变量和GL特性列表。</p></li>
+<li><p>判断可绘制空间分割多边形是否更新的一些标识(flag)。</p></li>
+</ul>
+<p>Ren’Py使用深度优先算法遍历Render对象树，遍历搜索到模型对象才绘制画面。
+执行遍历时，Ren’Py会更新一个矩阵，该矩阵对模型的位置，分割多边形，着色器、uniform变量和GL特性列表进行转换。
+当遍历的某一步中搜索到模型对象时，图形处理单元上对应的着色器程序将激活，并传入(矩阵内)所有信息，最后执行绘图操作。</p>
+</section>
+<section id="where-models-are-created">
+<span id="id3"></span><h2>模型对象在哪里创建的<a class="headerlink" href="#where-models-are-created" title="Link to this heading"></a></h2>
+<p>Ren’Py在常规操作中将自动创建模型对象。
+理解模型创建细节的主要用处是，主动使用绘图操作生成模型对象以及直接在模型对象上的应用着色器。</p>
+<dl>
+<dt>图像和图像处理器(Image Manipulator)</dt><dd><p>这两类创建的模型是由两个三角形组成的网格(mesh)，两个三角形正好覆盖原矩形图像。
+该网格包含纹理坐标。创建的模型使用 “renpy.texture” 着色器。</p>
+</dd>
+<dt><a class="reference internal" href="displayables.html#Solid" title="Solid"><code class="xref py py-func docutils literal notranslate"><span class="pre">Solid()</span></code></a></dt><dd><p>纯色可视组件创建的模型是由两个三角形组成的网格(mesh)，但没有纹理坐标。
+创建的模型使用 “renpy.solid” 着色器，该着色器使用的颜色信息存储在 <code class="docutils literal notranslate"><span class="pre">u_renpy_solid_color</span></code> uniform变量中。</p>
+</dd>
+<dt><a class="reference internal" href="transitions.html#Dissolve" title="Dissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">Dissolve()</span></code></a>, <a class="reference internal" href="transitions.html#ImageDissolve" title="ImageDissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">ImageDissolve()</span></code></a>, <a class="reference internal" href="transitions.html#AlphaDissolve" title="AlphaDissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">AlphaDissolve()</span></code></a>, <a class="reference internal" href="transitions.html#Pixellate" title="Pixellate"><code class="xref py py-func docutils literal notranslate"><span class="pre">Pixellate()</span></code></a>, <a class="reference internal" href="displayables.html#AlphaMask" title="AlphaMask"><code class="xref py py-func docutils literal notranslate"><span class="pre">AlphaMask()</span></code></a>, <a class="reference internal" href="displayables.html#Flatten" title="Flatten"><code class="xref py py-func docutils literal notranslate"><span class="pre">Flatten()</span></code></a></dt><dd><p>以上这些变换和可视组件创建的模型对象可以根据实际需要包含对应的网格、着色器和uniform变量。</p>
+</dd>
+<dt>Live2D</dt><dd><p>Live2D型可视组件在渲染时可能会创建多个模型对象，即每个图层一个模型对象。</p>
+</dd>
+<dt><a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> 和 ATL</dt><dd><p>Transform对象在 <a class="reference internal" href="#transform-property-mesh"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">mesh</span></code></a> 为True或 <a class="reference internal" href="transform_properties.html#transform-property-blur"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">blur</span></code></a> 特性时创建一个模型对象。
+模型创建后，Transform对象的所有子对象都将渲染为纹理，第一个纹理的网格作为整个模型的网格。</p>
+<p>并非所有的Transform都会创建模型对象。一些Transform值只是在渲染器中简单添加着色器和uniform变量(比如使用 <a class="reference internal" href="transform_properties.html#transform-property-blur"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">blur</span></code></a> 和 <a class="reference internal" href="transform_properties.html#transform-property-alpha"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">alpha</span></code></a> 的Transform)。
+其他Transform只影响几何体(geometry)。</p>
+</dd>
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">Render</span></code></dt><dd><p>当Transform对象的 <code class="docutils literal notranslate"><span class="pre">mesh</span></code> 属性(attribute)为True时，将创建模型对象。
+这种情况下，Render对象的所有子对象将被渲染为纹理，第一个纹理的网格作为整个模型的网格。</p>
+</dd>
+</dl>
+<p>未来Ren’Py将添加更多创建模型的方法。</p>
+</section>
+<section id="shader-program-generation">
+<span id="id4"></span><h2>生成着色器程序<a class="headerlink" href="#shader-program-generation" title="Link to this heading"></a></h2>
+<p>Ren’Py生成着色器程序的第一步是识别着色器名称列表。该列表包含 “renpy.geometry”，即从Render对象获取的着色器列表，以及模型对象绘制过程中用到的其他着色器。</p>
+<p>接着所有着色器程序将被复制一份。以“-”开头的着色器将会从复制后的列表中删除，以及同名但开头不是“-”的着色器也删除。
+(名为“-renpy.geometry”的着色器会导致自身和“renpy.geometry”都被删除)</p>
+<p>接着，Ren’Py将根据列表中的着色器名，检索变量、函数、顶点着色器(vertex shade)和片元(fragment shader)列表，
+并按优先级数值从小到大的顺序依次生成着色器源码。优先级数值定义在顶点着色器和片元着色器中。</p>
+<p>这同时意味着，某一个着色器创建的变量，可以被同一个着色器列表中的其他着色器访问到。
+与Python函数不同，着色器之间没有作用域的概念。</p>
+<p>Ren’Py会将使用过的所有着色器组合缓存在 game/cache/shaders.txt 文件中，并在启动时加载这个文件。
+如果使用着色器方面有比较大改动，就需要编辑清空或删除这个文件。这样就可以重新生成有效数据。</p>
+</section>
+<section id="custom-shaders">
+<span id="id5"></span><h2>创建自定义着色器<a class="headerlink" href="#custom-shaders" title="Link to this heading"></a></h2>
+<p>通过调用 renpy.register_shader 函数可以基于GLSL规范创建新的着色器。</p>
+<p>着色器名的格式必须是“命名空间.着色器名称”，比如“mygame.recolor”和“mylibrary.warp”。
+Ren’Py已经占用了“renpy.”和“live2d.”两个命名空间，所有以下划线“_”开头的命名空间也是预留的不可使用。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_shader">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_shader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_shader" title="Link to this definition"></a></dt>
+<dd><p>该函数注册一个着色器名。其使用入参 <cite>name</cite> 和其他关键词参数：</p>
+<dl>
+<dt><cite>name</cite></dt><dd><p>指定着色器名称的字符串。以下划线或“renpy.”开头的名称已经被Ren’Py预留。</p>
+</dd>
+<dt><cite>variables</cite></dt><dd><p>着色器使用的各个变量。每行一个变量，存储类型(uniform、attribute或varying)后面跟变量类型、变量名称，结尾用分号。举例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">variables</span><span class="o">=</span><span class="s1">'''</span>
+<span class="s1">uniform sampler2D tex0;</span>
+<span class="s1">attribute vec2 a_tex_coord;</span>
+<span class="s1">varying vec2 v_tex_coord;</span>
+<span class="s1">'''</span>
+</pre></div>
+</div>
+</dd>
+<dt><cite>vertex_functions</cite></dt><dd><p>如果给定，该字符串会用作顶点着色器函数。</p>
+</dd>
+<dt><cite>fragment_functions</cite></dt><dd><p>如果给定，该字符串会用作片元着色器函数。</p>
+</dd>
+</dl>
+<p>着色器函数相关的两个关键词入参应该以 <code class="docutils literal notranslate"><span class="pre">vertex_</span></code> 或 <code class="docutils literal notranslate"><span class="pre">fragment_</span></code> 开头，结尾带一个整数表示优先级，比如“fragment_200”和“vertex_300”。
+这些优先级数值会决定着色器的应用方式，优先级数值低的函数会插入到优先级数值高的函数前面执行。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.glsl_version">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.glsl_version</span></span> <span class="pre">=</span> <span class="pre">300</span><a class="headerlink" href="#var-config.glsl_version" title="Link to this definition"></a></dt>
+<dd><p>调用 <a class="reference internal" href="#renpy.register_shader" title="renpy.register_shader"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.register_shader()</span></code></a> 时未传入 glsl 的着色器片段所使用的 GLSL 版本。新游戏默认为 300，声明兼容 Ren'Py 8.5 或更早版本的游戏默认为 100。</p>
+</dd></dl>
+
+<p>Ren’Py只支持以下变量类型：</p>
+<ul class="simple">
+<li><p>float (Python中的浮点数)</p></li>
+<li><p>vec2 (两个浮点数组成的向量)</p></li>
+<li><p>vec3 (三个浮点数组成的向量)</p></li>
+<li><p>vec4 (四个浮点数组成的向量)</p></li>
+<li><p>int (Python整型)</p></li>
+<li><p>ivec2 (二元整型向量)</p></li>
+<li><p>ivec3 (三元整型向量)</p></li>
+<li><p>ivec4 (四元整型向量)</p></li>
+<li><p>bool (Python布尔型)</p></li>
+<li><p>bvec2 (二元布尔型向量)</p></li>
+<li><p>bvec3 (三元布尔型向量)</p></li>
+<li><p>bvec4 (四元布尔型向量)</p></li>
+<li><p>type[n] ([n]个类型为[type]元素组成的向量 (例如，int[5]表示5个整型元素组成的数组))</p></li>
+<li><p>mat2 ( <a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> 类)</p></li>
+<li><p>mat3 ( <a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> 类)</p></li>
+<li><p>mat4 ( <a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a> 类)</p></li>
+<li><p>sampler2D (一个可视组件或指向可视组件的字符串，或者一个Render对象)</p></li>
+</ul>
+<p>uniform变量开头必须为 u_，attribute变量开头必须为 a_，varying变量开头必须为 v_。
+以 u_renpy_、 a_renpy 和 v_renpy 开头的变量都是Ren’Py预留变量名，不能用在自定义着色器中。</p>
+<p>概览优先级的情况，优先级100设置几何体(geometry)，优先级200决定初始片元色彩(gl_FragColor)，更高数值优先级才能实际影响和改变片元色彩。</p>
+<p>这里有一个自定义着色器样例，实现模型的色彩渐变：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_shader</span><span class="p">(</span><span class="s2">"example.gradient"</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        uniform vec4 u_gradient_left;</span>
+<span class="s2">        uniform vec4 u_gradient_right;</span>
+<span class="s2">        uniform vec2 u_model_size;</span>
+<span class="s2">        varying float v_gradient_done;</span>
+<span class="s2">        attribute vec4 a_position;</span>
+<span class="s2">    """</span><span class="p">,</span> <span class="n">vertex_300</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        v_gradient_done = a_position.x / u_model_size.x;</span>
+<span class="s2">    """</span><span class="p">,</span> <span class="n">fragment_300</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        gl_FragColor *= mix(u_gradient_left, u_gradient_right, v_gradient_done);</span>
+<span class="s2">    """</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>自定义着色器可以用作一个变换(transform)：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">gradient</span><span class="p">:</span>
+    <span class="na">shader</span> <span class="s2">"example.gradient"</span>
+    <span class="n">u_gradient_left</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">u_gradient_right</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">gradient</span>
+</pre></div>
+</div>
+<p>正如开头所说，example.gradient着色器中的变量 <code class="docutils literal notranslate"><span class="pre">gradient_done</span></code> 可以被同一个列表中的其他着色器读写。
+可以使用这个特点，在指定的着色器系统中使用一些可选着色器，但也可能导致两个独立着色器之间产生命名冲突。</p>
+<p><strong>GLSL版本</strong>
+不同平台能够支持的GLSL版本不尽相同，最严格的还是手机和Web平台，只能使用GLSL ES 1.00。
+Ren’Py定义变量的精度非常高，浮点数范围从 2<sup>-62</sup> 到 2<sup>62</sup>，
+整数范围从 -2<sup>16</sup> 到 2<sup>16</sup>。
+硬件通常可以支持更大的数值范围，但没什么必要。</p>
+<p>还有一个变量可用于自定义着色器的debug：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.log_gl_shaders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.log_gl_shaders</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-config.log_gl_shaders" title="Link to this definition"></a></dt>
+<dd><p>若该配置项为True，GLSL着色器程序的源代码会在启动阶段写入 log.txt 文件中。</p>
+</dd></dl>
+
+</section>
+<section id="shader-local-variables">
+<span id="id6"></span><h2>着色器本地变量<a class="headerlink" href="#shader-local-variables" title="Link to this heading"></a></h2>
+<p>着色器使用的本地变量可以用 <code class="docutils literal notranslate"><span class="pre">u__</span></code>、<code class="docutils literal notranslate"><span class="pre">a__</span></code>、<code class="docutils literal notranslate"><span class="pre">v__</span></code> 或 <code class="docutils literal notranslate"><span class="pre">l__</span></code> 作为前缀。
+接着，所有的双下划线都会用着色名补充完整，着色器名中的“.”则会再替换为单下划线。
+例如，着色器叫 <code class="docutils literal notranslate"><span class="pre">example.gradient</span></code>，前缀 <code class="docutils literal notranslate"><span class="pre">u__</span></code> 会被替换为 <code class="docutils literal notranslate"><span class="pre">u_example_gradient_</span></code>。</p>
+<p>该功能的主要用于 <a class="reference internal" href="textshaders.html"><span class="doc">文本着色器</span></a> ，大多数uniform变量都是着色器本地变量。
+另外，着色器内部定义的变量都需要使用前缀 <code class="docutils literal notranslate"><span class="pre">l__</span></code>。</p>
+</section>
+<section id="transform">
+<span id="transforms-and-model-based-rendering"></span><h2>Transform类和基于模型的渲染<a class="headerlink" href="#transform" title="Link to this heading"></a></h2>
+<p>基于模型的渲染功能在ATL和 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> 类中添加了下面两个特性：</p>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-mesh">
+<span class="sig-name descname"><span class="pre">mesh</span></span><a class="headerlink" href="#transform-property-mesh" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None 或 True 或 元组</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>若该值不是None，Transform对象将作为模型渲染。同时意味着：</p>
+<ul class="simple">
+<li><p>将创建一个网格。如果值是一个2元元组，将分别使用两个数值作为网格的x和y方向大小(任意方向至少为2)。如果值是True，根据子对象创建网格。</p></li>
+<li><p>该变换的子对象将渲染为纹理。</p></li>
+</ul>
+<p>默认情况下，网格使用的问题不会生成mipmap。如果需要mipmap，可以将 <code class="xref std std-tpref docutils literal notranslate"><span class="pre">gl_mipmap</span></code> 设置为True。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-mesh_pad">
+<span class="sig-name descname"><span class="pre">mesh_pad</span></span><a class="headerlink" href="#transform-property-mesh_pad" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None 或 元组</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>若该值不是None，其可能是2元或4元元组。
+如果mesh的值是True，mesh_pad表示网格纹理的四边留白大小。
+2元元组分别对应纹理的右侧和底部留白，4元元组分别对应纹理的左、顶、右、底留白。</p>
+<p>该特性可以与 pixel_perfect 一起使用，将文本渲染为网格。
+在Ren’Py中，文本渲染与屏幕分辨率有关，可能出现超出纹理无法覆盖网格的情况。
+添加一些留白会让纹理稍微大一点，可以完整显示所有像素。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">adjust_text</span><span class="p">:</span>
+    <span class="na">mesh</span> <span class="kc">True</span>
+    <span class="na">mesh_pad</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="na">gl_pixel_perfect</span> <span class="kc">True</span>
+    <span class="na">shader</span> <span class="s2">"shaders.adjust_text"</span>
+</pre></div>
+</div>
+<p>可以确保传入着色器的纹理包含文本的所有像素。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-shader">
+<span class="sig-name descname"><span class="pre">shader</span></span><a class="headerlink" href="#transform-property-shader" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None 或 字符串 或 字符串列表</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>若该值不是None，根据字符串或字符串列表将对应的着色器应用到Render对象(如果创建了模型对象)或在Render对象树上该Render对象分支后面的所有模型。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-blend">
+<span class="sig-name descname"><span class="pre">blend</span></span><a class="headerlink" href="#transform-property-blend" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None 或 str</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>若该值不是None，其应该是一个字符串。根据该字符串在 <a class="reference internal" href="#var-config.gl_blend_func"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.gl_blend_func</span></code></a> 搜索对应的遮罩函数gl_blend_func特性后，用作图像遮罩模式。</p>
+<p>默认的遮罩模式包括“normal”(正常或覆盖)、“add”(相加)、“multiply”(相乘或正片叠底)、“min”(最小值)和“max”(最大值)。</p>
+</dd></dl>
+
+<p>以 u_ 而非 u_renpy 开头的uniform型变量可以当作Transform的特性(property)来使用。
+以 gl_ 开头的GL特性(property)变量可以当作Transform的特性(property)来使用。
+例如，想使用GL中的 color_mask 特性，在Transform中需要改为 gl_color_mask。</p>
+</section>
+<section id="blend-functions">
+<span id="id7"></span><h2>遮罩函数<a class="headerlink" href="#blend-functions" title="Link to this heading"></a></h2>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.gl_blend_func">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.gl_blend_func</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span><a class="headerlink" href="#var-config.gl_blend_func" title="Link to this definition"></a></dt>
+<dd><p>一个字典型数据，用作遮罩模式名与遮罩函数的映射关系。
+遮罩模式会赋值给 <a class="reference internal" href="#gl-blend-func"><span class="std std-ref">gl_blend_func</span></a> ，详见下表。</p>
+</dd></dl>
+
+<p>默认的遮罩模式有：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE_MINUS_SRC_ALPHA</span><span class="p">,</span> <span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE_MINUS_SRC_ALPHA</span><span class="p">)</span>
+<span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"add"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ZERO</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">)</span>
+<span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"multiply"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_DST_COLOR</span><span class="p">,</span> <span class="n">GL_ONE_MINUS_SRC_ALPHA</span><span class="p">,</span> <span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ZERO</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">)</span>
+<span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"min"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_MIN</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_MIN</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">)</span>
+<span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_MAX</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_MAX</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>由于Ren’Py会使用alpha预乘，导致某些像素的最终结果是半透明的。
+在GPU中，颜色(r, g, b, a)会变成(r * a, g * a, b * a, a)，并传给遮罩函数。
+这种机制可能会导致渲染出的颜色与绘图软件中的结果不一致。</p>
+</section>
+<section id="floatsamplervectoruniform">
+<span id="model-uniforms"></span><h2>float、sampler和vector类型uniform<a class="headerlink" href="#floatsamplervectoruniform" title="Link to this heading"></a></h2>
+<p>以下uniform型变量对所有模型都可用。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">u_model_size</span></code></dt><dd><p>模型的宽度和高度，会传给Ren’Py。该变量仅对2D模型生效，3D模型固定为(0, 0)。</p>
+</dd>
+</dl>
+<dl class="simple" id="u-lod-bias">
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_lod_bias</span></code></dt><dd><p>纹理查找时细节等级(lod)的bias偏移。可以在一个变换对象中设置。
+<code class="xref std std-var docutils literal notranslate"><span class="pre">config.gl</span></code> 配置项是其默认值，通常设置为-0.5。这样设置会让Ren’Py使用更高的采样级别，然后缩小。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_time</span></code></dt><dd><p>该帧的时间。由于Epoch(译者注:1970年1月1日00:00:00 UTC)可能没有明确定义，所以最好把这个值看作是以秒为单位的数值，并按86400取模，每过一天都归零。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec4</span> <span class="pre">u_random</span></code></dt><dd><p>4个介于0.0到1.0之间的随机数。每帧生成的随机数都不同(尽管可能比较相近)。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec4</span> <span class="pre">u_viewport</span></code></dt><dd><p>该项指定当前绘制的视口(viewport)。
+u_viewport.xy表示从视口左下角为原点的坐标。
+u_viewport.pq表示视口的宽度和高度。</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">u_virtual_size</span></code></p>
+<blockquote>
+<div><p>游戏的虚拟分辨率(<a class="reference internal" href="config.html#var-config.screen_width"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.screen_width</span></code></a> ， <a class="reference internal" href="config.html#var-config.screen_height"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.screen_height</span></code></a>)。
+从gl_Position转化为虚拟坐标可以使用如下代码：</p>
+<div class="highlight-glsl notranslate"><div class="highlight"><pre><span></span><span class="n">v_position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u_virtual_size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kt">vec2</span><span class="p">(</span><span class="nb">gl_Position</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">.5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">.5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="nb">gl_Position</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">.5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">u_drawable_size</span></code></dt><dd><p>窗口的可绘制区域尺寸，单位是像素，一般等于游戏运行时的分辨率。
+例如1280×720分辨率的游戏拉伸到1920×1080运行，那么此项的值就是(1920, 1080)。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sampler2D</span> <span class="pre">tex0</span></code>, <code class="docutils literal notranslate"><span class="pre">sampler2D</span> <span class="pre">tex1</span></code>, <code class="docutils literal notranslate"><span class="pre">sampler2D</span> <span class="pre">tex2</span></code></dt><dd><p>如果纹理可用，对应的sampler2D类型数据可以存入这些变量。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">res0</span></code>, <code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">res1</span></code>, <code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">res2</span></code></dt><dd><p>如果纹理可用，纹理的尺寸信息将存入这些变量。当纹理是从磁盘加载时，这些数值就是图片文件的尺寸。
+在渲染为纹理后，这些数值是实际可绘制像素的最小外接矩形的尺寸。</p>
+</dd>
+</dl>
+<p>若某个sampler型uniform变量可用，并且后缀为 <code class="docutils literal notranslate"><span class="pre">__res</span></code>，该变量会指定一个vec2向量，包含纹理尺寸信息。
+例如，<code class="docutils literal notranslate"><span class="pre">u_markup__res</span></code> 中包含纹理 <code class="docutils literal notranslate"><span class="pre">u_markup</span></code> 的尺寸。</p>
+<p>若某个vec4向量可用，并且后缀为 <code class="docutils literal notranslate"><span class="pre">__premul</span></code>，该变量会指向一个vec4向量，包含预乘之后的颜色信息。
+例如，<code class="docutils literal notranslate"><span class="pre">u_color__premul</span></code> 表示一个经过alpha预乘后的RGBA颜色值。</p>
+</section>
+<section id="uniform">
+<span id="matrix-uniforms"></span><h2>矩阵类型uniform<a class="headerlink" href="#uniform" title="Link to this heading"></a></h2>
+<p>以下uniform型变量对所有模型都可用。假设使用 <a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a> 特性渲染某个模型时只会应用单个变换。
+<a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a> 中使用多个变换的情况下，最内层的透视变换将设置世界空间(world space)和视图空间(view space)。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_projection</span></code></dt><dd><p>该变量是一个矩阵，将视图空间坐标转换到OpenGL的视口(viewport)。
+该变量初始值由Ren’Py生成，可以由带 <a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a> 特性的变换修改。
+结合起来决定最终投影效果。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_view</span></code></dt><dd><p>该变量是一个矩阵，将模型顶点坐标从世界空间转换到视图空间。
+该变量默认值是单位矩阵，可以由带 <a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a> 特性的变换修改。
+结合起来决定平移、旋转和缩放效果。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_model</span></code></dt><dd><p>该变量是一个矩阵，将模型顶点坐标从模型空间转换到世界空间。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_projectionview</span></code></dt><dd><p>该矩阵包含 <code class="docutils literal notranslate"><span class="pre">u_projection</span> <span class="pre">*</span> <span class="pre">u_view</span></code>。其会最小化发送给GPU处理和在着色器中使用的uniform变量。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_transform</span></code></dt><dd><p>该矩阵与 <code class="docutils literal notranslate"><span class="pre">u_projectionview</span> <span class="pre">*</span> <span class="pre">u_model</span></code> 相同。其将顶点坐标直接传给OpenGL视口。
+其会最小化发送给GPU处理和在着色器中使用的uniform变量，并尽可能兼容旧版本Ren’Py。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_transform</span></code></dt><dd><p>此变换(transform)将项目虚拟像素转换为OpenGL的视口(viewport)。</p>
+</dd>
+</dl>
+<p>除了以上方法，Ren’Py也提供了一些矩阵的常用操作，可以通过后缀方式直接应用到矩阵。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">__inverse</span></code></dt><dd><p>矩阵的逆矩阵。例如，<code class="docutils literal notranslate"><span class="pre">u_projection__inverse</span></code> 表示投影矩阵的逆矩阵。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">__transpose</span></code></dt><dd><p>矩阵的转置矩阵。例如，<code class="docutils literal notranslate"><span class="pre">u_view__transpose</span></code> 表示视图矩阵的转置矩阵。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">__inverse_transpose</span></code></dt><dd><p>某个矩阵先转置，再求逆矩阵。例如，<code class="docutils literal notranslate"><span class="pre">u_model__inverse_transpose</span></code> 表示模型矩阵转置后的逆矩阵。
+该项在归一化变换的值时很有用。</p>
+</dd>
+</dl>
+</section>
+<section id="attribute">
+<h2>attribute<a class="headerlink" href="#attribute" title="Link to this heading"></a></h2>
+<p>以下attribute型变量对所有模型都可用。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec4</span> <span class="pre">a_position</span></code></dt><dd><p>待渲染顶点位置信息。该值表示虚拟像素，以纹理左上角为原点。</p>
+</dd>
+</dl>
+<p>如果纹理可用，还有下面的attribute型变量：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">a_tex_coord</span></code></dt><dd><p>顶点相对纹理内部的坐标。</p>
+</dd>
+</dl>
+<p>如果法线(normal)可用，还有下面的attribute型变量：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec3</span> <span class="pre">a_normal</span></code></dt><dd><p>待渲染顶点法线信息。</p>
+</dd>
+</dl>
+<p>如果切线(tangent)可用，还有下面的attribute型变量：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec3</span> <span class="pre">a_tangent</span></code></dt><dd><p>待渲染顶点切线信息。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec3</span> <span class="pre">a_bitangent</span></code></dt><dd><p>待渲染顶点副切线信息。</p>
+</dd>
+</dl>
+</section>
+<section id="gl-property">
+<span id="gl-properties"></span><h2>GL特性(property)<a class="headerlink" href="#gl-property" title="Link to this heading"></a></h2>
+<p>GL特性会更改OpenGL或基于模型渲染器的全局状态。
+这些特性可以与Transform对象一起使用，或者 <code class="xref py py-func docutils literal notranslate"><span class="pre">Render.add_property()</span></code> 函数一起使用。</p>
+<dl id="gl-blend-func">
+<dt><code class="docutils literal notranslate"><span class="pre">gl_blend_func</span></code></dt><dd><p>该特性应是一个6元元组，用作一个方程的计算。此方程会根据遮罩像素、被遮罩像素等信息算出最终结果。
+分别用作功能调节像素、原像素、遮罩像素和功能条件像素相关参数。</p>
+<p>一个例子是(<cite>rgb_equation</cite>, <cite>src_rgb</cite>, <cite>dst_rgb</cite>, <cite>alpha_equation</cite>, <cite>src_alpha</cite>, <cite>dst_alpha</cite>)。
+调用方式如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">glBlendEquationSeparate</span><span class="p">(</span><span class="n">rgb_equation</span><span class="p">,</span> <span class="n">alpha_equation</span><span class="p">)</span>
+<span class="n">glBlendFuncSeparate</span><span class="p">(</span><span class="n">src_rgb</span><span class="p">,</span> <span class="n">dst_rgb</span><span class="p">,</span> <span class="n">src_alpha</span><span class="p">,</span> <span class="n">dst_alpha</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>这些函数的功能请参考OpenGL文档。
+OpenGL常量可以从renpy.uguu中引入：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">renpy.uguu</span> <span class="kn">import</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE_MINUS_SRC_ALPHA</span>
+</pre></div>
+</div>
+<p>更通用的建议方式是使用 <a class="reference internal" href="#transform-property-blend"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">blend</span></code></a> 变换特性。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_color_mask</span></code></dt><dd><p>该特性应是一个布尔型4元元组，分别对应像素中的4个通道(红、绿、蓝和alpha)。只有当元组中对应通道的元素值为True时，绘图操作才会实际绘制像素的颜色值。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_cull_face</span></code></dt><dd><p>若非None，该特性将启用“面剔除(face culling)”，移除背对相机的三角形。
+为了实现这个目标，我们需要区分正面与背面。正面可以根据组成改三角面所有顶点围绕顺序，比如“cw”(顺时针)或“ccw”(逆时针)，来判断。
+得到的结果会经过Ren’Py坐标系统转换(Y轴反向)，因为Ren’Py与OpenGL的坐标系统不同。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_depth</span></code></dt><dd><p>若为True，将会清理深度缓存，然后启用该可视组件和其子组件的深度渲染。</p>
+<p>注意，绘制任意像素甚至是透明像素，都会更新深度缓存。因此，对包含半透明像素的图片使用该特性可能会导致无法预料的问题。
+(替代方案为，<code class="docutils literal notranslate"><span class="pre">show</span></code> 语句中使用 <code class="docutils literal notranslate"><span class="pre">zorder</span></code> 和 <code class="docutils literal notranslate"><span class="pre">behind</span></code> 从句。)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_pixel_perfect</span></code></dt><dd><p>只有创建网格时该特性才会生效。若该值是True，Ren’Py会把网格的第一个顶点与屏幕某个像素对齐。
+该特性常用于文本内容的衔接，确保文字的清晰度。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_drawable_resolution</span></code></dt><dd><p>若为True或未设置，纹理将以游戏窗口的相同分辨率渲染。若为False，纹理将以可视组件的虚拟分辨率渲染。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_anisotropic</span></code></dt><dd><p>该特性决定了，应到网格上的纹理是否创建各向异性(anisotropy)。
+各向异性是一种功能特性，能让纹理在X和Y方向的缩放系数不同时，采样出多个纹理元素(texel)。</p>
+<p>该项默认为True。Ren’Py将其设置为False，为了避免对其他效果产生影响，比如Pixellate(像素化)转场。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_mipmap</span></code></dt><dd><p>该项决定纹理是否提供了网格用于创建mipmap。默认值为True.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_texture_wrap</span></code></dt><dd><p>该项决定了将纹理映射到网格的方式。其值应该是一个2元元组，
+第一个元素用于设置GL_TEXTURE_WRAP_S，第二个元素用于设置GL_TEXTURE_WRAP_T，
+这两项通常用作纹理的X和Y轴映射方式。</p>
+<p>这些OpenGL常量应从renpy.uguu中引入：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">renpy.uguu</span> <span class="kn">import</span> <span class="n">GL_CLAMP_TO_EDGE</span><span class="p">,</span> <span class="n">GL_MIRRORED_REPEAT</span><span class="p">,</span> <span class="n">GL_REPEAT</span>
+</pre></div>
+</div>
+<p>该项可以针对不同纹理设置不同的值。<cite>gl_texture_wrap_tex0</cite> 控制第一纹理，<cite>gl_texture_wrap_tex1</cite> 控制第二纹理，
+<cite>gl_texture_wrap_tex2</cite> 控制第三纹理，<cite>gl_texture_wrap_tex3</cite> 控制第四纹理。在Transform对象中只能使用这4个默认纹理。
+如果需要同时使用更多纹理则可以使用Render.add_property添加“texture_wrap_tex4”或者“texture_wrap_myuniform”等。</p>
+</dd>
+</dl>
+</section>
+<section id="gltf">
+<span id="gltfmodel-desplayable"></span><h2>GLTF模型可视组件<a class="headerlink" href="#gltf" title="Link to this heading"></a></h2>
+<p>GLTF模型可视组件可以让创作者加载GLTF文件格式的3D模型。
+如果创作者在其他程序中创建了3D模型，并希望在Ren’Py中显示，可以使用下面的类。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="GLTFModel">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">GLTFModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">tuple[str]'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tangents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GLTFModel" title="Link to this definition"></a></dt>
+<dd><p>此类是一个可视组件，能够加载GLTF格式的3D模型。很多3D制作软件都可以导出GLTF格式的模型。
+Ren’Py使用 <a class="reference external" href="https://github.com/assimp/assimp">开放的资产导入库(assimp)</a> 加载GLTF模型。</p>
+<p>为了不影响Ren’Py的2D布局系统，GLTFModel对象的宽和高都是0。默认情况下，模型的初始大小由加载文件中的信息决定。
+若有需要，可以使用 <cite>zoom</cite> 缩放。</p>
+<p>同时使用多个模型时，应对相机应用 <code class="docutils literal notranslate"><span class="pre">gl_depth</span> <span class="pre">True</span></code> 特性，以启用深度测试(depth test)。
+Ren’Py目前还未实现渲染时的模型剔除(culling)，最好尽可能使用足够简单的模型。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>模型文件名。</p>
+</dd>
+<dt><cite>shader</cite></dt><dd><p>该参数是一个字符串或字符串元组，表示用到的着色器名称。</p>
+</dd>
+<dt><cite>tangents</cite></dt><dd><p>若为True，表示网格中包含切线信息。</p>
+</dd>
+<dt><cite>zoom</cite></dt><dd><p>一个模型缩放系数。很多模型原生的尺寸数据范围使用-1到1，所以可能需要将该系数设置得很大才能看到模型。</p>
+</dd>
+<dt><cite>report</cite></dt><dd><p>若为True，模型相关信息会打印到日志中。其中包括渲染模型用到的uniform变量。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>其他注意事项：</p>
+<ul class="simple">
+<li><p>游戏模型非常小，需要放到100倍甚至1000倍才能看到。</p></li>
+<li><p>各模型内部的uniform变量可能各不相同。</p></li>
+</ul>
+<p>我们推荐创建GLTF模型对象时将report设置为True，查看log.txt查看模型尺寸信息。
+然后再根据这些信息缩放模型并创建合适的着色器。</p>
+<section id="model-limitations">
+<span id="id8"></span><h3>限制<a class="headerlink" href="#model-limitations" title="Link to this heading"></a></h3>
+<p>GLTFModel对象未包含一个默认着色器，创作者需要自己定义并添加。下面是一个可用于GLTFModel的着色器样例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_shader</span><span class="p">(</span><span class="s2">"example.lighting"</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        uniform mat4 u_model__inverse_transpose;</span>
+<span class="s2">        uniform vec4 u_color_diffuse;</span>
+<span class="s2">        uniform vec4 u_color_specular;</span>
+<span class="s2">        uniform sampler2D u_tex_diffuse;</span>
+
+<span class="s2">        varying vec3 v_normal;</span>
+<span class="s2">        varying vec2 v_tex_coord;</span>
+
+<span class="s2">        attribute vec3 a_normal;</span>
+<span class="s2">        attribute vec2 a_tex_coord;</span>
+<span class="s2">"""</span><span class="p">,</span> <span class="n">vertex_201</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        v_normal = (u_model__inverse_transpose * vec4(a_normal, 1.0)).xyz;</span>
+<span class="s2">        v_tex_coord = a_tex_coord;</span>
+<span class="s2">"""</span><span class="p">,</span> <span class="n">fragment_201</span><span class="o">=</span><span class="s2">"""</span>
+
+<span class="s2">        // 光的方向。</span>
+<span class="s2">        vec3 lightDir = normalize(vec3(0.0, -1000.0, 1000.0));</span>
+
+<span class="s2">        vec3 normal = normalize(v_normal);</span>
+
+<span class="s2">        float lambertian = max(dot(normal, lightDir), 0.0);</span>
+<span class="s2">        vec4 diffuse_color = texture2D(u_tex_diffuse, v_tex_coord.xy);</span>
+<span class="s2">        diffuse_color *= vec4(lambertian * u_color_diffuse.rgb * u_color_diffuse.a, u_color_diffuse.a);</span>
+
+<span class="s2">        vec3 viewDir = normalize(vec3(0.0, 0.0, -1.0));</span>
+<span class="s2">        vec3 halfDir = normalize(lightDir + viewDir);</span>
+<span class="s2">        float specular = pow(max(dot(normal, halfDir), 0.0), 4.0);</span>
+
+<span class="s2">        vec4 specular_color = vec4(u_color_specular.rgb * u_color_specular.a * specular, u_color_specular.a * specular);</span>
+
+<span class="s2">        gl_FragColor = diffuse_color + specular_color;</span>
+
+<span class="s2">        if (gl_FragColor.a &lt; 0.9) {</span>
+<span class="s2">            discard;</span>
+<span class="s2">        }</span>
+<span class="s2">"""</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>这是一个非常简单的着色器，计算出单一光源在模型表面的漫反射(diffuse)和镜面反射(specular)，
+主要用于测试，可以用更好的着色器替换。</p>
+<p>(译者注：上面的着色器中，使用了“兰伯特(Lambert)光照模型”计算漫反射，使用了“布林-冯(Blinn-Phong)光照模型”计算镜面反射。若有兴趣可根据对应关键词搜索扩展信息。)</p>
+<p>GLTFModel还不支持半透明表面。因为模拟半透明的discard命令执行顺序有误，会导致渲染瑕疵。</p>
+</section>
+</section>
+<section id="model-displayable">
+<span id="id9"></span><h2>模型可视组件<a class="headerlink" href="#model-displayable" title="Link to this heading"></a></h2>
+<p>模型可视组件(model displayable)就像是使用基于模型渲染器创建并使用模型的一个工厂。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Model">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model" title="Link to this definition"></a></dt>
+<dd><p>该类是一种可视组件，让Ren’Py使用基于模型渲染器创建一个2D或3D模型，并根据指定渲染器绘制模型，
+或放入指定的Transform(或Displayable)对象中。</p>
+<dl class="simple">
+<dt><cite>size</cite></dt><dd><p>若非None，该参数应是一个分辨便是宽度和高度的二元元组，用于模型的尺寸。
+若没有指定，模型的尺寸将与其占用的区域一致。合适的参数也将影响模型使用到纹理的大小。</p>
+</dd>
+</dl>
+<p>如果没有调用 mesh 方法，且存在至少一个纹理，Ren’Py将根据加载纹理时的方式设置网格的 a_postion 和 a_tex_coord 值。
+否则，将只设置网格的a_postion。</p>
+<p>该类对象的所有方法被调用后，都将返回对象自身，因此可以连锁调用。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.grid_mesh">
+<span class="sig-name descname"><span class="pre">grid_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.grid_mesh" title="Link to this definition"></a></dt>
+<dd><p>生成一个width×height的空间点网格，将所有点在水平和垂直方向上距离最近的其他点连接生成矩形，然后将矩形沿对角线切割生成三角形网格。</p>
+<dl class="simple">
+<dt><cite>width</cite>, <cite>height</cite></dt><dd><p>水平和垂直方向上点的数量，都必须是不小于2的整数。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.texture">
+<span class="sig-name descname"><span class="pre">texture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">displayable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.texture" title="Link to this definition"></a></dt>
+<dd><p>通过指定可视组件，为该模型添加纹理。
+第一张纹理会成为 <code class="docutils literal notranslate"><span class="pre">tex0</span></code>，第二张纹理则是 <code class="docutils literal notranslate"><span class="pre">tex1</span></code> ，以此类推。</p>
+<dl class="simple">
+<dt><cite>focus</cite></dt><dd><p>若为True，获得焦点事件将传给可视组件。
+默认作为入参的可视组件坐标以1:1映射到纹理。</p>
+</dd>
+<dt><cite>main</cite></dt><dd><p>若为True，作为入参的可视组件将作为模型的主要子组件，可以被可视组件检测器探知。</p>
+</dd>
+<dt><cite>fit</cite></dt><dd><p>若为True，根据可视组件的尺寸创建模型。
+只有在单一纹理的情况下才可以设置为True。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.child">
+<span class="sig-name descname"><span class="pre">child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">displayable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.child" title="Link to this definition"></a></dt>
+<dd><p>该方法与texture方法相同，除了 <cite>focus</cite> 和 <cite>main</cite> 参数已被设置为True。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.shader">
+<span class="sig-name descname"><span class="pre">shader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shader</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.shader" title="Link to this definition"></a></dt>
+<dd><p>为模型添加着色器(shader)。</p>
+<dl class="simple">
+<dt><cite>shader</cite></dt><dd><p>表示着色器名称的字符串，并将应用到模型上。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.uniform">
+<span class="sig-name descname"><span class="pre">uniform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.uniform" title="Link to this definition"></a></dt>
+<dd><p>设置着色器中用到的各uniform型变量的值。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>一个字符串，表示uniform型变量的名称，前缀是“u_”。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>uniform型变量的值。可以是浮点型数值，2元、3元、4元数组，或者矩阵。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.property">
+<span class="sig-name descname"><span class="pre">property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.property" title="Link to this definition"></a></dt>
+<dd><p>设置GL特性(property)的值。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>一个字符串，表示GL特性的名称，前缀是“gl_”。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>GL特性的值。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<section id="model-displayable-examples">
+<span id="id10"></span><h3>模型可视组件样例<a class="headerlink" href="#model-displayable-examples" title="Link to this heading"></a></h3>
+<p>模型可视组件可用在ATL变换中间，并使用内置着色器(shader)创建溶解(dissolve)变换效果。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">dt</span><span class="p">(</span><span class="na">delay</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">old_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="na">delay</span> <span class="na">delay</span>
+    <span class="n">Model</span><span class="p">()</span><span class="o">.</span><span class="n">texture</span><span class="p">(</span><span class="n">old_widget</span><span class="p">)</span><span class="o">.</span><span class="na">child</span><span class="p">(</span><span class="n">new_widget</span><span class="p">)</span>
+    <span class="na">shader</span> <span class="p">[</span> <span class="s1">'renpy.dissolve'</span> <span class="p">]</span>
+
+    <span class="n">u_renpy_dissolve</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="na">delay</span> <span class="n">u_renpy_dissolve</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>将Model对象作为某个可视组件的子组件时，与 <a class="reference internal" href="#transform-property-mesh"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">mesh</span></code></a> 不兼容，因为两者都会在Ren’Py内部创建模型。</p>
+</section>
+</section>
+<section id="animated-shaders">
+<span id="id11"></span><h2>带动画的着色器<a class="headerlink" href="#animated-shaders" title="Link to this heading"></a></h2>
+<p>当着色器依靠 <code class="docutils literal notranslate"><span class="pre">u_time</span></code> 来实现动画是，就要特别注意了。
+Ren’Py并没有固定的刷新率，就算满屏的各个着色器都在每帧显示不同内容，
+如果没有可视组件申请重绘，依然可能会把刷新率降低到5fps。</p>
+<p>当在ATL变换中使用带动画的着色器时，可能会出现卡顿。
+但同时屏幕上的其他动画却运行顺畅，原因可能就是使用着色器的变换没有申请重绘。
+为了解决此类问题，可以写一个空的ATL循环，强制重绘：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">fancy_shader</span><span class="p">:</span>
+    <span class="na">shader</span> <span class="s1">'my_fancy_shader'</span>
+    <span class="k">pause</span> <span class="mi">0</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pause</span> <span class="pre">0</span></code> 会尽可能快地循环绘制。创作者可以修改 <code class="docutils literal notranslate"><span class="pre">pause</span></code> 时间，来设置自己需要的最小刷新率，比如 <code class="docutils literal notranslate"><span class="pre">pause</span> <span class="pre">1.0/30</span></code>。</p>
+</section>
+<section id="shader-parts">
+<h2>着色器片段<a class="headerlink" href="#shader-parts" title="Link to this heading"></a></h2>
+<p>Ren’Py使用的着色器请详见 <a class="reference internal" href="shader_parts.html"><span class="doc">默认着色器名称</span></a>。</p>
+</section>
+<section id="model-default-shader-parts">
+<span id="id12"></span><h2>默认着色器名称<a class="headerlink" href="#model-default-shader-parts" title="Link to this heading"></a></h2>
+<section id="renpy-geometry-priority-100">
+<h3>renpy.geometry (priority 100)<a class="headerlink" href="#renpy-geometry-priority-100" title="Link to this heading"></a></h3>
+<p>变量列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="n">mat4</span> <span class="n">u_transform</span><span class="p">;</span>
+<span class="k">attribute</span> <span class="n">vec4</span> <span class="n">a_position</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>顶点着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">gl_Position</span> <span class="o">=</span> <span class="n">u_transform</span> <span class="o">*</span> <span class="n">a_position</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="renpy-blur-priority-200">
+<h3>renpy.blur (priority 200)<a class="headerlink" href="#renpy-blur-priority-200" title="Link to this heading"></a></h3>
+<p>变量列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="n">sampler2D</span> <span class="n">tex0</span><span class="p">;</span>
+<span class="k">attribute</span> <span class="n">vec2</span> <span class="n">a_tex_coord</span><span class="p">;</span>
+<span class="n">varying</span> <span class="n">vec2</span> <span class="n">v_tex_coord</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_renpy_blur_log2</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>顶点着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">v_tex_coord</span> <span class="o">=</span> <span class="n">a_tex_coord</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>片元着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">gl_FragColor</span> <span class="o">=</span> <span class="n">vec4</span><span class="p">(</span><span class="mf">0.</span><span class="p">);</span>
+<span class="nb">float</span> <span class="n">renpy_blur_norm</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">;</span>
+
+<span class="k">for</span> <span class="p">(</span><span class="nb">float</span> <span class="n">i</span> <span class="o">=</span> <span class="mf">0.</span><span class="p">;</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">u_renpy_blur_log2</span> <span class="o">+</span> <span class="mf">5.</span><span class="p">;</span> <span class="n">i</span> <span class="o">+=</span> <span class="mf">1.</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">float</span> <span class="n">renpy_blur_weight</span> <span class="o">=</span> <span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span> <span class="o">*</span> <span class="nb">pow</span><span class="p">(</span><span class="n">u_renpy_blur_log2</span> <span class="o">-</span> <span class="n">i</span><span class="p">,</span> <span class="mf">2.</span><span class="p">));</span>
+    <span class="n">gl_FragColor</span> <span class="o">+=</span> <span class="n">renpy_blur_weight</span> <span class="o">*</span> <span class="n">texture2D</span><span class="p">(</span><span class="n">tex0</span><span class="p">,</span> <span class="n">v_tex_coord</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">i</span><span class="p">);</span>
+    <span class="n">renpy_blur_norm</span> <span class="o">+=</span> <span class="n">renpy_blur_weight</span><span class="p">;</span>
+<span class="p">}</span>
+
+<span class="n">gl_FragColor</span> <span class="o">/=</span> <span class="n">renpy_blur_norm</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="renpy-dissolve-priority-200">
+<h3>renpy.dissolve (priority 200)<a class="headerlink" href="#renpy-dissolve-priority-200" title="Link to this heading"></a></h3>
+<p>变量列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_lod_bias</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="n">sampler2D</span> <span class="n">tex0</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="n">sampler2D</span> <span class="n">tex1</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_renpy_dissolve</span><span class="p">;</span>
+<span class="k">attribute</span> <span class="n">vec2</span> <span class="n">a_tex_coord</span><span class="p">;</span>
+<span class="n">varying</span> <span class="n">vec2</span> <span class="n">v_tex_coord</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>顶点着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">v_tex_coord</span> <span class="o">=</span> <span class="n">a_tex_coord</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>片元着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">vec4</span> <span class="n">color0</span> <span class="o">=</span> <span class="n">texture2D</span><span class="p">(</span><span class="n">tex0</span><span class="p">,</span> <span class="n">v_tex_coord</span><span class="o">.</span><span class="n">st</span><span class="p">,</span> <span class="n">u_lod_bias</span><span class="p">);</span>
+<span class="n">vec4</span> <span class="n">color1</span> <span class="o">=</span> <span class="n">texture2D</span><span class="p">(</span><span class="n">tex1</span><span class="p">,</span> <span class="n">v_tex_coord</span><span class="o">.</span><span class="n">st</span><span class="p">,</span> <span class="n">u_lod_bias</span><span class="p">);</span>
+
+<span class="n">gl_FragColor</span> <span class="o">=</span> <span class="n">mix</span><span class="p">(</span><span class="n">color0</span><span class="p">,</span> <span class="n">color1</span><span class="p">,</span> <span class="n">u_renpy_dissolve</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="renpy-imagedissolve-priority-200">
+<h3>renpy.imagedissolve (priority 200)<a class="headerlink" href="#renpy-imagedissolve-priority-200" title="Link to this heading"></a></h3>
+<p>变量列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_lod_bias</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="n">sampler2D</span> <span class="n">tex0</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="n">sampler2D</span> <span class="n">tex1</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="n">sampler2D</span> <span class="n">tex2</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_renpy_dissolve_offset</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_renpy_dissolve_multiplier</span><span class="p">;</span>
+<span class="k">attribute</span> <span class="n">vec2</span> <span class="n">a_tex_coord</span><span class="p">;</span>
+<span class="n">varying</span> <span class="n">vec2</span> <span class="n">v_tex_coord</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>顶点着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">v_tex_coord</span> <span class="o">=</span> <span class="n">a_tex_coord</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>片元着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">vec4</span> <span class="n">color0</span> <span class="o">=</span> <span class="n">texture2D</span><span class="p">(</span><span class="n">tex0</span><span class="p">,</span> <span class="n">v_tex_coord</span><span class="o">.</span><span class="n">st</span><span class="p">,</span> <span class="n">u_lod_bias</span><span class="p">);</span>
+<span class="n">vec4</span> <span class="n">color1</span> <span class="o">=</span> <span class="n">texture2D</span><span class="p">(</span><span class="n">tex1</span><span class="p">,</span> <span class="n">v_tex_coord</span><span class="o">.</span><span class="n">st</span><span class="p">,</span> <span class="n">u_lod_bias</span><span class="p">);</span>
+<span class="n">vec4</span> <span class="n">color2</span> <span class="o">=</span> <span class="n">texture2D</span><span class="p">(</span><span class="n">tex2</span><span class="p">,</span> <span class="n">v_tex_coord</span><span class="o">.</span><span class="n">st</span><span class="p">,</span> <span class="n">u_lod_bias</span><span class="p">);</span>
+
+<span class="nb">float</span> <span class="n">a</span> <span class="o">=</span> <span class="n">clamp</span><span class="p">((</span><span class="n">color0</span><span class="o">.</span><span class="n">a</span> <span class="o">+</span> <span class="n">u_renpy_dissolve_offset</span><span class="p">)</span> <span class="o">*</span> <span class="n">u_renpy_dissolve_multiplier</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">);</span>
+<span class="n">gl_FragColor</span> <span class="o">=</span> <span class="n">mix</span><span class="p">(</span><span class="n">color1</span><span class="p">,</span> <span class="n">color2</span><span class="p">,</span> <span class="n">a</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="renpy-solid-priority-200">
+<h3>renpy.solid (priority 200)<a class="headerlink" href="#renpy-solid-priority-200" title="Link to this heading"></a></h3>
+<p>变量列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="n">vec4</span> <span class="n">u_renpy_solid_color</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>片元着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">gl_FragColor</span> <span class="o">=</span> <span class="n">u_renpy_solid_color</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="renpy-texture-priority-200">
+<h3>renpy.texture (priority 200)<a class="headerlink" href="#renpy-texture-priority-200" title="Link to this heading"></a></h3>
+<p>变量列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_lod_bias</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="n">sampler2D</span> <span class="n">tex0</span><span class="p">;</span>
+<span class="k">attribute</span> <span class="n">vec2</span> <span class="n">a_tex_coord</span><span class="p">;</span>
+<span class="n">varying</span> <span class="n">vec2</span> <span class="n">v_tex_coord</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>顶点着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">v_tex_coord</span> <span class="o">=</span> <span class="n">a_tex_coord</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>片元着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">gl_FragColor</span> <span class="o">=</span> <span class="n">texture2D</span><span class="p">(</span><span class="n">tex0</span><span class="p">,</span> <span class="n">v_tex_coord</span><span class="o">.</span><span class="n">xy</span><span class="p">,</span> <span class="n">u_lod_bias</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+<section id="renpy-matrixcolor-priority-400">
+<h3>renpy.matrixcolor (priority 400)<a class="headerlink" href="#renpy-matrixcolor-priority-400" title="Link to this heading"></a></h3>
+<p>变量列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="n">mat4</span> <span class="n">u_renpy_matrixcolor</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>片元着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">gl_FragColor</span> <span class="o">=</span> <span class="n">u_renpy_matrixcolor</span> <span class="o">*</span> <span class="n">gl_FragColor</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="renpy-alpha-priority-500">
+<h3>renpy.alpha (priority 500)<a class="headerlink" href="#renpy-alpha-priority-500" title="Link to this heading"></a></h3>
+<p>变量列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_renpy_alpha</span><span class="p">;</span>
+<span class="n">uniform</span> <span class="nb">float</span> <span class="n">u_renpy_over</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>片元着色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">gl_FragColor</span> <span class="o">=</span> <span class="n">gl_FragColor</span> <span class="o">*</span> <span class="n">vec4</span><span class="p">(</span><span class="n">u_renpy_alpha</span><span class="p">,</span> <span class="n">u_renpy_alpha</span><span class="p">,</span> <span class="n">u_renpy_alpha</span><span class="p">,</span> <span class="n">u_renpy_alpha</span> <span class="o">*</span> <span class="n">u_renpy_over</span><span class="p">);</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="matrix.html" class="btn btn-neutral float-left" title="Matrix" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="other.html" class="btn btn-neutral float-right" title="其他函数和配置变量" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

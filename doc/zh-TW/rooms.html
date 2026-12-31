@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>畫廊、音樂空間和場景重播 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/rooms.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="拖放組件" href="drag_drop.html">
+    <link rel="prev" title="頭像" href="side_image.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">畫廊、音樂空間和場景重播</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#image-gallery">畫廊</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Gallery"><code class="docutils literal notranslate"><span class="pre">Gallery</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.enter_transition"><code class="docutils literal notranslate"><span class="pre">Gallery.enter_transition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.intra_transition"><code class="docutils literal notranslate"><span class="pre">Gallery.intra_transition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.exit_transition"><code class="docutils literal notranslate"><span class="pre">Gallery.exit_transition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.transition"><code class="docutils literal notranslate"><span class="pre">Gallery.transition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.locked_button"><code class="docutils literal notranslate"><span class="pre">Gallery.locked_button</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.hover_border"><code class="docutils literal notranslate"><span class="pre">Gallery.hover_border</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.idle_border"><code class="docutils literal notranslate"><span class="pre">Gallery.idle_border</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.unlocked_advance"><code class="docutils literal notranslate"><span class="pre">Gallery.unlocked_advance</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.navigation"><code class="docutils literal notranslate"><span class="pre">Gallery.navigation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.span_buttons"><code class="docutils literal notranslate"><span class="pre">Gallery.span_buttons</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.slideshow_delay"><code class="docutils literal notranslate"><span class="pre">Gallery.slideshow_delay</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.Action"><code class="docutils literal notranslate"><span class="pre">Gallery.Action()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.Next"><code class="docutils literal notranslate"><span class="pre">Gallery.Next()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.Previous"><code class="docutils literal notranslate"><span class="pre">Gallery.Previous()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.Return"><code class="docutils literal notranslate"><span class="pre">Gallery.Return()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.ToggleSlideshow"><code class="docutils literal notranslate"><span class="pre">Gallery.ToggleSlideshow()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.allprior"><code class="docutils literal notranslate"><span class="pre">Gallery.allprior()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.button"><code class="docutils literal notranslate"><span class="pre">Gallery.button()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.condition"><code class="docutils literal notranslate"><span class="pre">Gallery.condition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.get_fraction"><code class="docutils literal notranslate"><span class="pre">Gallery.get_fraction()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.image"><code class="docutils literal notranslate"><span class="pre">Gallery.image()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.make_button"><code class="docutils literal notranslate"><span class="pre">Gallery.make_button()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.transform"><code class="docutils literal notranslate"><span class="pre">Gallery.transform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.unlock"><code class="docutils literal notranslate"><span class="pre">Gallery.unlock()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Gallery.unlock_image"><code class="docutils literal notranslate"><span class="pre">Gallery.unlock_image()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#music-room">音樂空間</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#MusicRoom"><code class="docutils literal notranslate"><span class="pre">MusicRoom</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.Next"><code class="docutils literal notranslate"><span class="pre">MusicRoom.Next()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.Play"><code class="docutils literal notranslate"><span class="pre">MusicRoom.Play()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.Previous"><code class="docutils literal notranslate"><span class="pre">MusicRoom.Previous()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.RandomPlay"><code class="docutils literal notranslate"><span class="pre">MusicRoom.RandomPlay()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.SetLoop"><code class="docutils literal notranslate"><span class="pre">MusicRoom.SetLoop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.SetShuffle"><code class="docutils literal notranslate"><span class="pre">MusicRoom.SetShuffle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.SetSingleTrack"><code class="docutils literal notranslate"><span class="pre">MusicRoom.SetSingleTrack()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.Stop"><code class="docutils literal notranslate"><span class="pre">MusicRoom.Stop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.ToggleLoop"><code class="docutils literal notranslate"><span class="pre">MusicRoom.ToggleLoop()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.TogglePlay"><code class="docutils literal notranslate"><span class="pre">MusicRoom.TogglePlay()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.ToggleShuffle"><code class="docutils literal notranslate"><span class="pre">MusicRoom.ToggleShuffle()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.ToggleSingleTrack"><code class="docutils literal notranslate"><span class="pre">MusicRoom.ToggleSingleTrack()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.add"><code class="docutils literal notranslate"><span class="pre">MusicRoom.add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#MusicRoom.is_unlocked"><code class="docutils literal notranslate"><span class="pre">MusicRoom.is_unlocked()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#replay">重播</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#EndReplay"><code class="docutils literal notranslate"><span class="pre">EndReplay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Replay"><code class="docutils literal notranslate"><span class="pre">Replay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.call_replay"><code class="docutils literal notranslate"><span class="pre">renpy.call_replay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.end_replay"><code class="docutils literal notranslate"><span class="pre">renpy.end_replay()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../rooms.html">English</a> <a lang="zh-CN" href="../zh-CN/rooms.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/rooms.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">畫廊、音樂空間和場景重播</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/rooms.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../rooms.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="image-gallery-music-room-and-replay-actions">
+<span id="id1"></span><h1>畫廊、音樂空間和場景重播<a class="headerlink" href="#image-gallery-music-room-and-replay-actions" title="Link to this heading"></a></h1>
+<section id="image-gallery">
+<span id="id2"></span><h2>畫廊<a class="headerlink" href="#image-gallery" title="Link to this heading"></a></h2>
+<p>畫廊是一個專門的界面，允許用戶解鎖並查看圖片。該界面有一個或多個相關聯的按鈕，每個按鈕都有對應的圖片。按鈕和圖片的狀態取決於是否已被解鎖。</p>
+<p>Gallery類實例管理畫廊。同一個gallery類的實例可能會被多個畫廊界面共同使用。</p>
+<p>畫廊有一個或多個相關聯的按鈕，每個按鈕都有對應的圖片，每個圖片對應一個或多個可視組件。當某個按鈕對應的條件全部滿足並與該按鈕關聯的圖片至少解鎖一張時，這個按鈕也就被解鎖了。所有關聯條件全部滿足時，圖片就能解鎖。</p>
+<p>創建畫廊需要下面四步。</p>
+<ol class="arabic">
+<li><p>創建一個Gallery實例。</p></li>
+<li><p>在Gallery實例中添加按鈕和圖片，以及解鎖按鈕和圖片需要的條件。這也是一個多步過程。</p>
+<ol class="arabic simple">
+<li><p>調用 <a class="reference internal" href="#Gallery.button" title="Gallery.button"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.button()</span></code></a> 定義一個新的按鈕。</p></li>
+<li><p>可選，調用 <a class="reference internal" href="#Gallery.unlock" title="Gallery.unlock"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.unlock()</span></code></a> 或 <a class="reference internal" href="#Gallery.condition" title="Gallery.condition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.condition()</span></code></a> 添加一個或多個解鎖條件至按鈕。</p></li>
+<li><p>使用一個或多個可視組件作為參數，調用 <a class="reference internal" href="#Gallery.image" title="Gallery.image"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.image()</span></code></a> 定義一個圖像(image)。或者直接調用 <a class="reference internal" href="#Gallery.unlock_image" title="Gallery.unlock_image"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.unlock_image()</span></code></a> 。</p></li>
+<li><p>可選，調用 <a class="reference internal" href="#Gallery.transform" title="Gallery.transform"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.transform()</span></code></a> 將可視組件與變換(transform)相關聯。</p></li>
+<li><p>可選，調用 <a class="reference internal" href="#Gallery.unlock" title="Gallery.unlock"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.unlock()</span></code></a> 、<a class="reference internal" href="#Gallery.condition" title="Gallery.condition"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.condition()</span></code></a> 或 <a class="reference internal" href="#Gallery.allprior" title="Gallery.allprior"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.allprior()</span></code></a> 給圖像添加一個或多個解鎖條件。</p></li>
+</ol>
+<p>重複步驟3至5就可以再次添加按鈕，重複所有5個步驟就可以再次添加圖片。</p>
+</li>
+<li><p>創建一個畫廊界面。界面應該顯示一個背景，並且包含導航，允許用戶轉到其他畫廊或者返回主選單及額外菜單(extras menu)。</p></li>
+<li><p>在主選單和額外菜單上添加進入畫廊界面的入口。</p></li>
+</ol>
+<p>這是一個樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="c1"># 步驟1，創建Gallery對象。</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="n">Gallery</span><span class="p">()</span>
+
+    <span class="c1"># 步驟2，在畫廊中添加按鈕和圖像。</span>
+
+    <span class="c1"># 一個圖像一直解鎖狀態的按鈕。</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
+
+    <span class="c1"># 添加一個包含自動解鎖圖像的按鈕。</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"dawn"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"dawn1"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock</span><span class="p">(</span><span class="s2">"dawn1"</span><span class="p">)</span>
+
+    <span class="c1"># 該按鈕有多個關聯圖像。</span>
+    <span class="c1"># 我們使用unlock_image函數，這樣就不需要同時調用“.image”和“.unlock”了。</span>
+    <span class="c1"># 我們也在第一張圖像上添加了一個變換效果。</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"bigbeach1"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">transform</span><span class="p">(</span><span class="n">slowpan</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"beach1 mary"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"beach2"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"beach3"</span><span class="p">)</span>
+
+    <span class="c1"># 該按鈕有一個關聯的條件，允許遊戲選擇是否解鎖圖片。</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"end1"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="s2">"persistent.unlock_1"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"transfer"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"moonpic"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"girlpic"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"nogirlpic"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"bad_ending"</span><span class="p">)</span>
+
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"end2"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="s2">"persistent.unlock_2"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"library"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"beach1 nomoon"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"bad_ending"</span><span class="p">)</span>
+
+    <span class="c1"># 該按鈕的最後一張圖像有一個關聯條件，只有只有達到兩種結局才會解鎖。</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"end3"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="s2">"persistent.unlock_3"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"littlemary2"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"littlemary"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"good_ending"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="s2">"persistent.unlock_3 and persistent.unlock_4"</span><span class="p">)</span>
+
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"end4"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="s2">"persistent.unlock_4"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"hospital1"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"hospital2"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"hospital3"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"heaven"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"white"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">image</span><span class="p">(</span><span class="s2">"good_ending"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">condition</span><span class="p">(</span><span class="s2">"persistent.unlock_3 and persistent.unlock_4"</span><span class="p">)</span>
+
+    <span class="c1"># 後面兩個按鈕包含會同時顯示的多個圖片。</span>
+    <span class="c1"># 這可能會用於在背景上顯示人物立繪。</span>
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"dawn mary"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"dawn1"</span><span class="p">,</span> <span class="s2">"mary dawn wistful"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"dawn1"</span><span class="p">,</span> <span class="s2">"mary dawn smiling"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"dawn1"</span><span class="p">,</span> <span class="s2">"mary dawn vhappy"</span><span class="p">)</span>
+
+    <span class="n">g</span><span class="o">.</span><span class="k">button</span><span class="p">(</span><span class="s2">"dark mary"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"beach2"</span><span class="p">,</span> <span class="s2">"mary dark wistful"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"beach2"</span><span class="p">,</span> <span class="s2">"mary dark smiling"</span><span class="p">)</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">unlock_image</span><span class="p">(</span><span class="s2">"beach2"</span><span class="p">,</span> <span class="s2">"mary dark vhappy"</span><span class="p">)</span>
+
+    <span class="c1"># 用於圖像切換使用的轉場(transition)。</span>
+    <span class="n">g</span><span class="o">.</span><span class="n">transition</span> <span class="o">=</span> <span class="n">dissolve</span>
+
+<span class="c1"># Step 3. 我們使用的畫廊界面。</span>
+<span class="k">screen</span> <span class="n">gallery</span><span class="p">:</span>
+
+    <span class="c1"># 確保畫廊界面替換主選單。</span>
+    <span class="k">tag</span> <span class="k">menu</span>
+
+    <span class="c1"># 背景圖。</span>
+    <span class="k">add</span> <span class="s2">"beach2"</span>
+
+    <span class="c1"># 按鈕網格(grid)。</span>
+    <span class="k">grid</span> <span class="mi">3</span> <span class="mi">3</span><span class="p">:</span>
+
+        <span class="na">xfill</span> <span class="kc">True</span>
+        <span class="na">yfill</span> <span class="kc">True</span>
+
+        <span class="c1"># 調用make_button顯示具體的按鈕。</span>
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">,</span> <span class="s2">"gal-dark.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"dawn"</span><span class="p">,</span> <span class="s2">"gal-dawn.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"end1"</span><span class="p">,</span> <span class="s2">"gal-end1.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"end2"</span><span class="p">,</span> <span class="s2">"gal-end2.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"end3"</span><span class="p">,</span> <span class="s2">"gal-end3.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"end4"</span><span class="p">,</span> <span class="s2">"gal-end4.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"dark mary"</span><span class="p">,</span> <span class="s2">"gal-dark_mary.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"dawn mary"</span><span class="p">,</span> <span class="s2">"gal-dawn_mary.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+        <span class="k">add</span> <span class="n">g</span><span class="o">.</span><span class="n">make_button</span><span class="p">(</span><span class="s2">"title"</span><span class="p">,</span> <span class="s2">"title.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="c1"># 用於響應後返回主選單的界面。</span>
+    <span class="c1"># 也能用於導航到其他畫廊界面。</span>
+    <span class="k">textbutton</span> <span class="s2">"Return"</span> <span class="na">action</span> <span class="n">Return</span><span class="p">()</span> <span class="na">xalign</span> <span class="mf">0.5</span> <span class="na">yalign</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>步驟4會由於遊戲結構的不同而大相徑庭，不過一種通用辦法是添加下面這行：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">textbutton</span> <span class="s2">"Gallery"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"gallery"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>主選單界面添加畫廊選項。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Gallery">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Gallery</span></span><a class="headerlink" href="#Gallery" title="Link to this definition"></a></dt>
+<dd><p>該類支持畫廊實例的創建。該類提供的處理鎖定圖片的函數、顯示一個或者多個圖片的行為，以及創建按鈕使用那個行為的方法。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.enter_transition">
+<span class="sig-name descname"><span class="pre">enter_transition</span></span><a class="headerlink" href="#Gallery.enter_transition" title="Link to this definition"></a></dt>
+<dd><p>顯示畫廊按鈕對應的第一張圖片時使用的轉場。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.intra_transition">
+<span class="sig-name descname"><span class="pre">intra_transition</span></span><a class="headerlink" href="#Gallery.intra_transition" title="Link to this definition"></a></dt>
+<dd><p>除了第一張圖片之外，同一個畫廊按鈕切換圖片時使用的轉場。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.exit_transition">
+<span class="sig-name descname"><span class="pre">exit_transition</span></span><a class="headerlink" href="#Gallery.exit_transition" title="Link to this definition"></a></dt>
+<dd><p>使用畫廊按鈕從最後一張圖片退回到畫廊界面使用的轉場。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.transition">
+<span class="sig-name descname"><span class="pre">transition</span></span><a class="headerlink" href="#Gallery.transition" title="Link to this definition"></a></dt>
+<dd><p>改變圖像時使用的轉場(transition)。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.locked_button">
+<span class="sig-name descname"><span class="pre">locked_button</span></span><a class="headerlink" href="#Gallery.locked_button" title="Link to this definition"></a></dt>
+<dd><p>make_button用於某個被鎖定按鈕的默認可視組件。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.hover_border">
+<span class="sig-name descname"><span class="pre">hover_border</span></span><a class="headerlink" href="#Gallery.hover_border" title="Link to this definition"></a></dt>
+<dd><p>make_button使用的默認滑鼠懸垂(hover)邊界(border)。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.idle_border">
+<span class="sig-name descname"><span class="pre">idle_border</span></span><a class="headerlink" href="#Gallery.idle_border" title="Link to this definition"></a></dt>
+<dd><p>make_button使用的默認空閒(idle)邊界(border)。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.unlocked_advance">
+<span class="sig-name descname"><span class="pre">unlocked_advance</span></span><a class="headerlink" href="#Gallery.unlocked_advance" title="Link to this definition"></a></dt>
+<dd><p>若為True，畫廊只會在解鎖的圖片中advance through。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.navigation">
+<span class="sig-name descname"><span class="pre">navigation</span></span><a class="headerlink" href="#Gallery.navigation" title="Link to this definition"></a></dt>
+<dd><p>若為True，畫廊會在圖片的上方顯示導航和幻燈片按鈕。</p>
+<p>若要訂製導航外觀，你可以重寫gallery_navigation界面。預設的界面定義在common/00gallery.rpy中。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.span_buttons">
+<span class="sig-name descname"><span class="pre">span_buttons</span></span><a class="headerlink" href="#Gallery.span_buttons" title="Link to this definition"></a></dt>
+<dd><p>若為True，可以使用span按鈕切換圖片。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Gallery.slideshow_delay">
+<span class="sig-name descname"><span class="pre">slideshow_delay</span></span><a class="headerlink" href="#Gallery.slideshow_delay" title="Link to this definition"></a></dt>
+<dd><p>使用幻燈片模式時，畫廊中每張圖片的播放時間。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">image_screen</span> <span class="pre">=</span> <span class="pre">"_gallery"</span></span></dt>
+<dd><p>該界面用於顯示畫廊中的獨立圖片。
+可以使用下列關鍵字參數：</p>
+<dl class="simple">
+<dt><cite>locked</cite></dt><dd><p>圖片鎖定狀態則為True。</p>
+</dd>
+<dt><cite>displayables</cite></dt><dd><p>一個經過變換的可視組件組成的列表，用於向用戶展示。</p>
+</dd>
+<dt><cite>index</cite></dt><dd><p>顯示圖片序號，從1開始計。</p>
+</dd>
+<dt><cite>count</cite></dt><dd><p>當前按鈕對應的圖片數量。</p>
+</dd>
+<dt><cite>gallery</cite></dt><dd><p>Gallery對象。</p>
+</dd>
+</dl>
+<p>調用 <a class="reference internal" href="#Gallery.image" title="Gallery.image"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.image()</span></code></a> 和 <a class="reference internal" href="#Gallery.unlock_image" title="Gallery.unlock_image"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Gallery.unlock_image()</span></code></a> 時，帶前綴 <cite>show_</cite> 的將作為額外參數傳入。
+界面的默認定義在 renpy/common/00gallery.rpy 文件底部。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.Action">
+<span class="sig-name descname"><span class="pre">Action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.Action" title="Link to this definition"></a></dt>
+<dd><p>一個行為(action)，顯示與給定的按鈕名name相關聯的圖像。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.Next">
+<span class="sig-name descname"><span class="pre">Next</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">unlocked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.Next" title="Link to this definition"></a></dt>
+<dd><p>前進至畫廊的下一個圖片。</p>
+<dl class="simple">
+<dt><cite>unlocked</cite></dt><dd><p>若為True，只使用已解鎖的圖片。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.Previous">
+<span class="sig-name descname"><span class="pre">Previous</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">unlocked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.Previous" title="Link to this definition"></a></dt>
+<dd><p>後退至畫廊的上一個圖片。</p>
+<dl class="simple">
+<dt><cite>unlocked</cite></dt><dd><p>若為True，只使用已解鎖的圖片。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.Return">
+<span class="sig-name descname"><span class="pre">Return</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.Return" title="Link to this definition"></a></dt>
+<dd><p>停止顯示畫廊圖片。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.ToggleSlideshow">
+<span class="sig-name descname"><span class="pre">ToggleSlideshow</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.ToggleSlideshow" title="Link to this definition"></a></dt>
+<dd><p>切換幻燈片模式。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.allprior">
+<span class="sig-name descname"><span class="pre">allprior</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.allprior" title="Link to this definition"></a></dt>
+<dd><p>一個條件函數，當前按鈕關聯的所有主要圖片都解鎖的情況下為True。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.button">
+<span class="sig-name descname"><span class="pre">button</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.button" title="Link to this definition"></a></dt>
+<dd><p>創建一個名為 <em>name</em> 的按鈕。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>創建的按鈕名稱。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.condition">
+<span class="sig-name descname"><span class="pre">condition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expression</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.condition" title="Link to this definition"></a></dt>
+<dd><p>一個條件函數，expression為真時表示條件滿足。</p>
+<dl class="simple">
+<dt><cite>expression</cite></dt><dd><p>一個Python表達式字串。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.get_fraction">
+<span class="sig-name descname"><span class="pre">get_fraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'{seen}/{total}'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.get_fraction" title="Link to this definition"></a></dt>
+<dd><p>返回一個文本字串，表示名為 <em>name</em> 的按鈕的已解鎖圖片數和圖片總數。</p>
+<dl>
+<dt><cite>format</cite></dt><dd><p>一個Python格式字串，用於格式化數值。有三種可以被替換的值：</p>
+<dl class="simple">
+<dt><strong>{seen}</strong></dt><dd><p>已經看過的圖片的數值。</p>
+</dd>
+<dt><strong>{total}</strong></dt><dd><p>按鈕中圖片總數。</p>
+</dd>
+<dt><strong>{locked}</strong></dt><dd><p>依然鎖定的圖片數量。</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.image">
+<span class="sig-name descname"><span class="pre">image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">displayables</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.image" title="Link to this definition"></a></dt>
+<dd><p>將一個新的圖像添加至當前按鈕。該圖像由一個或多個可視組件構成。</p>
+<p>前綴 <cite>show_</cite> 會被剔除，然後作為額外關鍵字參數傳入gallery.image_screen界面。</p>
+<p>該方法可以有一個關鍵字參數：</p>
+<dl class="simple">
+<dt><cite>movie</cite></dt><dd><p>如果前面的 displayable 對象是有聲音的影片，該項應設置為True。這樣在轉場時將隱藏影片。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.make_button">
+<span class="sig-name descname"><span class="pre">make_button</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unlocked</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">locked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hover_border</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">idle_border</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.make_button" title="Link to this definition"></a></dt>
+<dd><p>該函數創建一個按鈕，顯示與給定按鈕名相關聯的圖像。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>需要創建的按鈕名稱。</p>
+</dd>
+<dt><cite>unlocked</cite></dt><dd><p>當按鈕解鎖時顯示的可視組件。</p>
+</dd>
+<dt><cite>locked</cite></dt><dd><p>當按鈕鎖定時顯示的可視組件。若為None，將使用畫廊對象的locked_button欄位(field)值。</p>
+</dd>
+<dt><cite>hover_border</cite></dt><dd><p>當按鈕解鎖並得到焦點時，覆蓋在按鈕上的可視組件。若為None，將使用畫廊對象的hover_border欄位(field)值。</p>
+</dd>
+<dt><cite>idle_border</cite></dt><dd><p>當按鈕解鎖未得到焦點是，覆蓋在按鈕上的可視組件。若為None，將使用畫廊對象的idle_border欄位(field)值。</p>
+</dd>
+<dt><cite>style</cite></dt><dd><p>按鈕繼承的樣式名稱。若為None，預設使用“empty”樣式，將不會繼承border相關的部分。</p>
+</dd>
+</dl>
+<p>更多的關鍵字入參會成為所創建按鈕對象的樣式特性(sytle property)。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">transforms</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.transform" title="Link to this definition"></a></dt>
+<dd><p>將變換(transform)應用於註冊的最後一張圖片。該函數被調用時應該包含與圖片中可視組件數量相同的變換(transform)數量。每個變換分別對應一個可視組件。</p>
+<p>如果某個變換為None，就使用預設的變換。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.unlock">
+<span class="sig-name descname"><span class="pre">unlock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">images</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.unlock" title="Link to this definition"></a></dt>
+<dd><p>一個條件函數，使用一個或多個圖片名作為入參，當所有入參的圖像都被用戶看過時表示條件滿足。圖片名稱應該是字串。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Gallery.unlock_image">
+<span class="sig-name descname"><span class="pre">unlock_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">images</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Gallery.unlock_image" title="Link to this definition"></a></dt>
+<dd><p>一個簡便的函數，等效於使用相同的參數調用圖片對象並解鎖。
+(前綴為 <code class="docutils literal notranslate"><span class="pre">show_</span></code> 的關鍵字入參會傳給對應圖片對象。)
+這個函數會觸發某個圖片的顯示，前提是這個圖片之前被看過。</p>
+<p>指定的圖片名應該是字串。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="music-room">
+<span id="id3"></span><h2>音樂空間<a class="headerlink" href="#music-room" title="Link to this heading"></a></h2>
+<p>音樂空間是允許用於選擇和播放遊戲內音軌的界面。這些音軌可能在用戶剛開始玩時是鎖定的，隨著遊戲進度的推進逐步解鎖。</p>
+<p>音樂空間通過MusicRoom類的實例進行管理。遊戲中允許存在多個MusicRoom實例，允許存在多個音樂空間。創建一個音樂空間包含以下四個步驟：</p>
+<ol class="arabic">
+<li><p>創建一個MusicRoom實例。MusicRoom構造器使用的參數控制音樂播放使用的通道(channel)，以及音樂的淡入淡出效果時長。</p></li>
+<li><p>將音樂文件添加至實例。</p></li>
+<li><p>創建一個使用MusicRoom實例的界面，界面中包含按鈕、圖片按鈕和熱點(hotspot)。界面中還包含能拾取音軌、進入下一個或上一個音軌、暫停或開始播放音樂的行為(action)。</p>
+<p>需要注意，行為(action)用作某個MusicRoom實例的成員函數，所以如果MusicRoom實例名為mr，那麼mr.Play(“track1.ogg”)就是播放行為的正確用法。</p>
+</li>
+<li><p>將音樂空間界面添加到主選單或者額外菜單。</p></li>
+</ol>
+<p>這是一個前三步的樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="c1">#  步驟1，創建一個MusicRoom實例。</span>
+    <span class="n">mr</span> <span class="o">=</span> <span class="n">MusicRoom</span><span class="p">(</span><span class="n">fadeout</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+
+    <span class="c1"># Step 2. 添加音樂文件。</span>
+    <span class="n">mr</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"track1.ogg"</span><span class="p">,</span> <span class="n">always_unlocked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">mr</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"track2.ogg"</span><span class="p">)</span>
+    <span class="n">mr</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"track3.ogg"</span><span class="p">)</span>
+
+
+<span class="c1"># Step 3. 創建音樂空間界面。</span>
+<span class="k">screen</span> <span class="n">music_room</span><span class="p">:</span>
+
+    <span class="k">tag</span> <span class="k">menu</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="c1"># 每條音軌的播放按鈕。</span>
+        <span class="k">textbutton</span> <span class="s2">"Track 1"</span> <span class="na">action</span> <span class="n">mr</span><span class="o">.</span><span class="n">Play</span><span class="p">(</span><span class="s2">"track1.ogg"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Track 2"</span> <span class="na">action</span> <span class="n">mr</span><span class="o">.</span><span class="n">Play</span><span class="p">(</span><span class="s2">"track2.ogg"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Track 3"</span> <span class="na">action</span> <span class="n">mr</span><span class="o">.</span><span class="n">Play</span><span class="p">(</span><span class="s2">"track3.ogg"</span><span class="p">)</span>
+
+        <span class="k">null</span> <span class="na">height</span> <span class="mi">20</span>
+
+        <span class="c1"># 切換音軌按鈕。</span>
+        <span class="k">textbutton</span> <span class="s2">"Next"</span> <span class="na">action</span> <span class="n">mr</span><span class="o">.</span><span class="n">Next</span><span class="p">()</span>
+        <span class="k">textbutton</span> <span class="s2">"Previous"</span> <span class="na">action</span> <span class="n">mr</span><span class="o">.</span><span class="n">Previous</span><span class="p">()</span>
+
+        <span class="k">null</span> <span class="na">height</span> <span class="mi">20</span>
+
+        <span class="c1"># 用戶退出音樂空間的按鈕。</span>
+        <span class="k">textbutton</span> <span class="s2">"Main Menu"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"main_menu"</span><span class="p">)</span>
+
+    <span class="c1"># 音樂空間的音樂播放入口。</span>
+    <span class="k">on</span> <span class="s2">"replace"</span> <span class="na">action</span> <span class="n">mr</span><span class="o">.</span><span class="n">Play</span><span class="p">()</span>
+
+    <span class="c1"># 離開時恢復主選單的音樂。</span>
+    <span class="k">on</span> <span class="s2">"replaced"</span> <span class="na">action</span> <span class="n">Play</span><span class="p">(</span><span class="s2">"music"</span><span class="p">,</span> <span class="s2">"track1.ogg"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>步驟4會由於遊戲結構的不同而大相徑庭，不過一種通用辦法是添加下面這行：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">textbutton</span> <span class="s2">"Music Room"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"music_room"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>主選單界面添加音樂空間選項。</p>
+<p>使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">Preferences()</span></code> 函數，特別是
+<code class="docutils literal notranslate"><span class="pre">Preferences("music</span> <span class="pre">volume")</span></code> ，就可以在音樂界面添加一個音量滑塊。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="MusicRoom">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MusicRoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">channel</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'music'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fadeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fadein</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">single_track</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shuffle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stop_action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom" title="Link to this definition"></a></dt>
+<dd><p>一個音樂空間類，包含一系列可由用戶解鎖的曲子，以及順序播放音訊列表的行為。</p>
+<dl class="simple">
+<dt><cite>channel</cite></dt><dd><p>音樂空間使用的音訊通道。</p>
+</dd>
+<dt><cite>fadeout</cite></dt><dd><p>改變音軌時，漸出效果時長，單位為秒。</p>
+</dd>
+<dt><cite>fadein</cite></dt><dd><p>改變音軌時，漸入效果時長，單位為秒。</p>
+</dd>
+<dt><cite>loop</cite></dt><dd><p>當播放列表到達結尾時，決定循環播放還是停止播放。</p>
+</dd>
+<dt><cite>single_track</cite></dt><dd><p>若為True，每次只播放一條音軌。若 <em>loop</em> 為True，則循環播放這條音軌。否則在音軌結束時結束播放。</p>
+</dd>
+<dt><cite>shuffle</cite></dt><dd><p>若為True，所有音軌亂序播放。若為False，根據音軌加入到音樂空間的順序播放。</p>
+</dd>
+<dt><cite>stop_action</cite></dt><dd><p>當音樂停止時執行的行為(action)。</p>
+</dd>
+</dl>
+<p><em>single_track</em> 和 <em>shuffle</em> 兩項是衝突的，二者最多只有一項能設置為True。(設置 <em>single_track</em> 和 <em>shuffle</em> 的行為會有這樣的強制要求)。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.Next">
+<span class="sig-name descname"><span class="pre">Next</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.Next" title="Link to this definition"></a></dt>
+<dd><p>觸發音樂空間播放列表中下一個已解鎖音樂的行為。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.Play">
+<span class="sig-name descname"><span class="pre">Play</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.Play" title="Link to this definition"></a></dt>
+<dd><p>這個行為觸發音樂空間開始播放音樂。如果給定了 <em>filename</em> ，就開始播放對應的音訊檔案。否則，當前播放文件重新開始(前提是已經解鎖)，或者播放第一個音訊檔案。</p>
+<p>如果給定了 <em>filename</em> ，但對應的音訊依然被鎖定，那對應的按鈕是不可用狀態，正在播放的 <em>filename</em> 會被設為被選中狀態。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.Previous">
+<span class="sig-name descname"><span class="pre">Previous</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.Previous" title="Link to this definition"></a></dt>
+<dd><p>讓音樂空間播放列表中上一個解鎖文件的行為。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.RandomPlay">
+<span class="sig-name descname"><span class="pre">RandomPlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.RandomPlay" title="Link to this definition"></a></dt>
+<dd><p>讓音樂空間播放隨機選擇的一個解鎖音軌的行為。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.SetLoop">
+<span class="sig-name descname"><span class="pre">SetLoop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.SetLoop" title="Link to this definition"></a></dt>
+<dd><p>這個行為設置loop特性的值。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.SetShuffle">
+<span class="sig-name descname"><span class="pre">SetShuffle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.SetShuffle" title="Link to this definition"></a></dt>
+<dd><p>這個行為設置shuffle特性的值。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.SetSingleTrack">
+<span class="sig-name descname"><span class="pre">SetSingleTrack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.SetSingleTrack" title="Link to this definition"></a></dt>
+<dd><p>這個行為設置single_track特性的值。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.Stop">
+<span class="sig-name descname"><span class="pre">Stop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.Stop" title="Link to this definition"></a></dt>
+<dd><p>這個行為停止音樂播放。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.ToggleLoop">
+<span class="sig-name descname"><span class="pre">ToggleLoop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.ToggleLoop" title="Link to this definition"></a></dt>
+<dd><p>這個行為切換loop特性的值。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.TogglePause">
+<span class="sig-name descname"><span class="pre">TogglePause</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.TogglePause" title="Link to this definition"></a></dt>
+<dd><p>音樂正在播放時切換暫停狀態，可暫停播放或從暫停處繼續。</p>
+<p>音樂暫停時，按鈕處于選中狀態。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.TogglePlay">
+<span class="sig-name descname"><span class="pre">TogglePlay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.TogglePlay" title="Link to this definition"></a></dt>
+<dd><p>如果當前沒有任何音樂在播放，這個行為會開始播放第一個解鎖的音軌。否則，停止當前音樂的播放。</p>
+<p>任何音樂播放時，這個按鈕都是可用狀態。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.ToggleShuffle">
+<span class="sig-name descname"><span class="pre">ToggleShuffle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.ToggleShuffle" title="Link to this definition"></a></dt>
+<dd><p>這個行為切換shuffle特性的值。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.ToggleSingleTrack">
+<span class="sig-name descname"><span class="pre">ToggleSingleTrack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.ToggleSingleTrack" title="Link to this definition"></a></dt>
+<dd><p>這個行為切換single_track特性的值。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">always_unlocked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">action</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.add" title="Link to this definition"></a></dt>
+<dd><p>將音樂文件 <em>filename</em> 添加到音樂空間。音樂空間中文件被添加的順序就是音樂播放的默認順序。</p>
+<dl>
+<dt><cite>always_unlocked</cite></dt><dd><p>若為True，音樂文件始終是解鎖狀態。這個設置允許音樂文件在遊戲播放過之前，就可以在音樂空間中使用。</p>
+</dd>
+<dt><cite>action</cite></dt><dd><p>這是一個行為或者行為列表。當文件播放時，這個行為或行為列表會被調用。</p>
+<p>例如，這些行為可以用於播放音樂文件時改變界面或者背景。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="MusicRoom.is_unlocked">
+<span class="sig-name descname"><span class="pre">is_unlocked</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MusicRoom.is_unlocked" title="Link to this definition"></a></dt>
+<dd><p>如果 <em>filename</em> 已被解鎖(或一直是解鎖)則返回True，否則返回False。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="replay">
+<span id="id4"></span><h2>重播<a class="headerlink" href="#replay" title="Link to this heading"></a></h2>
+<p>Ren’Py也提供了從主選單或遊戲菜單重播某個場景的能力。這可以用來創建一個“場景畫廊”或者“回憶畫廊”，允許用戶重複重要的場景。在對應的場景結束後，Ren’Py會返回到啟動重播前的菜單界面。</p>
+<p>場景重播也可以使用 <a class="reference internal" href="screen_actions.html#Start" title="Start"><code class="xref py py-func docutils literal notranslate"><span class="pre">Start()</span></code></a> 行為。這兩種模式的差別如下：</p>
+<ul class="simple">
+<li><p>重播可以從任何界面啟動，而Start只能使用在主選單或者主選單顯示的界面。</p></li>
+<li><p>當重播結束，主控流程會回到重播啟動的點。那個點可能是在主選單或者遊戲菜單中。如果某個遊戲運行過程中調用了重播，遊戲狀態是會被保留。</p></li>
+<li><p>在重播模式下禁用存檔。重新載入由於需要存檔，也是禁用的。</p></li>
+<li><p>在重播模式下，調用 <a class="reference internal" href="#renpy.end_replay" title="renpy.end_replay"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.end_replay()</span></code></a> 會結束重播。在普通模式下，renpy.end_replay()不產生任何效果。</p></li>
+</ul>
+<p>需要使用重播模式的優勢，需要在場景開始添加一個文本標籤(label)，在結尾添加一個renpy.end_replay的調用。界面不應該假設在普通模式和重播模式下圖層(layer)或變數的狀態不同。(在重播開頭，標籤會被一個黑屏界面喚起。)</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>    <span class="s2">"最後，我終於見到了魔導士本尊。"</span>
+
+<span class="k">label</span> <span class="n">meaning_of_life</span><span class="p">:</span>
+
+    <span class="k">scene</span> <span class="n">revelation</span>
+
+    <span class="s2">"魔術師"</span> <span class="s2">"你問我，生命的意義？"</span>
+
+    <span class="s2">"魔術師"</span> <span class="s2">"我曾經苦思冥想，並為獲取這個問題的答案耗費了大量時光。"</span>
+
+    <span class="s2">"魔術師"</span> <span class="s2">"而現在我會這樣回答這個問題——生命的意義是……"</span>
+
+    <span class="s2">"魔術師"</span> <span class="s2">"是43。"</span>
+
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">end_replay</span><span class="p">()</span>
+
+    <span class="s2">"魔術師"</span> <span class="s2">"總之就是類似的東西。"</span>
+</pre></div>
+</div>
+<p>(譯者註：這個梗比較冷僻，稍作解釋。道格拉斯·亞當斯的小說《銀河便車指南》中提到，42是“生命、宇宙以及任何事情的終極答案”。
+此後，42經常被用來表示致敬。援引維基百科上對 <a class="reference external" href="https://zh.wikipedia.org/wiki/42">42</a> 的解釋，幾個最著名的致敬梗有：</p>
+<ul class="simple">
+<li><p>若在Google輸入the answer to life, the universe, and everything，Google會直接回答42——而且還是用Google計算機算出來的。</p></li>
+<li><p>若在Wolfram Alpha中輸入Answer to the Ultimate Question of Life, the Universe, and Everything，Wolfram Alpha也會回答42。</p></li>
+<li><p>若在Siri中問“What’s the meaning of life?”，Siri也會回答42。</p></li>
+</ul>
+<p>此處魔術師回答“43”也是對此的惡搞。)</p>
+<p>這樣定義的場景(scene)，就可以使用重播行為喚起重播了。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">textbutton</span> <span class="s2">"生命的意義"</span> <span class="na">action</span> <span class="n">Replay</span><span class="p">(</span><span class="s2">"meaning_of_life"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>重播模式有一個專用的儲存變數：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_in_replay">
+<span class="sig-name descname"><span class="pre">_in_replay</span></span><a class="headerlink" href="#var-_in_replay" title="Link to this definition"></a></dt>
+<dd><p>在重播模式下，這個變數就是重播開始的文本標籤(label)。非重播模式下，這個變數值是None。</p>
+</dd></dl>
+
+<p>除此之外，<a class="reference internal" href="config.html#var-config.enter_replay_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.enter_replay_transition</span></code></a> 和
+<a class="reference internal" href="config.html#var-config.exit_replay_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.exit_replay_transition</span></code></a> 會分別使用在進入和離開重播模式時。在進入重播時， <a class="reference internal" href="config.html#var-config.replay_scope"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.replay_scope</span></code></a> 會向清理後的儲存區添加變數，默認情況下會設置
+<a class="reference internal" href="store_variables.html#var-_game_menu_screen"><code class="xref std std-var docutils literal notranslate"><span class="pre">_game_menu_screen</span></code></a> 以觸發“右鍵點擊行為”默認顯示環境設定界面。</p>
+<p>重播模式下一下變數和行為會被使用：</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="EndReplay">
+<span class="sig-name descname"><span class="pre">EndReplay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">confirm</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#EndReplay" title="Link to this definition"></a></dt>
+<dd><p>結束當前重播。</p>
+<dl class="simple">
+<dt><cite>confirm</cite></dt><dd><p>若為True，結束重播前提示用戶確認。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Replay">
+<span class="sig-name descname"><span class="pre">Replay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">locked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Replay" title="Link to this definition"></a></dt>
+<dd><p>從 <em>label</em> 處開始重播的行為。</p>
+<dl class="simple">
+<dt><cite>scope</cite></dt><dd><p>一個字典，表示從變數名與變數值的映射關係。進入重播時，所有變數會設置該字典的值。</p>
+</dd>
+<dt><cite>locked</cite></dt><dd><p>若為True，該重播鎖定。若為False，該重播解鎖。若為None，如果遊戲進度未進展到對應標籤則鎖定重播。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.call_replay">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">call_replay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.call_replay" title="Link to this definition"></a></dt>
+<dd><p>將腳本標籤(label)視為一個回憶。</p>
+<p>關鍵字入參用於設置回憶場景的變數初始值。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.end_replay">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">end_replay</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.end_replay" title="Link to this definition"></a></dt>
+<dd><p>處在重播時，立刻結束重播。否則，不做任何事。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="side_image.html" class="btn btn-neutral float-left" title="頭像" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="drag_drop.html" class="btn btn-neutral float-right" title="拖放組件" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

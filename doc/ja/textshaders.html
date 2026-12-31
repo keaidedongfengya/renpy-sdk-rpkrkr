@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>テキストシェーダー — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../textshaders.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="ランチャー" href="launcher.html">
+    <link rel="prev" title="カスタムマウスカーソル" href="mouse.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">テキストシェーダー</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#using-text-shaders">テキストシェーダの使用</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#specifying-text-shaders">テキストシェーダの指定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text-shader-callbacks">テキストシェーダーコールバック</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#built-in-text-shaders">組み込みのテキストシェーダ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#creating-text-shaders">テキストシェーダの作成</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.register_textshader"><code class="docutils literal notranslate"><span class="pre">renpy.register_textshader()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#variables-in-text-shaders">テキストシェーダーの変数</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uniforms">Uniform</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#attributes">Attribute</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pseudo-glyphs">Pseudo-Glyphs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example">例</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../textshaders.html">English</a> <a lang="zh-CN" href="../zh-CN/textshaders.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/textshaders.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">テキストシェーダー</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/textshaders.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../textshaders.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="text-shaders">
+<h1>テキストシェーダー<a class="headerlink" href="#text-shaders" title="Link to this heading"> link</a></h1>
+<p>Ren'Py には、Ren'Py がテキストを表示する方法を制御できるテキストシェーダーシステムが含まれています。有効にすると、テキストシェイダー システムは <a class="reference internal" href="model.html"><span class="doc">モデルベースのレンダリング</span></a> を使用して、各文字につき 2 つの三角形をレンダリングします。シェーダーパーツは、開発者から指定されたものか、Ren'Py によって生成されたものかにかかわらず、モデルに適用され、テキストの表示方法を変更できます。</p>
+<p>テキストシェーダーのドキュメントは、次の3パートに分けられます :</p>
+<ol class="arabic simple">
+<li><p>テキストシェーダーの使い方</p></li>
+<li><p>Ren'Py に含まれるテキストシェーダー</p></li>
+<li><p>新しいテキストシェーダーを作成する方法</p></li>
+</ol>
+<p>テキストシェーダーはゲームクリエイターが簡単に使えるように意図されていますが、独自のテキストシェーダーを作るには GLSL つまり OpenGL シェーディング言語と <a class="reference internal" href="model.html"><span class="doc">モデルベースのレンダリング</span></a> の知識が必要で、Ren'Py のほとんどの機能よりも高度です。</p>
+<section id="using-text-shaders">
+<h2>テキストシェーダの使用<a class="headerlink" href="#using-text-shaders" title="Link to this heading"> link</a></h2>
+<p>テキストシェーダを使用するには、次の 3 つの方法があります。 :</p>
+<p><strong>デフォルトのテキストシェイダー</strong> 1つ目は、 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_textshader</span></code> を使用してデフォルトのテキストシェイダーを設定します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">default_textshader</span> <span class="o">=</span> <span class="s2">"wave:10"</span>
+</pre></div>
+</div>
+<p>このように設定すると、テキストシェーダーが指定されていないすべてのテキストにこのテキストシェーダーが使用されます。また、デフォルトのテキストシェイダーを含みテキストシェイダーの組み合わせも使用できます。</p>
+<p>一般に、デフォルトのテキストシェーダーはスローテキスト(一文字ずつ表示するテキスト)を処理し、より複雑な効果は追加すべきでありません。</p>
+<p><strong>スタイル</strong> テキストシェーダーを使う 2 つ目の方法は、 <code class="xref std std-propref docutils literal notranslate"><span class="pre">textshader</span></code> スタイルプロパティーを直接設定するか、 Ren'Py が提供するスタイル設定方法のうちの 1 つでの設定です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">textshader</span> <span class="s2">"dissolve"</span>
+
+<span class="k">define</span> <span class="n">goldfinger</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Goldfinger"</span><span class="p">,</span> <span class="n">what_textshader</span><span class="o">=</span><span class="s2">"linetexture:gold.png"</span><span class="p">)</span>
+
+<span class="k">screen</span> <span class="n">purchase</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">text</span> <span class="s2">"Buy the DLC for more!"</span> <span class="na">textshader</span> <span class="s2">"wave"</span>
+        <span class="k">textbutton</span> <span class="s2">"Buy Now"</span><span class="p">:</span>
+            <span class="na">text_textshader</span> <span class="s2">"wave"</span> <span class="na">action</span> <span class="n">iap</span><span class="o">.</span><span class="n">Purchase</span><span class="p">(</span><span class="s2">"dlc"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>テキストタグ</strong> テキストシェーダーを使用する 3 つ目の方法は、 <a class="reference internal" href="text.html#text-tag-shader"><code class="xref std std-tt docutils literal notranslate"><span class="pre">適切な</span> <span class="pre">text</span> <span class="pre">tag</span></code></a> を使用した、一部のテキストの外観変更です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"What's this? A letter from {shader=zoom}out of nowhere{/shader}?"</span>
+</pre></div>
+</div>
+<p><strong>注</strong> テキストブロックは、テキストシェーダーを使用するか使用しないかのどちらかにする必要があり、混合はサポートされていません。例えば、上記のようにテキストタグを使用する場合は、 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_textshader</span></code> または <code class="xref std std-propref docutils literal notranslate"><span class="pre">textshader</span></code> スタイルプロパティーを設定する必要があります。</p>
+<section id="specifying-text-shaders">
+<h3>テキストシェーダの指定<a class="headerlink" href="#specifying-text-shaders" title="Link to this heading"> link</a></h3>
+<p>テキストシェーダーは、次のような文字列として指定されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"dissolve"</span>
+<span class="s2">"jitter:u__jitter=1.0, 3.0"</span>
+<span class="s2">"texture:gold.png"</span>
+</pre></div>
+</div>
+<p>文字列の最初の部分 (最初のコロンの前) は、テキストシェイダーの名前です。文字列の残りの部分は、シェーダーに渡される一連の uniform で、コロンで区切られています( uniform はシェーダーに渡されるパラメータで、シェーダーの動作を制御するために使用できます)。</p>
+<p>uniform は、名前に続く = で指定するか、各 uniform を順番に設定して名前を省略できます(名前の省略は Ren'Py 7 ではサポートされていません)。内部的には、すべての uniform は u_ で始まりますが、簡潔にするために u_ を省略できます。</p>
+<p>uniform の値は次のとおりです。</p>
+<ul class="simple">
+<li><p>コンマで区切られた 1 から 4 の間の数字。これらは、 float, vec2, vec3 または vec4 タイプで使用できます。</p></li>
+<li><p># で始まる色(例えば、赤の場合は #f00 または #ff0000)。これにより、その色に対応する vec4 が作成されます。この色は、そのアルファチャンネルによって事前に乗算されます。</p></li>
+<li><p>テクスチャとして使用される <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> です。これがテクスチャのサンプリングに使用できる sampler2D を作成します。</p></li>
+</ul>
+<p>uniform の値を式やアクセス変数にはできませんが、テキスト置換を使用して、テキストシェーダタグまたはそのパラメータとして評価できる文字列を作成できます。</p>
+<p>最後に、テキストシェーダーは、| 演算子を使用して互いに組み合わせられます。例えば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"jitter:1.0, 3.0|wave"</span>
+</pre></div>
+</div>
+<p>これにより、 jitter と wave の両方のシェーダーがテキストに適用されます。これは、シェーダーが互いに互換性があり、同じ uniform を使用しない(または、リストの最後のシェーダーから値を取得して互いに互換性のある方法で uniform を使用する)場合にのみ機能します。</p>
+<p>テキストシェーダーの <cite>include_default</cite> が False に設定されていない限り、デフォルトのテキストシェーダーはスタイルまたはタグで指定されたテキストシェーダーと組み合わせられます。</p>
+</section>
+<section id="text-shader-callbacks">
+<h3>テキストシェーダーコールバック<a class="headerlink" href="#text-shader-callbacks" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="config.html#var-config.textshader_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.textshader_callbacks</span></code></a> 変数により、テキストシェーダーが適用されたときに実行されるコールバックを設定できます。これを使用して、設定に基づいてテキストシェーダーをカスタマイズできます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">persistent</span><span class="o">.</span><span class="n">dissolve_text</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">get_default_textshader</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">persistent</span><span class="o">.</span><span class="n">dissolve_text</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"dissolve"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"typewriter"</span>
+
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">default_textshader</span> <span class="o">=</span> <span class="s2">"default"</span>
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">textshader_callbacks</span><span class="p">[</span><span class="s2">"default"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_default_textshader</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="built-in-text-shaders">
+<h2>組み込みのテキストシェーダ<a class="headerlink" href="#built-in-text-shaders" title="Link to this heading"> link</a></h2>
+<p>Ren'Py には多数の組み込みテキストシェーダーが含まれています。</p>
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-dissolve">
+<span class="sig-name descname"><span class="pre">dissolve</span></span><a class="headerlink" href="#textshader-dissolve" title="Link to this definition"> link</a></dt>
+<dd><p>dissolve テキストシェーダは、先頭が最初にディゾルブし、末尾が最後にディゾルブするように、テキストをゆっくりとディゾルブして処理します。</p>
+<dl class="simple">
+<dt><cite>u__duration</cite> = 10.0</dt><dd><p>一度にアルファを変更する文字の数。 0 に設定すると、ディゾルブの波はテキスト上を 1 ピクセルずつ移動します。</p>
+</dd>
+</dl>
+<p>このシェーダを使用すると、デフォルトのテキスト シェーダが使用されなくなります。</p>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-flip">
+<span class="sig-name descname"><span class="pre">flip</span></span><a class="headerlink" href="#textshader-flip" title="Link to this definition"> link</a></dt>
+<dd><p>flip シェーダは、テキストを水平方向に反転させて、先頭が最初に反転し、終端が最後に反転するように、スローテキストを反転します。</p>
+<dl class="simple">
+<dt><cite>u__duration</cite> = 10.0</dt><dd><p>一度に反転する文字の数。 0 に設定すると、文字は即座に反転します。</p>
+</dd>
+</dl>
+<p>このシェーダを使用すると、デフォルトのテキスト シェーダが使用されなくなります。</p>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-jitter">
+<span class="sig-name descname"><span class="pre">jitter</span></span><a class="headerlink" href="#textshader-jitter" title="Link to this definition"> link</a></dt>
+<dd><p>jisster テキストシェーダは、テキストを通常描画される場所を基準にしてランダムな位置に移動します。位置はフレームごとに 1 回変わります。</p>
+<dl class="simple">
+<dt><cite>u__jitter</cite> = (3.0, 3.0)</dt><dd><p>テキストに適用するジッターの量 (ピクセル単位)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-linetexture">
+<span class="sig-name descname"><span class="pre">linetexture</span></span><a class="headerlink" href="#textshader-linetexture" title="Link to this definition"> link</a></dt>
+<dd><p>テキストにテクスチャを一度に 1 行ずつ乗算します。テクスチャはテキストの左側に揃えられます。テクスチャの垂直方向の中心はテキストのベースラインに揃えられています - つまりテクスチャの下半分のほとんどは見えなくなります</p>
+<dl class="simple">
+<dt><cite>u__texture</cite> = ...</dt><dd><p>テキストを乗算するテクスチャ。</p>
+</dd>
+<dt><cite>u__scale</cite> = (1.0, 1.0)</dt><dd><p>テクスチャをスケールする係数。たとえば、(1.0, 0.5) とすると、テクスチャの高さはそうでない場合の半分になります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="#textshader-offset" title="Link to this definition"> link</a></dt>
+<dd><p>offset テキスト シェーダは、テキストを一定の量だけ移動します。</p>
+<dl class="simple">
+<dt><cite>u__offset</cite> = (0.0, 0.0)</dt><dd><p>テキストを移動する量 (仮想ピクセル単位)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-slowalpha">
+<span class="sig-name descname"><span class="pre">slowalpha</span></span><a class="headerlink" href="#textshader-slowalpha" title="Link to this definition"> link</a></dt>
+<dd><p>slowalpha シェーダーは、 typewriter や dissolve などの他の低速テキストシェイダーとの併用を意図しています。これにより、まだ表示されていないテキストは非表示にならずに、アルファ値 <cite>u__alpha</cite> = 0.2 で描画されます。</p>
+<dl class="simple">
+<dt><cite>u__alpha</cite> = 0.2</dt><dd><p>まだ表示されていないテキストのアルファ値。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-texture">
+<span class="sig-name descname"><span class="pre">texture</span></span><a class="headerlink" href="#textshader-texture" title="Link to this definition"> link</a></dt>
+<dd><p>texture テキストシェーダは、テキストにそのテクスチャーの色を乗算します。これは、アウトライン文字やオフセット文字には適用されません。テクスチャはテキストの左上に揃えられます。</p>
+<dl class="simple">
+<dt><cite>u__texture</cite> = ...</dt><dd><p>テキストを乗算するテクスチャ。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-typewriter">
+<span class="sig-name descname"><span class="pre">typewriter</span></span><a class="headerlink" href="#textshader-typewriter" title="Link to this definition"> link</a></dt>
+<dd><p>typewriter テキストシェーダーは、テキストを一度に 1 文字ずつ表示し、タイプライターで入力しているかのように表示して、低速テキストを処理します。</p>
+<p>このシェーダを使用すると、デフォルトのテキスト シェーダが使用されなくなります。</p>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-wave">
+<span class="sig-name descname"><span class="pre">wave</span></span><a class="headerlink" href="#textshader-wave" title="Link to this definition"> link</a></dt>
+<dd><p>wave テキスト シェーダは、テキストを波状に上下に跳ね返らせます。</p>
+<dl class="simple">
+<dt><cite>u__amplitude</cite> = 5.0</dt><dd><p>テキストが移動する上下のピクセル数。</p>
+</dd>
+<dt><cite>u__frequency</cite> = 2.0</dt><dd><p>振動数。</p>
+</dd>
+<dt><cite>u__wavelength</cite> = 20.0</dt><dd><p>波のピーク間の文字数。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-zoom">
+<span class="sig-name descname"><span class="pre">zoom</span></span><a class="headerlink" href="#textshader-zoom" title="Link to this definition"> link</a></dt>
+<dd><p>zoom テキストシェーダは、低速テキストを処理して、初期サイズの <cite>u__zoom</cite> = 0.0 からフル サイズにズームインします。</p>
+<dl class="simple">
+<dt><cite>u__zoom</cite> = 0.0</dt><dd><p>文字が最初に表示開始されたときに適用する初期ズーム量。</p>
+</dd>
+<dt><cite>u__duration</cite> = 10.0</dt><dd><p>一度に反転する文字の数。 0 に設定すると、文字は即座に反転します。</p>
+</dd>
+</dl>
+<p>このシェーダを使用すると、デフォルトのテキスト シェーダが使用されなくなります。</p>
+</dd></dl>
+
+</section>
+<section id="creating-text-shaders">
+<h2>テキストシェーダの作成<a class="headerlink" href="#creating-text-shaders" title="Link to this heading"> link</a></h2>
+<p>テキストシェイダーは、 GPU 上で実行される GLSL プログラムです。これらのシェーダーは、関数 renpy.register_text_shader を使用して登録されます。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_textshader">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_textshader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shaders</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_slow_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_slow_duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redraw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redraw_when_slow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adjust_function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_textshader" title="Link to this definition"> link</a></dt>
+<dd><p>これにより、テキストシェーダーが作成され、 <cite>name</cite> という名前で登録されます。</p>
+<p>この関数は、次の引数を取ります。</p>
+<dl>
+<dt><cite>name</cite></dt><dd><p>これはテキストシェーダーの名前です。また、 textshader.`name` という名前のシェーダーパーツを登録するためにも使用されます。</p>
+</dd>
+<dt><cite>shaders</cite></dt><dd><p>テキストに適用するシェーダーパーツ。これは、文字列、または文字列のリストまたはタプルです。これは、 <a class="reference internal" href="model.html#renpy.register_shader" title="renpy.register_shader"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.register_shader()</span></code></a> またはこの関数で登録されたシェーダーパーツである必要があります。シェーダーパーツが '-' で始まる場合、それはシェーダーパーツの一覧から削除されます(たとえば、'-textshader.typewriter' はその部分を削除します)。</p>
+<p>なお、この関数で登録したシェーダーパーツには接頭辞 textshader. が付きますが、この関数で使用する場合は textshader. を指定する必要があります。</p>
+</dd>
+<dt><cite>extra_slow_time</cite></dt><dd><p>Ren'Py が算出する現在の秒間文字数超えた長時間の効果に追加する余分な時間です。これは、文字の遷移に既定の時間よりも時間がかかる可能性があるシェーダーに役立ちます。 True の場合、シェーダーは常に更新されます。</p>
+</dd>
+<dt><cite>extra_slow_duration</cite></dt><dd><p><cite>extra_slow_time</cite> に追加されますが、こちらは1文字あたりの時間に乗算して効果時間に追加する時間を所得します{1文字あたりの時間は 1 / (1秒あたりの文字数)です}。</p>
+</dd>
+<dt><cite>redraw</cite></dt><dd><p>すべての低速テキストが表示されて <cite>extra_slow_time</cite> が経過した後、テキストが再描画されるまでの時間(秒単位)です。</p>
+</dd>
+<dt><cite>redraw_when_slow</cite></dt><dd><p>低速テキストを表示中のそのテキストが再描画されるまでの時間 (秒単位)。</p>
+</dd>
+<dt><cite>include_default</cite></dt><dd><p>True の場合、このテキストシェーダーを直接使用すると、 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_textshader</span></code> と結合されます。</p>
+</dd>
+<dt><cite>adjust_function</cite></dt><dd><p>キーワード引数としてテキストシェーダーに渡されたオブジェクトとユニフォームを引数に呼び出される関数。この関数は、オブジェクトの <cite>extra_slow_time</cite>, <cite>extra_slow_duration</cite>, <cite>redraw</cite> および <cite>redraw_when_slow</cite> フィールドを設定できます。</p>
+</dd>
+<dt><cite>doc</cite></dt><dd><p>ドキュメント化情報を含む文字列。これは主に Ren'Py のドキュメントシステムを対象としています。</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">u_</span></code> で始まるキーワード引数はユニフォームとしてシェーダに渡され、 <code class="docutils literal notranslate"><span class="pre">#</span></code> で始まる文字列は色として解釈されます。ほとんどのユニフォームは <code class="docutils literal notranslate"><span class="pre">u__</span></code> で始まり、他のシェーダとの衝突を防ぐために <a class="reference internal" href="model.html#shader-local-variables"><span class="std std-ref">shader local variables</span></a> を使用します。</p>
+<p><cite>variables</cite> という名前のキーワード引数と、 <cite>fragment_</cite> または <cite>vertex_</cite> で始まるすべてのキーワード引数が <a class="reference internal" href="model.html#renpy.register_shader" title="renpy.register_shader"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.register_shader()</span></code></a> に渡され、シェーダーパーツが登録されます。</p>
+</dd></dl>
+
+<section id="variables-in-text-shaders">
+<h3>テキストシェーダーの変数<a class="headerlink" href="#variables-in-text-shaders" title="Link to this heading"> link</a></h3>
+<p>テキストシェーダーに提供したユニフォーム (通常は <code class="docutils literal notranslate"><span class="pre">u__</span></code> で始まる) に加えて、Ren'Py は以下の変数をテキストシェーダーで利用できるようにします。テキストシェーダーで変数を使用するには、変数を renpy.register_text_shader の <cite>variables</cite> 引数で宣言する必要があります。</p>
+<p>これらに加えて、 <a class="reference internal" href="model.html#model-uniforms"><span class="std std-ref">model uniforms と attributes</span></a> が利用可能です、特に <cite>a_position</cite>, <cite>a_tex_coord</cite>, <cite>u_time</cite>, <cite>u_random</cite> が便利です。</p>
+<section id="uniforms">
+<h4>Uniform<a class="headerlink" href="#uniforms" title="Link to this heading"> link</a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_depth</span></code></dt><dd><p>最前面からのテキストの深度です。最前面のテキストの深度は 0.0になり、1つ目のアウトラインや影は深度1.0、2つ目のアウトラインや影は深度2.0のようになります。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_main</span></code></dt><dd><p>これが 1.0 の場合、そのテキストはメインテキストです。これが 0.0 の場合、そのテキストはメインテキストのアウトラインまたは影です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_max_depth</span></code></dt><dd><p>u_text_depth の最大値。これは描画されるアウトラインと影の数です。 u_text_depth がこの値と等しい場合、そのテキストが最後のアウトラインまたはシャドウとなり、背景の描画に役立つ場合があります。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">u_text_offset</span></code></dt><dd><p>文字の中心からのテキストのオフセット。これは、x、y順の描画可能なピクセルです。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_outline</span></code></dt><dd><p>テキストの周りのアウトラインの幅。これは描画可能なピクセル単位で、テキストの端からアウトラインの端までの距離です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_slow_duration</span></code></dt><dd><p>低速テキストを表示するときの低速テキストの 1 文字の長さ。低速テキストを表示していない場合は 0.0。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_slow_time</span></code></dt><dd><p>低速テキスト効果の開始からの経過時間(秒単位)。これは、低速テキストが完了し、最大になるまでのみ増加します。ユーザーがクリックして低速テキストを終了すると、これは最大になります。低速テキストにのみ使用してください。時間経過と共に変化する必要のある他のエフェクトには u_time を使用してください。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_to_drawable</span></code></dt><dd><p>描画可能なピクセルに対する仮想ピクセルの比率。これにより仮想ピクセルから描画可能ピクセルに変換します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_to_virtual</span></code></dt><dd><p>仮想ピクセルに対する描画可能なピクセルの比率。これにより描画可能ピクセルから仮想ピクセルに変換します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sampler2D</span> <span class="pre">tex0</span></code></dt><dd><p>このテクスチャは現在の深度にレンダリングされたテキストを含みます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">res0</span></code></dt><dd><p>tex0 のの解像度 (描画可能なピクセル単位)。</p>
+</dd>
+</dl>
+</section>
+<section id="attributes">
+<h4>Attribute<a class="headerlink" href="#attributes" title="Link to this heading"> link</a></h4>
+<p>テキストを描画する場合、各頂点は 1 つのグリフに対応します。複数のグリフの頂点が位置を共有する場合がありますが、これらは異なる頂点としてシェーダーに渡されます。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_ascent</span></code></dt><dd><p>現在のグリフのフォントのベースラインからの上向きのオフセット (描画可能なピクセル単位)。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">a_text_center</span></code></dt><dd><p>グリフのベースラインの中心の位置 (描画可能なピクセル単位)。これは矩形の中心ではなく、ベースライン上、文字の中心の周りの点です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_descent</span></code></dt><dd><p>現在のグリフのフォントのベースラインからの下向きのオフセット (描画可能なピクセル単位)。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_index</span></code></dt><dd><p>描画される文字のインデックス。これは、最初の頂点では 0 で、頂点ごとに 1 ずつ増加します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">a_text_min_time</span></code></dt><dd><p>文字の頂点を表示するべき最小時間。左から右に表示する場合、これは左端の頂点が表示される時間です。 テキストの即時表示を意図しているが、 <code class="docutils literal notranslate"><span class="pre">u_text_slow_duration</span></code> が 0.0 でないとき、これは -3600.0 になります。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">a_text_max_time</span></code></dt><dd><p>文字の頂点を表示する最大時間。左から右に表示する場合、これは右端の頂点が表示される時間です。 テキストの即時表示を意図しているが、 <code class="docutils literal notranslate"><span class="pre">u_text_slow_duration</span></code> が 0.0 でないとき、これは -3600.0 になります。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_time</span></code></dt><dd><p>この頂点が表示されるべき時間。テキストの即時表示を意図しているが、 <code class="docutils literal notranslate"><span class="pre">u_text_slow_duration</span></code> が 0.0 でないとき、これは -3600.0 になります。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec4</span> <span class="pre">a_text_pos_rect</span></code></dt><dd><p>グリフを含む描画される矩形 (描画可能なピクセル単位)。これは、矩形の x、y、幅、高さを描画可能なピクセル単位で表した vec4 です。これを <code class="docutils literal notranslate"><span class="pre">res0</span></code> で割るとテクスチャ座標に変換できます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_pseudo_glyph</span></code></dt><dd><p>この頂点が pseudo-glyph の一部である場合は 1.0, それ以外の場合は 0.0 です。詳細については、以下を参照してください。</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="pseudo-glyphs">
+<h3>Pseudo-Glyphs<a class="headerlink" href="#pseudo-glyphs" title="Link to this heading"> link</a></h3>
+<p>Ren'Py は各行の最初と最後をカバーする擬似グリフを作成します。行が空白であれば、行全体をカバーする 1 つの擬似グリフが作成されます。これらの擬似グリフは、アウトラインが現在の行の上または下にはみ出て及ぶ可能性のある領域をカバーする必要があります。</p>
+</section>
+<section id="example">
+<h3>例<a class="headerlink" href="#example" title="Link to this heading"> link</a></h3>
+<p>これは、表示時にテキストを回転させるテキストシェーダーの例です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">adjust_extra_slow_time</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">u__delay</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Adjusts a text shader's extra slow time to support the spinning text shader.</span>
+<span class="sd">        """</span>
+        <span class="n">ts</span><span class="o">.</span><span class="n">extra_slow_time</span> <span class="o">=</span> <span class="n">u__delay</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_textshader</span><span class="p">(</span>
+        <span class="s2">"spin"</span><span class="p">,</span>
+        <span class="n">adjust_function</span> <span class="o">=</span> <span class="n">adjust_extra_slow_time</span><span class="p">,</span>
+
+        <span class="n">variables</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">        uniform float u__delay;</span>
+<span class="s2">        uniform float u__offset;</span>
+<span class="s2">        uniform float u_text_slow_time;</span>
+<span class="s2">        attribute vec2 a_text_center;</span>
+<span class="s2">        attribute float a_text_min_time;</span>
+<span class="s2">        """</span><span class="p">,</span>
+
+        <span class="n">vertex_50</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">        float l__angle = clamp((u_text_slow_time - a_text_min_time) / u__delay, 0.0, 1.0) * 2.0 * 3.1415926536;</span>
+<span class="s2">        float l__sin = sin(l__angle);</span>
+<span class="s2">        float l__cos = cos(l__angle);</span>
+
+<span class="s2">        gl_Position.y -= u__offset;</span>
+<span class="s2">        gl_Position.xy -= a_text_center;</span>
+<span class="s2">        gl_Position = vec4(</span>
+<span class="s2">            gl_Position.x * l__cos - gl_Position.y * l__sin,</span>
+<span class="s2">            gl_Position.x * l__sin + gl_Position.y * l__cos,</span>
+<span class="s2">            gl_Position.z,</span>
+<span class="s2">            gl_Position.w</span>
+<span class="s2">            );</span>
+<span class="s2">        gl_Position.xy += a_text_center;</span>
+<span class="s2">        gl_Position.y += u__offset;</span>
+<span class="s2">        """</span><span class="p">,</span>
+
+        <span class="n">u__delay</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">u__offset</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>これは、次のスクリプトで使用できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">default_textshader</span> <span class="o">=</span> <span class="s2">"typewriter"</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="s2">"This is a test of the {shader=spin:0.5:-5}spin{/shader} text shader."</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mouse.html" class="btn btn-neutral float-left" title="カスタムマウスカーソル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="launcher.html" class="btn btn-neutral float-right" title="ランチャー" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

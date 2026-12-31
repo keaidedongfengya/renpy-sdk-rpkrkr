@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>可視組件 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/displayables.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="變換" href="transforms.html">
+    <link rel="prev" title="多語言支持" href="translation.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">可視組件</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#images">圖像</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Image"><code class="docutils literal notranslate"><span class="pre">Image()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#svg">SVG圖片</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#image-like-displayables">類圖像的可視組件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#AlphaMask"><code class="docutils literal notranslate"><span class="pre">AlphaMask()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Borders"><code class="docutils literal notranslate"><span class="pre">Borders()</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#padding"><code class="docutils literal notranslate"><span class="pre">padding</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#Composite"><code class="docutils literal notranslate"><span class="pre">Composite()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Crop"><code class="docutils literal notranslate"><span class="pre">Crop()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#DynamicImage"><code class="docutils literal notranslate"><span class="pre">DynamicImage()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Flatten"><code class="docutils literal notranslate"><span class="pre">Flatten()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Frame"><code class="docutils literal notranslate"><span class="pre">Frame()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Null"><code class="docutils literal notranslate"><span class="pre">Null()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Solid"><code class="docutils literal notranslate"><span class="pre">Solid()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Tile"><code class="docutils literal notranslate"><span class="pre">Tile()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#gui-text-displayables">文本組件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dynamic-displayables">動態可視組件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ConditionSwitch"><code class="docutils literal notranslate"><span class="pre">ConditionSwitch()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#DynamicDisplayable"><code class="docutils literal notranslate"><span class="pre">DynamicDisplayable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ShowingSwitch"><code class="docutils literal notranslate"><span class="pre">ShowingSwitch()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#layer-displayables">圖層可視組件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Layer"><code class="docutils literal notranslate"><span class="pre">Layer</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#layout-boxes-and-grids">布局框和坐標系</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Fixed"><code class="docutils literal notranslate"><span class="pre">Fixed()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#HBox"><code class="docutils literal notranslate"><span class="pre">HBox()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#VBox"><code class="docutils literal notranslate"><span class="pre">VBox()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Grid"><code class="docutils literal notranslate"><span class="pre">Grid()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#effects">特效</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#AlphaBlend"><code class="docutils literal notranslate"><span class="pre">AlphaBlend()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#image-manipulators">圖像處理器</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#placeholders">占位組件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Placeholder"><code class="docutils literal notranslate"><span class="pre">Placeholder()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#displayable-prefixes">可視組件前綴</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#displayable-see-also">其他參考</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../displayables.html">English</a> <a lang="zh-CN" href="../zh-CN/displayables.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/displayables.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">可視組件</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/displayables.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../displayables.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="displayables">
+<span id="id1"></span><h1>可視組件<a class="headerlink" href="#displayables" title="Link to this heading"></a></h1>
+<p>可視組件是一類可以向用戶顯示的對象。Ren’Py可視組件具有多種用途。</p>
+<ul class="simple">
+<li><p>使用image語句聲明一個圖像名。</p></li>
+<li><p>使用screen language add語句添加至界面(screen)。</p></li>
+<li><p>聲明某個配置變數。</p></li>
+<li><p>聲明某個樣式特性。</p></li>
+</ul>
+<p>當Ren’Py函數或者變數需要一個可視組件時，總共可用的東西有5種：</p>
+<ul class="simple">
+<li><p>典型的可視組件(displayable)對象，透過調用本章後面提到的某些函數創建。</p></li>
+<li><p>一個帶英文冒號 <code class="docutils literal notranslate"><span class="pre">:</span></code> 的字串。很少使用，詳見下面 <a class="reference internal" href="#displayable-prefixes"><span class="std std-ref">可視組件前綴</span></a> 部分。</p></li>
+<li><p>一個帶英文句號(.)的字串。該字串在傳入 <a class="reference internal" href="#Image" title="Image"><code class="xref py py-func docutils literal notranslate"><span class="pre">Image()</span></code></a> 函數後被作為一個檔案名處理。</p></li>
+<li><p>一種顏色。可能是十六進製表示的顏色字串格式——比如 “#rgb”、“#rgba”、“#rrggbb”或“#rrggbbaa”，可能是一個 <a class="reference internal" href="color_class.html#Color" title="Color"><code class="xref py py-class docutils literal notranslate"><span class="pre">Color</span></code></a>，也可能是一個(r, g, b, a)格式的元組，元組中每個元素的值都位於0到255的閉區間內。顏色會被傳入 <a class="reference internal" href="#Solid" title="Solid"><code class="xref py py-func docutils literal notranslate"><span class="pre">Solid()</span></code></a> 函數。</p></li>
+<li><p>一個圖像名。所有字串拼接後，引用某個使用image語句定義的圖像。圖像名可以由image語句定義，或者從 <a class="reference internal" href="displaying_images.html#images-directory"><span class="std std-ref">images目錄</span></a> 中自動定義。</p></li>
+<li><p>一個列表。如果提供的是一個列表，列表中的物件(item)會按後面描述的方式展開，並逐個檢查是否能匹配到某個檔案名或圖像名。如果匹配成功，列表物件展開會停止，匹配到的內容會按照剛才提到的幾種方式處理。</p></li>
+</ul>
+<p>字串中允許存在一個或多個用方括號包含的帶替換內容，比如“eileen [mood]”和“eileen_[outfit]_[mood].png”這樣形式的。一旦出現了類似的字串，引擎就會創建出動態圖像。動態圖像在每次互動行為(比如say語句和菜單)開始階段，具有
+<a class="reference internal" href="text.html#text-interpolation"><span class="std std-ref">文本內插</span></a> 的行為表現。最終生成的字串會按照上文提到的規則處理。</p>
+<p>如果某個字串含有一個子字串 “[prefix_”] ，就會使用當前可視組件關聯樣式的前綴替換該子字串。</p>
+<section id="images">
+<span id="id2"></span><h2>圖像<a class="headerlink" href="#images" title="Link to this heading"></a></h2>
+<p>最常見的可視組件是通過載入硬碟上的一個文件並顯示的圖像(image)。由於圖像是如此常用，所以每當某個上下文中某字串給出了一個檔案名，並需要將這個文件用作可視組件時，引擎就會自動創建一個圖像(image)對象。唯一需要直接使用圖像(image)對象的情況是，你想創建一個帶樣式特性的圖像。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Image">
+<span class="sig-name descname"><span class="pre">Image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimize_bounds</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oversample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">96</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Image" title="Link to this definition"></a></dt>
+<dd><p>從文件中載入一個圖像。 <cite>filename</cite> 是一個字串，表示載入的檔案名。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>應該是一個圖片檔案名，包括副檔名。</p>
+</dd>
+<dt><cite>optimize_bounds</cite></dt><dd><p>若為True，圖片在一個不透明像素構成的包圍框(bounding box)內的部分才會載入到視訊記憶體中。
+(只有將圖片作為著色器輸入時，才可能需要將該項設置為False。)</p>
+</dd>
+<dt><cite>oversample</cite></dt><dd><p>若該參數大於1，表示圖像需要過採樣(oversample)，實際像質數比邏輯尺寸大。
+例如解析度為2048×2048，過採樣率為2的圖片文件，在各種布局計算時都當作1024×1024大小的圖片。</p>
+</dd>
+<dt><cite>dpi</cite></dt><dd><p>SVG圖片的DPI。預設值為96。增大該參數可以把SVG圖片渲染得更大，反之則渲染得更小。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="RawTexture">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RawTexture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">premultiply</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#RawTexture" title="Link to this definition"></a></dt>
+<dd><p>把圖像載入為紋理，保留原來的邊界。</p>
+<dl class="simple">
+<dt><cite>premultiply</cite></dt><dd><p>設為 False 時，載入紋理時不預乘透明度，顏色通道不經修改就傳入著色器。適用于法線貼圖等存放資料的紋理，因為其中的顏色分量不應按透明度縮放。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 這兩行等價。</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="o">=</span> <span class="s2">"logo.png"</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">)</span>
+
+<span class="c1"># 使用Image()允許我們指定一個默認位置截取某個圖像的一部分。</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="n">right</span> <span class="o">=</span> <span class="n">Image</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>以下四種是推薦使用的圖片檔案格式：</p>
+<ul class="simple">
+<li><p>AVIF</p></li>
+<li><p>Webp</p></li>
+<li><p>Png</p></li>
+<li><p>Jpg</p></li>
+</ul>
+<p>推薦的向量圖檔案格式：</p>
+<ul class="simple">
+<li><p>SVG</p></li>
+</ul>
+<p>沒有動畫的Gif文件和Bmp文件也是支持的，但已經不推薦用在本世代遊戲中。</p>
+<p>從硬碟載入文件，解碼圖像並將圖像繪製到螢幕上，這一系列工作耗時比較長。因此載入過程需要幾十甚至上百毫秒的話，就無法提供一個可接受的幀率，並會讓用戶覺得惱怒。</p>
+<p>因為圖像是一個固定尺寸，在大多數情況下都不會更改圖像的可視區域，所以可以在圖像真正使用之前提前載入，並放入記憶體的圖片快取中。圖片解碼並放入快取之後，就可以很高效地繪製在螢幕上了。</p>
+<p>Ren’Py會預測未來使用的圖像，載入文件後先放入圖像快取備用。當圖像快取空間不足時，Ren’Py會先刪除不會再被使用到的那些圖像。</p>
+<p>默認情況下，Ren’Py會預先快取相當於8個界面大小的圖像數據。(如果你的界面解析度是800×600，那一個界面大小相當於一張800×600的圖像，兩張400×600的圖像，以此類推。)這個值可以通過 :var:config.image_cache_size 配置項修改。</p>
+<p>儘管精確的數值取決於規則細節，並且也存在一些明確的標準。一個最基礎的規則是，圖像快取中的每一個像素，都占用4個字長的主記憶體和4個字長的視訊記憶體。</p>
+</section>
+<section id="svg">
+<span id="svg-images"></span><h2>SVG圖片<a class="headerlink" href="#svg" title="Link to this heading"></a></h2>
+<p>Ren’Py支持SVG 1.0標準的圖片，使用的是NanoSVG庫。一些 <strong>不支持</strong> 的功能特性如下：</p>
+<ul class="simple">
+<li><p>文本類元素直接忽略。如果文本已轉換為路徑(path)，則可以渲染出來。</p></li>
+<li><p>內嵌的點陣圖(bitmap)直接忽略。</p></li>
+<li><p>內建腳本直接忽略。</p></li>
+<li><p>動畫直接忽略。</p></li>
+</ul>
+<p>NanoSVG庫支持的功能特性詳見 <a class="reference external" href="https://core.tcl-lang.org/tips/doc/trunk/tip/507.md">這裡</a> 。</p>
+<p>推薦將所有SVG圖片中無法渲染的內容都轉換為路徑(path)。</p>
+<p>Ren’Py渲染SVG圖片時假設虛擬界面的解析度為96dpi.
+如果窗口拉大或縮小，SVG圖片將等比縮放，<a class="reference internal" href="displaying_images.html#oversampling"><span class="std std-ref">過採樣</span></a> 會用於確保圖片能以正確的虛擬尺寸渲染。</p>
+<p>SVG圖片在縮放後依然能保持銳度。</p>
+</section>
+<section id="image-like-displayables">
+<span id="id4"></span><h2>類圖像的可視組件<a class="headerlink" href="#image-like-displayables" title="Link to this heading"></a></h2>
+<p>我們將這些可視組件稱作“類圖像”，是因為他們占用界面中的一塊矩形區域但不會對輸入做任何反應。
+有別於通常的圖像，這些“類圖像”可以調整尺寸填充某個區域(Frame、Tile、Solid)，或者允許用戶指定尺寸(Composite、Crop、Null)。這些“類圖像”不是圖像處理器(Image Manipulator)。</p>
+<p>類圖像可視組件使用 <a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a>。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="AlphaMask">
+<span class="sig-name descname"><span class="pre">AlphaMask</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mask</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#AlphaMask" title="Link to this definition"></a></dt>
+<dd><p>可視組件使用入參 <em>child</em> 作為自身的顏色，其alpha通道值使用 <em>child</em> 的alpha通道值與 <em>mask</em> 的乘積。因此，該可視組件具有 <em>child</em> 同樣的顏色，當 <em>child</em> 或 <em>mask</em> 之一是透明的情況下該組件也是透明，當 <em>child</em> 和 <em>mask</em> 都不透明的情況下該組件才不透明。</p>
+<p><em>child</em> 和 <em>mask</em> 可以是任意可視組件。AlphaMask的尺寸是 <em>child</em> 和 <em>mask</em> 的重疊區域尺寸。</p>
+<p>需要注意，該函數與im.AlphaMask()使用不同的入參，im.AlphaMask()還使用入參mask的顏色通道。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Borders">
+<span class="sig-name descname"><span class="pre">Borders</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">left</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_left</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_right</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pad_bottom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Borders" title="Link to this definition"></a></dt>
+<dd><p>border對象提供邊界(border)尺寸和碼放(tile)給 <a class="reference internal" href="#Frame" title="Frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">Frame()</span></code></a> 對象。其也可以提供填充( <a class="reference internal" href="#padding" title="padding"><code class="xref py py-func docutils literal notranslate"><span class="pre">padding()</span></code></a> )資訊，用於帶填充特性的窗口(window)或者框架(frame)。</p>
+<dl class="simple">
+<dt><cite>left top right bottom</cite></dt><dd><p>這些參數提供的某個框架(frame)需要使用的插入尺寸，以及各條邊的填充(padding)邊界。這些值應該是0或者正整數。</p>
+</dd>
+<dt><cite>pad_left pad_top pad_right pad_bottom</cite></dt><dd><p>這些參數會添加到各條邊填充(padding)的值，可以是正整數或負整數。(例如，如果 <em>left</em> 是5， <em>pad_left</em> 是-3，那麼最終的填充(padding)值就是2。)</p>
+</dd>
+</dl>
+<p>填充(padding)資訊是一個欄位(field)：</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="padding">
+<span class="sig-name descname"><span class="pre">padding</span></span><a class="headerlink" href="#padding" title="Link to this definition"></a></dt>
+<dd><p>這是一個4元素的元組，包含了矩形4條邊的填充(padding)資訊。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Composite">
+<span class="sig-name descname"><span class="pre">Composite</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Composite" title="Link to this definition"></a></dt>
+<dd><p>這個函數使用其他可視組件合成並創建一個新的可視組件。新可視組件的尺寸由 <em>size</em> 決定。 <em>size</em> 是一個(width, height)形式的元組，兩個元素分別表示寬度和高度。</p>
+<p>保留的固定位置參數用於放置LiveComposite中的圖像。保留的固定位置參數應該是由兩個數據構成的組。組中的第一個元素是一個(x, y)形式的元組；第二個元素是合成用的可視組件，使用前一個元素表示的位置進行合成。</p>
+<p>可視組件的合成順序為從後往前。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">composite</span> <span class="o">=</span> <span class="n">Composite</span><span class="p">(</span>
+    <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">600</span><span class="p">),</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"body.png"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="s2">"clothes.png"</span><span class="p">,</span>
+    <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="s2">"expression.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Crop">
+<span class="sig-name descname"><span class="pre">Crop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">child</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Crop" title="Link to this definition"></a></dt>
+<dd><p>這個函數使用 <em>rect</em> 剪裁 <em>child</em> 並創建一個新的可視組件。 <em>rect</em> 是一個(x, y, width, height)形式的元組。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">cropped</span> <span class="o">=</span> <span class="n">Crop</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">300</span><span class="p">),</span> <span class="s2">"eileen happy"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="DynamicImage">
+<span class="sig-name descname"><span class="pre">DynamicImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DynamicImage" title="Link to this definition"></a></dt>
+<dd><p>動態圖像是一種可視組件，這個組件包含文本內插(text interpolation)字串。那些待內插的文本內容補完後就能生成一個新的可視組件對象。每一項互動行為開始後都會執行文本內插補完字串。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Flatten">
+<span class="sig-name descname"><span class="pre">Flatten</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Flatten" title="Link to this definition"></a></dt>
+<dd><p>該對象將可能由多個紋理組成的入參 <em>child</em> ，壓成單個紋理。</p>
+<p>某些操作，比如變換特性alpha，會應用到最終構成可視組件的每一個紋理上。最終的可視組件會剔除錯誤結果，比如界面上的紋理有重疊。Flatten對象根據多個紋理創建單個紋理的時，能避免這些問題。</p>
+<p>Flatten是一個性能消耗高昂的操作，應該在必要的情況下才使用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Frame">
+<span class="sig-name descname"><span class="pre">Frame</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">left</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Frame" title="Link to this definition"></a></dt>
+<dd><p>Frame是一個可視組件，可以調整圖像尺寸使其匹配某個可用區域，同時也保存其邊界(border)的寬度和高度。Frame通常用於窗口(window)或按鈕(button)的背景。</p>
+<p>(譯者註：中文裡類似該組件的圖像處理方式為“九宮格”。)</p>
+<figure class="align-default" id="id14">
+<img alt="_images/frame_example.png" src="_images/frame_example.png">
+<figcaption>
+<p><span class="caption-text">使用框架(frame)將圖像增大為原尺寸的兩倍。</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<dl class="simple">
+<dt><cite>image</cite></dt><dd><p>一個可以被框架(frame)調整尺寸的圖像處理器。</p>
+</dd>
+<dt><cite>left</cite></dt><dd><p>左邊框的邊界(border)尺寸。此入參也可以是一個 <code class="xref py py-func docutils literal notranslate"><span class="pre">Border()</span></code> 對象，這種情況下其他幾個參數也都被這個Border對象一塊代替。</p>
+</dd>
+<dt><cite>top</cite></dt><dd><p>上面框的邊界(border)尺寸。</p>
+</dd>
+<dt><cite>right</cite></dt><dd><p>右邊框的邊界(border)尺寸。如果為None，則默認與  <em>left</em> 一樣。</p>
+</dd>
+<dt><cite>bottom</cite></dt><dd><p>下面框的邊界(border)尺寸。如果為None，則默認與  <em>top</em> 一樣。</p>
+</dd>
+<dt><cite>tile</cite></dt><dd><p>若該值為True，使用碼放(tile)形式重新調整圖像區域尺寸，否則使用縮放(scale)形式。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 文本窗口過小時重新調整背景尺寸</span>
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">style</span><span class="o">.</span><span class="k">window</span><span class="o">.</span><span class="na">background</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"frame.png"</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Null">
+<span class="sig-name descname"><span class="pre">Null</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Null" title="Link to this definition"></a></dt>
+<dd><p>在界面上創建一個空框(box)的可視組件。框的尺寸由 <em>width</em> 和 <em>height</em> 控制。這個對象用在某個可視組件需要一個子組件且找不到合適的子組件時，或者在box裡充當空白。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">logo</span> <span class="n">spaced</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="n">Null</span><span class="p">(</span><span class="na">width</span><span class="o">=</span><span class="mi">100</span><span class="p">),</span> <span class="s2">"logo.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Solid">
+<span class="sig-name descname"><span class="pre">Solid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Solid" title="Link to this definition"></a></dt>
+<dd><p>將聲明的顏色 <em>color</em> 填滿自身所有區域的可視組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">white</span> <span class="o">=</span> <span class="n">Solid</span><span class="p">(</span><span class="s2">"#fff"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Tile">
+<span class="sig-name descname"><span class="pre">Tile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'tile'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Tile" title="Link to this definition"></a></dt>
+<dd><p>將 <em>child</em> 以碼放形式填充整個可視組件區域。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">bg</span> <span class="n">tile</span> <span class="o">=</span> <span class="n">Tile</span><span class="p">(</span><span class="s2">"bg.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="gui-text-displayables">
+<span id="id5"></span><h2>文本組件<a class="headerlink" href="#gui-text-displayables" title="Link to this heading"></a></h2>
+<p>參見 <a class="reference internal" href="text.html#text-displayables"><span class="std std-ref">文本組件</span></a> 。</p>
+</section>
+<section id="dynamic-displayables">
+<span id="id6"></span><h2>動態可視組件<a class="headerlink" href="#dynamic-displayables" title="Link to this heading"></a></h2>
+<p>動態可視組件會基於遊戲狀態顯示一個子組件。</p>
+<p>需要注意，動態可視組件總是顯示它們的當前狀態。因此，動態可視組件參與轉場(transition)。(準確的說，轉場過程中動態可視組件總是顯示同樣的東西。)</p>
+<p>根據設計，動態可視組件用於從定義到離開界面都很少改變的要素(比如自訂角色系統)，而不是用於經常變化的內容，比如角色表情。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="ConditionSwitch">
+<span class="sig-name descname"><span class="pre">ConditionSwitch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ConditionSwitch" title="Link to this definition"></a></dt>
+<dd><p>基於Python條件表達式，改變自身顯示內容的可視組件。固定位置入參應該是一組兩個值的形式，每組分別包含：</p>
+<ul class="simple">
+<li><p>包含Python表達式語句的字串。</p></li>
+<li><p>當條件表達式為True時顯示的組件。</p></li>
+</ul>
+<p>第一條為True的條件表達式會顯示自己的可視組件，所以需要保證至少一個條件表達式永遠為True。</p>
+<p>這裡使用的條件表達式不應該有明顯的副作用。</p>
+<dl class="simple">
+<dt><cite>predict_all</cite></dt><dd><p>若為True，當顯示可視組件時，所有可能的可視組件都會提前快取。若為False，只載入當前條件表達式的可視組件。若為None，使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.conditionswitch_predict_all()</span></code> 的配置。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">jill</span> <span class="o">=</span> <span class="n">ConditionSwitch</span><span class="p">(</span>
+    <span class="s2">"jill_beers &gt; 4"</span><span class="p">,</span> <span class="s2">"jill_drunk.png"</span><span class="p">,</span>
+    <span class="s2">"True"</span><span class="p">,</span> <span class="s2">"jill_sober.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DynamicDisplayable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DynamicDisplayable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">function</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DynamicDisplayable" title="Link to this definition"></a></dt>
+<dd><p>基於某個Python函數可以改變自身子組件的可視組件，作用範圍貫穿於某次互動行為。
+此類對象不能使用任何特性，因為其布局是由子組件的特性所決定。</p>
+<dl>
+<dt><cite>function</cite></dt><dd><p>該入參是一個函數，調用時可使用以下參數：</p>
+<ul class="simple">
+<li><p>可視組件的顯示時間。</p></li>
+<li><p>具有相同標籤(tag)的任意可視組件的顯示時間。</p></li>
+<li><p>任何固定位置的或關鍵字入參用於DynamicDisplayable類對象。</p></li>
+</ul>
+<p>並返回一個(d, redraw)元組。這個元組中：</p>
+<ul class="simple">
+<li><p><cite>d</cite> 是需要顯示的可視組件。</p></li>
+<li><p><cite>redraw</cite> 是再次調用該函數的間隔等待時間，如果是空值(None)的話就不會再次調用函數直到下次互動行為。</p></li>
+</ul>
+<p>每次互動後，<cite>function</cite> 函數都會被調用。</p>
+</dd>
+</dl>
+<p>有一個特殊情況，<cite>function</cite> 可能是一個Python字串並可以等效為一個可視組件。在那種情況下，每個互動行為中function都只能運行一次。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 顯示一個從5到0的倒數計時，每十分之一秒更新直到計時結束。</span>
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">show_countdown</span><span class="p">(</span><span class="n">st</span><span class="p">,</span> <span class="k">at</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">st</span> <span class="o">&gt;</span> <span class="mf">5.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">Text</span><span class="p">(</span><span class="s2">"0.0"</span><span class="p">),</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">d</span> <span class="o">=</span> <span class="n">Text</span><span class="p">(</span><span class="s2">"</span><span class="si">{:.1f}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="mf">5.0</span> <span class="o">-</span> <span class="n">st</span><span class="p">))</span>
+            <span class="k">return</span> <span class="n">d</span><span class="p">,</span> <span class="mf">0.1</span>
+
+<span class="k">image</span> <span class="n">countdown</span> <span class="o">=</span> <span class="n">DynamicDisplayable</span><span class="p">(</span><span class="n">show_countdown</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ShowingSwitch">
+<span class="sig-name descname"><span class="pre">ShowingSwitch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ShowingSwitch" title="Link to this definition"></a></dt>
+<dd><p>基於目前界面上正在顯示圖像，能更改自身顯示內容的可視組件。固定位置入參應該是一組兩個值的形式，每組分別包含：</p>
+<ul class="simple">
+<li><p>一個指定圖像名的字串，或者用None表示默認圖像。</p></li>
+<li><p>在條件表達式為True時使用的可視組件。</p></li>
+</ul>
+<p>默認圖像需要提前指定。</p>
+<dl class="simple">
+<dt><cite>predict_all</cite></dt><dd><p>若為True，當顯示可視組件時，所有可能的可視組件都會提前快取。若為False，只載入當前條件表達式的可視組件。若為None，使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.conditionswitch_predict_all()</span></code> 的配置。</p>
+</dd>
+</dl>
+<p>ShowingSwitch的一個用途是，根據角色感情更改角色邊欄頭像。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span>
+    <span class="n">show_side_image</span><span class="o">=</span><span class="n">ShowingSwitch</span><span class="p">(</span>
+        <span class="s2">"eileen happy"</span><span class="p">,</span> <span class="n">Image</span><span class="p">(</span><span class="s2">"eileen_happy_side.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="s2">"eileen vhappy"</span><span class="p">,</span> <span class="n">Image</span><span class="p">(</span><span class="s2">"eileen_vhappy_side.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="kc">None</span><span class="p">,</span> <span class="n">Image</span><span class="p">(</span><span class="s2">"eileen_happy_default.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">),</span>
+        <span class="p">)</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="layer-displayables">
+<span id="id7"></span><h2>圖層可視組件<a class="headerlink" href="#layer-displayables" title="Link to this heading"></a></h2>
+<p>圖層可視組件會基於遊戲的某些狀態值在某個圖層上顯示內容。
+圖層可視組件設計為與 <a class="reference internal" href="config.html#var-config.detached_layers"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.detached_layers</span></code></a> 協同使用。</p>
+<p>圖層可視組件與動態可視組件類似，圖層顯示的內容由當前狀態值決定。
+因此，圖層可視組件不受轉場效果的影響。除非某個轉場指定目標就是圖層可視組件對應的圖層。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Layer">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Layer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Layer" title="Link to this definition"></a></dt>
+<dd><p>該類可以讓某個圖層像可視組件一樣覆蓋在其他圖層上。設計為與獨立圖層(detached layer)協同使用。</p>
+<p>不能把圖層覆蓋在自身上。</p>
+<dl>
+<dt><cite>layer</cite></dt><dd><p>需要顯示的圖層。</p>
+</dd>
+<dt><cite>clipping</cite></dt><dd><p>若為False，圖層內容可以超過自身範圍的部分依然顯示。否則超出範圍的部分將被剪裁。</p>
+<p>配置項config.layer_clipping的值會覆蓋此參數的值。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 定義一個新的名為broadcast的獨立圖層</span>
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">detached_layers</span> <span class="o">+=</span> <span class="p">[</span> <span class="s2">"broadcast"</span> <span class="p">]</span>
+
+<span class="c1"># 定義一個新的名為tv的圖層可視組件，用於顯示圖層broadcast的內容</span>
+<span class="k">image</span> <span class="n">tv</span> <span class="o">=</span> <span class="n">Window</span><span class="p">(</span><span class="n">Layer</span><span class="p">(</span><span class="s2">"broadcast"</span><span class="p">),</span> <span class="na">background</span><span class="o">=</span><span class="s1">'#000'</span><span class="p">,</span> <span class="na">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+
+<span class="k">image</span> <span class="n">living_room</span> <span class="o">=</span> <span class="n">Placeholder</span><span class="p">(</span><span class="s1">'bg'</span><span class="p">,</span> <span class="k">text</span><span class="o">=</span><span class="s1">'living_room'</span><span class="p">)</span>
+<span class="k">image</span> <span class="n">studio</span> <span class="o">=</span> <span class="n">Solid</span><span class="p">(</span><span class="s1">'7c7'</span><span class="p">)</span>
+<span class="k">image</span> <span class="n">eileen</span> <span class="o">=</span> <span class="n">Placeholder</span><span class="p">(</span><span class="s1">'girl'</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">example</span><span class="p">:</span>
+    <span class="k">pause</span>
+
+    <span class="c1"># 設置broadcast圖層的場景</span>
+    <span class="k">scene</span> <span class="n">studio</span> <span class="k">onlayer</span> <span class="n">broadcast</span>
+    <span class="k">with</span> <span class="kc">None</span>
+
+    <span class="c1"># 開啟新場景living_room</span>
+    <span class="k">scene</span> <span class="n">living_room</span>
+
+    <span class="c1"># 在螢幕右下角顯示圖層可視組件tv</span>
+    <span class="k">show</span> <span class="n">tv</span><span class="p">:</span>
+      <span class="na">align</span> <span class="p">(</span><span class="mf">.75</span><span class="p">,</span> <span class="mf">.75</span><span class="p">)</span> <span class="na">zoom</span> <span class="mf">.3</span>
+
+    <span class="c1"># 在broadcast圖層顯示Eileen</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="k">onlayer</span> <span class="n">broadcast</span>
+
+    <span class="c1"># 以dissolve轉場進入living room場景，同時Eillen從畫面右側進入。</span>
+    <span class="k">with</span> <span class="p">{</span><span class="s1">'master'</span><span class="p">:</span> <span class="n">dissolve</span><span class="p">,</span> <span class="s1">'broadcast'</span><span class="p">:</span> <span class="n">moveinright</span><span class="p">}</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+</section>
+<section id="layout-boxes-and-grids">
+<span id="id8"></span><h2>布局框和坐標系<a class="headerlink" href="#layout-boxes-and-grids" title="Link to this heading"></a></h2>
+<p>布局框是在界面上設置其子組件布局的可視組件。其可以使用水平布局或者垂直布局，也可以使用標準位置算法設置布局。</p>
+<p>框式可視組件可以使用任意數量的固定位置參數和關鍵字參數。固定位置參數會被以子組件的形式加入框體中。關鍵字參數則是應用於框體的各種樣式特性。</p>
+<p>框體使用 <a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a> 和 <a class="reference internal" href="style_properties.html#box-style-properties"><span class="std std-ref">方框(box)樣式特性</span></a>。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Fixed">
+<span class="sig-name descname"><span class="pre">Fixed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Fixed" title="Link to this definition"></a></dt>
+<dd><p>充滿整個界面的框體。該框體成員的布局順序從後往前，使用自身的位置特性控制顯示位置。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="HBox">
+<span class="sig-name descname"><span class="pre">HBox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#HBox" title="Link to this definition"></a></dt>
+<dd><p>框體內成員布局順序從左到右。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VBox">
+<span class="sig-name descname"><span class="pre">VBox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#VBox" title="Link to this definition"></a></dt>
+<dd><p>框體內成員布局順序從上到下。</p>
+</dd></dl>
+
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 顯示兩個logo，分別位於左邊和右邊。</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="k">hbox</span> <span class="o">=</span> <span class="n">HBox</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="s2">"logo.png"</span><span class="p">)</span>
+
+<span class="c1"># 顯示兩個logo, 一個在另一個上方。</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="k">vbox</span> <span class="o">=</span> <span class="n">VBox</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="s2">"logo.png"</span><span class="p">)</span>
+
+<span class="c1"># 顯示兩個logo。</span>
+<span class="c1"># 由於默認情況下，其他位置顯示的圖像與界面左上方顯示的一致，</span>
+<span class="c1"># 我們需要使用其他圖片替換那些不需要logo的地方。</span>
+<span class="k">image</span> <span class="n">logo</span> <span class="k">fixed</span> <span class="o">=</span> <span class="n">Fixed</span><span class="p">(</span>
+    <span class="n">Image</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">0.0</span><span class="p">),</span>
+    <span class="n">Image</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="na">xalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="na">yalign</span><span class="o">=</span><span class="mf">1.0</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>坐標布局會在界面上建立一個坐標系，並顯示其子組件。其使用
+<a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a> 和 <a class="reference internal" href="style_properties.html#style-property-spacing"><code class="xref std std-propref docutils literal notranslate"><span class="pre">spacing</span></code></a> 樣式特性。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Grid">
+<span class="sig-name descname"><span class="pre">Grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Grid" title="Link to this definition"></a></dt>
+<dd><p>在一個坐標繫中布局可視組件。前兩個固定位置參數分別對應坐標中的列號和行號。固定位置參數的 <em>columns * rows</em> 給定了坐標系中所能容納的可視組件總數。</p>
+</dd></dl>
+
+</section>
+<section id="effects">
+<span id="id9"></span><h2>特效<a class="headerlink" href="#effects" title="Link to this heading"></a></h2>
+<p>這些可視組件通常用於創建某種視覺特效。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="AlphaBlend">
+<span class="sig-name descname"><span class="pre">AlphaBlend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#AlphaBlend" title="Link to this definition"></a></dt>
+<dd><p>這種過渡(transition)效果用於從一個可視組件(大多數使用某種動畫變化)過渡到另一個。當變換(transform)完全不透明時，新的可視組件會被啟用；當變化完全透明時，舊的可視組件會被啟用。</p>
+<dl class="simple">
+<dt><cite>alpha</cite></dt><dd><p>若該值為True，前後圖像會相互混合。若該值為False，也就是預設值，前面的圖像會顯示半透明，覆蓋在後面的圖像上。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="image-manipulators">
+<span id="id10"></span><h2>圖像處理器<a class="headerlink" href="#image-manipulators" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="im.html"><span class="doc">圖像處理器</span></a> 本身是一個可視組件。它會接受一個圖像或者另一個圖像處理器對象，對原有對象進行某些處理。圖像處理器只接受圖像或其他圖像處理器作為輸入。</p>
+<p>任何能放可視組件的地方也可以放圖像處理器，但反過來不一定可行。 <a class="reference internal" href="#Image" title="Image"><code class="xref py py-func docutils literal notranslate"><span class="pre">Image()</span></code></a> 對象是一種圖像處理器，所以任何需要使用圖像處理器的地方都可以使用image對象。</p>
+<p>圖像處理的應用具有重大意義。過去的一些圖像處理器由於各種的問題不應再使用。
+除了使用 <a class="reference internal" href="im.html#im.Data" title="im.Data"><code class="xref py py-func docutils literal notranslate"><span class="pre">im.Data()</span></code></a> 的情況，可視組件 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> 提供了很多類似的功能，並同時修復了過去的問題。</p>
+<p>圖像處理器的詳情請參見 <a class="reference internal" href="im.html"><span class="doc">圖像處理器</span></a> 。</p>
+</section>
+<section id="placeholders">
+<span id="id11"></span><h2>占位組件<a class="headerlink" href="#placeholders" title="Link to this heading"></a></h2>
+<p>占位組件(placeholder)用於正確顯示背景圖或者角色圖像。在開發者模式下，使用某個未定義的圖像時，占位組件會被自動使用。如果你覺得預設的顯示有問題，也可以手動指定占位組件的使用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 默認情況下，會使用girl占位組件。</span>
+<span class="k">image</span> <span class="n">sue</span> <span class="o">=</span> <span class="n">Placeholder</span><span class="p">(</span><span class="s2">"boy"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+     <span class="k">show</span> <span class="n">sue</span> <span class="n">angry</span>
+     <span class="s2">"蘇"</span> <span class="s2">"你還好嗎？現在，受死吧！"</span>
+</pre></div>
+</div>
+<dl class="py function">
+<dt class="sig sig-object py" id="Placeholder">
+<span class="sig-name descname"><span class="pre">Placeholder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">full</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Placeholder" title="Link to this definition"></a></dt>
+<dd><p>該可視組件可以用於顯示一個占位角色或背景。</p>
+<dl>
+<dt><cite>base</cite></dt><dd><p>顯示圖像的類型。應該是以下類型之一：</p>
+<dl>
+<dt>‘bg’</dt><dd><p>顯示一個背景占位組件。這個組件會以淺灰填滿整個界面，並在界面上方顯示圖像名。</p>
+</dd>
+<dt>‘boy’</dt><dd><p>顯示一個“記為男性”的占位組件，胸口位置顯示圖片名。</p>
+</dd>
+<dt>‘girl’</dt><dd><p>顯示一個“記為女性”的占位組件，胸口位置顯示圖片名。</p>
+</dd>
+<dt>None</dt><dd><p>嘗試自動確認圖像用途。如果圖像名以“bg”、“cg”或者“event”開頭，則取值’bg’。</p>
+<p>否則，使用’girl’占位組件。</p>
+</dd>
+</dl>
+</dd>
+<dt><cite>full</cite></dt><dd><p>若該值為True，使用全身像的精靈(sprite)。否則，使用3/4像的精靈(sprite)。</p>
+</dd>
+<dt><cite>flip</cite></dt><dd><p>若該值為True，精靈(sprite)會水平翻轉。</p>
+</dd>
+<dt><cite>text</cite></dt><dd><p>若指定了該項，顯示占位符時會使用此項文本。若沒有指定，則會使用對應占位符自帶的文本。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="displayable-prefixes">
+<span id="id12"></span><h2>可視組件前綴<a class="headerlink" href="#displayable-prefixes" title="Link to this heading"></a></h2>
+<p>可視組件可以使製作者定義他們自己的可視組件，並且涉及到所有Ren’Py可以用到可視組件的地方。
+一個帶前綴的可視組件名是一個帶有英文冒號的字串。前綴在冒號左邊，參數在冒號右邊。
+<a class="reference internal" href="config.html#var-config.displayable_prefix"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.displayable_prefix</span></code></a> 變數將前綴對應到一個函數。函數接受此參數，並返回一個可視組件或None。</p>
+<p>比如說，這個例子創建一個big前綴，返回一個原來兩倍大的圖像。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="o">-</span><span class="mi">10</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">embiggen</span><span class="p">(</span><span class="n">s</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Transform</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="na">zoom</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">config</span><span class="o">.</span><span class="n">displayable_prefix</span><span class="p">[</span><span class="s2">"big"</span><span class="p">]</span> <span class="o">=</span> <span class="n">embiggen</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">-10</span></code> 確保前綴在任何圖像使用它之前被定義。
+然後前綴可以用來定義圖像：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">big</span> <span class="o">=</span> <span class="s2">"big:eileen happy"</span>
+</pre></div>
+</div>
+<p>或者其他需要顯示可視組件的地方。</p>
+</section>
+<section id="displayable-see-also">
+<span id="id13"></span><h2>其他參考<a class="headerlink" href="#displayable-see-also" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="displaying_images.html"><span class="doc">顯示圖像</span></a> ：這頁介紹了如果製作以上可視組件並在界面上顯示。</p>
+</section>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Borders.padding">
+<span class="sig-name descname"><span class="pre">padding</span></span><a class="headerlink" href="#Borders.padding" title="Link to this definition"></a></dt>
+<dd><p>包含四個值的元組，分別表示四邊的內邊距。</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="translation.html" class="btn btn-neutral float-left" title="多語言支持" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transforms.html" class="btn btn-neutral float-right" title="變換" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

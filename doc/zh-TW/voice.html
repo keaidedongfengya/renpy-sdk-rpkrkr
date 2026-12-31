@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>語音 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/voice.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="文本" href="text.html">
+    <link rel="prev" title="影片" href="movie.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">語音</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#tag">語音標籤(tag)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automatic-voice">自動語音</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#multilingual-voice">包含多種語言的語音</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#voice-functions">語音函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#get_voice_info"><code class="docutils literal notranslate"><span class="pre">_get_voice_info()</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#VoiceInfo.filename"><code class="docutils literal notranslate"><span class="pre">VoiceInfo.filename</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#VoiceInfo.auto_filename"><code class="docutils literal notranslate"><span class="pre">VoiceInfo.auto_filename</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#VoiceInfo.tag"><code class="docutils literal notranslate"><span class="pre">VoiceInfo.tag</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#VoiceInfo.sustain"><code class="docutils literal notranslate"><span class="pre">VoiceInfo.sustain</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id0"><code class="docutils literal notranslate"><span class="pre">voice()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#voice_can_replay"><code class="docutils literal notranslate"><span class="pre">voice_can_replay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#voice_replay"><code class="docutils literal notranslate"><span class="pre">voice_replay()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#voice_sustain"><code class="docutils literal notranslate"><span class="pre">voice_sustain()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#voice-actions">Voice Actions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#PlayCharacterVoice"><code class="docutils literal notranslate"><span class="pre">PlayCharacterVoice()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#SetCharacterVolume"><code class="docutils literal notranslate"><span class="pre">SetCharacterVolume()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#SetVoiceMute"><code class="docutils literal notranslate"><span class="pre">SetVoiceMute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ToggleVoiceMute"><code class="docutils literal notranslate"><span class="pre">ToggleVoiceMute()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#VoiceReplay"><code class="docutils literal notranslate"><span class="pre">VoiceReplay()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../voice.html">English</a> <a lang="zh-CN" href="../zh-CN/voice.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/voice.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">語音</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/voice.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../voice.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="voice">
+<span id="id1"></span><h1>語音<a class="headerlink" href="#voice" title="Link to this heading"></a></h1>
+<p>Ren’Py支持對話文本與語音播放的聯結。使用 <code class="docutils literal notranslate"><span class="pre">voice</span></code> 語句可以實現這個功能，<code class="docutils literal notranslate"><span class="pre">voice</span></code> 語句指定了播放的語音文件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">voice</span> <span class="s2">"line0001.ogg"</span>
+<span class="s2">"歡迎來到Ren'Py"</span>
+</pre></div>
+</div>
+<p>通常來說，某個語音會被後面的互動行為中斷。<code class="docutils literal notranslate"><span class="pre">voice</span> <span class="pre">sustain</span></code> 語句則可以保證語音會播放完畢，即使遇到某個互動行為。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">voice</span> <span class="s2">"line0001.ogg"</span>
+<span class="s2">"歡迎來到Ren'Py..."</span>
+
+<span class="k">voice</span> <span class="k">sustain</span>
+<span class="s2">"... 你的電子小說引擎。"</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="config.html#var-config.voice_filename_format"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.voice_filename_format</span></code></a> 配置項允許你訂製化語音檔案名，使用的時候省略文件夾和文件副檔名。</p>
+<section id="tag">
+<span id="voice-tags"></span><h2>語音標籤(tag)<a class="headerlink" href="#tag" title="Link to this heading"></a></h2>
+<p>Ren’Py內建了一個語音標籤(tag)系統，使得針對某個選定的角色語音的靜音和取消靜音成為可能。若要活用這個優勢，需要在使用 <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 創建每一個角色對象時都提供一個voice_tag入參，就可以使用 <a class="reference internal" href="#SetVoiceMute" title="SetVoiceMute"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetVoiceMute()</span></code></a> 或 <a class="reference internal" href="#ToggleVoiceMute" title="ToggleVoiceMute"><code class="xref py py-func docutils literal notranslate"><span class="pre">ToggleVoiceMute()</span></code></a> 切換角色語音的靜音和取消靜音狀態。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"艾琳"</span><span class="p">,</span> <span class="n">voice_tag</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">l</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"露西"</span><span class="p">,</span> <span class="n">voice_tag</span><span class="o">=</span><span class="s2">"lucy"</span><span class="p">)</span>
+
+<span class="k">screen</span> <span class="n">voice_toggle</span><span class="p">:</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">textbutton</span> <span class="s2">"艾琳靜音"</span> <span class="na">action</span> <span class="n">ToggleVoiceMute</span><span class="p">(</span><span class="s2">"eileen"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"露西靜音"</span> <span class="na">action</span> <span class="n">ToggleVoiceMute</span><span class="p">(</span><span class="s2">"lucy"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="k">screen</span> <span class="n">voice_toggle</span>
+
+    <span class="k">voice</span> <span class="s2">"e01.ogg"</span>
+    <span class="n">e</span> <span class="s2">"你可以開關一個角色的語音。"</span>
+
+    <span class="k">voice</span> <span class="s2">"l01.ogg"</span>
+    <span class="n">l</span> <span class="s2">"耶！我現在終於可以讓你閉嘴了！"</span>
+
+    <span class="k">voice</span> <span class="s2">"l02.ogg"</span>
+    <span class="n">l</span> <span class="s2">"等一下……也就是說我也被靜音了！真的假的？"</span>
+</pre></div>
+</div>
+</section>
+<section id="automatic-voice">
+<span id="id2"></span><h2>自動語音<a class="headerlink" href="#automatic-voice" title="Link to this heading"></a></h2>
+<p>Ren’Py提供了自動匹配語音文件並播放的功能，不用在每行對話腳本之前都寫一條voice語句就可以實現語音播放。</p>
+<p>要實現這個功能的話，我們創建的語音檔案名必須跟對話腳本每行的標識號(identifier)嚴格匹配。若要確定應該用那個標識號，需要將對話腳本導出為一個表格，操作如下：在啟動器上選擇“提取對話”，“以製表符分隔的表格 (dialogue.tab)”，“繼續”。然後會生成一個文件——dialogue.tab，它可以使用表格程序打開。</p>
+<p>表格的第一列就是需要使用的標識號，其他列則是對話的更多別的資訊。</p>
+<p>要讓Ren’Py自動播放語音，需要將 <a class="reference internal" href="config.html#var-config.auto_voice"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.auto_voice</span></code></a> 設置為一個包含 <cite>{id}</cite> 格式的字串。當對話發生， <cite>{id}</cite> 會被對話標識符替換，並自動組成一個音訊檔案名。若音訊檔案名對應的文件真實存在，則那個文件就會播放。</p>
+<p>舉例，比如我們如下定義：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">config</span><span class="o">.</span><span class="n">auto_voice</span> <span class="o">=</span> <span class="s2">"voice/</span><span class="si">{id}</span><span class="s2">.ogg"</span>
+</pre></div>
+</div>
+<p>對話標識號是 <code class="docutils literal notranslate"><span class="pre">demo_minigame_03fc91ef</span></code> ，那麼當對應的對話顯示時，Ren’Py會尋找文件 <code class="file docutils literal notranslate"><span class="pre">voice/demo_minigame_03fc91ef.ogg</span></code> 。如果文件存在，Ren’Py會播放這個文件。</p>
+</section>
+<section id="multilingual-voice">
+<span id="id3"></span><h2>包含多種語言的語音<a class="headerlink" href="#multilingual-voice" title="Link to this heading"></a></h2>
+<p>得益於Ren’Py的多語言支持系統，遊戲可以使用 <a class="reference internal" href="translation.html#image-file-translation"><span class="std std-ref">圖片和文件的多語言支持</span></a> 在多種語言中進行轉換。
+原生語言為英語的遊戲可以翻譯為法語：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">voice</span> <span class="s2">"omelette.ogg"</span>
+<span class="n">e</span> <span class="s2">"I like scrambled eggs with cheese..."</span>
+</pre></div>
+</div>
+<p>放好英語版本的語音文件 <code class="file docutils literal notranslate"><span class="pre">game/omelette.ogg</span></code> 和法語版本 <code class="file docutils literal notranslate"><span class="pre">game/tl/french/omelette.ogg</span></code>，
+就能在Ren’Py啟用法語版後，播放法語的語音了。</p>
+<p>自動語音時的效果也類似，只要翻譯文件的路徑以 <code class="file docutils literal notranslate"><span class="pre">game/tl/</span><em><span class="pre">&lt;language&gt;</span></em><span class="pre">/</span></code> 開頭，
+會自動匹配 <code class="file docutils literal notranslate"><span class="pre">game/</span></code>目錄中的同名文件。</p>
+</section>
+<section id="voice-functions">
+<span id="id4"></span><h2>語音函數<a class="headerlink" href="#voice-functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="get_voice_info">
+<span class="sig-name descname"><span class="pre">_get_voice_info</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#get_voice_info" title="Link to this definition"></a></dt>
+<dd><p>返回目前say語句對應正在播放語音的有關資訊。只有當say語句執行時，該函數才能被調用。</p>
+<p>返回對象具有以下幾個欄位(field)：</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VoiceInfo.filename">
+<span class="sig-prename descclassname"><span class="pre">VoiceInfo.</span></span><span class="sig-name descname"><span class="pre">filename</span></span><a class="headerlink" href="#VoiceInfo.filename" title="Link to this definition"></a></dt>
+<dd><p>正在播放語音的檔案名，如果沒有任何文件在播放則返回None。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VoiceInfo.auto_filename">
+<span class="sig-prename descclassname"><span class="pre">VoiceInfo.</span></span><span class="sig-name descname"><span class="pre">auto_filename</span></span><a class="headerlink" href="#VoiceInfo.auto_filename" title="Link to this definition"></a></dt>
+<dd><p>Ren’Py意圖使用自動語音搜索的檔案名，如果未找到則返回None。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VoiceInfo.tag">
+<span class="sig-prename descclassname"><span class="pre">VoiceInfo.</span></span><span class="sig-name descname"><span class="pre">tag</span></span><a class="headerlink" href="#VoiceInfo.tag" title="Link to this definition"></a></dt>
+<dd><p>目前發言角色(character)的voice_tag參數。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="VoiceInfo.sustain">
+<span class="sig-prename descclassname"><span class="pre">VoiceInfo.</span></span><span class="sig-name descname"><span class="pre">sustain</span></span><a class="headerlink" href="#VoiceInfo.sustain" title="Link to this definition"></a></dt>
+<dd><p>該值為False時，用戶互動行為會中斷語音播放。改值為True時，一次用戶互動行為後語音會持續播放。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="id0">
+<span class="sig-name descname"><span class="pre">voice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#id0" title="Link to this definition"></a></dt>
+<dd><p>播放voice通道上名為filename的文件。等效於voice語句。</p>
+<dl>
+<dt><cite>filename</cite></dt><dd><p>想要播放的語音檔案名。函數會使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.voice_filename_format()</span></code> 拼裝成將用播放的檔案名。</p>
+</dd>
+<dt><cite>tag</cite></dt><dd><p>若該入參非空，其值應該是一個字串，給定了需要播放的語音標籤(tag)。若該入參為None，將使用預設值，即觸發下一次互動行為前角色的voice_tag。</p>
+<p>語音標籤(tag)用於指定發言角色，並允許用戶針對某個角色的語音進行靜音或取消靜音。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="voice_can_replay">
+<span class="sig-name descname"><span class="pre">voice_can_replay</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#voice_can_replay" title="Link to this definition"></a></dt>
+<dd><p>若當前語音允許重播則返回True。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="voice_replay">
+<span class="sig-name descname"><span class="pre">voice_replay</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#voice_replay" title="Link to this definition"></a></dt>
+<dd><p>若當前語音允許重播，則重播該語音。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="voice_sustain">
+<span class="sig-name descname"><span class="pre">voice_sustain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ignored</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#voice_sustain" title="Link to this definition"></a></dt>
+<dd><p>等效於voice sustain語句。</p>
+</dd></dl>
+
+</section>
+<section id="voice-actions">
+<span id="id5"></span><h2>語音動作<a class="headerlink" href="#voice-actions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="PlayCharacterVoice">
+<span class="sig-name descname"><span class="pre">PlayCharacterVoice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PlayCharacterVoice" title="Link to this definition"></a></dt>
+<dd><p>在voice通道上播放sample語音文件，並將其視為由帶有 <cite>voice_tag</cite> 的某個角色所說。</p>
+<dl class="simple">
+<dt><cite>sample</cite></dt><dd><p>語音文件完整路徑。不會對該文件的做任何語音相關的處理。</p>
+</dd>
+<dt><cite>selected</cite></dt><dd><p>若該值為True，當sample文件正在播放，調用該行為(action)函數的按鈕會被標記為“被選中(selected)”。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="SetCharacterVolume">
+<span class="sig-name descname"><span class="pre">SetCharacterVolume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetCharacterVolume" title="Link to this definition"></a></dt>
+<dd><p>該行為允許每個角色的語音音量都可以調整。若 <cite>volume</cite> 值為None，將返回 <cite>voice_tag</cite> 對應的音量值。否則的話， <cite>voice_tag</cite> 對應的音量值會被設置為 <cite>volume</cite> 。</p>
+<p><cite>volume</cite> 是一個介於0.0至1.0之間的值，在包含 <cite>voice</cite> 通道的混合器(mixer)音量中則是一個分量。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="SetVoiceMute">
+<span class="sig-name descname"><span class="pre">SetVoiceMute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mute</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SetVoiceMute" title="Link to this definition"></a></dt>
+<dd><p>若 <cite>mute</cite> 值為True，帶有給定語音標籤 <cite>voice_tag</cite> 的所有語音會被靜音。若 <cite>mute</cite> 值為False，取消語音標籤 <cite>voice_tag</cite> 所有語音的靜音。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ToggleVoiceMute">
+<span class="sig-name descname"><span class="pre">ToggleVoiceMute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">voice_tag</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">invert</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ToggleVoiceMute" title="Link to this definition"></a></dt>
+<dd><p>切換 <cite>voice_tag</cite> 的靜音狀態。
+默認情況下，指定 <cite>voice_tag</cite> 處於靜音狀態時將選擇對應的語音tag對象。如果 <cite>invert</cite> 值是True，則會選擇不處於靜音狀態時語言tag對象。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="VoiceReplay">
+<span class="sig-name descname"><span class="pre">VoiceReplay</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#VoiceReplay" title="Link to this definition"></a></dt>
+<dd><p>重播最近一次播放的語音。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="movie.html" class="btn btn-neutral float-left" title="影片" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="text.html" class="btn btn-neutral float-right" title="文本" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

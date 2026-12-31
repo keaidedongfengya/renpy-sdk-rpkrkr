@@ -1,0 +1,2485 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>界面和界面語言 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/screens.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="界面行為(action)、值(value)和函數" href="screen_actions.html">
+    <link rel="prev" title="樣式特性(property)" href="style_properties.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">界面和界面語言</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#screen-language">界面語言</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#screen-language-syntax">界面語言語法</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#screen">screen語句</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#user-interface-statements">用戶介面語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#bar">bar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#button">按鈕(button)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dismiss">dismiss</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#fixed">fixed</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#frame">frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#grid">grid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hbox">hbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#imagebutton">圖片按鈕(imagebutton)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#input">輸入框(input)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#key">key語句</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#label">標籤(label)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sl-mousearea">mousearea</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nearrect">nearrect</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#null">null</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#side">side</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text">text</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#textbutton">textbutton</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#timer">timer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#transform">transform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vbar">vbar</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vbox">vbox</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#viewport">viewport</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#vpgrid">vpgrid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#window">window</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#imagemap">imagemap語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#sl-imagemap">imagemap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hotspot">hotspot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hotbar">hotbar</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#add">add語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#sl-add">add</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#sl-advanced-displayables">高級可視組件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#areapicker">areapicker</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#drag">Drag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#draggroup">Draggroup</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#has">has語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#sl-control-statements">控制語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#default">default</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#for">for</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#if">if</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#on">on</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#use">use</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#usetransclude">use和transclude語句</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#python">Python</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#showif">showif語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#screen-statements">screen語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#show-screen-statement">show screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#hide-screen">hide screen</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#call-screen">call screen</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#screen-variants">界面變種</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#screen-see-also">其他參考</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../screens.html">English</a> <a lang="zh-CN" href="../zh-CN/screens.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/screens.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">界面和界面語言</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/screens.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../screens.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="screens-and-screen-language">
+<span id="screens"></span><span id="id1"></span><h1>界面和界面語言<a class="headerlink" href="#screens-and-screen-language" title="Link to this heading"></a></h1>
+<p>用戶在Ren’Py遊戲中所有的可見元素可以分為圖像和用戶介面兩大類。圖像通過scene、show和hide語句向用戶展示，也是故事敘述的大頭。其他所有可見的元素都屬於用戶介面。用戶介面可以通過界面實現訂製化。</p>
+<p>界面有下列4種方式顯示：</p>
+<ul class="simple">
+<li><p>隱含在腳本語句執行中。例如，say語句會觸發 <cite>say</cite> 界面的顯示。</p></li>
+<li><p>自動顯示。例如，Ren’Py啟動後或者用戶退回到主選單時，會顯示 <cite>main_menu</cite> 界面。</p></li>
+<li><p>作為一個用戶行為，與按鈕、滑鼠按鍵或者鍵盤按鍵相關聯。默認情況下， <cite>save</cite> 界面是用戶滑鼠右擊或者按下退出(Esc)鍵才會展示。也可以定義一個on-screen按鈕用於顯示 <cite>save</cite> 界面。</p></li>
+<li><p>明確使用某些語句觸發界面顯示的情況。</p></li>
+</ul>
+<p>可以一次顯示多個界面。</p>
+<p>界面有兩個主要功能。第一個是向用戶顯示資訊。資訊的顯示可以使用文本、條(bar)和圖像(image)。使用這種方法顯示某些資訊是遊戲的需要。例如， <cite>say</cite> 界面用於向用戶顯示對話，包括說話人的名字和說話內容。</p>
+<p>界面的另一個功能是允許用戶與遊戲交互。按鈕和條(bar)允許用戶觸發某些行為(action)和調整數值。Ren’Py包含一個預定義行為的池，允許用戶快進、個性化控制、讀檔和存檔等。創作者還可以使用Python編寫新的行為。</p>
+<p>每次交互行為的啟動或重啟，都會更新界面。注意 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">None</span></code> 語句不會觸發互動，也不會更新界面。</p>
+<p><strong>界面的改變不應該引發界面之外可視區域的副作用。</strong> Ren’Py會根據需要多次運行同一個界面。Ren’Py會在界面顯示之前運行一些運行圖像預載入進程。因此，如果界面有副作用，在預載入階段就會發生。</p>
+<p>每個界面有一個作用範圍(scope)與其關聯，並有一些給定的變數值。如果某些界面中包含變數，首先在界面的作用範圍(scope)內尋找變數，然後再尋找全局變數。</p>
+<section id="screen-language">
+<span id="id2"></span><h2>界面語言<a class="headerlink" href="#screen-language" title="Link to this heading"></a></h2>
+<p>界面語言是顯示界面最正式的辦法。它包含定義新界面的語句、添加可視組件至界面的語句和控制型語句。</p>
+<p>這是一個界面的樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">say</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+    <span class="k">window</span> <span class="na">id</span> <span class="s2">"window"</span><span class="p">:</span>
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="na">spacing</span> <span class="mi">10</span>
+
+            <span class="k">text</span> <span class="n">who</span> <span class="na">id</span> <span class="s2">"who"</span>
+            <span class="k">text</span> <span class="n">what</span> <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+<p>這段腳本的第一行是一個screen語句。Ren’Py中使用screen語句定義一個界面。界面的名字是
+<cite>say</cite>，所以該界面用於顯示對話。其有兩個入參，分別是 <cite>who</cite> 和 <cite>what</cite>。</p>
+<p>界面包含一個窗口，窗口id就叫“window”。窗口中包含一個垂直的框(box)，框內的空間為10個像素。它包含兩個文本欄位(field)，一個是發言者的名字，另一個是發言者的id。</p>
+<section id="screen-language-syntax">
+<span id="id3"></span><h3>界面語言語法<a class="headerlink" href="#screen-language-syntax" title="Link to this heading"></a></h3>
+<p>大多數界面語言語句使用通用的語法。(某些控制語句使用其他語法。)語句的開頭以某個關鍵字進入。</p>
+<p>如果語句使用參數，參數就跟著開頭的關鍵字後面。參數列表是使用空格分隔的簡單表達式，除非有特殊情況。</p>
+<p>固定位置參數後面會跟一個特性(property)列表。一個特性包括特性名稱和特性值組成。特性值是簡單表達式，除非有特殊情況。特性列表中各個特性使用空格分隔。</p>
+<p>如果某個語句以英文冒號(:)結尾，後面就會跟一個語句塊(block)。語句塊的每一行可能是以下兩者之一：</p>
+<ul class="simple">
+<li><p>一個特性列表。</p></li>
+<li><p>一條界面語言語句。</p></li>
+</ul>
+</section>
+<section id="screen">
+<span id="screen-statement"></span><h3>screen語句<a class="headerlink" href="#screen" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">screen</span></code> 語句在Ren’Py腳本語言中用於定義一個新的界面。其使用界面語言通用語法。</p>
+<p>screen語句使用一個參數，即界面名。界面名不是一個簡單表達式，可以使用以下特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-modal">
+<span class="sig-name descname"><span class="pre">modal</span></span><a class="headerlink" href="#screen-property-modal" title="Link to this definition"></a></dt>
+<dd><p>若為True，該界面是一個模態框(modal)。一個模態框界面防止用戶操作與它下層的可視組件交互，除了預設的keymap類。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-sensitive">
+<span class="sig-name descname"><span class="pre">sensitive</span></span><a class="headerlink" href="#screen-property-sensitive" title="Link to this definition"></a></dt>
+<dd><p>決定界面是否被啟用的表達式。每次交互行為時，該表達式都至少會被計算一次。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-tag">
+<span class="sig-name descname"><span class="pre">tag</span></span><a class="headerlink" href="#screen-property-tag" title="Link to this definition"></a></dt>
+<dd><p>被當作一個變數名處理，而不是一個表達式。該特性指定一個與界面關聯的圖像標籤(tag)。顯示某個界面會替換帶用相同圖像標籤的其他界面。這可以用來確保在相同的上下文環境下，同一時間只有顯示一個菜單界面。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-zorder">
+<span class="sig-name descname"><span class="pre">zorder</span></span><a class="headerlink" href="#screen-property-zorder" title="Link to this definition"></a></dt>
+<dd><p>該特性用於控制向用戶顯示界面的遠近。數值越大，界面距離用戶越近。預設值是0。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-variant">
+<span class="sig-name descname"><span class="pre">variant</span></span><a class="headerlink" href="#screen-property-variant" title="Link to this definition"></a></dt>
+<dd><p>如果該特性出現，應該是一個字串或者字串的列表，給定了待定義的變種界面。詳見 <a class="reference internal" href="#screen-variants"><span class="std std-ref">界面變種</span></a>。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-style_prefix">
+<span class="sig-name descname"><span class="pre">style_prefix</span></span><a class="headerlink" href="#screen-property-style_prefix" title="Link to this definition"></a></dt>
+<dd><p>該特性是一個字串，用於向界面所有子組件的樣式提供一個前綴， <a class="reference internal" href="#style-prefix"><span class="std std-ref">如下描述</span></a>。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-layer">
+<span class="sig-name descname"><span class="pre">layer</span></span><a class="headerlink" href="#screen-property-layer" title="Link to this definition"></a></dt>
+<dd><p>該特性是一個字串，給定了顯示界面的默認圖層(layer)名。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-roll_forward">
+<span class="sig-name descname"><span class="pre">roll_forward</span></span><a class="headerlink" href="#screen-property-roll_forward" title="Link to this definition"></a></dt>
+<dd><p>若為True，使用 <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 語句時將啟用前向滾動。
+若為False，禁用前向滾動。
+若為None或沒有指定，則使用 <a class="reference internal" href="config.html#var-config.call_screen_roll_forward"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.call_screen_roll_forward</span></code></a> 的值。</p>
+<p>使用 <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 語句啟用前向滾動後，將保留返回值和待跳轉標籤，但不會引發副作用。
+這意味著，如果界面中只包含 <a class="reference internal" href="screen_actions.html#Jump" title="Jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">Jump()</span></code></a> 和 <a class="reference internal" href="screen_actions.html#Return" title="Return"><code class="xref py py-func docutils literal notranslate"><span class="pre">Return()</span></code></a> 行為，啟用 <cite>roll-forward</cite> 是安全的。
+其他行為則在前向更難懂時可能會引發副作用。</p>
+</dd></dl>
+
+<p>如果界面定義中的第一行是一個Python字串，通常是界面的描述資訊。
+該描述資訊可以使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.get_screen_docstring()</span></code> 檢索。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">hello_world</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    顯示hello world資訊。</span>
+<span class="sd">    """</span>
+
+    <span class="k">tag</span> <span class="n">example</span>
+    <span class="k">zorder</span> <span class="mi">1</span>
+    <span class="na">modal</span> <span class="kc">False</span>
+
+    <span class="k">text</span> <span class="s2">"Hello, World."</span>
+</pre></div>
+</div>
+<p>界面可以使用一個參數列表：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">center_text</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="na">size</span><span class="o">=</span><span class="mi">42</span><span class="p">):</span>
+    <span class="k">text</span> <span class="n">s</span> <span class="na">size</span> <span class="na">size</span>
+</pre></div>
+</div>
+<p>如果界面不帶任何參數，依然需要給一對空的圓括號。
+其他界面用 <code class="docutils literal notranslate"><span class="pre">use</span></code> 語句直接引用該界面並不帶參數，詳細的差異在 <a class="reference internal" href="#sl-use"><span class="std std-ref">use語句</span></a> 中有說明。
+不使用 <code class="docutils literal notranslate"><span class="pre">use</span></code> 語句引用界面或不帶圓括號的界面，都會使Ren’Py內部效率降低，詳見 <a class="reference internal" href="screen_optimization.html"><span class="doc">界面最佳化</span></a> 章節。</p>
+</section>
+</section>
+<section id="user-interface-statements">
+<span id="id4"></span><h2>用戶介面語句<a class="headerlink" href="#user-interface-statements" title="Link to this heading"></a></h2>
+<p>用戶介面語句用於創建可視組件並添加至界面或某個封閉的可視組件。它們允許向用戶顯示資訊，用戶與遊戲的互動，以及遊戲中各種事件消息的相互作用。</p>
+<p id="common-properties">所有用戶介面語句使用下列通用特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-at">
+<span class="sig-name descname"><span class="pre">at</span></span><a class="headerlink" href="#screen-property-at" title="Link to this definition"></a></dt>
+<dd><p>一個transform、transform的列表或者匿名transform(未定義直接在at中使用的transform)。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">hello_t</span><span class="p">:</span>
+    <span class="na">align</span> <span class="p">(</span><span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">0.5</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+
+<span class="k">screen</span> <span class="n">hello_title</span><span class="p">():</span>
+    <span class="k">text</span> <span class="s2">"Hello."</span> <span class="k">at</span> <span class="n">hello_t</span>
+    <span class="k">text</span> <span class="s2">"Hello."</span><span class="p">:</span>
+        <span class="k">at</span> <span class="k">transform</span><span class="p">:</span>
+            <span class="na">align</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+            <span class="n">linear</span> <span class="mf">0.5</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>可用於wrap可視組件。show、hide、replace和replaced external事件消息會傳入transform，前提是transform是被直接添加到界面上的。</p>
+<p>例如，如果某個vbox在某transform中被wrap，並直接添加到界面上，事件消息就會傳給那個transform。但如果某個按鍵文本是添加到vbox再被加入transform中被warp，那麼第二層的transform就不會接收到事件消息。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-default_focus">
+<span class="sig-name descname"><span class="pre">default_focus</span></span><a class="headerlink" href="#screen-property-default_focus" title="Link to this definition"></a></dt>
+<dd><p>如果出現了該特性，並且值為True，默認情況下該可視組件會得到焦點。只有一個可視組件可以擁有該特性。</p>
+<p>只有當最後一次互動不是滑鼠點擊、滑鼠移動或觸控點擊時，才會使用默認焦點。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-extra_alt">
+<span class="sig-name descname"><span class="pre">extra_alt</span></span><a class="headerlink" href="#screen-property-extra_alt" title="Link to this definition"></a></dt>
+<dd><p>該特性是在 <a class="reference internal" href="self_voicing.html"><span class="doc">自動語音</span></a> 中提到的額外語音。
+啟用自動語音後，當玩家按下鍵盤問號“?”鍵時，將播放設置的額外語音。</p>
+<p>可視組件的所有子組件都會繼承該 <code class="docutils literal notranslate"><span class="pre">extra_alt</span></code> 特性。
+除非子組件設置了自己的  <code class="docutils literal notranslate"><span class="pre">extra_alt</span></code> 特性。</p>
+<p>額外文本的設計，為視力不佳的玩家提供各種可視組件的更多資訊。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-focus">
+<span class="sig-name descname"><span class="pre">focus</span></span><a class="headerlink" href="#screen-property-focus" title="Link to this definition"></a></dt>
+<dd><p>該特性使用一個字串或整數，並出於獲取焦點的需求，給出一個可視組件的名稱。
+Ren’Py會搜索與focus結構相似的特性名，並決定在某交互行為開始後最先獲取到focus的可視組件。
+如果某個框(box)給定了一個focus名，並且框內的第三個按鈕在交互行為結束時獲取到焦點，某個同名框(box)的第三個按鈕會在下一個交互行為開頭顯示為高亮。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-group_alt">
+<span class="sig-name descname"><span class="pre">group_alt</span></span><a class="headerlink" href="#screen-property-group_alt" title="Link to this definition"></a></dt>
+<dd><p>該特性是在 <a class="reference internal" href="self_voicing.html"><span class="doc">自動語音</span></a> 中提到的額外語音組前綴。
+啟動自動語音後，帶有該特性匹配前綴的可視組件首次獲得焦點時，將播放設置的文本轉語音。
+但相同前綴的組件獲得焦點後不會重複播放，直到不同前綴的組件獲得焦點。</p>
+<p>可視組件的所有子組件都會繼承該 <code class="docutils literal notranslate"><span class="pre">group_alt</span></code> 特性。
+除非子組件設置了自己的  <code class="docutils literal notranslate"><span class="pre">group_alt</span></code> 特性。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#screen-property-id" title="Link to this definition"></a></dt>
+<dd><p>用戶介面語句的標識號。當某個界面顯示時，特性值可以透過給定的標識符提供給可視組件。某些界面會根據創建的標識號請求某個可視組件。</p>
+<p>使用某個id創建可視組件後，該id就會儲存為可視組件對象的id屬性，類型為字串。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-prefer_screen_to_id">
+<span class="sig-name descname"><span class="pre">prefer_screen_to_id</span></span><a class="headerlink" href="#screen-property-prefer_screen_to_id" title="Link to this definition"></a></dt>
+<dd><p>若為True，當遇到界面和可視組件提供了相同特性的值時，選用界面的特性。
+若為預設值False，則選用可視組件的特性。
+(該項可以用於，角色對象設置覆蓋界面特性的需求。)</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-style">
+<span class="sig-name descname"><span class="pre">style</span></span><a class="headerlink" href="#screen-property-style" title="Link to this definition"></a></dt>
+<dd><p>應用於可視組件的樣式名。其可能是一個字串名，也可能是一個樣式對象。該樣式指定樣式特性的預設值。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-style_prefix_alt">
+<span class="sig-name descname"><span class="pre">style_prefix</span></span><a class="headerlink" href="#screen-property-style_prefix_alt" title="Link to this definition"></a></dt>
+<dd><p id="style-prefix">向可視組件及其子組件的樣式提供了一個前綴，例外情況是某些子組件用一個指定的樣式或樣式前綴。</p>
+<p>樣式名由樣式前綴、下劃線和樣式後綴組成。樣式後綴通過樣式後綴
+<cite>style_suffix</cite> 或可視組件決定。</p>
+<p>例如，如果某個vbox有一個樣式前綴 <code class="docutils literal notranslate"><span class="pre">"pref"</span></code> ，這個vbox的樣式名就是 <code class="docutils literal notranslate"><span class="pre">"pref_vbox"</span></code> 。除非設置了某個指定的樣式或者樣式前綴，vbox內的按鈕會用樣式
+<code class="docutils literal notranslate"><span class="pre">"pref_button"</span></code>。</p>
+<p>如果樣式不存在的話，使用這種方式接入的樣式會被自動創建。將前綴設置為 <code class="docutils literal notranslate"><span class="pre">None</span></code> 會將可視組件及其子組件的所有前綴都移除。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-style_group">
+<span class="sig-name descname"><span class="pre">style_group</span></span><a class="headerlink" href="#screen-property-style_group" title="Link to this definition"></a></dt>
+<dd><p><cite>style_prefix</cite> 的一個別名，用在舊版本的Ren’Py中。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-style_suffix">
+<span class="sig-name descname"><span class="pre">style_suffix</span></span><a class="headerlink" href="#screen-property-style_suffix" title="Link to this definition"></a></dt>
+<dd><p>指定後綴，與 <cite>style_prefix</cite> 連在一起創建一個樣式名。如果後綴是 <code class="docutils literal notranslate"><span class="pre">"small_button"</span></code> ，前綴是 <code class="docutils literal notranslate"><span class="pre">"pref"</span></code> ，實用的樣式名就是 <code class="docutils literal notranslate"><span class="pre">"pref_small_button"</span></code> 。</p>
+<p>如果不使用樣式前綴，就是直接使用樣式名。樣式後綴就會只應用於某一個可視組件，而不會用於其子組件。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-tooltip">
+<span class="sig-name descname"><span class="pre">tooltip</span></span><a class="headerlink" href="#screen-property-tooltip" title="Link to this definition"></a></dt>
+<dd><p>聲明某個可視組件的工具提示框。當可視組件獲得焦點時，該特性值會啟用
+<a class="reference internal" href="screen_actions.html#GetTooltip" title="GetTooltip"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetTooltip()</span></code></a> 函數。詳見 <a class="reference internal" href="screen_actions.html#tooltips"><span class="std std-ref">Tooltips</span></a> 章節。
+傳入工具提示框的對象必須支持相等性(equality)。如果不支持比較相等，可能會導致無限死循環。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-arguments">
+<span class="sig-name descname"><span class="pre">arguments</span></span><a class="headerlink" href="#screen-property-arguments" title="Link to this definition"></a></dt>
+<dd><p>一個元組或列表，包含傳入可視組件的額外固定位置入參。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-properties">
+<span class="sig-name descname"><span class="pre">properties</span></span><a class="headerlink" href="#screen-property-properties" title="Link to this definition"></a></dt>
+<dd><p>一個字典，包含傳入可視組件的額外特性。</p>
+</dd></dl>
+
+<p>許多用戶介面語句使用樣式特性類或者transform特性。這些特性可以使用相關聯的樣式前綴，前綴決定了特性被應用的時機。例如，如果帶有 <code class="docutils literal notranslate"><span class="pre">hover_size</span></code> 特性，就會設置文本在滑鼠懸停狀態時的文本字號。</p>
+<p>UI語句可以使用 <code class="docutils literal notranslate"><span class="pre">as</span></code> 從句，後面帶一個變數名，不需要引號。
+語句創建的可視組件對象將聲明為變數。(在這裡可以找到一個樣例 <a class="reference internal" href="drag_drop.html#as-example"><span class="std std-ref">拖拽組件</span></a> 。)</p>
+<section id="bar">
+<span id="sl-bar"></span><h3>bar<a class="headerlink" href="#bar" title="Link to this heading"></a></h3>
+<p>創建一個原本水平的條(bar)，可用於查看和調整數據。其使用以下特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-value">
+<span class="sig-name descname"><span class="pre">value</span></span><a class="headerlink" href="#screen-property-value" title="Link to this definition"></a></dt>
+<dd><p>條(bar)的當前值。可以是一個 <a class="reference internal" href="screen_actions.html#bar-values"><span class="std std-ref">條(bar)值</span></a>
+對象，或者一個數值。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-range">
+<span class="sig-name descname"><span class="pre">range</span></span><a class="headerlink" href="#screen-property-range" title="Link to this definition"></a></dt>
+<dd><p>條(bar)的最大值。如果 <cite>value</cite> 是一個數值的話，這個特性是必須的。如果 <cite>value</cite> 是一個條=值對象的話，該特性會被忽略。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-adjustment">
+<span class="sig-name descname"><span class="pre">adjustment</span></span><a class="headerlink" href="#screen-property-adjustment" title="Link to this definition"></a></dt>
+<dd><p>該條(bar)所調整的 <a class="reference internal" href="screen_python.html#ui.adjustment" title="ui.adjustment"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.adjustment()</span></code></a> 對象。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-changed">
+<span class="sig-name descname"><span class="pre">changed</span></span><a class="headerlink" href="#screen-property-changed" title="Link to this definition"></a></dt>
+<dd><p>若該值存在，應該是一個Python函數。當 <em>adjustment</em> 改變時，這個函數會用調整後的值被調用。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-hovered">
+<span class="sig-name descname"><span class="pre">hovered</span></span><a class="headerlink" href="#screen-property-hovered" title="Link to this definition"></a></dt>
+<dd><p>當條(bar)獲取焦點後的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-unhovered">
+<span class="sig-name descname"><span class="pre">unhovered</span></span><a class="headerlink" href="#screen-property-unhovered" title="Link to this definition"></a></dt>
+<dd><p>當條(bar)失去焦點後的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-released">
+<span class="sig-name descname"><span class="pre">released</span></span><a class="headerlink" href="#screen-property-released" title="Link to this definition"></a></dt>
+<dd><p>在條(bar)被釋放時執行指定的行為。甚至條的數值沒有發生變化時依然會被調用執行。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action" title="Link to this definition"></a></dt>
+<dd><p>當條(bar)值改變時執行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-thumb_align">
+<span class="sig-name descname"><span class="pre">thumb_align</span></span><a class="headerlink" href="#screen-property-thumb_align" title="Link to this definition"></a></dt>
+<dd><p>滑塊的對齊方式，表示與bar的相對位置。
+如果bar與滑塊的尺寸不同——例如，滑塊比水平bar還要高——thumb_align可以設置為0.5，讓滑塊與bar居中對齊。</p>
+</dd></dl>
+
+<p><cite>value</cite> 或者 <cite>adjustment</cite> 之一必須給定。除此之外，該函數還是用以下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#bar-style-properties"><span class="std std-ref">條(bar)樣式特性</span></a></p></li>
+</ul>
+<p>條(bar)不包含任何子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">volume_controls</span><span class="p">():</span>
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"sound volume"</span><span class="p">)</span> <span class="na">released</span> <span class="n">Play</span><span class="p">(</span><span class="s2">"sound"</span><span class="p">,</span> <span class="s2">"audio/sample_sound.ogg"</span><span class="p">)</span>
+        <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"music volume"</span><span class="p">)</span>
+        <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"voice volume"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="button">
+<span id="sl-button"></span><h3>按鈕(button)<a class="headerlink" href="#button" title="Link to this heading"></a></h3>
+<p>界面內創建一塊區域，可以通過點擊該區域啟用並運行一個行為。按鈕(button)不接受參數，可以擁有下列特性。</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action_alt">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鍵啟用時會執行的行為。按鈕被點擊時會被啟用，用戶也可以使用其他方法選中按鈕並按下鍵盤“Enter”鍵。在 <cite>sensitive</cite>
+特性沒有提供的情況下，它還能控制讓按鈕改為sensitive(啟用)狀態；同樣，在 <cite>selected</cite> 特性沒有提供的情況下，它也能控制按鈕被選中。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alternate">
+<span class="sig-name descname"><span class="pre">alternate</span></span><a class="headerlink" href="#screen-property-alternate" title="Link to this definition"></a></dt>
+<dd><p>使用轉化過的辦法在按鈕啟用後運行的行為。當用戶在基於滑鼠的平台上那個點擊滑鼠右鍵，或者用戶在基於觸控的平台上長按某個按鈕，都會觸發。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-hovered_alt">
+<span class="sig-name descname"><span class="pre">hovered</span></span><a class="headerlink" href="#screen-property-hovered_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕獲取焦點時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-unhovered_alt">
+<span class="sig-name descname"><span class="pre">unhovered</span></span><a class="headerlink" href="#screen-property-unhovered_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕失去焦點時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-selected">
+<span class="sig-name descname"><span class="pre">selected</span></span><a class="headerlink" href="#screen-property-selected" title="Link to this definition"></a></dt>
+<dd><p>決定按鈕是否被選擇的表達式。每次交互行為時，該表達式都至少會被計算一次。如果該特性沒有提供，用戶行為會最終決定按鈕是否被選擇。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-sensitive_alt">
+<span class="sig-name descname"><span class="pre">sensitive</span></span><a class="headerlink" href="#screen-property-sensitive_alt" title="Link to this definition"></a></dt>
+<dd><p>決定按鈕是否被啟用的表達式。每次交互行為時，該表達式都至少會被計算一次。如果該特性沒有提供，用戶行為會最終決定按鈕是否被啟用。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-keysym">
+<span class="sig-name descname"><span class="pre">keysym</span></span><a class="headerlink" href="#screen-property-keysym" title="Link to this definition"></a></dt>
+<dd><p>給定了一個 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> 的字串。字串描述了鍵盤對應的按鍵，當那個按鍵被按下後，會調用按鈕的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alternate_keysym">
+<span class="sig-name descname"><span class="pre">alternate_keysym</span></span><a class="headerlink" href="#screen-property-alternate_keysym" title="Link to this definition"></a></dt>
+<dd><p>給定了一個 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> 的字串。字串描述了鍵盤對應的按鍵，當那個按鍵被按下後，會調用按鈕的可選變換行為。</p>
+</dd></dl>
+
+<p>它還可以擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#window-style-properties"><span class="std std-ref">窗口樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#button-style-properties"><span class="std std-ref">按鈕樣式特性</span></a></p></li>
+</ul>
+<p>按鈕擁有一個子組件。如果0個、兩個或者更多子組件被應用，他們全部會自動整合為一個固定布局(fixed)，並添加到按鈕上。</p>
+</section>
+<section id="dismiss">
+<span id="sl-dismiss"></span><h3>dismiss<a class="headerlink" href="#dismiss" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">dismiss</span></code> 語句創建一個高度特化的dismiss可視組件，在其他可視組件都沒有獲得焦點時，dismiss組件就會獲得焦點，並在啟用後執行一個行為。
+從效果上來說類似say語句。</p>
+<p>dismiss組件的應用場景不多，大多數時候與某個模態frame搭配，當用戶點擊frame之外的區域時啟用dismiss。此外，偶爾也能用作彈出視窗。</p>
+<p>該組件可擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action_alt_alt">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當dismiss組件啟用時執行的行為。該特性必須指定。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-keysym_alt">
+<span class="sig-name descname"><span class="pre">keysym</span></span><a class="headerlink" href="#screen-property-keysym_alt" title="Link to this definition"></a></dt>
+<dd><p>指定一個字串，代替默認的 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> 字典中dismiss鍵對應的值。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-modal_alt">
+<span class="sig-name descname"><span class="pre">modal</span></span><a class="headerlink" href="#screen-property-modal_alt" title="Link to this definition"></a></dt>
+<dd><p>默認情況下，dismiss組件是模態的，不允許向其“背後”的其他可視組件傳遞事件消息。</p>
+</dd></dl>
+
+<p>該組件還可擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-hover_sound"><code class="xref std std-propref docutils literal notranslate"><span class="pre">hover_sound</span></code></a> 和 <a class="reference internal" href="style_properties.html#style-property-activate_sound"><code class="xref std std-propref docutils literal notranslate"><span class="pre">activate_sound</span></code></a> 樣式特性。</p></li>
+</ul>
+<p>這是一個dismiss的使用樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">dismiss_test</span><span class="p">():</span>
+
+    <span class="k">dismiss</span> <span class="na">action</span> <span class="n">Return</span><span class="p">()</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="na">modal</span> <span class="kc">True</span>
+
+        <span class="na">align</span> <span class="p">(</span><span class="mf">.5</span><span class="p">,</span> <span class="mf">.3</span><span class="p">)</span>
+        <span class="na">padding</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="k">text</span> <span class="s2">"這是一條非常重要的資訊。"</span><span class="p">:</span>
+            <span class="na">xalign</span> <span class="mf">0.5</span>
+            <span class="na">text_align</span> <span class="mf">0.5</span>
+
+        <span class="c1"># Dismiss can be confusing on its own, so we'll add a button as well.</span>
+        <span class="c1"># 譯者註：上面一句注釋似乎是作者在玩梗，但是太冷導致不知道如何翻譯。</span>
+        <span class="k">textbutton</span> <span class="s2">"Dismiss"</span><span class="p">:</span>
+            <span class="na">xalign</span> <span class="mf">0.5</span>
+            <span class="na">action</span> <span class="n">Return</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>dismiss組件還可以與 <a class="reference internal" href="#sl-nearrect"><span class="std std-ref">nearrect</span></a> 協同實現其他效果。</p>
+</section>
+<section id="fixed">
+<span id="sl-fixed"></span><h3>fixed<a class="headerlink" href="#fixed" title="Link to this heading"></a></h3>
+<p>fixed創建了一塊用於添加子組件的區域。默認情況下，固定布局(fixed)會擴展並填充整個可用區域，但 <a class="reference internal" href="style_properties.html#style-property-xmaximum"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xmaximum</span></code></a>
+和 <a class="reference internal" href="style_properties.html#style-property-ymaximum"><code class="xref std std-propref docutils literal notranslate"><span class="pre">ymaximum</span></code></a> 特性可以改變這點。</p>
+<p>子組件們使用自身的位置樣式特性實現布局。如果沒有合適的設置位置，它們可能會重疊。</p>
+<p>fixed語句不接受參數，後面跟以下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#fixed-style-properties"><span class="std std-ref">固定布局的樣式特性</span></a></p></li>
+</ul>
+<p>fix使用多個子組件，它們會被添加到固定布局中。</p>
+<p>顯示創建一個固定布局可視組件通常並不是必要的。每個界面都被包含在一個固定布局可視組件中，並且很多界面語言語句會自動創建一個固定布局的可視組件，前提是他們有兩個或更多子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">ask_are_you_sure</span><span class="p">:</span>
+    <span class="k">fixed</span><span class="p">:</span>
+         <span class="k">text</span> <span class="s2">"Are you sure?"</span> <span class="na">xalign</span> <span class="mf">0.5</span> <span class="na">yalign</span> <span class="mf">0.3</span>
+         <span class="k">textbutton</span> <span class="s2">"Yes"</span> <span class="na">xalign</span> <span class="mf">0.33</span> <span class="na">yalign</span> <span class="mf">0.5</span> <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+         <span class="k">textbutton</span> <span class="s2">"No"</span> <span class="na">xalign</span> <span class="mf">0.66</span> <span class="na">yalign</span> <span class="mf">0.5</span> <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="frame">
+<span id="sl-frame"></span><h3>frame<a class="headerlink" href="#frame" title="Link to this heading"></a></h3>
+<p>frame是一個窗口。該窗口包含一個背景，可用於顯示用戶介面元素，例如按鈕、條(bar)和文本。其擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#window-style-properties"><span class="std std-ref">窗口樣式特性</span></a></p></li>
+</ul>
+<p>frame擁有一個子組件。如果實際設置了0個、兩個或者更多子組件，他們全部會自動整合為一個fixed，並添加到frame內。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">test_frame</span><span class="p">():</span>
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="na">xpadding</span> <span class="mi">10</span>
+        <span class="na">ypadding</span> <span class="mi">10</span>
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+        <span class="na">yalign</span> <span class="mf">0.5</span>
+
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="k">text</span> <span class="s2">"Display"</span>
+            <span class="k">null</span> <span class="na">height</span> <span class="mi">10</span>
+            <span class="k">textbutton</span> <span class="s2">"Fullscreen"</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"fullscreen"</span><span class="p">)</span>
+            <span class="k">textbutton</span> <span class="s2">"Window"</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"window"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="grid">
+<span id="sl-grid"></span><h3>grid<a class="headerlink" href="#grid" title="Link to this heading"></a></h3>
+<p>grid在一個網格系統中顯示其子組件。每個子組件都會分配相同的區域大小，這個區域大小可以容納最大的子組件。</p>
+<p>grid使用兩個參數。第一個參數是網格的行號，第二個參數是網格的列號。其擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-transpose">
+<span class="sig-name descname"><span class="pre">transpose</span></span><a class="headerlink" href="#screen-property-transpose" title="Link to this definition"></a></dt>
+<dd><p>若值為False，網格轉置。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-right_to_left">
+<span class="sig-name descname"><span class="pre">right_to_left</span></span><a class="headerlink" href="#screen-property-right_to_left" title="Link to this definition"></a></dt>
+<dd><p>若為True，按從右往左的順序填充網格單元。默認則是按從左往右的順序填充網格單元。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-bottom_to_top">
+<span class="sig-name descname"><span class="pre">bottom_to_top</span></span><a class="headerlink" href="#screen-property-bottom_to_top" title="Link to this definition"></a></dt>
+<dd><p>若為True，按從下往上的順序填充網格單元。默認則是按從上往下的順序填充網格單元。</p>
+</dd></dl>
+
+<p>其還使用以下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#grid-style-properties"><span class="std std-ref">網格樣式特性</span></a></p></li>
+</ul>
+<p>grid中必須給定“行數×列數”的子組件。如果給出其他數量的子組件會發生錯誤。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">grid_test</span><span class="p">:</span>
+     <span class="k">grid</span> <span class="mi">2</span> <span class="mi">3</span><span class="p">:</span>
+         <span class="k">text</span> <span class="s2">"Top-Left"</span>
+         <span class="k">text</span> <span class="s2">"Top-Right"</span>
+
+         <span class="k">text</span> <span class="s2">"Center-Left"</span>
+         <span class="k">text</span> <span class="s2">"Center-Right"</span>
+
+         <span class="k">text</span> <span class="s2">"Bottom-Left"</span>
+         <span class="k">text</span> <span class="s2">"Bottom-Right"</span>
+</pre></div>
+</div>
+</section>
+<section id="hbox">
+<span id="sl-hbox"></span><h3>hbox<a class="headerlink" href="#hbox" title="Link to this heading"></a></h3>
+<p>hbox的各個子組件會邊靠著邊顯示，都在一個不可見的水準方塊(box)內。其不接受參數，後面跟以下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#box-style-properties"><span class="std std-ref">方框樣式特性</span></a></p></li>
+</ul>
+<p>UI可視組件的子組件會被添加到方框(box)中。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">hbox_text</span><span class="p">():</span>
+    <span class="k">hbox</span><span class="p">:</span>
+         <span class="k">text</span> <span class="s2">"Left"</span>
+         <span class="k">text</span> <span class="s2">"Right"</span>
+</pre></div>
+</div>
+</section>
+<section id="imagebutton">
+<span id="sl-imagebutton"></span><h3>圖片按鈕(imagebutton)<a class="headerlink" href="#imagebutton" title="Link to this heading"></a></h3>
+<p>創建一個包含圖像的按鈕，當指針懸停在按鈕上時，圖像狀態會發生改變。其不接受參數，擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-auto">
+<span class="sig-name descname"><span class="pre">auto</span></span><a class="headerlink" href="#screen-property-auto" title="Link to this definition"></a></dt>
+<dd><p>按鈕使用圖片自動定義。這個特性是個包含 %s 的字串。如果某個圖片特性是省略的，%s會被替換為對應特性名稱，並使用對應值作為對應特性的預設值。</p>
+<p>例如，如果 <cite>auto</cite> 是 “button_%s.png”，並且  <cite>idle</cite> 特性省略，那麼idle的預設值就是 “button_idle.png”。類似的，如果 <cite>auto</cite> 是“button %s”，那麼 <code class="docutils literal notranslate"><span class="pre">button</span> <span class="pre">idle</span></code> 圖像就會被應用。</p>
+<p><cite>auto</cite> 特性的具體行為可以修改
+<a class="reference internal" href="config.html#var-config.imagemap_auto_function"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.imagemap_auto_function</span></code></a> 實現訂製化。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-insensitive">
+<span class="sig-name descname"><span class="pre">insensitive</span></span><a class="headerlink" href="#screen-property-insensitive" title="Link to this definition"></a></dt>
+<dd><p>當按鈕不可用狀態時，使用在按鈕上的圖像。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-idle">
+<span class="sig-name descname"><span class="pre">idle</span></span><a class="headerlink" href="#screen-property-idle" title="Link to this definition"></a></dt>
+<dd><p>當按鈕沒有得到焦點狀態時，使用在按鈕上的圖像。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-hover">
+<span class="sig-name descname"><span class="pre">hover</span></span><a class="headerlink" href="#screen-property-hover" title="Link to this definition"></a></dt>
+<dd><p>當按鈕得到焦點狀態時，使用在按鈕上的圖像。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-selected_idle">
+<span class="sig-name descname"><span class="pre">selected_idle</span></span><a class="headerlink" href="#screen-property-selected_idle" title="Link to this definition"></a></dt>
+<dd><p>當按鈕被選中但是沒有得到焦點狀態時，使用在按鈕上的圖像。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-selected_hover">
+<span class="sig-name descname"><span class="pre">selected_hover</span></span><a class="headerlink" href="#screen-property-selected_hover" title="Link to this definition"></a></dt>
+<dd><p>當按鈕被選中而且得到焦點狀態時，使用在按鈕上的圖像。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕被啟用時運行的行為。當 <cite>sensitive</cite> 和 <cite>selected</cite> 特性沒有提供的情況下， <em>action</em> 特性也控制那兩種特性表現。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alternate_alt">
+<span class="sig-name descname"><span class="pre">alternate</span></span><a class="headerlink" href="#screen-property-alternate_alt" title="Link to this definition"></a></dt>
+<dd><p>使用轉化過的辦法在按鈕啟用後運行的行為。當用戶在基於滑鼠的平台上那個點擊滑鼠右鍵，或者用戶在基於觸控的平台上長按某個按鈕，都會觸發。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-hovered_alt_alt">
+<span class="sig-name descname"><span class="pre">hovered</span></span><a class="headerlink" href="#screen-property-hovered_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕獲取焦點時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-unhovered_alt_alt">
+<span class="sig-name descname"><span class="pre">unhovered</span></span><a class="headerlink" href="#screen-property-unhovered_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕失去焦點時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-selected_alt">
+<span class="sig-name descname"><span class="pre">selected</span></span><a class="headerlink" href="#screen-property-selected_alt" title="Link to this definition"></a></dt>
+<dd><p>決定按鈕是否被選擇的表達式。每次交互行為時，該表達式都至少會被計算一次。如果該特性沒有提供，用戶行為會最終決定按鈕是否被選擇。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-sensitive_alt_alt">
+<span class="sig-name descname"><span class="pre">sensitive</span></span><a class="headerlink" href="#screen-property-sensitive_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>決定按鈕是否被啟用的表達式。每次交互行為時，該表達式都至少會被計算一次。如果該特性沒有提供，用戶行為會最終決定按鈕是否被啟用。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-keysym_alt_alt">
+<span class="sig-name descname"><span class="pre">keysym</span></span><a class="headerlink" href="#screen-property-keysym_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>給定了一個 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> 的字串。字串描述了鍵盤對應的按鍵，當那個按鍵被按下後，會調用按鈕的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alternate_keysym_alt">
+<span class="sig-name descname"><span class="pre">alternate_keysym</span></span><a class="headerlink" href="#screen-property-alternate_keysym_alt" title="Link to this definition"></a></dt>
+<dd><p>給定了一個 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> 的字串。字串描述了鍵盤對應的按鍵，當那個按鍵被按下後，會調用按鈕的變換行為。</p>
+</dd></dl>
+
+<p>它還可以擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#window-style-properties"><span class="std std-ref">窗口樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#button-style-properties"><span class="std std-ref">按鈕樣式特性</span></a></p></li>
+</ul>
+<p>圖片按鈕沒有子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">gui_game_menu</span><span class="p">():</span>
+     <span class="k">vbox</span> <span class="na">xalign</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">1.0</span><span class="p">:</span>
+          <span class="k">imagebutton</span> <span class="k">auto</span> <span class="s2">"save_</span><span class="si">%s</span><span class="s2">.png"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s1">'save'</span><span class="p">)</span>
+          <span class="k">imagebutton</span> <span class="k">auto</span> <span class="s2">"prefs_</span><span class="si">%s</span><span class="s2">.png"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s1">'preferences'</span><span class="p">)</span>
+          <span class="k">imagebutton</span> <span class="k">auto</span> <span class="s2">"skip_</span><span class="si">%s</span><span class="s2">.png"</span> <span class="na">action</span> <span class="n">Skip</span><span class="p">()</span>
+          <span class="k">imagebutton</span> <span class="k">auto</span> <span class="s2">"afm_</span><span class="si">%s</span><span class="s2">.png"</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"auto-forward mode"</span><span class="p">,</span> <span class="s2">"toggle"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="input">
+<span id="sl-input"></span><h3>輸入框(input)<a class="headerlink" href="#input" title="Link to this heading"></a></h3>
+<p>創建一個文本輸入區域，允許用戶輸入文本。當用戶按下Enter 鍵，輸入的文本會通過交互行為返回。(如果界面是通過 <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 喚起的，輸入結果會存放在 <code class="docutils literal notranslate"><span class="pre">_return</span></code> 變數中。)</p>
+<p>受限於支持的庫，在安卓和Web平替上，輸入框只支持英文字母。</p>
+<p>input語句不接受參數，可以跟下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-value_alt">
+<span class="sig-name descname"><span class="pre">value</span></span><a class="headerlink" href="#screen-property-value_alt" title="Link to this definition"></a></dt>
+<dd><p>此次輸入使用的 <a class="reference internal" href="screen_actions.html#input-values"><span class="std std-ref">input value</span></a> 對象。輸入值對象決定了以下情況的默認處理方式：預設值從哪裡獲取，文本改變時會發生什麼事，用戶輸入回車後會發生什麼事，以及文本是否可編輯。</p>
+<p><cite>value</cite> 應跟 <cite>default</cite> 和 <cite>changed</cite> 在相同的時間點給定。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-default">
+<span class="sig-name descname"><span class="pre">default</span></span><a class="headerlink" href="#screen-property-default" title="Link to this definition"></a></dt>
+<dd><p>在輸入框中的默認文本。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-length">
+<span class="sig-name descname"><span class="pre">length</span></span><a class="headerlink" href="#screen-property-length" title="Link to this definition"></a></dt>
+<dd><p>輸入框中允許的最大文本長度。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-pixel_width">
+<span class="sig-name descname"><span class="pre">pixel_width</span></span><a class="headerlink" href="#screen-property-pixel_width" title="Link to this definition"></a></dt>
+<dd><p>輸入框最大像素寬度。如果輸入一個字元會導致輸入超出這個寬度，按鍵(keypress)事件消息就會被忽略。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-allow">
+<span class="sig-name descname"><span class="pre">allow</span></span><a class="headerlink" href="#screen-property-allow" title="Link to this definition"></a></dt>
+<dd><p>包含所有允許輸入字元的字串。(默認情況下允許輸入任何字元。)</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-exclude">
+<span class="sig-name descname"><span class="pre">exclude</span></span><a class="headerlink" href="#screen-property-exclude" title="Link to this definition"></a></dt>
+<dd><p>包含不允許輸入字元的字串。(默認情況下為空“{}”。)</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-copypaste">
+<span class="sig-name descname"><span class="pre">copypaste</span></span><a class="headerlink" href="#screen-property-copypaste" title="Link to this definition"></a></dt>
+<dd><p>若為True，可以在這個輸入欄中啟用複製黏貼功能。(預設禁用。)</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><a class="headerlink" href="#screen-property-prefix" title="Link to this definition"></a></dt>
+<dd><p>一個不可變的字串，自動添加在用戶輸入前面。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-suffix">
+<span class="sig-name descname"><span class="pre">suffix</span></span><a class="headerlink" href="#screen-property-suffix" title="Link to this definition"></a></dt>
+<dd><p>一個不可變的字串，自動添加在用戶輸入後面。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-changed_alt">
+<span class="sig-name descname"><span class="pre">changed</span></span><a class="headerlink" href="#screen-property-changed_alt" title="Link to this definition"></a></dt>
+<dd><p>當用於輸入字串改變時，使用輸入字串調用的一個Python函數。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-mask">
+<span class="sig-name descname"><span class="pre">mask</span></span><a class="headerlink" href="#screen-property-mask" title="Link to this definition"></a></dt>
+<dd><p>該值是一個字串，可將文本中的字元都替換顯示為指定字串。可用於表現一個密碼。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-caret_blink">
+<span class="sig-name descname"><span class="pre">caret_blink</span></span><a class="headerlink" href="#screen-property-caret_blink" title="Link to this definition"></a></dt>
+<dd><p>若非False，指定游標閃爍間隔時間。此項將覆蓋 <a class="reference internal" href="config.html#var-config.input_caret_blink"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.input_caret_blink</span></code></a> 配置項。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-multiline">
+<span class="sig-name descname"><span class="pre">multiline</span></span><a class="headerlink" href="#screen-property-multiline" title="Link to this definition"></a></dt>
+<dd><p>若為True，可以使用鍵盤將游標移動到下一行(默認鍵盤輸入為Shift+Enter換行，可以修改config.keymap[‘input_next_line’]來改為其他按鍵方式)。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>若不是None，該項是一個動作(action)，在按下回車(Enter)並啟用輸入結果時運行。
+預設的輸入後行為會直接返回輸入值，該項可以覆蓋默認行為。</p>
+<p>該項主要用於對輸入結果 <cite>value</cite> 做預處理的需求場景。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-arrowkeys">
+<span class="sig-name descname"><span class="pre">arrowkeys</span></span><a class="headerlink" href="#screen-property-arrowkeys" title="Link to this definition"></a></dt>
+<dd><p>若為True(預設值)，鍵盤的方向鍵可以讓輸入框中的游標左右移動。
+若為False，鍵盤的方向鍵不能移動輸入游標，而實現其他功能，比如在不同組件間切換焦點。</p>
+</dd></dl>
+
+<p>輸入框還擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#text-style-properties"><span class="std std-ref">文本樣式特性</span></a></p></li>
+</ul>
+<p>輸入框不包含子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">input_screen</span><span class="p">():</span>
+    <span class="k">window</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="k">text</span> <span class="s2">"Enter your name."</span>
+        <span class="nb">input</span> <span class="k">default</span> <span class="s2">"Joseph P. Blow, ESQ."</span>
+</pre></div>
+</div>
+</section>
+<section id="key">
+<span id="sl-key"></span><h3>key語句<a class="headerlink" href="#key" title="Link to this heading"></a></h3>
+<p>key語句創建一個鍵盤按鍵綁定，可以通過按鍵運行某個行為。key語句的應用場景比較廣泛，可以支持手把和滑鼠事件。</p>
+<p>key語句有一個固定位置參數，一個需要綁定的按鍵名字串。詳見 <a class="reference internal" href="keymap.html"><span class="doc">訂製按鍵映射</span></a> 。key語句使用兩個特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action_alt_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action_alt_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>這個特性給定了按鍵(keypress)事件發生後觸發的行為。該特性必須存在。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-capture">
+<span class="sig-name descname"><span class="pre">capture</span></span><a class="headerlink" href="#screen-property-capture" title="Link to this definition"></a></dt>
+<dd><p>若為True，即預設值，捕獲事件並不會由其他可視組件處理。
+若為False，則按鍵行為不會結束此次交互，其他可視組件會處理事件。</p>
+</dd></dl>
+
+<p>key不包含子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">keymap_screen</span><span class="p">():</span>
+    <span class="k">key</span> <span class="s2">"game_menu"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s1">'save'</span><span class="p">)</span>
+    <span class="k">key</span> <span class="s2">"p"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s1">'preferences'</span><span class="p">)</span>
+    <span class="k">key</span> <span class="p">[</span><span class="s2">"s"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">]</span> <span class="na">action</span> <span class="n">Screenshot</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="label">
+<span id="sl-label"></span><h3>標籤(label)<a class="headerlink" href="#label" title="Link to this heading"></a></h3>
+<p>使用標籤(label)樣式創建一個窗口(window)，並且將文本內容放置在窗口內。這種組合用於在某個frame中將某些元素標籤化。</p>
+<p>label語句包含一個固定位置參數，即標籤的文本。其擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-text_style">
+<span class="sig-name descname"><span class="pre">text_style</span></span><a class="headerlink" href="#screen-property-text_style" title="Link to this definition"></a></dt>
+<dd><p>用於按鈕文本的樣式名。如果未提供並且樣式特性是一個字串的話， <code class="docutils literal notranslate"><span class="pre">"_text"</span></code> 會自動添加到字串後面作為預設的文本樣式。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-text_">
+<span class="sig-name descname"><span class="pre">text_-</span></span><a class="headerlink" href="#screen-property-text_" title="Link to this definition"></a></dt>
+<dd><p>其他有 <a class="reference internal" href="#text">text</a> 前綴的特性會把前綴去掉，然後傳給文本組件(text displayable)。</p>
+</dd></dl>
+
+<p>label語句還可以使用以下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#window-style-properties"><span class="std std-ref">窗口樣式特性</span></a></p></li>
+</ul>
+<p>label語句不包含任何子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">display_preference</span><span class="p">():</span>
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="k">label</span> <span class="s2">"Display"</span>
+        <span class="k">textbutton</span> <span class="s2">"Fullscreen"</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"fullscreen"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Window"</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"window"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="sl-mousearea">
+<span id="mousearea"></span><span id="id5"></span><h3>mousearea<a class="headerlink" href="#sl-mousearea" title="Link to this heading"></a></h3>
+<p>mousearea會界面上劃出一塊區域，用於檢測滑鼠的進入或離開。與按鈕(button)不同的是，滑鼠區域不能獲得焦點，所以在按鈕內部可以存在一塊滑鼠區域。mousearea語句不接受參數，可以擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-hovered_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">hovered</span></span><a class="headerlink" href="#screen-property-hovered_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當滑鼠進入滑鼠區域時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-unhovered_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">unhovered</span></span><a class="headerlink" href="#screen-property-unhovered_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當滑鼠離開滑鼠區域時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-focus_mask">
+<span class="sig-name descname"><span class="pre">focus_mask</span></span><a class="headerlink" href="#screen-property-focus_mask" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="style_properties.html#style-property-focus_mask"><code class="xref std std-propref docutils literal notranslate"><span class="pre">focus_mask</span></code></a> 樣式特性，可以是某個可視組件或者None。如果是一個可視組件，滑鼠區域值應只放在可視組件不透明的部分上面。(那個可視組件不會展示給用戶。)</p>
+</dd></dl>
+
+<p>mousearea語句擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+</ul>
+<p>mousearea語句不含子組件。</p>
+<p>通常來說，mousearea語句會給定區域樣式特性，控制滑鼠區域的大小和坐標。如果不控制滑鼠區域大小，就會自動占用整個界面，那種行為的用處比較小。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>由於Ren’Py遊戲可以使用鍵盤和手把，所以復用滑鼠區域功能就往往有其他的意義。</p>
+</div>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">button_overlay</span><span class="p">():</span>
+    <span class="k">mousearea</span><span class="p">:</span>
+        <span class="na">area</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="na">hovered</span> <span class="n">Show</span><span class="p">(</span><span class="s2">"buttons"</span><span class="p">,</span> <span class="n">transition</span><span class="o">=</span><span class="n">dissolve</span><span class="p">)</span>
+        <span class="na">unhovered</span> <span class="n">Hide</span><span class="p">(</span><span class="s2">"buttons"</span><span class="p">,</span> <span class="n">transition</span><span class="o">=</span><span class="n">dissolve</span><span class="p">)</span>
+
+<span class="k">screen</span> <span class="n">buttons</span><span class="p">():</span>
+    <span class="k">hbox</span><span class="p">:</span>
+        <span class="k">textbutton</span> <span class="s2">"Save"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"save"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Prefs"</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"preferences"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Skip"</span> <span class="na">action</span> <span class="n">Skip</span><span class="p">()</span>
+        <span class="k">textbutton</span> <span class="s2">"Auto"</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"auto-forward"</span><span class="p">,</span> <span class="s2">"toggle"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="k">screen</span> <span class="n">button_overlay</span>
+</pre></div>
+</div>
+</section>
+<section id="nearrect">
+<span id="sl-nearrect"></span><h3>nearrect<a class="headerlink" href="#nearrect" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">nearrect</span></code> 組件後面會帶一個子組件名，並把對應的子組件放在附近的一個矩形區域中。
+通常使用 <a class="reference internal" href="screen_actions.html#CaptureFocus" title="CaptureFocus"><code class="xref py py-func docutils literal notranslate"><span class="pre">CaptureFocus()</span></code></a> 行為函數獲取焦點附近的矩形區域。
+nearrect可以用於提示資訊和下落、下拉菜單。</p>
+<p>nearrect組件擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-rect">
+<span class="sig-name descname"><span class="pre">rect</span></span><a class="headerlink" href="#screen-property-rect" title="Link to this definition"></a></dt>
+<dd><p>若給定，參數應該是一個(x, y, w, h)形式的矩形，將子組件的位置資訊與矩形關聯。具體關聯方式見下面的描述。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-focus_alt">
+<span class="sig-name descname"><span class="pre">focus</span></span><a class="headerlink" href="#screen-property-focus_alt" title="Link to this definition"></a></dt>
+<dd><p>若給定，該參數應該是一個字串。字串傳遞給 <a class="reference internal" href="screen_actions.html#GetFocusRect" title="GetFocusRect"><code class="xref py py-func docutils literal notranslate"><span class="pre">GetFocusRect()</span></code></a> 函數並尋找合適的矩形區域。
+若找到了合適的矩形，則渲染對應子組件。</p>
+<p>將參數設置為“tooltip”時，將會在最後獲得焦點的可視組件位置顯示提示資訊。</p>
+<p>該特性會覆蓋 <cite>rect</cite>。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-preferred_side">
+<span class="sig-name descname"><span class="pre">preferred_side</span></span><a class="headerlink" href="#screen-property-preferred_side" title="Link to this definition"></a></dt>
+<dd><p>取值可以是 <code class="docutils literal notranslate"><span class="pre">"left"</span></code>、<code class="docutils literal notranslate"><span class="pre">"top"</span></code>、<code class="docutils literal notranslate"><span class="pre">"right"</span></code>、<code class="docutils literal notranslate"><span class="pre">"bottom"</span></code> 其中一個，表示優先貼近哪條邊。
+如果某條邊空間不足，則選擇對邊。預設值為“botton”。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-prefer_top">
+<span class="sig-name descname"><span class="pre">prefer_top</span></span><a class="headerlink" href="#screen-property-prefer_top" title="Link to this definition"></a></dt>
+<dd><p>已棄用，等效於 <code class="docutils literal notranslate"><span class="pre">preferred_side</span> <span class="pre">"top"</span></code>。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-invert_offsets">
+<span class="sig-name descname"><span class="pre">invert_offsets</span></span><a class="headerlink" href="#screen-property-invert_offsets" title="Link to this definition"></a></dt>
+<dd><p>若為True，如果 preferred_side 沒有足夠空間時，會將xoffset和yoffset乘以-1。
+這樣子組件改為貼近對邊時的偏移量才可能合適。預設值為False。</p>
+</dd></dl>
+
+<p>該組件還可擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性 Common Properties</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+</ul>
+<p>nearrect與其他組件布局的位置計算方式不同，不把其子組件放在指定矩形區域內，而是放在指定矩形區域附近。
+若其 <cite>preferred_side</cite> 特性的值為 <code class="docutils literal notranslate"><span class="pre">"top"</span></code> 或 <code class="docutils literal notranslate"><span class="pre">"bottom"</span></code>，子組件首先以完整的寬度渲染，
+然後計算矩形區域上方和下方分別可能的最大可用高度。最後根據下面的原則計算結果確定y軸方向的位置。</p>
+<ul class="simple">
+<li><p>如果子組件能夠匹配矩形區域的 <cite>preferred_side</cite> 要求，直接將子組件放在與矩形區域相鄰的對應位置。</p></li>
+<li><p>否則，將子組件放在與矩形 <cite>preferred_side</cite> 的對邊。</p></li>
+<li><p>否則，將子組件放在與矩形 <cite>preferred_side</cite> 指定相鄰的對應位置。</p></li>
+</ul>
+<p>x軸方向的位置使用通用準則計算，可以設置子組件的 <a class="reference internal" href="style_properties.html#style-property-xpos"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xpos</span></code></a> 、 <a class="reference internal" href="style_properties.html#style-property-xanchor"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xanchor</span></code></a> 和 <a class="reference internal" href="style_properties.html#style-property-xalign"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xalign</span></code></a> 特性。
+位置特性的值與矩形區域的x坐標相關。如果是浮點值，則與矩形區域的寬度相關。</p>
+<p><a class="reference internal" href="style_properties.html#style-property-xoffset"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xoffset</span></code></a> 和 <a class="reference internal" href="style_properties.html#style-property-yoffset"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yoffset</span></code></a> 特性的應用方式與其他組件相同。</p>
+<p>如果nearrect組件的子組件是一個變換(transform)，變換指定了 <code class="docutils literal notranslate"><span class="pre">show</span></code> 和 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 事件響應。
+但是，實際位置會發生改變。
+nearrect最好放置在界面頂層，變換和位置特性應用到其子組件上，而不是nearrect自身。</p>
+<p>這是一個下拉菜單的樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">difficulty</span> <span class="o">=</span> <span class="s2">"簡單"</span>
+
+<span class="k">screen</span> <span class="n">select_difficulty</span><span class="p">():</span>
+
+    <span class="c1"># 根據實際需要，此處的frame可以擁有非常複雜的布局。</span>
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="na">align</span> <span class="p">(</span><span class="mf">.5</span><span class="p">,</span> <span class="mf">.3</span><span class="p">)</span>
+        <span class="na">padding</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="c1"># 點擊此按鈕啟用下拉菜單</span>
+        <span class="k">textbutton</span> <span class="s2">"選擇難度: [difficulty]"</span><span class="p">:</span>
+
+            <span class="c1"># 該行為捕獲獲取焦點的矩形區域，並顯示下拉菜單</span>
+            <span class="na">action</span> <span class="n">CaptureFocus</span><span class="p">(</span><span class="s2">"diff_drop"</span><span class="p">)</span>
+
+        <span class="k">textbutton</span> <span class="s2">"完成"</span><span class="p">:</span>
+            <span class="na">action</span> <span class="n">Return</span><span class="p">()</span>
+
+    <span class="c1"># 其他界面元素可以寫在這裡，但nearrect相關的元素需要寫在最上層。</span>
+    <span class="c1"># nearrect的子組件最後顯示，只能分開寫。</span>
+
+    <span class="c1"># 僅當焦點區域捕獲成功，才顯示下拉菜單。</span>
+    <span class="c1"># 可以使用showif替代基本的if語句。</span>
+    <span class="k">if</span> <span class="n">GetFocusRect</span><span class="p">(</span><span class="s2">"diff_drop"</span><span class="p">):</span>
+
+        <span class="c1"># 如果玩家點擊了frame之外的區域，使用dismiss關閉下拉菜單。</span>
+        <span class="c1"># 此處使用ClearFocus行為函數關閉。</span>
+        <span class="k">dismiss</span> <span class="na">action</span> <span class="n">ClearFocus</span><span class="p">(</span><span class="s2">"diff_drop"</span><span class="p">)</span>
+
+        <span class="c1"># nearrect組件的位置放在之前定義的按鈕附近(通常是下方)。</span>
+        <span class="k">nearrect</span><span class="p">:</span>
+            <span class="na">focus</span> <span class="s2">"diff_drop"</span>
+
+            <span class="c1"># 最後，下拉菜單裡的各個選項放在一個frame中。</span>
+            <span class="c1"># 每個選項行為都使用ClearFocus，以隱藏下拉菜單。</span>
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">modal</span> <span class="kc">True</span>
+
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">textbutton</span> <span class="s2">"簡單"</span> <span class="na">action</span> <span class="p">[</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"difficulty"</span><span class="p">,</span> <span class="s2">"簡單"</span><span class="p">),</span> <span class="n">ClearFocus</span><span class="p">(</span><span class="s2">"diff_drop"</span><span class="p">)</span> <span class="p">]</span>
+                <span class="k">textbutton</span> <span class="s2">"正常"</span> <span class="na">action</span> <span class="p">[</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"difficulty"</span><span class="p">,</span> <span class="s2">"正常"</span><span class="p">),</span> <span class="n">ClearFocus</span><span class="p">(</span><span class="s2">"diff_drop"</span><span class="p">)</span> <span class="p">]</span>
+                <span class="k">textbutton</span> <span class="s2">"困難"</span> <span class="na">action</span> <span class="p">[</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"difficulty"</span><span class="p">,</span> <span class="s2">"困難"</span><span class="p">),</span> <span class="n">ClearFocus</span><span class="p">(</span><span class="s2">"diff_drop"</span><span class="p">)</span> <span class="p">]</span>
+                <span class="k">textbutton</span> <span class="s2">"噩夢"</span> <span class="na">action</span> <span class="p">[</span> <span class="n">SetVariable</span><span class="p">(</span><span class="s2">"difficulty"</span><span class="p">,</span> <span class="s2">"噩夢"</span><span class="p">),</span> <span class="n">ClearFocus</span><span class="p">(</span><span class="s2">"diff_drop"</span><span class="p">)</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>下拉菜單可以通過樣式提升觀感，此處不做具體示範了。</p>
+</section>
+<section id="null">
+<span id="sl-null"></span><h3>null<a class="headerlink" href="#null" title="Link to this heading"></a></h3>
+<p>null組件表示界面中的一塊空區域。其可以用於物體分隔開。null組件不使用任何參數，可以擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-width">
+<span class="sig-name descname"><span class="pre">width</span></span><a class="headerlink" href="#screen-property-width" title="Link to this definition"></a></dt>
+<dd><p>空區域的寬度，單位是像素。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-height">
+<span class="sig-name descname"><span class="pre">height</span></span><a class="headerlink" href="#screen-property-height" title="Link to this definition"></a></dt>
+<dd><p>空區域的高度，單位是像素。</p>
+</dd></dl>
+
+<p>null組件可以使用以下樣式：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+</ul>
+<p>null組件不包含子組件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">text_box</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+         <span class="k">text</span> <span class="s2">"這是標題。"</span>
+         <span class="k">null</span> <span class="na">height</span> <span class="mi">20</span>
+         <span class="k">text</span> <span class="s2">"這是正文。"</span>
+</pre></div>
+</div>
+</section>
+<section id="side">
+<span id="sl-side"></span><h3>side<a class="headerlink" href="#side" title="Link to this heading"></a></h3>
+<p>side組件把可視組件放置在一個網格的角落或者中間。其使用一個字串型參數，字串內包含空格樣式的位置資訊列表，用於配置子組件。列表中的每個元素都應該是下列字串之一：</p>
+<blockquote>
+<div><p>‘c’, ‘t’, ‘b’, ‘l’, ‘r’, ‘tl’, ‘tr’, ‘bl’, ‘br’</p>
+</div></blockquote>
+<p>‘c’表示中間，’t’表示上部，’tl’表示左上，’br’表示右下，以此類推。</p>
+<p>side組件使用下列的特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-spacing">
+<span class="sig-name descname"><span class="pre">spacing</span></span><a class="headerlink" href="#screen-property-spacing" title="Link to this definition"></a></dt>
+<dd><p>網格中各行和各列之間的間隔。</p>
+</dd></dl>
+
+<p>side組件還可以使用如下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+</ul>
+<p>渲染side組件有3個步驟，分別計算組件中心區域(center)、4邊的矩形(side)和4角的矩形(corner)的最小尺寸。</p>
+<ul class="simple">
+<li><p>首先，在本地坐標(0,0)處渲染中心區域(center)。</p></li>
+<li><p>然後，決定4邊的矩形(side)的最小尺寸。初始值為一條邊等於中心區域(center)的鄰邊長度，另一條邊為0。
+也就是說，‘t’和‘b’的初始尺寸是(center_min_width, 0)，‘l’和‘r’的初始尺寸為(0, center_min_height)。</p></li>
+<li><p>最後，4角的矩形(corner)的最小尺寸由相鄰的4邊的矩形(side)決定。例如，‘tl’的尺寸為(left_min_width, top_min_height)。</p></li>
+</ul>
+<p>內部的任何可視組件都可以比上面預設的最小尺寸更大。有需要時，可以使用 <a class="reference internal" href="style_properties.html#style-property-xminimum"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xminimum</span></code></a> 和 <a class="reference internal" href="style_properties.html#style-property-yminimum"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yminimum</span></code></a> 針對4邊的矩形(side)和4角的矩形(corner)設置最小尺寸以確保其擁有合適的空間容納子組件。</p>
+<p>在尺寸計算步驟之後，會創建一個平面網格(grid)，其各個行或列的尺寸足以容納各行或列最大尺寸的子組件。
+如果設置了 <a class="reference internal" href="style_properties.html#style-property-xfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">xfill</span></code></a> 或 <a class="reference internal" href="style_properties.html#style-property-yfill"><code class="xref std std-propref docutils literal notranslate"><span class="pre">yfill</span></code></a> 為True，中心區域(center)會擁有額外空間以確保與4邊的矩形(side)相匹配。</p>
+<p>子組件會按指定的順序依次渲染並使用通用坐標算法置入對應的單元格。子組件與坐標入口列表一一對應，所以子組件的數量必須與坐標入口數量一直。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">side_test</span><span class="p">():</span>
+     <span class="k">side</span> <span class="s2">"c tl br"</span><span class="p">:</span>
+          <span class="k">text</span> <span class="s2">"Center"</span>
+          <span class="k">text</span> <span class="s2">"Top-Left"</span>
+          <span class="k">text</span> <span class="s2">"Bottom-Right"</span>
+</pre></div>
+</div>
+</section>
+<section id="text">
+<span id="sl-text"></span><h3>text<a class="headerlink" href="#text" title="Link to this heading"></a></h3>
+<p>text組件會顯示文本。其使用一個參數，就是用於顯示的文本內容。其也擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性 Common Properties</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#text-style-properties"><span class="std std-ref">文本樣式特性</span></a></p></li>
+</ul>
+<p>text組件沒有子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">hello_world</span><span class="p">():</span>
+    <span class="k">text</span> <span class="s2">"Hello, World."</span> <span class="na">size</span> <span class="mi">40</span>
+</pre></div>
+</div>
+</section>
+<section id="textbutton">
+<span id="sl-textbutton"></span><h3>textbutton<a class="headerlink" href="#textbutton" title="Link to this heading"></a></h3>
+<p>創建一個包含腳本標籤(label)的按鈕。按鈕使用一個參數，即按鈕內顯示的文本內容。其可以擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action_alt_alt_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action_alt_alt_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕被啟用時運行的行為。當 <cite>sensitive</cite> 和 <cite>selected</cite> 特性沒有提供的情況下， <em>action</em> 特性也控制那兩種特性表現。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alternate_alt_alt">
+<span class="sig-name descname"><span class="pre">alternate</span></span><a class="headerlink" href="#screen-property-alternate_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>使用轉化過的辦法在按鈕啟用後運行的行為。當用戶在基於滑鼠的平台上那個點擊滑鼠右鍵，或者用戶在基於觸控的平台上長按某個按鈕，都會觸發。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-hovered_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">hovered</span></span><a class="headerlink" href="#screen-property-hovered_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕獲取焦點時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-unhovered_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">unhovered</span></span><a class="headerlink" href="#screen-property-unhovered_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕失去焦點時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-selected_alt_alt">
+<span class="sig-name descname"><span class="pre">selected</span></span><a class="headerlink" href="#screen-property-selected_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>決定按鈕是否被選擇的表達式。每次交互行為時，該表達式都至少會被計算一次。如果該特性沒有提供，用戶行為會最終決定按鈕是否被選擇。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-sensitive_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">sensitive</span></span><a class="headerlink" href="#screen-property-sensitive_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>決定按鈕是否被啟用的表達式。每次交互行為時，該表達式都至少會被計算一次。如果該特性沒有提供，用戶行為會最終決定按鈕是否被啟用。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-keysym_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">keysym</span></span><a class="headerlink" href="#screen-property-keysym_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>給定了一個 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> 的字串。字串描述了鍵盤對應的按鍵，當那個按鍵被按下後，會調用按鈕的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alternate_keysym_alt_alt">
+<span class="sig-name descname"><span class="pre">alternate_keysym</span></span><a class="headerlink" href="#screen-property-alternate_keysym_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>給定了一個 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> 的字串。字串描述了鍵盤對應的按鍵，當那個按鍵被按下後，會調用按鈕的變換行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-text_style_alt">
+<span class="sig-name descname"><span class="pre">text_style</span></span><a class="headerlink" href="#screen-property-text_style_alt" title="Link to this definition"></a></dt>
+<dd><p>用於按鈕文本的樣式名。如果未提供並且樣式特性是一個字串的話， <code class="docutils literal notranslate"><span class="pre">"_text"</span></code> 會自動添加到字串後面作為預設的文本樣式。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-text_-_alt">
+<span class="sig-name descname"><span class="pre">text_-</span></span><a class="headerlink" href="#screen-property-text_-_alt" title="Link to this definition"></a></dt>
+<dd><p>其他有 <a class="reference internal" href="#text">text</a> 前綴的特性會把前綴去掉，然後傳給文本組件(text displayable)。</p>
+</dd></dl>
+
+<p>textbutton還可以使用如下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#window-style-properties"><span class="std std-ref">窗口樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#button-style-properties"><span class="std std-ref">按鈕樣式特性</span></a></p></li>
+</ul>
+<p>其不包含子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">textbutton_screen</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">textbutton</span> <span class="s2">"Wine"</span> <span class="na">action</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"wine"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Women"</span> <span class="na">action</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"women"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Song"</span> <span class="na">action</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"song"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="timer">
+<span id="sl-timer"></span><h3>timer<a class="headerlink" href="#timer" title="Link to this heading"></a></h3>
+<p>timer組件會創建一個計時器，當預訂的時間結束後運行某個行為。其使用一個固定位置參數，給出計時的時間值，單位為秒。timer組件擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action_alt_alt_alt_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action_alt_alt_alt_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>計時結束後會運行的行為。這項特性是必須存在的。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-repeat">
+<span class="sig-name descname"><span class="pre">repeat</span></span><a class="headerlink" href="#screen-property-repeat" title="Link to this definition"></a></dt>
+<dd><p>若為True，計時結束後重設時間並重新開始計時。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-modal_alt_alt">
+<span class="sig-name descname"><span class="pre">modal</span></span><a class="headerlink" href="#screen-property-modal_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>若為True，模態界面不會觸發計時器。若為False或沒有指定值，模態界面顯示狀態下依然進行計時。</p>
+</dd></dl>
+
+<p>timer不包含子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">timer_test</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+         <span class="k">textbutton</span> <span class="s2">"Yes."</span> <span class="na">action</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"yes"</span><span class="p">)</span>
+         <span class="k">textbutton</span> <span class="s2">"No."</span> <span class="na">action</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"no"</span><span class="p">)</span>
+
+    <span class="k">timer</span> <span class="mf">3.0</span> <span class="na">action</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"too_slow"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="transform">
+<span id="sl-transform"></span><h3>transform<a class="headerlink" href="#transform" title="Link to this heading"></a></h3>
+<p>將一個transform應用於其子組件。transform沒有參數，可以擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="transform_properties.html#transform-properties"><span class="std std-ref">Transform特性列表</span></a></p></li>
+</ul>
+<p>transform下有一個子組件。</p>
+</section>
+<section id="vbar">
+<span id="sl-vbar"></span><h3>vbar<a class="headerlink" href="#vbar" title="Link to this heading"></a></h3>
+<p>等效於原生垂直的 <a class="reference internal" href="#bar">bar</a> 。 使用特性與條 <cite>bar</cite> 一樣。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">volume_controls</span><span class="p">():</span>
+     <span class="k">frame</span><span class="p">:</span>
+         <span class="k">has</span> <span class="k">hbox</span>
+
+         <span class="k">vbar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"sound volume"</span><span class="p">)</span>
+         <span class="k">vbar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"music volume"</span><span class="p">)</span>
+         <span class="k">vbar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"voice volume"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="vbox">
+<span id="sl-vbox"></span><h3>vbox<a class="headerlink" href="#vbox" title="Link to this heading"></a></h3>
+<p>縱向排列子組件的不可是垂直方框(box)。vbox不接受參數，可以擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#box-style-properties"><span class="std std-ref">方框樣式特性</span></a></p></li>
+</ul>
+<p>UI可視組件作為子組件添加到vbox：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">vbox_test</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+         <span class="k">text</span> <span class="s2">"Top."</span>
+         <span class="k">text</span> <span class="s2">"Bottom."</span>
+</pre></div>
+</div>
+</section>
+<section id="viewport">
+<span id="sl-viewport"></span><h3>viewport<a class="headerlink" href="#viewport" title="Link to this heading"></a></h3>
+<p>視口(viewport)是界面中的某塊區域，可以使用滑鼠滾輪或者滾動條進行滾動。視口可以用於顯示某些比界面更大的東西。其使用以下特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-child_size">
+<span class="sig-name descname"><span class="pre">child_size</span></span><a class="headerlink" href="#screen-property-child_size" title="Link to this definition"></a></dt>
+<dd><p>待渲染子組件的尺寸，是一個 (<cite>xsize</cite>, <cite>ysize</cite>) 形式的元組。
+該值通常是省略的，子組件可以自己計算尺寸。如果所有組件的size特性都為空，則使用子組件的尺寸資訊。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-mousewheel">
+<span class="sig-name descname"><span class="pre">mousewheel</span></span><a class="headerlink" href="#screen-property-mousewheel" title="Link to this definition"></a></dt>
+<dd><p>該值可以是下列之一：</p>
+<dl class="simple">
+<dt>False</dt><dd><p>忽略滑鼠滾輪。(預設值。)</p>
+</dd>
+<dt>True</dt><dd><p>垂直滾動。</p>
+</dd>
+<dt>“horizontal”</dt><dd><p>水平滾動。</p>
+</dd>
+<dt>“change”</dt><dd><p>垂直滾動視口，只有使用change操作才能觸發視口移動。如果change為空，滑鼠滾輪時間會傳給其他用戶介面。(例如，如果給定change的值，並在viewport語句之前放了 <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">"viewport_wheeldown"</span> <span class="pre">action</span> <span class="pre">Return()</span></code> ，當視口滾動到底部時就會觸發界面返回。)</p>
+</dd>
+<dt>“horizontal-change”</dt><dd><p>與change模式一同使用，決定水平滾動的情況。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-draggable">
+<span class="sig-name descname"><span class="pre">draggable</span></span><a class="headerlink" href="#screen-property-draggable" title="Link to this definition"></a></dt>
+<dd><p>若為True，滑鼠拖動就能滾動視口。
+該項可以設置為 <a class="reference internal" href="#screen-variants"><span class="std std-ref">variant</span></a>，這樣視口也可以拖動。(例如，設置為 <code class="docutils literal notranslate"><span class="pre">draggable</span> <span class="pre">"touch"</span></code>。)</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-edgescroll">
+<span class="sig-name descname"><span class="pre">edgescroll</span></span><a class="headerlink" href="#screen-property-edgescroll" title="Link to this definition"></a></dt>
+<dd><p>當滑鼠到達視口邊緣時，控制滾動行為。若該值非空，應該是一個2元或者3元的元組。</p>
+<ul class="simple">
+<li><p>元組內第一個元素是從視口邊緣到edgescroll開始生效處的距離，單位是像素。</p></li>
+<li><p>元組內第二個元素是滾動率最大值，單位是像素每秒。</p></li>
+<li><p>如果元組內存在第三個元素，它是一個調整滾動速度的函數，取決於滑鼠指針與界面邊緣的距離。函數入參為一個介於-1.0和1.0之間的數值，返回一個同樣區間內的數值。函數預設值與輸入相同，且按比例進行滾動。函數返回值是-1.0還是1.0，取決於輸入值的符號，並實現勻速滾動。</p></li>
+</ul>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-xadjustment">
+<span class="sig-name descname"><span class="pre">xadjustment</span></span><a class="headerlink" href="#screen-property-xadjustment" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="screen_python.html#ui.adjustment" title="ui.adjustment"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.adjustment()</span></code></a> 對象，用作視口x軸的調整。當該特性省略時，就會創建一個新的adjustment對象。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-yadjustment">
+<span class="sig-name descname"><span class="pre">yadjustment</span></span><a class="headerlink" href="#screen-property-yadjustment" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="screen_python.html#ui.adjustment" title="ui.adjustment"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.adjustment()</span></code></a> 對象，用作視口y軸的調整。當該特性省略時，就會創建一個新的adjustment對象。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-xinitial">
+<span class="sig-name descname"><span class="pre">xinitial</span></span><a class="headerlink" href="#screen-property-xinitial" title="Link to this definition"></a></dt>
+<dd><p>視口初始水平偏移量。其可以是一個整數，表示像質數；也可以是一個浮點數，表示一個可能的偏移比例。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-yinitial">
+<span class="sig-name descname"><span class="pre">yinitial</span></span><a class="headerlink" href="#screen-property-yinitial" title="Link to this definition"></a></dt>
+<dd><p>視口初始垂直偏移量。其可以是一個整數，表示像質數；也可以是一個浮點數，表示一個可能的偏移比例。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-scrollbars">
+<span class="sig-name descname"><span class="pre">scrollbars</span></span><a class="headerlink" href="#screen-property-scrollbars" title="Link to this definition"></a></dt>
+<dd><p>若不為None，滾動條會添加到視口上。scrollbar會創建一個單邊布局(layout)，並把視口放在單邊的中間。如果 <cite>scrollbars</cite> 的值是 “horizontal”，就在視口上創建一個水平的滾動條。如果 <cite>scrollbars</cite>
+的值是 “vertical”，就在視口上創建一個垂直的滾動條。如果 <cite>scrollbars</cite> 的值是 “both”，水平和垂直滾動條都會被創建。</p>
+<p>若 <cite>scrollbars</cite> 不為None，<cite>viewport</cite> 將使用以下特性前綴：</p>
+<ul class="simple">
+<li><p>前綴為 <code class="docutils literal notranslate"><span class="pre">viewport_</span></code> 的特性穿給視口。</p></li>
+<li><p>前綴為 <code class="docutils literal notranslate"><span class="pre">side_</span></code> 的特性傳給side。</p></li>
+<li><p>前綴為 <code class="docutils literal notranslate"><span class="pre">scrollbar_</span></code> 的特性傳給水平滾動條。</p></li>
+<li><p>前綴為 <code class="docutils literal notranslate"><span class="pre">vscrollbar_</span></code> 的特性傳給垂直滾動條。</p></li>
+</ul>
+<p>也能使用沒有前綴的特性。
+<a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a> 會傳給side，其他無前綴特性會應用到視口。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-arrowkeys_alt">
+<span class="sig-name descname"><span class="pre">arrowkeys</span></span><a class="headerlink" href="#screen-property-arrowkeys_alt" title="Link to this definition"></a></dt>
+<dd><p>若為True，視口可以使用上下左右方向鍵進行滾動。這種情況下方向鍵的作用優先於方向鍵的其他功能。當視口到達限制時，方向鍵會改變焦點。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-pagekeys">
+<span class="sig-name descname"><span class="pre">pagekeys</span></span><a class="headerlink" href="#screen-property-pagekeys" title="Link to this definition"></a></dt>
+<dd><p>若為True，視口可以使用翻頁鍵向上和向下滾動。這會讓翻頁鍵原本的功能失效。原本的功能是回滾和前進。</p>
+</dd></dl>
+
+<p>除此之外，視口還使用以下特性。</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+</ul>
+<p>視口含有一個子組件。如果實際上提供的子組件並非一個，那就會創建一個固定位置布局容納所有子組件。</p>
+<p>想讓一個視口可滾動，最好的辦法通常是聲明一個視口id，然後使用 <a class="reference internal" href="screen_actions.html#XScrollValue" title="XScrollValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">XScrollValue()</span></code></a> 和 <a class="reference internal" href="screen_actions.html#YScrollValue" title="YScrollValue"><code class="xref py py-func docutils literal notranslate"><span class="pre">YScrollValue()</span></code></a> 。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">viewport_example</span><span class="p">():</span>
+    <span class="k">side</span> <span class="s2">"c b r"</span><span class="p">:</span>
+         <span class="na">area</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+
+         <span class="k">viewport</span> <span class="na">id</span> <span class="s2">"vp"</span><span class="p">:</span>
+             <span class="na">draggable</span> <span class="kc">True</span>
+
+             <span class="k">add</span> <span class="s2">"washington.jpg"</span>
+
+         <span class="k">bar</span> <span class="na">value</span> <span class="n">XScrollValue</span><span class="p">(</span><span class="s2">"vp"</span><span class="p">)</span>
+         <span class="k">vbar</span> <span class="na">value</span> <span class="n">YScrollValue</span><span class="p">(</span><span class="s2">"vp"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="vpgrid">
+<span id="sl-vpgrid"></span><h3>vpgrid<a class="headerlink" href="#vpgrid" title="Link to this heading"></a></h3>
+<p>vpgrid(viewport grid)將視口與網格(grid)結合為單個可視組件。vpgrid(如grid一般)包含多個子組件，並且經過最佳化可使視口只渲染指定的子組件。</p>
+<p>vpgrid假設所有子組件尺寸相同，並基於第一個子組件確定實際繪製大小。若某個vpgrid渲染結果不正確，請檢查並確保所有子組件的尺寸是相同的。</p>
+<p>vpgrid必須至少給定  <cite>cols</cite> 和 <cite>rows</cite> 特性。如果有其中之一省略或者是None，另一個特性就會根據子組件的尺寸、空間和數量自動決定。</p>
+<p>vpgrid擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-cols">
+<span class="sig-name descname"><span class="pre">cols</span></span><a class="headerlink" href="#screen-property-cols" title="Link to this definition"></a></dt>
+<dd><p>網格(grid)的列數。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-rows">
+<span class="sig-name descname"><span class="pre">rows</span></span><a class="headerlink" href="#screen-property-rows" title="Link to this definition"></a></dt>
+<dd><p>網格(grid)的行數。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-transpose_alt">
+<span class="sig-name descname"><span class="pre">transpose</span></span><a class="headerlink" href="#screen-property-transpose_alt" title="Link to this definition"></a></dt>
+<dd><p>若為True，單位網格按列填充。該特性的預設值取決於 <cite>cols</cite> 和 <cite>rows</cite> 的特性。如果 <cite>cols</cite> 出現，單元網格會先按列填充，否則按行填充。</p>
+</dd></dl>
+
+<p>除此之外，vpgrid使用所有 <a class="reference internal" href="#sl-viewport"><span class="std std-ref">視口</span></a> 可使用的特性，以及下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#grid-style-properties"><span class="std std-ref">網格樣式特性</span></a></p></li>
+</ul>
+<p>當指定 <cite>scrollbar</cite> 特性時，有前綴的特性會以類似視口(viewport)的方式傳給vpgrid。
+(前綴為 <cite>viewport_</cite> 的特性也會傳給vpgrid。)</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">vpgrid_test</span><span class="p">():</span>
+
+    <span class="k">vpgrid</span><span class="p">:</span>
+
+        <span class="na">cols</span> <span class="mi">2</span>
+        <span class="na">spacing</span> <span class="mi">5</span>
+        <span class="na">draggable</span> <span class="kc">True</span>
+        <span class="na">mousewheel</span> <span class="kc">True</span>
+
+        <span class="na">scrollbars</span> <span class="s2">"vertical"</span>
+
+        <span class="c1"># 由於我們有scrollbar，所以我們必須設置“邊”的位置，而不需要設置vpgrid。</span>
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="na">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">101</span><span class="p">):</span>
+
+            <span class="k">textbutton</span> <span class="s2">"Button [i]"</span><span class="p">:</span>
+                <span class="na">xysize</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+                <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="window">
+<span id="sl-window"></span><h3>window<a class="headerlink" href="#window" title="Link to this heading"></a></h3>
+<p>window是個包含背景的窗口，用於顯示遊戲內對話。其擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#window-style-properties"><span class="std std-ref">窗口樣式特性</span></a></p></li>
+</ul>
+<p>window含有一個子組件。如果實際上提供的子組件並非一個，那就會創建一個固定位置布局容納所有子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">say</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+    <span class="k">window</span> <span class="na">id</span> <span class="s2">"window"</span>
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="na">spacing</span> <span class="mi">10</span>
+
+            <span class="k">text</span> <span class="n">who</span> <span class="na">id</span> <span class="s2">"who"</span>
+            <span class="k">text</span> <span class="n">what</span> <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="imagemap">
+<h2>imagemap語句<a class="headerlink" href="#imagemap" title="Link to this heading"></a></h2>
+<p>創建界面的簡易方法，特別是對於那些想要創建可視化imagemap的人。當創建一個imagemap時，imagemap語句用於指定至多6個圖像(image)。hotspot和hotbar用於從整個圖像中分割出矩形區域，並為那些區域添加行為和值。</p>
+<p>這是一個preferences界面使用imagemap的樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">preferences</span><span class="p">():</span>
+
+    <span class="k">tag</span> <span class="k">menu</span>
+    <span class="k">use</span> <span class="n">navigation</span>
+
+    <span class="k">imagemap</span><span class="p">:</span>
+        <span class="k">auto</span> <span class="s2">"gui_set/gui_prefs_</span><span class="si">%s</span><span class="s2">.png"</span>
+
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">740</span><span class="p">,</span> <span class="mi">232</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">73</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"fullscreen"</span><span class="p">)</span> <span class="na">alt</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Display Fullscreen"</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">832</span><span class="p">,</span> <span class="mi">232</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">73</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"window"</span><span class="p">)</span> <span class="na">alt</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Display Window"</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">1074</span><span class="p">,</span> <span class="mi">232</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">73</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"transitions"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span> <span class="na">alt</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Transitions All"</span><span class="p">)</span>
+        <span class="k">hotspot</span> <span class="p">(</span><span class="mi">1166</span><span class="p">,</span> <span class="mi">232</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">73</span><span class="p">)</span> <span class="na">action</span>  <span class="n">Preference</span><span class="p">(</span><span class="s2">"transitions"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">)</span> <span class="na">alt</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Transitions None"</span><span class="p">)</span>
+
+        <span class="k">hotbar</span> <span class="p">(</span><span class="mi">736</span><span class="p">,</span> <span class="mi">415</span><span class="p">,</span> <span class="mi">161</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"music volume"</span><span class="p">)</span> <span class="na">alt</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Music Volume"</span><span class="p">)</span>
+        <span class="k">hotbar</span> <span class="p">(</span><span class="mi">1070</span><span class="p">,</span> <span class="mi">415</span><span class="p">,</span> <span class="mi">161</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"sound volume"</span><span class="p">)</span> <span class="na">alt</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Sound Volume"</span><span class="p">)</span>
+        <span class="k">hotbar</span> <span class="p">(</span><span class="mi">667</span><span class="p">,</span> <span class="mi">535</span><span class="p">,</span> <span class="mi">161</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"voice volume"</span><span class="p">)</span> <span class="na">alt</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Voice Volume"</span><span class="p">)</span>
+        <span class="k">hotbar</span> <span class="p">(</span><span class="mi">1001</span><span class="p">,</span> <span class="mi">535</span><span class="p">,</span> <span class="mi">161</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"text speed"</span><span class="p">)</span> <span class="na">alt</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Text Speed"</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="sl-imagemap">
+<span id="id6"></span><h3>imagemap<a class="headerlink" href="#sl-imagemap" title="Link to this heading"></a></h3>
+<p>imagemap語句用於指定一個imagemap。其不接受參數，後面跟下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-auto_alt">
+<span class="sig-name descname"><span class="pre">auto</span></span><a class="headerlink" href="#screen-property-auto_alt" title="Link to this definition"></a></dt>
+<dd><p>自動定義imagemap使用的圖像。圖像名是一個字串，包含“%s”。如果文件存在，且某個圖像特性是省略的，“%s”會使用對應特性名替換，其值作為特性的預設值。</p>
+<p>例如，如果 <cite>auto</cite> 後面的字串是 “imagemap_%s.png”，且  <cite>idle</cite> 省略，idle的預設值就是 “imagemap_idle.png”。如果 <cite>auto</cite> 後面的字串是 “imagemap %s”就使用
+<code class="docutils literal notranslate"><span class="pre">imagemap</span> <span class="pre">idle</span></code> 圖像。</p>
+<p><cite>auto</cite> 的行為可以修改
+<a class="reference internal" href="config.html#var-config.imagemap_auto_function"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.imagemap_auto_function</span></code></a> 實現訂製化。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-ground">
+<span class="sig-name descname"><span class="pre">ground</span></span><a class="headerlink" href="#screen-property-ground" title="Link to this definition"></a></dt>
+<dd><p>用於imagemap的背景圖像，即不是hotspot也不是hotbar。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-insensitive_alt">
+<span class="sig-name descname"><span class="pre">insensitive</span></span><a class="headerlink" href="#screen-property-insensitive_alt" title="Link to this definition"></a></dt>
+<dd><p>當hotspot或者hotbar不啟用時使用的圖像。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-idle_alt">
+<span class="sig-name descname"><span class="pre">idle</span></span><a class="headerlink" href="#screen-property-idle_alt" title="Link to this definition"></a></dt>
+<dd><p>當hotspot沒有被選中且沒有獲得焦點時使用的圖像，也用於沒有獲得焦點hotbar空的部分。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-hover_alt">
+<span class="sig-name descname"><span class="pre">hover</span></span><a class="headerlink" href="#screen-property-hover_alt" title="Link to this definition"></a></dt>
+<dd><p>當hotspot沒有被選中但獲得焦點時使用的圖像，也用於獲得焦點hotbar空的部分。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-selected_idle_alt">
+<span class="sig-name descname"><span class="pre">selected_idle</span></span><a class="headerlink" href="#screen-property-selected_idle_alt" title="Link to this definition"></a></dt>
+<dd><p>當hotspot被選中但沒有獲得焦點時使用的圖像，也用於沒有獲得焦點hotbar滿的部分。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-selected_hover_alt">
+<span class="sig-name descname"><span class="pre">selected_hover</span></span><a class="headerlink" href="#screen-property-selected_hover_alt" title="Link to this definition"></a></dt>
+<dd><p>當hotspot被選中且獲得焦點時使用的圖像，也用於獲得焦點hotbar滿的部分。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#screen-property-alpha" title="Link to this definition"></a></dt>
+<dd><p>若為True，也就是預設值，只有當滑鼠懸停在不透明圖像上方時，hotspot才會獲得焦點。若為False，無論滑鼠是否在imagemap矩形區域中，hotspot都會獲得焦點。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-cache">
+<span class="sig-name descname"><span class="pre">cache</span></span><a class="headerlink" href="#screen-property-cache" title="Link to this definition"></a></dt>
+<dd><p>若為True，也就是預設值，hotspot數據會快取，用於提升應用性能，代價是會消耗額外的磁碟空間。</p>
+</dd></dl>
+
+<p>imagemap擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#position-style-properties"><span class="std std-ref">位置樣式特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#fixed-style-properties"><span class="std std-ref">固定布局的樣式特性</span></a></p></li>
+</ul>
+<p>imagemap會創建一個固定位置布局，允許任意子組件被添加到那個布局(不僅限於hotspot和hotbar)。</p>
+</section>
+<section id="hotspot">
+<span id="sl-hotspot"></span><h3>hotspot<a class="headerlink" href="#hotspot" title="Link to this heading"></a></h3>
+<p>hotspot是由imagemap內一部分圖像組成的按鈕。其使用一個參數，一個(x, y, width, height)形式的元組，給定了imagemap內組成按鈕的區域。其也擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-action_alt_alt_alt_alt_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#screen-property-action_alt_alt_alt_alt_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當button啟用時運行的行為。這也可用於控制按鈕啟用狀態下，被選中時的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alternate_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">alternate</span></span><a class="headerlink" href="#screen-property-alternate_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當hotspot使用變換方法啟用時運行的行為。變換啟用發生在兩種情況下，基於滑鼠平台時用戶點擊滑鼠右鍵，基於觸控平台時用戶長按。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-hovered_alt_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">hovered</span></span><a class="headerlink" href="#screen-property-hovered_alt_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕獲得焦點時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-unhovered_alt_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">unhovered</span></span><a class="headerlink" href="#screen-property-unhovered_alt_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當按鈕失去焦點時運行的行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-selected_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">selected</span></span><a class="headerlink" href="#screen-property-selected_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>一個決定按鈕是否被選中的表達式。每次交互行為，這個表達式都會至少被計算一次。如果沒有提供表達式，這個行為會用於決定按鈕被選中。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-sensitive_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">sensitive</span></span><a class="headerlink" href="#screen-property-sensitive_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>一個決定按鈕是否被啟用的表達式。每次交互行為，這個表達式都會至少被計算一次。如果沒有提供表達式，這個行為會用於決定按鈕啟用。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-keysym_alt_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">keysym</span></span><a class="headerlink" href="#screen-property-keysym_alt_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>給出一個 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> ，當對應鍵盤的按鍵被按下後，調用對應的按鍵行為。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-alternate_keysym_alt_alt_alt">
+<span class="sig-name descname"><span class="pre">alternate_keysym</span></span><a class="headerlink" href="#screen-property-alternate_keysym_alt_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>給出一個 <a class="reference internal" href="keymap.html"><span class="doc">keysym</span></a> ，當對應鍵盤的按鍵被按下後，調用對應的變換按鍵行為。</p>
+</dd></dl>
+
+<p>hotspot擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#button-style-properties"><span class="std std-ref">按鈕樣式特性</span></a></p></li>
+</ul>
+<p>hotspot會創建一個固定位置布局，允許子組件被添加到那個布局。固定位置布局有一個與hotspot尺寸大小相同的區域，這意味著所有子組件都會根據hotspot放置。</p>
+<p>hotspot可以被賦予 <code class="docutils literal notranslate"><span class="pre">alt</span></code> 樣式特性，允許Ren’Py的自動語音特性能工作。</p>
+</section>
+<section id="hotbar">
+<span id="sl-hotbar"></span><h3>hotbar<a class="headerlink" href="#hotbar" title="Link to this heading"></a></h3>
+<p>hotbar是由imagemap內一部分圖像組成的條(bar)。其使用一個參數，一個(x, y, width, height)形式的元組，給定了imagemap內組成條(bar)的區域。其也擁有下列特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-value_alt_alt">
+<span class="sig-name descname"><span class="pre">value</span></span><a class="headerlink" href="#screen-property-value_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>條(bar)的當前值。可以是一個 <a class="reference internal" href="screen_actions.html#input-values"><span class="std std-ref">條(bar)值</span></a>
+對象，也可以是一個數值。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-range_alt">
+<span class="sig-name descname"><span class="pre">range</span></span><a class="headerlink" href="#screen-property-range_alt" title="Link to this definition"></a></dt>
+<dd><p>條(bar)的最大值。當 <cite>value</cite> 是一個數值的情況下，<cite>range</cite> 是必須的。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-adjustment_alt">
+<span class="sig-name descname"><span class="pre">adjustment</span></span><a class="headerlink" href="#screen-property-adjustment_alt" title="Link to this definition"></a></dt>
+<dd><p>一個用於該條(bar)調整的 <a class="reference internal" href="screen_python.html#ui.adjustment" title="ui.adjustment"><code class="xref py py-func docutils literal notranslate"><span class="pre">ui.adjustment()</span></code></a> 對象。</p>
+</dd></dl>
+
+<p>hotbar必須給定一個 <cite>value</cite> 或者一個 <cite>adjustment</cite> 對象。除此之外，還可以擁有下列特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#bar-style-properties"><span class="std std-ref">條(bar)樣式特性</span></a></p></li>
+</ul>
+<p>hotbar沒有子組件。</p>
+<p>hotbar可以被賦予 <code class="docutils literal notranslate"><span class="pre">alt</span></code> 樣式特性，允許Ren’Py的自動語音特性能工作。</p>
+</section>
+</section>
+<section id="add">
+<span id="add-statement"></span><h2>add語句<a class="headerlink" href="#add" title="Link to this heading"></a></h2>
+<p>The add statement is a bit special, as it adds an already-existing displayble to the screen.
+As a result, it doesn’t take the properties common to the user interface statements.
+add語句有一點特殊，其會將已經存在的可視組件添加到界面中，並直接應用可視組件自身的特性。</p>
+<section id="sl-add">
+<span id="id7"></span><h3>add<a class="headerlink" href="#sl-add" title="Link to this heading"></a></h3>
+<p>在界面上添加一個圖像或其他的可視組件。添加時可以選擇使用 <a class="reference internal" href="transform_properties.html#transform-properties"><span class="std std-ref">transform特性列表</span></a>。
+如果至少使用了一項 <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform</span></code></a> 特性，用於wrap圖像的transform就會被創建，特性值會賦予這個transform。</p>
+<p>如果可視組件為None，那不會有任何東西添加到界面上。</p>
+<p>add語句不使用任何子組件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">add_test</span><span class="p">():</span>
+    <span class="k">add</span> <span class="s2">"logo.png"</span> <span class="na">xalign</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="sl-advanced-displayables">
+<span id="id8"></span><h2>高級可視組件<a class="headerlink" href="#sl-advanced-displayables" title="Link to this heading"></a></h2>
+<p>除了以上常用語句，界面語言還有一些語句針對高級可視組件。從可視組件到具體語句的映射是簡單的。可視組件的固定位置參數可以直接用作語句的固定位置參數。可視組件的關鍵字參數和等效樣式特性可轉為界面語言特性。</p>
+<p>高級可視組件語句包括：</p>
+<section id="areapicker">
+<span id="sl-areapicker"></span><h3>areapicker<a class="headerlink" href="#areapicker" title="Link to this heading"></a></h3>
+<p>設計為一個開發工具，能讓用戶在界面中框選一個矩形區域。其能夠使用以下特性：</p>
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-cols_alt">
+<span class="sig-name descname"><span class="pre">cols</span></span><a class="headerlink" href="#screen-property-cols_alt" title="Link to this definition"></a></dt>
+<dd><p>若不是預設值None，會將界面均分為指定列數的網格(grid)。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-rows_alt">
+<span class="sig-name descname"><span class="pre">rows</span></span><a class="headerlink" href="#screen-property-rows_alt" title="Link to this definition"></a></dt>
+<dd><p>若不是預設值None，會將界面均分為指定行數的網格(grid)。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-position">
+<span class="sig-name descname"><span class="pre">position</span></span><a class="headerlink" href="#screen-property-position" title="Link to this definition"></a></dt>
+<dd><p>若不是預設值None，該項是一個函數。當用戶首次點擊時，會將點擊坐標的x和y值四捨五入後傳入並調用此函數。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-changed_alt_alt">
+<span class="sig-name descname"><span class="pre">changed</span></span><a class="headerlink" href="#screen-property-changed_alt_alt" title="Link to this definition"></a></dt>
+<dd><p>當用戶選擇區域發生變化時調用此項，入參為一個(x, y, width, height)元組。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-finished">
+<span class="sig-name descname"><span class="pre">finished</span></span><a class="headerlink" href="#screen-property-finished" title="Link to this definition"></a></dt>
+<dd><p>當用戶完成區域選擇後調用此項，入參為一個(x, y, width, height)元組。</p>
+</dd></dl>
+
+<dl class="std screen-property">
+<dt class="sig sig-object std" id="screen-property-persist">
+<span class="sig-name descname"><span class="pre">persist</span></span><a class="headerlink" href="#screen-property-persist" title="Link to this definition"></a></dt>
+<dd><p>若為True，最終選定的區域會顯示為對應的子組件。若為False，即預設值，子組件在完成選定區域之後自動隱藏。</p>
+</dd></dl>
+
+<p>areapicker可以使用以下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+</ul>
+<p>areapicker包含一個子組件。子組件用作顯示界面中選定的區域。</p>
+</section>
+<section id="drag">
+<h3>Drag<a class="headerlink" href="#drag" title="Link to this heading"></a></h3>
+<p>創建一個可以在界面內拖拽的 <a class="reference internal" href="drag_drop.html#Drag" title="Drag"><code class="xref py py-class docutils literal notranslate"><span class="pre">Drag</span></code></a> 對象。
+Drag類定義中除了子組件 <cite>d</cite> 以外的所有入參都可以用作界面語言中drag組件的特性。</p>
+<p>該類還可以使用以下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-hover_sound"><code class="xref std std-propref docutils literal notranslate"><span class="pre">hover_sound</span></code></a> 和 <a class="reference internal" href="style_properties.html#style-property-activate_sound"><code class="xref std std-propref docutils literal notranslate"><span class="pre">activate_sound</span></code></a> 樣式特性</p></li>
+<li><p><a class="reference internal" href="style_properties.html#style-property-focus_mask"><code class="xref std std-propref docutils literal notranslate"><span class="pre">focus_mask</span></code></a> 樣式特性</p></li>
+</ul>
+<p>drag組件包含一個子組件，可以使用 <a class="reference internal" href="style_properties.html#style-property-child"><code class="xref std std-propref docutils literal notranslate"><span class="pre">child</span></code></a> 樣式特性指定對應的子組件和其獲得焦點時的變種。</p>
+</section>
+<section id="draggroup">
+<h3>Draggroup<a class="headerlink" href="#draggroup" title="Link to this heading"></a></h3>
+<p>創建一個 <a class="reference internal" href="drag_drop.html#DragGroup" title="DragGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">DragGroup</span></code></a> 對象。除了使用 <a class="reference internal" href="drag_drop.html#DragGroup" title="DragGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">DragGroup</span></code></a> 相同的特性外，還可以使用以下特性：</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#common-properties"><span class="std std-ref">通用特性</span></a></p></li>
+</ul>
+<p>draggroup對象可以包含任意多個drag對象作為其子組件，甚至還可以將非drag對象作為子組件，比如將fixed作為子組件實現某些功能。</p>
+</section>
+</section>
+<section id="has">
+<span id="sl-has"></span><h2>has語句<a class="headerlink" href="#has" title="Link to this heading"></a></h2>
+<p>has語句允許你指定一個容器用於容納單個子組件，而不使用固定網格(fixed)。has語句只能用在語句內部包含一個子組件的情況。關鍵字 <code class="docutils literal notranslate"><span class="pre">has</span></code> 後面(同一個邏輯行)會接另一個語句，那個語句會創建一個包含多個子組件的容器型可視組件。</p>
+<p>has語句改變了包含它的語句塊(block)的處理方式。在語句塊(block)中創建為子組件的可視組件會被添加到容器中，而不是父組件中。父組件的關鍵字參數不允許出現在has語句後面。在一個語句塊(block)中可以使用多個has語句。</p>
+<p>has語句可以使用下列語句創建的子組件：</p>
+<ul class="simple">
+<li><p>button</p></li>
+<li><p>frame</p></li>
+<li><p>window</p></li>
+</ul>
+<p>has語句可以使用下列語句創建的容器：</p>
+<ul class="simple">
+<li><p>fixed</p></li>
+<li><p>grid</p></li>
+<li><p>hbox</p></li>
+<li><p>side</p></li>
+<li><p>vbox</p></li>
+</ul>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">volume_controls</span><span class="p">():</span>
+     <span class="k">frame</span><span class="p">:</span>
+         <span class="k">has</span> <span class="k">vbox</span>
+
+         <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"sound volume"</span><span class="p">)</span>
+         <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"music volume"</span><span class="p">)</span>
+         <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"voice volume"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="sl-control-statements">
+<span id="id9"></span><h2>控制語句<a class="headerlink" href="#sl-control-statements" title="Link to this heading"></a></h2>
+<p>界面語言包括了各種控制語句，用於條件執行、循環、包含其他界面、事件消息觸發行為和執行任意的Python語句。</p>
+<section id="default">
+<span id="sl-default"></span><h3>default<a class="headerlink" href="#default" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">default</span></code> 語句在第一個界面設置某個變數的預設值。<a class="reference internal" href="screen_actions.html#SetScreenVariable" title="SetScreenVariable"><code class="xref py py-func docutils literal notranslate"><span class="pre">SetScreenVariable()</span></code></a></p>
+<p>某個變數不會作為該界面的入參或者需要我們使用use語句繼承自某個界面的情況下，default語句設置變數的預設值。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">scheduler</span><span class="p">():</span>
+    <span class="k">default</span> <span class="n">club</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">vbox</span><span class="p">:</span>
+         <span class="k">text</span> <span class="s2">"What would you like to do?"</span>
+         <span class="k">textbutton</span> <span class="s2">"Art Club"</span> <span class="na">action</span> <span class="n">SetScreenVariable</span><span class="p">(</span><span class="s2">"club"</span><span class="p">,</span> <span class="s2">"art"</span><span class="p">)</span>
+         <span class="k">textbutton</span> <span class="s2">"Writing Club"</span> <span class="na">action</span> <span class="n">SetScreenVariable</span><span class="p">(</span><span class="s2">"club"</span><span class="p">,</span> <span class="s2">"writing"</span><span class="p">)</span>
+
+         <span class="k">if</span> <span class="n">club</span><span class="p">:</span>
+             <span class="k">textbutton</span> <span class="s2">"Select"</span> <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="n">club</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="for">
+<span id="sl-for"></span><h3>for<a class="headerlink" href="#for" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">for</span></code> 語句類似於Python中的 <code class="docutils literal notranslate"><span class="pre">for</span></code> 語句，差別在於這裡的for語句不支持 <code class="docutils literal notranslate"><span class="pre">else</span></code>、<code class="docutils literal notranslate"><span class="pre">continue</span></code> 和 <code class="docutils literal notranslate"><span class="pre">break</span></code> 分句。for語句支持使用數組型表達式，效果與使用變數一樣。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">numerals</span> <span class="o">=</span> <span class="p">[</span> <span class="s1">'I'</span><span class="p">,</span> <span class="s1">'II'</span><span class="p">,</span> <span class="s1">'III'</span><span class="p">,</span> <span class="s1">'IV'</span><span class="p">,</span> <span class="s1">'V'</span> <span class="p">]</span>
+
+<span class="k">screen</span> <span class="n">five_buttons</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">numeral</span> <span class="k">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">numerals</span><span class="p">):</span>
+            <span class="k">textbutton</span> <span class="n">numeral</span> <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>for語句支持index子句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">five_buttons</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">numeral</span> <span class="k">index</span> <span class="n">numeral</span> <span class="k">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">numerals</span><span class="p">):</span>
+            <span class="k">textbutton</span> <span class="n">numeral</span> <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>如果有 <code class="docutils literal notranslate"><span class="pre">index</span></code> 分句，應該包含返回一個可排列且可比較的值的表達式，對列表中的每一行都是唯一的。
+Ren’Py 使用這個值來確保變換和其他狀態與正確的迭代相關聯。 如果在元素添加到正在迭代的列表中或從中刪除元素時看到奇怪的表現，則可能需要使用index子句。</p>
+</section>
+<section id="if">
+<span id="sl-if"></span><h3>if<a class="headerlink" href="#if" title="Link to this heading"></a></h3>
+<p>界面語言 <code class="docutils literal notranslate"><span class="pre">if</span></code> 語句與Python/Ren’Py的 <code class="docutils literal notranslate"><span class="pre">if</span></code> 語句相同。其支持 <code class="docutils literal notranslate"><span class="pre">if</span></code>、<code class="docutils literal notranslate"><span class="pre">elif</span></code> 和 <code class="docutils literal notranslate"><span class="pre">else</span></code> 分句。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">skipping_indicator</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">skipping</span><span class="p">:</span>
+         <span class="k">text</span> <span class="s2">"Skipping."</span>
+    <span class="k">else</span><span class="p">:</span>
+         <span class="k">text</span> <span class="s2">"Not Skipping."</span>
+</pre></div>
+</div>
+</section>
+<section id="on">
+<span id="sl-on"></span><h3>on<a class="headerlink" href="#on" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">on</span></code> 語句允許某個事件消息發生時，界面執行某個行為。其使用一個參數，即事件消息名的字串。事件名包括：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">"show"</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"hide"</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"replace"</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">"replaced"</span></code></p></li>
+</ul>
+<p>on語句使用 一個action特性，給定了事件發生時運行的行為。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">preferences</span><span class="p">():</span>
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">hbox</span>
+
+        <span class="k">text</span> <span class="s2">"Display"</span>
+        <span class="k">textbutton</span> <span class="s2">"Fullscreen"</span> <span class="na">action</span> <span class="n">Preferences</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"fullscreen"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"Window"</span> <span class="na">action</span> <span class="n">Preferences</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"window"</span><span class="p">)</span>
+
+    <span class="k">on</span> <span class="s2">"show"</span> <span class="na">action</span> <span class="n">Show</span><span class="p">(</span><span class="s2">"navigation"</span><span class="p">)</span>
+    <span class="k">on</span> <span class="s2">"hide"</span> <span class="na">action</span> <span class="n">Hide</span><span class="p">(</span><span class="s2">"navigation"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="use">
+<span id="sl-use"></span><h3>use<a class="headerlink" href="#use" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">use</span></code> 語句允許一個界面包含另一個界面。
+use語句後的參數即被包含的界面名。界面名後面的圓括號中可以使用界面定義中的參數列表。</p>
+<p>如果被use語句使用的界面沒有需要插入的參數，其只會讀寫當前界面的變數作用域，並根據 <code class="docutils literal notranslate"><span class="pre">use</span></code> 語句中的關鍵字入參。
+否則，其作用域內的變數將會將使用對應入參的值進行初始化。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">file_slot</span><span class="p">(</span><span class="n">slot</span><span class="p">):</span>
+    <span class="k">button</span><span class="p">:</span>
+        <span class="na">action</span> <span class="n">FileAction</span><span class="p">(</span><span class="n">slot</span><span class="p">)</span>
+
+        <span class="k">has</span> <span class="k">hbox</span>
+
+        <span class="k">add</span> <span class="n">FileScreenshot</span><span class="p">(</span><span class="n">slot</span><span class="p">)</span>
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="k">text</span> <span class="n">FileTime</span><span class="p">(</span><span class="n">slot</span><span class="p">,</span> <span class="n">empty</span><span class="o">=</span><span class="s2">"Empty Slot."</span><span class="p">)</span>
+            <span class="k">text</span> <span class="n">FileSaveName</span><span class="p">(</span><span class="n">slot</span><span class="p">)</span>
+
+
+ <span class="k">screen</span> <span class="n">save</span><span class="p">():</span>
+     <span class="k">grid</span> <span class="mi">2</span> <span class="mi">5</span><span class="p">:</span>
+         <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="na">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+              <span class="k">use</span> <span class="n">file_slot</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>use語句可以使用 <code class="docutils literal notranslate"><span class="pre">id</span></code> 和 <code class="docutils literal notranslate"><span class="pre">as</span></code> 從句。
+這些特性必須放在參數列表之後，並且在語句的第一行，而不能在後面的內部語句塊中。</p>
+<p><code class="docutils literal notranslate"><span class="pre">id</span></code> 僅當兩個帶有相同標籤(tag)的界面需要引用同一個界面的情況下才有用。那時，如果其中一個界面替換為另一個界面，使用界面的狀態會從old變為new。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">t1</span><span class="p">():</span>
+    <span class="na">xpos</span> <span class="mi">150</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xpos</span> <span class="mi">0</span>
+
+<span class="k">screen</span> <span class="n">common</span><span class="p">():</span>
+    <span class="k">text</span> <span class="s2">"Test"</span> <span class="k">at</span> <span class="n">t1</span>
+
+<span class="k">screen</span> <span class="n">s1</span><span class="p">():</span>
+    <span class="k">tag</span> <span class="n">s</span>
+    <span class="k">use</span> <span class="n">common</span> <span class="na">id</span> <span class="s2">"common"</span>
+    <span class="k">text</span> <span class="s2">"s1"</span> <span class="na">ypos</span> <span class="mi">100</span>
+
+<span class="k">screen</span> <span class="n">s2</span><span class="p">():</span>
+    <span class="k">tag</span> <span class="n">s</span>
+    <span class="k">use</span> <span class="n">common</span> <span class="na">id</span> <span class="s2">"common"</span>
+    <span class="k">text</span> <span class="s2">"s2"</span> <span class="na">ypos</span> <span class="mi">100</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="k">screen</span> <span class="n">s1</span>
+    <span class="k">pause</span>
+    <span class="k">show</span> <span class="k">screen</span> <span class="n">s2</span>
+    <span class="k">pause</span>
+    <span class="k">return</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">as</span></code> 從句後面應該接一個變數名。引用的界面結尾，綁定的 <cite>main</cite> 變數會聲明為指定類型變數。
+例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="na">child</span><span class="p">():</span>
+    <span class="k">add</span> <span class="n">MyCreatorDefinedDisplayable</span><span class="p">()</span> <span class="k">as</span> <span class="n">main</span>
+
+<span class="k">screen</span> <span class="n">parent</span><span class="p">():</span>
+    <span class="k">use</span> <span class="na">child</span> <span class="k">as</span> <span class="n">mycdd</span>
+
+    <span class="c1"># 此處，MyCreatorDefinedDisplaybale實例會聲明為cdd。</span>
+</pre></div>
+</div>
+<p>(這段文件寫得過於混亂和簡略，可能還存在錯誤。as從句的核心功能是將組件聲明為變數，至於具體使用這樣的變數則不清楚。
+目前只知道界面中聲明為main的組件，使用use被其他組件引用後，被引用的組件對應的變數名以外層的界面為準。
+比如上面的樣例中，MyCreatorDefinedDisplayable實例在parent界面中的變數名為mycdd。懷疑注釋部分“聲明為cdd”寫錯了。)</p>
+<p>除了直接使用界面的名稱，還可以使用關鍵字 <code class="docutils literal notranslate"><span class="pre">expression</span></code> 然後接一個表達式描述使用的界面名稱。
+如果需要傳入參數，必須使用 <code class="docutils literal notranslate"><span class="pre">pass</span></code> 關鍵字分割在表達式內分割參數。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">ed</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+    <span class="k">text</span> <span class="s2">"Ed"</span>
+    <span class="k">text</span> <span class="s2">"Captain"</span>
+
+<span class="k">screen</span> <span class="n">kelly</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+    <span class="k">text</span> <span class="s2">"Kelly"</span>
+    <span class="k">text</span> <span class="s2">"First Officer"</span>
+
+<span class="k">screen</span> <span class="n">bortus</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+    <span class="k">text</span> <span class="s2">"Bortus"</span>
+    <span class="k">text</span> <span class="s2">"Second Officer"</span>
+
+<span class="k">screen</span> <span class="n">crew</span><span class="p">():</span>
+    <span class="k">hbox</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">member</span> <span class="k">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">party</span><span class="p">):</span>
+            <span class="k">vbox</span><span class="p">:</span>
+                <span class="k">use</span> <span class="n">member</span><span class="o">.</span><span class="k">screen</span> <span class="k">pass</span> <span class="p">(</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="usetransclude">
+<span id="use-and-transclude"></span><h4>use和transclude語句<a class="headerlink" href="#usetransclude" title="Link to this heading"></a></h4>
+<p>use語句也可以包含一個界面語言的語句塊(block)，語句塊中可能存在 <code class="docutils literal notranslate"><span class="pre">transclude</span></code>
+語句。 <code class="docutils literal notranslate"><span class="pre">transclude</span></code> 語句會被替換為use語句塊內容。</p>
+<p>這就可以定義可復用的界面布局(layout)。例如，界面：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">movable_frame</span><span class="p">(</span><span class="na">pos</span><span class="p">):</span>
+    <span class="k">drag</span><span class="p">:</span>
+        <span class="na">pos</span> <span class="na">pos</span>
+
+        <span class="k">frame</span><span class="p">:</span>
+            <span class="na">background</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"movable_frame.png"</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+            <span class="na">top_padding</span> <span class="mi">20</span>
+
+            <span class="k">transclude</span>
+</pre></div>
+</div>
+<p>就意味著一個可復用的組件，可以warp其他組件。這是一個如何復用的樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">test</span><span class="p">:</span>
+    <span class="k">use</span> <span class="n">movable_frame</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)):</span>
+        <span class="k">text</span> <span class="s2">"你可以拖拽我。"</span>
+
+    <span class="k">use</span> <span class="n">movable_frame</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">)):</span>
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="k">text</span> <span class="s2">"你也可以拖拽我。"</span>
+            <span class="k">textbutton</span> <span class="s2">"搞定！"</span> <span class="na">action</span> <span class="n">Return</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>use和transclude結構是
+<a class="reference internal" href="screen_python.html#creator-defined-sl"><span class="std std-ref">創作者定義的界面語言語句</span></a> 的基礎。</p>
+</section>
+</section>
+<section id="python">
+<span id="sl-python"></span><h3>Python<a class="headerlink" href="#python" title="Link to this heading"></a></h3>
+<p>界面語言也可以包含單行和多行的Python語句。Python語句在對應界面的作用域範圍內運行。</p>
+<p><strong>Python禁止在界面之外引發可視的副作用。</strong> Ren’Py在必要的情況下會多次運行某個界面。圖像會在界面正式顯示之前先預載入。因此，如果界面有副作用，在預載入階段就會出現。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">python_screen</span><span class="p">:</span>
+    <span class="k">python</span><span class="p">:</span>
+        <span class="n">test_name</span> <span class="o">=</span> <span class="s2">"Test </span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="n">test_number</span>
+
+    <span class="k">text</span> <span class="n">test_name</span>
+
+    <span class="k">$</span> <span class="n">test_label</span> <span class="o">=</span> <span class="s2">"test_</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="n">test_label</span>
+
+    <span class="k">textbutton</span> <span class="s2">"Run Test"</span> <span class="na">action</span> <span class="n">Jump</span><span class="p">(</span><span class="n">test_label</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="showif">
+<span id="sl-showif"></span><h2>showif語句<a class="headerlink" href="#showif" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">showif</span></code> 語句含有一個條件判斷。只有當條件為True時，其子組件會顯示；條件為False時，子組件隱藏。當showif的子組件含有transform時，其會向子組件提供ATL事件，用於管理子組件的顯示和隱藏。Ren’Py也可以據此實現顯示和隱藏的序列化。</p>
+<p><code class="docutils literal notranslate"><span class="pre">showif</span></code> 語句將它的子組件裝進一個可視組件並管理顯示和隱藏過程。</p>
+<p>多個showif語句可以組成一個 <code class="docutils literal notranslate"><span class="pre">showif</span></code> / <code class="docutils literal notranslate"><span class="pre">elif</span></code> / <code class="docutils literal notranslate"><span class="pre">else</span></code> 結構體，類似於一個if語句。 <strong>與if語句不同之處在於，showif執行其下所有的語句塊(block)，包括Python語句，儘管某些條件結果是False。</strong> 這是由於showif語句需要先創建子組件然後再隱藏子組件。</p>
+<p>showif語句會向其子組件傳送三種事件消息：</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">appear</span></code></dt><dd><p>若條件判斷為True，首先顯示界面時，會傳送並立刻顯示子組件。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">show</span></code></dt><dd><p>當條件判斷由False變為True時，會傳送給子組件。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hide</span></code></dt><dd><p>當條件判斷由True變為False時，會傳送給子組件。</p>
+</dd>
+</dl>
+<p>基於這些需求，當if的主條件判斷為True時 <code class="docutils literal notranslate"><span class="pre">elif</span></code> 語句的條件判斷分句總是為False，而else分句只有當所有主要條件判斷都為False時才會為True。</p>
+<p>舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">cd_transform</span><span class="p">:</span>
+    <span class="c1"># 這句會在appear、show或hide之前運行</span>
+    <span class="na">xalign</span> <span class="mf">0.5</span> <span class="na">yalign</span> <span class="mf">0.5</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+
+    <span class="k">on</span> <span class="n">appear</span><span class="p">:</span>
+        <span class="na">alpha</span> <span class="mf">1.0</span>
+    <span class="k">on</span> <span class="k">show</span><span class="p">:</span>
+        <span class="na">zoom</span> <span class="mf">.75</span>
+        <span class="n">linear</span> <span class="mf">.25</span> <span class="na">zoom</span> <span class="mf">1.0</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+    <span class="k">on</span> <span class="k">hide</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mf">.25</span> <span class="na">zoom</span> <span class="mf">1.25</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+
+<span class="k">screen</span> <span class="n">countdown</span><span class="p">():</span>
+    <span class="k">default</span> <span class="n">n</span> <span class="o">=</span> <span class="mi">3</span>
+
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">textbutton</span> <span class="s2">"3"</span> <span class="na">action</span> <span class="n">SetScreenVariable</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"2"</span> <span class="na">action</span> <span class="n">SetScreenVariable</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"1"</span> <span class="na">action</span> <span class="n">SetScreenVariable</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="s2">"0"</span> <span class="na">action</span> <span class="n">SetScreenVariable</span><span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="k">showif</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="k">text</span> <span class="s2">"Three"</span> <span class="na">size</span> <span class="mi">100</span> <span class="k">at</span> <span class="n">cd_transform</span>
+    <span class="k">elif</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">text</span> <span class="s2">"Two"</span> <span class="na">size</span> <span class="mi">100</span> <span class="k">at</span> <span class="n">cd_transform</span>
+    <span class="k">elif</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">text</span> <span class="s2">"One"</span> <span class="na">size</span> <span class="mi">100</span> <span class="k">at</span> <span class="n">cd_transform</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">text</span> <span class="s2">"Liftoff!"</span> <span class="na">size</span> <span class="mi">100</span> <span class="k">at</span> <span class="n">cd_transform</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">call</span> <span class="k">screen</span> <span class="n">countdown</span>
+</pre></div>
+</div>
+</section>
+<section id="screen-statements">
+<span id="id10"></span><h2>screen語句<a class="headerlink" href="#screen-statements" title="Link to this heading"></a></h2>
+<p>除了screen語句，還有三種Ren’Py腳本語言語句可以喚起界面。</p>
+<p>其中兩種使用一個關鍵字入參列表。這個列表是Python入參列表，使用圓括號，只由關鍵字參數組成。固定位置參數，額外的固定位置參數 (*)，以及額外的關鍵字參數 (**) 都不允許存在。</p>
+<section id="show-screen-statement">
+<span id="show-screen"></span><span id="id11"></span><h3>show screen<a class="headerlink" href="#show-screen-statement" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">screen</span></code> 語句會觸發某個界面的顯示。
+其入參包括一個界面名，一系列可選的從句，以及一個可選的Python入參列表。
+還有幾個特殊關鍵字會傳入 <code class="xref py py-func docutils literal notranslate"><span class="pre">show_screen()</span></code> 和 <code class="xref py py-func docutils literal notranslate"><span class="pre">call_screen()</span></code> 函數。</p>
+<p><code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">screen</span></code> 語句可以使用以下從句，其中一些類似 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show語句</span></a> 的從句：</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">as</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">as</span></code> 從句接受一個名稱作為參數。若未指定則默認與界面相關聯的tag相同(詳見 <a class="reference internal" href="#screen-statement"><span class="std std-ref">screen語句</span></a>)。
+若沒有指定tag，則默認與界面名相同。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">onlayer</span></code></dt><dd><p>界面顯示使用的圖層。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">zorder</span></code></dt><dd><p>界面顯示使用的zorder。若沒有指定，默認與界面的zorder相同。若界面zorder也未指定，預設值為0.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">expression</span></code></dt><dd><p>如果指定了關鍵字 <code class="docutils literal notranslate"><span class="pre">expression</span></code>，後面的表達式會計算實際顯示的界面名稱。
+若要將參數傳入界面，界面名後面接 <code class="docutils literal notranslate"><span class="pre">pass</span></code> 關鍵字，然後加上參數:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">screen_name</span> <span class="o">=</span> <span class="s2">"my_screen"</span>
+<span class="k">show</span> <span class="k">screen</span> <span class="k">expression</span> <span class="n">screen_name</span>
+<span class="c1"># 如果需要入參。</span>
+<span class="k">show</span> <span class="k">screen</span> <span class="k">expression</span> <span class="n">screen_name</span> <span class="k">pass</span> <span class="p">(</span><span class="s2">"Foo"</span><span class="p">,</span> <span class="n">message</span><span class="o">=</span><span class="s2">"Bar"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">with</span></code></dt><dd><p>與 <code class="docutils literal notranslate"><span class="pre">show</span></code> 語句一起使用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">screen</span> <span class="n">clock_screen</span> <span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">nopredict</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">nopredict</span></code> 關鍵字不接受值作為參數。其作用是防止界面預載入。
+當界面預載入時，傳入界面的入參會被計算。請確保作為界面入參的表達式不會引起不希望出現的副作用。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>如果計算入參表達式會引發界面的副作用，你的遊戲可能會表現出不希望出現的情況。</p>
+</div>
+</dd>
+</dl>
+<p>使用這種方式的界面會一直顯示，除非有明確的語句隱藏界面。這個設計可以用作界面的互相覆蓋。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">screen</span> <span class="n">overlay_screen</span>
+<span class="k">show</span> <span class="k">screen</span> <span class="n">clock_screen</span><span class="p">(</span><span class="n">hour</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">minute</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">rare_case</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">rare_screen</span> <span class="n">nopredict</span>
+</pre></div>
+</div>
+</section>
+<section id="hide-screen">
+<span id="hide-screen-statement"></span><span id="id12"></span><h3>hide screen<a class="headerlink" href="#hide-screen" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">hide</span> <span class="pre">screen</span></code> 語句用於隱藏當前正在顯示的界面。
+該語句首先根據界面tag在指定圖層(<code class="docutils literal notranslate"><span class="pre">onlayer</span></code> 從句指定)搜索界面。
+若搜索未果，忽略tag再根據界面名在指定圖層搜索。
+若搜索依然未果，則無事發生:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">screen</span> <span class="n">A</span>
+<span class="k">show</span> <span class="k">screen</span> <span class="n">B</span> <span class="k">as</span> <span class="n">A</span> <span class="c1"># 使用B替換A (將隱藏A)，但tag為A</span>
+<span class="k">hide</span> <span class="k">screen</span> <span class="n">A</span> <span class="c1"># 隱藏B，因為其tag為A</span>
+</pre></div>
+</div>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="k">screen</span> <span class="n">A</span> <span class="k">as</span> <span class="n">B</span>
+<span class="k">show</span> <span class="k">screen</span> <span class="n">B</span> <span class="k">as</span> <span class="n">C</span>
+
+<span class="k">hide</span> <span class="k">screen</span> <span class="n">B</span>
+<span class="c1"># hides the A screen, shown as B</span>
+<span class="c1"># 隱藏A界面，顯示B界面</span>
+<span class="c1"># B界面的tag是C，依然顯示</span>
+
+<span class="k">hide</span> <span class="k">screen</span> <span class="n">B</span>
+<span class="c1"># 隱藏B界面</span>
+</pre></div>
+</div>
+<p>(譯者註：如果看不懂上面的內容，沒有關係，不要用，因為 <code class="docutils literal notranslate"><span class="pre">as</span></code> 這個功能點就是屎。
+如果要用，則需要注意，<code class="docutils literal notranslate"><span class="pre">as</span></code> 後面的tag跟screen定義中的tag不是同一個東西。)</p>
+<p><code class="docutils literal notranslate"><span class="pre">hide</span> <span class="pre">screen</span></code> 語句也可以使用 <code class="docutils literal notranslate"><span class="pre">onlayer</span></code> 從句。默認圖層為 <code class="docutils literal notranslate"><span class="pre">screens</span></code>。</p>
+<p><code class="docutils literal notranslate"><span class="pre">with</span></code> 從句的用法與 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show語句</span></a> 語句相同。</p>
+<p>與 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">screen</span></code> 語句類似，<code class="docutils literal notranslate"><span class="pre">hide</span> <span class="pre">screen</span></code> 語句也可以使用 <code class="docutils literal notranslate"><span class="pre">expression</span></code> 關鍵字，可以通過表達式計算界面名稱。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">hide</span> <span class="k">screen</span> <span class="n">rare_screen</span>
+<span class="k">hide</span> <span class="k">screen</span> <span class="n">clock_screen</span> <span class="k">with</span> <span class="n">dissolve</span>
+<span class="k">hide</span> <span class="k">screen</span> <span class="n">overlay_screen</span>
+<span class="k">$</span> <span class="n">screen_name</span> <span class="o">=</span> <span class="s2">"some_screen"</span>
+<span class="k">hide</span> <span class="k">screen</span> <span class="k">expression</span> <span class="n">screen_name</span>
+</pre></div>
+</div>
+</section>
+<section id="call-screen">
+<span id="call-screen-statement"></span><span id="id13"></span><h3>call screen<a class="headerlink" href="#call-screen" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 語句會顯示一個界面，在當前互動行為之後會隱藏這個界面。如果界面會返回一個值，返回值會放在 <code class="docutils literal notranslate"><span class="pre">_return</span></code> 中。</p>
+<p>這可以用來顯示一個imagemap。imagemap可以使用 <a class="reference internal" href="screen_actions.html#Return" title="Return"><code class="xref py py-func docutils literal notranslate"><span class="pre">Return()</span></code></a> 行為將一個值放入 <code class="docutils literal notranslate"><span class="pre">_return</span></code> 變數，或者使用 <a class="reference internal" href="screen_actions.html#Jump" title="Jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">Jump()</span></code></a> 行為跳轉到某個腳本標籤(label)。</p>
+<p>call screen語句有幾個可選的從句，大部分類似於 <a class="reference internal" href="#show-screen-statement"><span class="std std-ref">show screen</span></a> ：</p>
+<p><code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">screen</span></code> 語句可以使用以下從句，其中一些類似 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show語句</span></a> 的從句：</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">as</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">as</span></code> 從句接受一個名稱作為參數。若未指定則默認與界面相關聯的tag相同(詳見 <a class="reference internal" href="#screen-statement"><span class="std std-ref">screen語句</span></a>)。
+若沒有指定tag，則默認與界面名相同。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">onlayer</span></code></dt><dd><p>界面顯示使用的圖層。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">zorder</span></code></dt><dd><p>界面顯示使用的zorder。若沒有指定，默認與界面的zorder相同。若界面zorder也未指定，預設值為0.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">nopredict</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">nopredict</span></code> 關鍵字不接受值作為參數。其作用是防止界面預載入。
+當界面預載入時，傳入界面的入參會被計算。請確保作為界面入參的表達式不會引起不希望出現的副作用。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>如果計算入參表達式會引發界面的副作用，你的遊戲可能會表現出不希望出現的情況。</p>
+</div>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">expression</span></code></dt><dd><p>類似於 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">screen</span></code> 語句，<code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 語句也可以使用 <code class="docutils literal notranslate"><span class="pre">expression</span></code> 關鍵字，使用一個表達式作為界面名。
+表達式後面也可以帶 <code class="docutils literal notranslate"><span class="pre">pass</span></code> 關鍵字，將參數傳給界面。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">with</span></code></dt><dd><p>在 <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen`</span> <span class="pre">語句中，``with</span></code> 從句表示顯示界面使用的轉場。</p>
+<p>顯示界面之前，該從句 <strong>不會</strong> 產生 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">None</span></code> 轉場，這樣所有show screen和hide screen語句的效果都會運行。
+如果需要一個 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">None</span></code> 效果，則需要自己添加。</p>
+</dd>
+</dl>
+<p>由於調用一個界面屬於一個交互行為，交互觸發器需要顯式帶有 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">None</span></code> ，因為在 <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code> 後面使用 <code class="docutils literal notranslate"><span class="pre">with</span></code> 語句將不能使原界面正確使用轉場消失，畢竟之前的界面已經沒了。
+若要禁用 <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">None</span></code> 轉場，則使用 <code class="docutils literal notranslate"><span class="pre">_with_none=False</span></code> 特殊關鍵字作為參數傳入對應界面，詳見後面的樣例。</p>
+<p>其他交互轉場方式也能生效，例如使用 <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">With(dissolve),</span> <span class="pre">Return()</span> <span class="pre">]</span></code> 行為列表。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">call</span> <span class="k">screen</span> <span class="n">my_imagemap</span>
+
+<span class="k">call</span> <span class="k">screen</span> <span class="n">my_screen</span><span class="p">(</span><span class="n">side_effect_function</span><span class="p">())</span> <span class="n">nopredict</span>
+
+<span class="c1"># 使用dissolve顯示界面</span>
+<span class="k">call</span> <span class="k">screen</span> <span class="n">my_other_screen</span> <span class="k">with</span> <span class="n">dissolve</span>
+<span class="c1"># 使用None方式隱藏界面，使用pixellate轉場執行。</span>
+<span class="k">with</span> <span class="n">pixellate</span>
+
+<span class="c1"># 使用dissolve顯示界面，使用pixellate隱藏界面。</span>
+<span class="k">call</span> <span class="k">screen</span> <span class="n">my_other_screen</span><span class="p">(</span><span class="n">_with_none</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">with</span> <span class="n">dissolve</span>
+<span class="k">with</span> <span class="n">pixellate</span>
+
+<span class="k">$</span> <span class="n">screen_name</span> <span class="o">=</span> <span class="s2">"my_screen"</span>
+<span class="k">call</span> <span class="k">screen</span> <span class="k">expression</span> <span class="n">screen_name</span> <span class="k">pass</span> <span class="p">(</span><span class="n">foo</span><span class="o">=</span><span class="s2">"bar"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="screen-variants">
+<span id="id14"></span><h2>界面變種<a class="headerlink" href="#screen-variants" title="Link to this heading"></a></h2>
+<p>Ren’Py可以同時執行在兩種平台上：一種是傳統的鍵鼠設備平台，比如Windows系統、Mac系統和Linux PC版；另一種是新的觸控設備平台，比如基於安卓系統的智慧型手機和平板。界面變種允許一個遊戲根據不同的硬體資訊提供不同版本的界面。</p>
+<p>Ren’Py通過順序搜索 <a class="reference internal" href="config.html#var-config.variants"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.variants</span></code></a> 中的variant項來選擇使用何種界面，並使用找到第一個variant。</p>
+<p>如果環境變數 RENPY_VARIANT存在，config.variants就會使用RENPY_VARIANT中用空格分隔的各項值進行初始化。將RENPY_VARIANT設置為針對安卓設備的
+<code class="docutils literal notranslate"><span class="pre">"medium</span> <span class="pre">tablet</span> <span class="pre">touch"</span></code> 或 <code class="docutils literal notranslate"><span class="pre">"small</span> <span class="pre">phone</span> <span class="pre">touch"</span></code> ，就可以在PC端調測了。</p>
+<p>如果環境變數不存在，變種列表會自動建立。建立時，會按順序搜索下表，找到匹配項後選擇對應平台的入口。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">"steam_deck"</span></code></dt><dd><p>在Steam Deck或相同的硬體上運行時為True。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"steam_big_picture"</span></code></dt><dd><p>True if running in Steam Big Picture mode.
+在Steam大螢幕模式運行時為True.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"large"</span></code></dt><dd><p>螢幕足夠大，字體小的文本也能輕鬆閱讀，按鈕可以被很容易點中。這主要用於電腦螢幕。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"medium"</span></code></dt><dd><p>螢幕不大，比較小的字體可以閱讀，但按鈕可能需要增大尺寸才能被比較舒服地按下。這用於平板。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"small"</span></code></dt><dd><p>螢幕比較小，文本必須放大才能閱讀。這用於手機和電視機。(電視機螢幕雖然比較大，但使用時距離用戶較遠，不利於閱讀文本。)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"tablet"</span></code></dt><dd><p>不小於6英寸的觸控屏設備。(大多數情況下， <code class="docutils literal notranslate"><span class="pre">"medium"</span></code> 應代替 <code class="docutils literal notranslate"><span class="pre">"tablet"</span></code> 。)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"phone"</span></code></dt><dd><p>小於6英寸的觸控屏設備。在這樣小的設備上，將按鈕做得足夠大才能讓用戶輕鬆選中。(大多數情況下， <code class="docutils literal notranslate"><span class="pre">"small"</span></code> 應代替 <code class="docutils literal notranslate"><span class="pre">"phone"</span></code> 。)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"touch"</span></code></dt><dd><p>觸控屏設備。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"tv"</span></code></dt><dd><p>電視機設備。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"firetv"</span></code></dt><dd><p>亞馬遜的Fire TV主機。(表示同時為 <code class="docutils literal notranslate"><span class="pre">"tv"</span></code> 和 <code class="docutils literal notranslate"><span class="pre">"small"</span></code>)</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"chromeos"</span></code></dt><dd><p>在Chromebook設備上運行安卓app。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"android"</span></code></dt><dd><p>安卓設備。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"ios"</span></code></dt><dd><p>iOS設備，像iPad(表示同時為 <code class="docutils literal notranslate"><span class="pre">"tablet"</span></code> 和 <code class="docutils literal notranslate"><span class="pre">"medium"</span></code>)和iPhone(表示同時為 <code class="docutils literal notranslate"><span class="pre">"phone"</span></code> 和 <code class="docutils literal notranslate"><span class="pre">"small"</span></code>)。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"mobile"</span></code></dt><dd><p>手機平台，比如安卓、iOS手機和手機web瀏覽器。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"pc"</span></code></dt><dd><p>Windows、Mac OS X和Linux平台。PC表示會有鍵鼠設備，允許滑鼠懸停(hover)狀態和精確點擊。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">"web"</span></code></dt><dd><p>在web瀏覽器上運行。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">None</span></code></dt><dd><p>默認定義。</p>
+</dd>
+</dl>
+<p>定義一個界面變種的樣例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 一個變種的hello_world界面，使用小型觸控螢幕設備。</span>
+<span class="k">screen</span> <span class="n">hello_world</span><span class="p">():</span>
+     <span class="k">tag</span> <span class="n">example</span>
+     <span class="k">zorder</span> <span class="mi">1</span>
+     <span class="na">modal</span> <span class="kc">False</span>
+     <span class="na">variant</span> <span class="s2">"small"</span>
+
+     <span class="k">text</span> <span class="s2">"Hello, World."</span> <span class="na">size</span> <span class="mi">30</span>
+</pre></div>
+</div>
+</section>
+<section id="screen-see-also">
+<span id="id15"></span><h2>其他參考<a class="headerlink" href="#screen-see-also" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="screen_actions.html"><span class="doc">界面行為(action)、值(value)和函數</span></a> ：一個綜合行為和其他工具的綜合列表，可以被界面調用。</p>
+<p><a class="reference internal" href="screen_optimization.html"><span class="doc">界面語言最佳化</span></a> ：讓界面盡可能高效運行的某些方案。</p>
+<p><a class="reference internal" href="screen_python.html"><span class="doc">界面與Python</span></a> ：使用Ren’Py預定義的工具，擴展Ren’Py。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="style_properties.html" class="btn btn-neutral float-left" title="樣式特性(property)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="screen_actions.html" class="btn btn-neutral float-right" title="界面行為(action)、值(value)和函數" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>等效語句 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/statement_equivalents.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="存檔、讀檔和回滾" href="save_load_rollback.html">
+    <link rel="prev" title="Ren’Py遊戲的生命週期(lifecycle)" href="lifecycle.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">等效語句</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#state-equi-dialogue">對話</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#say-proxy">代理函數</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.say"><code class="docutils literal notranslate"><span class="pre">renpy.say()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#equivalent-dialogue-window-management">對話窗口管理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#window_hide"><code class="docutils literal notranslate"><span class="pre">_window_hide()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#window_show"><code class="docutils literal notranslate"><span class="pre">_window_show()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#state-equi-choice-menus">選項菜單</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#menu"><code class="docutils literal notranslate"><span class="pre">menu()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.display_menu"><code class="docutils literal notranslate"><span class="pre">renpy.display_menu()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#state-equi-displaying-images">顯示圖像</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.get_at_list"><code class="docutils literal notranslate"><span class="pre">renpy.get_at_list()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.hide"><code class="docutils literal notranslate"><span class="pre">renpy.hide()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.image"><code class="docutils literal notranslate"><span class="pre">renpy.image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.scene"><code class="docutils literal notranslate"><span class="pre">renpy.scene()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.show"><code class="docutils literal notranslate"><span class="pre">renpy.show()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.show_layer_at"><code class="docutils literal notranslate"><span class="pre">renpy.show_layer_at()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#state-equi-transitions">轉場</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.with_statement"><code class="docutils literal notranslate"><span class="pre">renpy.with_statement()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#jump">jump語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.jump"><code class="docutils literal notranslate"><span class="pre">renpy.jump()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#call">call語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.call"><code class="docutils literal notranslate"><span class="pre">renpy.call()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.return_statement"><code class="docutils literal notranslate"><span class="pre">renpy.return_statement()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pause">pause語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.pause"><code class="docutils literal notranslate"><span class="pre">renpy.pause()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#layeredimage">層疊式圖像</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Attribute"><code class="docutils literal notranslate"><span class="pre">Attribute</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Condition"><code class="docutils literal notranslate"><span class="pre">Condition</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ConditionGroup"><code class="docutils literal notranslate"><span class="pre">ConditionGroup</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#LayeredImage"><code class="docutils literal notranslate"><span class="pre">LayeredImage</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#LayeredImage.add"><code class="docutils literal notranslate"><span class="pre">LayeredImage.add()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../statement_equivalents.html">English</a> <a lang="zh-CN" href="../zh-CN/statement_equivalents.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/statement_equivalents.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">等效語句</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/statement_equivalents.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../statement_equivalents.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="statement-equivalents">
+<span id="id1"></span><h1>等效語句<a class="headerlink" href="#statement-equivalents" title="Link to this heading"></a></h1>
+<p>為了允許Ren’Py能夠在Python中腳本化，每個Ren’Py語句都有一條等效的Python語句。每條等效Python語句通常包含一個Python函數，也可能包含一個Python正則表達式，執行一個等效行為。</p>
+<p>注意，在使用原生Python等效語句的地方，往往會移除 <a class="reference internal" href="developer_tools.html#lint"><span class="std std-ref">Lint</span></a> 檢查和預載入最佳化，讓遊戲不利於檢查問題並可能運行不那麼流暢。某些情況下會導致部分功能特性不可用。</p>
+<section id="state-equi-dialogue">
+<span id="id2"></span><h2>對話<a class="headerlink" href="#state-equi-dialogue" title="Link to this heading"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>某些功能特性，比如快速跳過已看過對話，不能使用Python語句，只能使用原生say語句。</p>
+</div>
+<p>Ren’Py的 <a class="reference internal" href="dialogue.html#say-statement"><span class="std std-ref">say語句</span></a> 等效於以一個函數的形式調用角色對象。顯示旁白也使用了同樣的辦法，用的是 <code class="docutils literal notranslate"><span class="pre">narrator</span></code> 角色。：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span>
+<span class="k">$</span> <span class="n">e</span><span class="p">(</span><span class="s2">"Hello, world."</span><span class="p">)</span>
+
+<span class="s2">"And then the sun exploded."</span>
+<span class="k">$</span> <span class="n">narrator</span><span class="p">(</span><span class="s2">"And then the sun exploded."</span><span class="p">)</span>
+</pre></div>
+</div>
+<section id="say-proxy">
+<span id="id3"></span><h3>代理函數<a class="headerlink" href="#say-proxy" title="Link to this heading"></a></h3>
+<p>角色和函數對象的等效語句在其他方面也能正常運行。還可以定義一個Python函數，然後在角色對象的地方使用那個函數。例如，下面定義的函數使用一個變數，在兩個角色中選擇一個。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">lucy_normal</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Lucy"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">lucy_evil</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Evil Lucy"</span><span class="p">)</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">l</span><span class="p">(</span><span class="n">what</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">lucy_is_evil</span><span class="p">:</span>
+            <span class="n">lucy_evil</span><span class="p">(</span><span class="n">what</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">lucy_normal</span><span class="p">(</span><span class="n">what</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">$</span> <span class="n">lucy_is_evil</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="n">l</span> <span class="s2">"大多數情況下，我都是個普通人。"</span>
+
+    <span class="k">$</span> <span class="n">lucy_is_evil</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="n">l</span> <span class="s2">"不過有時候，瘋起來我自己都害怕！"</span>
+</pre></div>
+</div>
+<p>這種使用函數的方式，要嘛忽略未知的關鍵字入參，要嘛將那些入參傳給某個角色函數。這樣做可以在未來版本的Ren’Py出現新關鍵字入參時，使遊戲依然能運行。</p>
+<p>注意，與其他語句不同，<code class="docutils literal notranslate"><span class="pre">interact=True</span></code> 總是會傳入該函數，除非手工傳入 <code class="docutils literal notranslate"><span class="pre">(interact=False)</span></code>。
+<a class="reference internal" href="dialogue.html#say-with-arguments"><span class="std std-ref">帶有參數的say語句</span></a> 章節可以看到傳入參數的情況，例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span> <span class="p">(</span><span class="n">what_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>完全展開的話是：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span><span class="p">(</span><span class="s2">"Hello, world."</span><span class="p">,</span> <span class="n">what_size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">interact</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>調用角色對象時不需要顯式傳入 <code class="docutils literal notranslate"><span class="pre">interact=True</span></code>。下面這種寫法沒有問題：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">e</span><span class="p">(</span><span class="s2">"Hello, world."</span><span class="p">,</span> <span class="n">what_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>若e是一個角色對象，還可以進一步等效為：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">Character</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="n">e</span><span class="p">,</span> <span class="n">what_size</span><span class="o">=</span><span class="mi">32</span><span class="p">)(</span><span class="s2">"Hello, world."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>但可能需要使用 <a class="reference internal" href="config.html#var-config.say_arguments_callback"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_arguments_callback</span></code></a> 或將 <code class="docutils literal notranslate"><span class="pre">e</span></code> 扭轉為某個角色對象才能實現其他功能。</p>
+<p>還有一種在Python中替代say語句的方法：</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.say">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">say</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">who</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">what</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.say" title="Link to this definition"></a></dt>
+<dd><p>say語句的等效語句。</p>
+<dl class="simple">
+<dt><cite>who</cite></dt><dd><p>None表示旁白，不然是發言角色對象，或表示角色名的字串。若是最後那種情況， func:<cite>renpy.say()</cite> 函數會創建發言角色。</p>
+</dd>
+<dt><cite>what</cite></dt><dd><p>一行發言內容的字串。字串裡帶百分號(%)的部分會被替換(substitution)。</p>
+</dd>
+<dt><cite>interact</cite></dt><dd><p>若為True，Ren’Py顯示對話並等待用戶輸入。若為False，Ren’Py顯示對話，但不執行互動行為。(互動行為會以關鍵字入參傳入相應的處理函數。)</p>
+</dd>
+</dl>
+<p>該函數極少直接使用，因為下面三行語句是完全等效的。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="n">say</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="s2">"Hello, world."</span><span class="p">)</span>
+<span class="k">$</span> <span class="n">e</span><span class="p">(</span><span class="s2">"Hello, world."</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="equivalent-dialogue-window-management">
+<span id="id4"></span><h3>對話窗口管理<a class="headerlink" href="#equivalent-dialogue-window-management" title="Link to this heading"></a></h3>
+<p>通過設置 <a class="reference internal" href="store_variables.html#var-_window"><code class="xref std std-var docutils literal notranslate"><span class="pre">_window</span></code></a> 和 <a class="reference internal" href="store_variables.html#var-_window_auto"><code class="xref std std-var docutils literal notranslate"><span class="pre">_window_auto</span></code></a> 可以實現 <a class="reference internal" href="dialogue.html#dialogue-window-management"><span class="std std-ref">窗口管理</span></a>。
+下面兩個函數也用於對話窗口管理：</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="window_hide">
+<span class="sig-name descname"><span class="pre">_window_hide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#window_hide" title="Link to this definition"></a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code> 語句的Python等效。</p>
+<dl class="simple">
+<dt><cite>trans</cite></dt><dd><p>若為False，使用預設的窗口隱藏轉場。
+若為None，不使用轉場。
+否則，使用指定的轉場。</p>
+</dd>
+<dt><cite>auto</cite></dt><dd><p>若為True，此函數等效於 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span> <span class="pre">hide</span></code> 語句。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="window_show">
+<span class="sig-name descname"><span class="pre">_window_show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">auto</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#window_show" title="Link to this definition"></a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code> 語句的Python等效。</p>
+<dl class="simple">
+<dt><cite>trans</cite></dt><dd><p>若為False，使用預設的窗口顯示轉場。
+若為None，不使用轉場。
+否則，使用指定的轉場。</p>
+</dd>
+<dt><cite>auto</cite></dt><dd><p>若為True，此函數等效於 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span> <span class="pre">show</span></code> 語句。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+<section id="state-equi-choice-menus">
+<span id="id5"></span><h2>選項菜單<a class="headerlink" href="#state-equi-choice-menus" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="menus.html"><span class="doc">menu語句</span></a> 有一個等效的Python函數。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="menu">
+<span class="sig-name descname"><span class="pre">menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interact</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'choice'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#menu" title="Link to this definition"></a></dt>
+<dd><p>該函數向用戶顯示一個菜單。 <em>item</em> 應該是一個二元元組列表。在每個元組中，第一個元素是一個文本標籤(label)，第二個參數是該元素被選中時的返回值。如果返回值是None，第一個元素會用作整個菜單的標題。</p>
+<p>該函數使用多個入參，這份文件中只列出了其中一部分。除了 <em>items</em> 之外，所有都是關鍵字入參。</p>
+<dl class="simple">
+<dt><cite>interact</cite></dt><dd><p>若為False，顯示菜單，但不執行任何互動行為。</p>
+</dd>
+<dt><cite>screen</cite></dt><dd><p>顯示菜單的界面名。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.Choice">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">Choice</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Choice" title="Link to this definition"></a></dt>
+<dd><p>此物件封裝了一個攜帶參數的選單選項。第一個位置參數是傳回值，其余參數傳給選項介面。</p>
+<p>用于在 <a class="reference internal" href="#renpy.display_menu" title="renpy.display_menu"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.display_menu()</span></code></a> 的 items 列表中指定介面的參數。</p>
+<dl class="simple">
+<dt><cite>value</cite></dt><dd><p>傳給選項介面的值。</p>
+</dd>
+</dl>
+<p>位置參數和關鍵字參數都存于此物件中，由 renpy.display_menu 使用。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.display_menu">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">display_menu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interact</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'choice'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.display_menu" title="Link to this definition"></a></dt>
+<dd><p>該函數向用戶顯示一個菜單。 <em>item</em> 應該是一個二元元組列表。在每個元組中，第一個元素是一個文本標籤(label)，第二個參數是該元素被選中時的返回值。如果返回值是None，第一個元素會用作整個菜單的標題。</p>
+<p>該函數使用多個入參，這份文件中只列出了其中一部分。除了 <em>items</em> 之外，所有都是關鍵字入參。</p>
+<dl class="simple">
+<dt><cite>interact</cite></dt><dd><p>若為False，顯示菜單，但不執行任何互動行為。</p>
+</dd>
+<dt><cite>screen</cite></dt><dd><p>顯示菜單的界面名。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="state-equi-displaying-images">
+<span id="id6"></span><h2>顯示圖像<a class="headerlink" href="#state-equi-displaying-images" title="Link to this heading"></a></h2>
+<p>image、scene、show和hide語句都一個等效的Python函數(詳見 <a class="reference internal" href="displaying_images.html"><span class="doc">顯示圖像</span></a>)。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.get_at_list">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">get_at_list</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.get_at_list" title="Link to this definition"></a></dt>
+<dd><p>將圖層 <em>layer</em> 上圖像標籤名為 <em>tag</em> 的圖像所應用的變換(transform)，以列表形式返回。如果沒有使用任何變換(transform)則返回一個空列表，如果圖像不顯示則返回None。</p>
+<p>如果 <em>layer</em> 為None，就是用給定圖像標籤(tag)所在的默認圖層。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.hide">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">hide</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.hide" title="Link to this definition"></a></dt>
+<dd><p>從某個圖層中隱藏某個圖像。hide語句的等效Python語句。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>需要隱藏的圖像名稱。只是用圖像標籤(tag)，所有帶相同標籤的圖像都將被隱藏(圖像全名不重要)。</p>
+</dd>
+<dt><cite>layer</cite></dt><dd><p>該函數操作的圖層名。若為None，使用圖像標籤(tag)關聯的默認圖層。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.image">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.image" title="Link to this definition"></a></dt>
+<dd><p>定義一個圖像。該函數是image語句的等效Python語句。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>需要顯示的圖像名稱，是一個字串。</p>
+</dd>
+<dt><cite>d</cite></dt><dd><p>與圖像名關聯的可視組件。</p>
+</dd>
+</dl>
+<p>該函數可能僅能在init語句塊(block)中運行。遊戲開始後運行該函數會觸發一個報錯。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.scene">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">scene</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'master'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.scene" title="Link to this definition"></a></dt>
+<dd><p>從圖層 <em>layer</em> 移動所有可視組件。當scene語句沒有指定一個需要顯示的圖像時，這是scene語句的等效Python語句。</p>
+<p>一個完整的scene語句等效於調用renpy.scene之後再調用 <a class="reference internal" href="#renpy.show" title="renpy.show"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.show()</span></code></a> 。舉例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">scene</span> <span class="n">bg</span> <span class="n">beach</span>
+</pre></div>
+</div>
+<p>等效於：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">scene</span><span class="p">()</span>
+<span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"bg beach"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.show">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">show</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at_list</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'master'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">what</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zorder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">behind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.show" title="Link to this definition"></a></dt>
+<dd><p>在某個圖層上顯示某個圖像。這是show語句的等效Python語句。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>需要顯示的圖像名稱，是一個字串。</p>
+</dd>
+<dt><cite>at_list</cite></dt><dd><p>應用於圖像的變換(transform)列表。等效於 <code class="docutils literal notranslate"><span class="pre">at</span></code> 特性(property)。</p>
+</dd>
+<dt><cite>layer</cite></dt><dd><p>一個字串，表示圖像顯示使用的圖層名。等效於 <code class="docutils literal notranslate"><span class="pre">onlayer</span></code> 特性(property)。若為None，使用圖像標籤(tag)關聯的默認圖層。</p>
+</dd>
+<dt><cite>what</cite></dt><dd><p>若非None，這是一個代替圖像的可視組件。(等效於show表達式語句。)當給定了一個 <em>what</em> 參數時， <em>name</em> 可以用於將圖像與標籤(tag)關聯。</p>
+</dd>
+<dt><cite>zorder</cite></dt><dd><p>一個整數，等效於 <code class="docutils literal notranslate"><span class="pre">zorder</span></code> 特性(property)。若為None，zorder會保留之前的值，否則設置為0。</p>
+</dd>
+<dt><cite>tag</cite></dt><dd><p>一個字串，用於指定顯示圖像的標籤(tag)。等效於 <code class="docutils literal notranslate"><span class="pre">as</span></code> 特性(property)。</p>
+</dd>
+<dt><cite>behind</cite></dt><dd><p>一個字串列表，表示需要顯示的圖像在哪些圖像標籤(tag)後面。等效於 <code class="docutils literal notranslate"><span class="pre">behind</span></code> 特性(property)。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.show_layer_at">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">show_layer_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">at_list</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layer</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'master'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.show_layer_at" title="Link to this definition"></a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">layer</span></code> <em>layer</em> <code class="docutils literal notranslate"><span class="pre">at</span></code> <em>at_list</em> 語句的等效Python語句。</p>
+<dl class="simple">
+<dt><cite>reset</cite></dt><dd><p>若為True，當圖層顯示時，變換(transform)狀態會重設為開始狀態。若為False，變換狀態會保持，允許新的變換更新狀態。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="state-equi-transitions">
+<span id="id7"></span><h2>轉場<a class="headerlink" href="#state-equi-transitions" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with語句</span></a> 等效於 <a class="reference internal" href="#renpy.with_statement" title="renpy.with_statement"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.with_statement()</span></code></a> 函數。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.with_statement">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">with_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">always</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.with_statement" title="Link to this definition"></a></dt>
+<dd><p>觸發一個轉場(transition)。這是with語句的Python等效語句。</p>
+<dl class="simple">
+<dt><cite>trans</cite></dt><dd><p>轉場(transition)名。</p>
+</dd>
+<dt><cite>always</cite></dt><dd><p>若為True，在用戶禁用轉場的情況下依然顯示轉場效果。</p>
+</dd>
+</dl>
+<p>當用戶中斷轉場時該函數返回True，其他情況返回False。</p>
+</dd></dl>
+
+</section>
+<section id="jump">
+<span id="id8"></span><h2>jump語句<a class="headerlink" href="#jump" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="label.html#jump-statement"><span class="std std-ref">jump語句</span></a> 的等效於 <a class="reference internal" href="#renpy.jump" title="renpy.jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.jump()</span></code></a> 函數。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.jump">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">jump</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.jump" title="Link to this definition"></a></dt>
+<dd><p>結束當前語句，並讓主控流程跳轉到給定的腳本標籤(label)。</p>
+</dd></dl>
+
+</section>
+<section id="call">
+<span id="id9"></span><h2>call語句<a class="headerlink" href="#call" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="label.html#call-statement"><span class="std std-ref">call語句</span></a> 的等效於 <a class="reference internal" href="#renpy.call" title="renpy.call"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.call()</span></code></a> 函數。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.call">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">call</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.call" title="Link to this definition"></a></dt>
+<dd><p>結束當前Ren’Py語句，並跳轉到 <em>label</em> 處。當jump返回後，主控流程會返回到之前的語句。</p>
+<dl class="simple">
+<dt><cite>from_current</cite></dt><dd><p>若為True，主控流程會返回到當前語句，而不是當前語句的下一句。(這會導致當前語句運行兩次。這項必須作為關鍵字入參傳入。)</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.return_statement">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">return_statement</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.return_statement" title="Link to this definition"></a></dt>
+<dd><p>觸發Ren’Py從當前Ren’Py級別的調用返回。</p>
+</dd></dl>
+
+</section>
+<section id="pause">
+<h2>pause語句<a class="headerlink" href="#pause" title="Link to this heading"></a></h2>
+<p><a class="reference internal" href="quickstart.html#pause-statement"><span class="std std-ref">pause語句</span></a> 語句等效於 <a class="reference internal" href="#renpy.pause" title="renpy.pause"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.pause()</span></code></a> 函數。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.pause">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">pause</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">hard</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.pause" title="Link to this definition"></a></dt>
+<dd><p>使Ren’Py暫停。用戶點擊使暫停結束將返回True，暫停超過設定時間或暫停被跳過則返回False。</p>
+<dl class="simple">
+<dt><cite>delay</cite></dt><dd><p>指定Ren’Py暫停時間。單位為秒。</p>
+</dd>
+</dl>
+<p>下列是關鍵字參數：</p>
+<dl>
+<dt><cite>hard</cite></dt><dd><p>必須作為關鍵字參數傳入。該入參為True時，Ren’Py將屏蔽用戶點擊操作，暫停無法被取消。
+如果用戶啟用了跳過(skipping)，此暫停依然可以跳過。
+某些情況下hard暫停會提早結束後無法正常屏蔽用戶操作，這些都不是bug。</p>
+<p>總體來說，使用hard暫停是魯莽的。當用戶使用點擊推進遊戲時——這算一種明確的需求，用戶希望遊戲劇情可以前進。
+在用戶需求之上做功能設計的前提是，創作者比用戶自己更了解用戶需求。</p>
+<p>調用renpy.pause可以保證界面內容至少顯示1幀，以讓用戶能夠確實看到內容。</p>
+<p>總結：盡量不要調用 renpy.pause 時 hard=True。</p>
+</dd>
+<dt><cite>predict</cite></dt><dd><p>若為True，Ren’Py會等到所有預載入完成後再暫停。
+預載入包括使用 <a class="reference internal" href="displaying_images.html#renpy.start_predict" title="renpy.start_predict"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.start_predict()</span></code></a> 和 <a class="reference internal" href="screen_python.html#renpy.start_predict_screen" title="renpy.start_predict_screen"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.start_predict_screen()</span></code></a> 函數的場景。</p>
+<p>將該項設置為True時，Ren’Py在暫停期間將優先處理預載入任務，而將圖像平滑顯示的任務放在預載入後面。
+因為推薦不要在預載入期間播放動畫動效。</p>
+</dd>
+<dt><cite>modal</cite></dt><dd><p>若為True或None，顯示某個模態界面將不會結束此次暫停。
+若為False，顯示某個模態界面將結束此次暫停。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="layeredimage">
+<span id="id10"></span><h2>層疊式圖像<a class="headerlink" href="#layeredimage" title="Link to this heading"></a></h2>
+<p>group語句沒有直接的等效語句：group名稱需要通過 <a class="reference internal" href="#Attribute" title="Attribute"><code class="xref py py-class docutils literal notranslate"><span class="pre">Attribute</span></code></a> 類賦值，
+<code class="docutils literal notranslate"><span class="pre">auto</span></code> 功能需要使用 <code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.list_images()</span></code> 函數實現。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Attribute">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Attribute</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">group</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group_args</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Attribute" title="Link to this definition"></a></dt>
+<dd><p>該類用於表示LayeredImage對象中受某個屬性控制的圖層。單個屬性可以控制多個圖層，使這些圖層同時顯示或隱藏。</p>
+<dl class="simple">
+<dt><cite>group</cite></dt><dd><p>一個字串，表示屬性所屬的組(group)名稱。可以是None，表示 <cite>group</cite> 與 <cite>attribute</cite> 相同。</p>
+</dd>
+<dt><cite>attribute</cite></dt><dd><p>一個字串，表示屬性名稱。</p>
+</dd>
+<dt><cite>image</cite></dt><dd><p>若不是None，該入參應該是與屬性關聯顯示的某個可視組件。</p>
+</dd>
+<dt><cite>default</cite></dt><dd><p>若為True並且組中沒有其他屬性時，這就是預設的屬性。</p>
+</dd>
+</dl>
+<p>下列關鍵字入參與層疊式圖像語句的group定義相同：</p>
+<dl class="simple">
+<dt><cite>at</cite></dt><dd><p>應用於圖層的一個變換(transform)或變換的列表。</p>
+</dd>
+<dt><cite>if_all</cite></dt><dd><p>屬性(attribute)名稱的字串或字串列表。如果出現了這項特性，只有所有特定的屬性都出現時，才顯示圖層(layer)。</p>
+</dd>
+<dt><cite>if_any</cite></dt><dd><p>屬性(attribute)名稱的字串或字串列表。如果出現了這項特性，只要有任意特定的屬性出現時，就顯示圖層(layer)。</p>
+</dd>
+<dt><cite>if_not</cite></dt><dd><p>屬性(attribute)名稱的字串或字串列表。如果出現了這項特性，只有所有特定的屬性都不出現時，才顯示圖層(layer)。</p>
+</dd>
+</dl>
+<p>其他關鍵字入參會當作變換特性使用。這種情況下，就是用變換對象處理圖像。
+(例如，入參 pos=(100, 200) 會用來將圖像分別向水平方向平移100像素、垂直方向平移200像素。)</p>
+<p>如果 <cite>image</cite> 參數被省略或值為None，且LayeredImage對象被指定了 <cite>image_format</cite> 參數，
+那麼image_format參數用於生成圖片檔案名。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Condition">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Condition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">condition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Condition" title="Link to this definition"></a></dt>
+<dd><p>當條件表達式結果為True時，顯示圖層。否則，不顯示圖層。</p>
+<p>該類用於實現layeredimage語句中的單條 <code class="docutils literal notranslate"><span class="pre">if</span></code>、<code class="docutils literal notranslate"><span class="pre">elif</span></code> 或者 <code class="docutils literal notranslate"><span class="pre">else</span></code> 條件表達式(遇到 <code class="docutils literal notranslate"><span class="pre">else</span></code> 的情況必須為“True”)，
+將一些Condition對象傳入 <a class="reference internal" href="#ConditionGroup" title="ConditionGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">ConditionGroup</span></code></a> 可以模擬一套完整的 if/elif/else 條件語句。</p>
+<dl class="simple">
+<dt><cite>condition</cite></dt><dd><p>該參數是一個字串，表示一個Python條件表達式，判斷圖層是否顯示。</p>
+</dd>
+<dt><cite>image</cite></dt><dd><p>若不是None，該參數應是一個可視組件，當條件表達式為True時顯示。</p>
+</dd>
+<dt><cite>if_all</cite></dt><dd><p>屬性(attribute)名稱的字串或字串列表。如果出現了這項特性，只有所有特定的屬性都出現時，才顯示圖層(layer)。</p>
+</dd>
+<dt><cite>if_any</cite></dt><dd><p>屬性(attribute)名稱的字串或字串列表。如果出現了這項特性，只要有任意特定的屬性出現時，就顯示圖層(layer)。</p>
+</dd>
+<dt><cite>if_not</cite></dt><dd><p>屬性(attribute)名稱的字串或字串列表。如果出現了這項特性，只有所有特定的屬性都不出現時，才顯示圖層(layer)。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>應用於圖層的一個變換(transform)或變換的列表。</p>
+</dd>
+</dl>
+<p>其他關鍵字入參會當作變換特性使用。這種情況下，就是用變換對象處理圖像。
+(例如，入參 pos=(100, 200) 會用來將圖像分別向水平方向平移100像素、垂直方向平移200像素。)</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="ConditionGroup">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ConditionGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conditions</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ConditionGroup" title="Link to this definition"></a></dt>
+<dd><p>將一個 <a class="reference internal" href="#Condition" title="Condition"><code class="xref py py-class docutils literal notranslate"><span class="pre">Condition</span></code></a> 類型的列表組合為一個 <a class="reference internal" href="displayables.html#ConditionSwitch" title="ConditionSwitch"><code class="xref py py-func docutils literal notranslate"><span class="pre">ConditionSwitch()</span></code></a>。</p>
+<p>實現 if/elif/else 語句。</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="LayeredImage">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayeredImage</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">attributes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">[]</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_format</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format_function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute_function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offer_screen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LayeredImage" title="Link to this definition"></a></dt>
+<dd><p>這是一個類似圖像的對象，可以使用合適的屬性集，顯示可視組件。此可視組件由關聯屬性合成。</p>
+<dl class="simple">
+<dt><cite>attributes</cite></dt><dd><p>This must be a list of Attribute, Condition, ConditionGroup or
+<a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> objects. Each one
+reflects a displayable that may or may not be displayed as part
+of the image. The items in this list are in back-to-front order,
+with the first item further from the viewer and the last
+closest.
+Passing a displayable directly is the equivalent of the <cite>always</cite>
+layeredimage statement.
+該參數必須是一個Attribute對象、Condition對象、ConditionGroup對象或 <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> 對象構成的列表。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>一個變換(transform)或變換的列表，會參數化之後應用到可視組件。</p>
+</dd>
+<dt><cite>name</cite></dt><dd><p>層疊式圖像名稱，是完整圖像組件名的一部分。</p>
+</dd>
+<dt><cite>image_format</cite></dt><dd><p>當給定的圖像是一個字串，同時提供了此參數時，會使用檔案名加上 <cite>image_format</cite> 生成圖片檔案名。
+例如，“sprites/eileen/{image}.png”會在對應的目錄中搜索圖片。(不會被auto組使用，auto組只搜尋圖像對象而不搜索圖片文件。)</p>
+</dd>
+<dt><cite>format_function</cite></dt><dd><p>此函數用於代替  <cite>layeredimage.format_function</cite> 將圖像資訊格式為可視組件。</p>
+</dd>
+<dt><cite>attribute_function</cite></dt><dd><p>若不是None，此參數是一個函數。使用一個屬性集作為參數調用該函數並應用到指定圖像，函數返回一個屬性集用於選擇圖層。
+在選擇完屬性之後，判斷圖層是否顯示時會調用該函數。該函數可用於處理屬性之間複雜的依賴關係，或者需要隨機性的情況。</p>
+</dd>
+<dt><cite>offer_screen</cite></dt><dd><p>該參數決定子組件的位置和大小是否要根據目標區域做調整。若該項為False則進行調增，若為True則保持原狀。
+若為None，則根據配置項 <a class="reference internal" href="config.html#var-config.layeredimage_offer_screen"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.layeredimage_offer_screen</span></code></a> 決定。</p>
+</dd>
+</dl>
+<p>額外的關鍵字入參可能包含變換特性(transform property)。如果出現這種情況，將創建變換對象並處理結果圖像。
+剩下的關鍵字入參將傳給一個Fixed組件用於放置圖層。除非顯式覆蓋，該Fixed組件的xfit和yfit特性會設置為True，
+將會在使用最小尺寸填充指定區域以匹配圖層上所有顯示圖像。</p>
+<p>LayeredImage對象不是可視組件，也不能完全跟可視組件一樣使用。因為LayeredImage對象必須有圖像名稱(大多數時候還必須有圖像屬性)。
+所以，其要麼使用scene或show語句來顯示，要麼像可視組件一樣透過圖像名字串來調用。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="LayeredImage.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LayeredImage.add" title="Link to this definition"></a></dt>
+<dd><dl class="simple">
+<dt><cite>a</cite></dt><dd><p>一個Atrribute、Condition、ConditionGroup或 <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> 對象。</p>
+</dd>
+</dl>
+<p>該方法為圖層指定了層疊式圖像的圖層列表，會作為 <cite>attributes</cite> 入參傳給構造器。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="lifecycle.html" class="btn btn-neutral float-left" title="Ren’Py遊戲的生命週期(lifecycle)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="save_load_rollback.html" class="btn btn-neutral float-right" title="存檔、讀檔和回滾" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

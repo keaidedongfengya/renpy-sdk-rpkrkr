@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自動テスト — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../testcases.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="NVL モード" href="nvl_mode.html">
+    <link rel="prev" title="Interactive Director" href="director.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">自動テスト</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#running-testcases">テストケースの実行</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testcase-statement">Testcase ステートメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testsuite-statement">Testsuiteステートメント</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#hooks">フック</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#lifecycle-of-a-test-run">テスト実行のライフサイクル</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#skipping-testcases">テストケースのスキップ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parameterized-tests">パラメーター化されたテスト</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#grouped-parameters">グループ化されたパラメーター</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#parameter-combinations">パラメーターの組み合わせ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-parameters-in-expressions">式でのパラメーターの使用</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#test-suites">テストスイート</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#exceptions-and-failures">例外と失敗</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#test-reporting">テストレポート</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#test-results">テスト結果</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#test-settings">テスト設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test-statements">テストステートメント</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#basic-commands">基本的コマンド</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#advance">Advance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#exit">Exit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pass">Pass</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pause">Pause</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run">Run</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#skip">Skip</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mouse-commands">マウスコマンド</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#click">Click</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#drag">Drag</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#move">Move</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scroll">Scroll</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#keyboard-commands">キーボードコマンド</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#keysym">Keysym</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#type">Type</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#condition-statements">コンディションステートメント</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#boolean-values">Boolean Values</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#boolean-operations">Boolean Operations</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eval">Eval</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#label">Label</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#selector-statements">セレクターステートメント</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#displayable-selector">Displayable Selector</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#text-selector">Text Selector</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#control-statements">コントロールステートメント</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#assert">Assert</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#if">If</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repeat">Repeat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#screenshot">Screenshot</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#until">Until</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#python-blocks-and-dollar-lines">Python ブロックと一行 Python</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../testcases.html">English</a> <a lang="zh-CN" href="../zh-CN/testcases.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/testcases.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">自動テスト</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/testcases.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../testcases.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="automated-testing">
+<h1>自動テスト<a class="headerlink" href="#automated-testing" title="Link to this heading"> link</a></h1>
+<section id="quick-start">
+<h2>クイックスタート<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>実際のテストケースでよく使うステートメントを使った最小限の例です。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">Jump("...")</span></code> で既知のラベルから始めます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">advance</span> <span class="pre">until</span> <span class="pre">screen</span> <span class="pre">"choice"</span></code> でメニューまで進めます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">click</span> <span class="pre">"Choice</span> <span class="pre">Text"</span></code> でメニューの選択肢を選びます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">click</span> <span class="pre">id</span> <span class="pre">"..."</span> <span class="pre">until</span> <span class="pre">not</span> <span class="pre">screen</span> <span class="pre">"..."</span></code> でスクリーンが消えるまでクリックを繰り返します。</p></li>
+</ul>
+<p>次の Ren'Py コードをゲームスクリプトに追加します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">quickstart_popup</span><span class="p">():</span>
+    <span class="na">modal</span> <span class="kc">True</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+        <span class="na">yalign</span> <span class="mf">0.5</span>
+
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="na">spacing</span> <span class="mi">12</span>
+            <span class="k">text</span> <span class="s2">"Quick Start Popup"</span>
+
+            <span class="k">textbutton</span> <span class="s2">"Close"</span><span class="p">:</span>
+                <span class="nb">id</span> <span class="s2">"quickstart_close"</span>
+                <span class="na">action</span> <span class="n">Hide</span><span class="p">(</span><span class="s2">"quickstart_popup"</span><span class="p">)</span>
+
+
+<span class="k">label</span> <span class="n">quickstart_demo</span><span class="p">:</span>
+    <span class="s2">"Welcome to the testcase quick start demo."</span>
+
+    <span class="k">show</span> <span class="k">screen</span> <span class="n">quickstart_popup</span>
+    <span class="s2">"Close the popup to continue."</span>
+
+    <span class="k">menu</span><span class="p">:</span>
+        <span class="s2">"Take the map"</span><span class="p">:</span>
+            <span class="s2">"You picked the map."</span>
+        <span class="s2">"Leave it"</span><span class="p">:</span>
+            <span class="s2">"You left the map behind."</span>
+
+    <span class="s2">"End of demo."</span>
+    <span class="k">return</span>
+
+<span class="c1"># ==== Test cases ====</span>
+<span class="c1"># These can go in the same file, or in a separate file (e.g. testcases.rpy).</span>
+
+<span class="k">testsuite</span> <span class="n">quick_start</span><span class="p">:</span>
+    <span class="n">before</span> <span class="k">testcase</span><span class="p">:</span>
+        <span class="c1"># Make sure each test has the same starting point</span>
+        <span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"quickstart_demo"</span><span class="p">)</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"quickstart_popup"</span>
+
+    <span class="k">testcase</span> <span class="n">choose_map</span><span class="p">:</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+        <span class="n">click</span> <span class="nb">id</span> <span class="s2">"quickstart_close"</span> <span class="n">until</span> <span class="k">not</span> <span class="k">screen</span> <span class="s2">"quickstart_popup"</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+        <span class="n">click</span> <span class="s2">"Take the map"</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="s2">"You picked the map."</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+
+    <span class="k">testcase</span> <span class="n">leave_map</span><span class="p">:</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+        <span class="n">click</span> <span class="nb">id</span> <span class="s2">"quickstart_close"</span> <span class="n">until</span> <span class="k">not</span> <span class="k">screen</span> <span class="s2">"quickstart_popup"</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+        <span class="n">click</span> <span class="s2">"Leave it"</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="s2">"You left the map behind."</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>ファイルを保存し、ランチャーまたはコマンドラインでテストを実行します。詳細は <a class="reference internal" href="#running-testcases"><span class="std std-ref">Running Testcases</span></a> を参照してください。</p>
+<section id="launcher">
+<h3>ランチャー<a class="headerlink" href="#launcher" title="Link to this heading"></a></h3>
+<p>Ren'Py ランチャーの「テストケースの実行」を選びます。ボタンがなければ、ゲームを一度起動するか再コンパイルしてから、ランチャーの「更新」をクリックします。</p>
+</section>
+<section id="command-line">
+<h3>コマンドライン<a class="headerlink" href="#command-line" title="Link to this heading"></a></h3>
+<p>コマンドラインでテストを実行する場合は、次の例を参考にしてください。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>/path/to/game<span class="w"> </span><span class="nb">test</span><span class="w"> </span>quick_start
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py C:\path\to\game test quick_start
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">注記</p>
+<p>例の一時停止は、動作が見えるようにテストの進行を遅くするためのものです。実際のテストでは削除して実行時間を短くできます。</p>
+</div>
+</section>
+</section>
+<p>Ren'Py はクリエイターがゲームに自動テストを行い、ゲームへの変更が既存の機能が損なわないか確認できるようにします。これは大規模なゲームや頻繁に更新されるゲームに特に便利です。</p>
+<p>テストシステムの主要な 2 つの要素は、 <code class="docutils literal notranslate"><span class="pre">testcase</span></code> ステートメントと <code class="docutils literal notranslate"><span class="pre">testsuite</span></code> ステートメントです。</p>
+<p><a class="reference internal" href="other.html#renpy.is_in_test" title="renpy.is_in_test"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.is_in_test()</span></code></a> 関数はテストが現在実行中かどうかを知るのに役立ちます。</p>
+<section id="running-testcases">
+<span id="id1"></span><h2>テストケースの実行<a class="headerlink" href="#running-testcases" title="Link to this heading"> link</a></h2>
+<section id="test-command-line">
+<span id="test-command-line-id3"></span><h3>コマンドライン<a class="headerlink" href="#test-command-line" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="cli.html"><span class="doc">command line</span></a> でテストを実行するには、Ren'Py SDK のディレクトリでターミナルを開き、test コマンドを使います。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-1-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-1-1-0" name="1-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-1-1-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-1-1-1" name="1-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-1-1-0" class="sphinx-tabs-panel" id="panel-1-1-0" name="1-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/renpy
+./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="o">[</span>&lt;filters&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-1-1" class="sphinx-tabs-panel" hidden="true" id="panel-1-1-1" name="1-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> C:\path\to\renpy
+.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> test [<span class="p">&lt;</span>filters<span class="p">&gt;</span>] [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-basedir">
+<span class="sig-name descname"><span class="pre">&lt;basedir&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-basedir" title="Link to this definition"></a></dt>
+<dd><p>プロジェクトのパスを指定します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-filters">
+<span class="sig-name descname"><span class="pre">&lt;filters&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-filters" title="Link to this definition"></a></dt>
+<dd><p>実行するテストケースまたはスイートを指定します。省略時は global スイートを実行します。フィルターは大文字と小文字を区別します。</p>
+<p>複数のフィルターを空白で区切って指定できます。いずれかに一致するテストが実行されます。</p>
+<p>例は <a class="reference internal" href="#test-filter-examples"><span class="std std-ref">Filter Examples</span></a> を参照してください。指定できる名前は <code class="docutils literal notranslate"><span class="pre">--list</span></code> で確認できます。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-enable-all">
+<span class="sig-name descname"><span class="pre">--enable-all</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-enable-all" title="Link to this definition"></a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">enabled</span></code> プロパティに関係なく、すべてのテストケースとスイートを実行します。特定のテストケースまたはスイートを指定した場合には無効です。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-list">
+<span class="sig-name descname"><span class="pre">--list</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-list" title="Link to this definition"></a></dt>
+<dd><p>フィルターに一致するテストスイートとケースを一行ずつ列挙し、実行せずに終了します。パラメーター化テストはパラメーターの組ごとに別々に表示され、スイートはその内側のテストよりも前に表示されます。テストの <code class="docutils literal notranslate"><span class="pre">enabled</span></code> が false の場合や他のテストに <code class="docutils literal notranslate"><span class="pre">only</span></code> がある場合も列挙します。列挙された名前はフィルターに使えますが、パラメーターに Python リテラルでない値を含む、アスタリスク付きの名前は使えません。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-persist">
+<span class="sig-name descname"><span class="pre">--persist</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-persist" title="Link to this definition"></a></dt>
+<dd><p>テスト完了後もゲームを起動したままにし、プレイヤーがマウスとキーボードで続きを操作できます。失敗したテストがあった場合、ゲーム終了時の終了コードは 1 になります。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-nopersist">
+<span class="sig-name descname"><span class="pre">--nopersist</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-nopersist" title="Link to this definition"></a></dt>
+<dd><p>テスト完了後にゲームを終了します。<a class="reference internal" href="config.html#var-config.persist_after_tests"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.persist_after_tests</span></code></a> が True でなければ、これが既定の動作です。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-overwrite-screenshots">
+<span class="sig-name descname"><span class="pre">--overwrite-screenshots</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-overwrite-screenshots" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#test-screenshot-statement"><span class="std std-ref">screenshot statement</span></a> の実行時に既存のスクリーンショットを上書きします。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-header">
+<span class="sig-name descname"><span class="pre">--hide-header</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-hide-header" title="Link to this definition"></a></dt>
+<dd><p>テスト開始時のヘッダーを非表示にします。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-execution">
+<span class="sig-name descname"><span class="pre">--hide-execution</span></span><span class="sig-prename descclassname"> <span class="pre">{no|hooks|testcases|all}</span></span><a class="headerlink" href="#cmdoption-hide-execution" title="Link to this definition"></a></dt>
+<dd><p>テストの実行情報を非表示にします。<code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">hooks</span></code> はフック、<code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">testcases</span></code> はケースとフック、<code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">all</span></code> はすべての実行情報を非表示にします。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-summary">
+<span class="sig-name descname"><span class="pre">--hide-summary</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-hide-summary" title="Link to this definition"></a></dt>
+<dd><p>テスト終了時の概要を非表示にします。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-report-detailed">
+<span class="sig-name descname"><span class="pre">--report-detailed</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-report-detailed" title="Link to this definition"></a></dt>
+<dd><p>実行中に各テストの詳細を表示します。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-report-skipped">
+<span class="sig-name descname"><span class="pre">--report-skipped</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-report-skipped" title="Link to this definition"></a></dt>
+<dd><p>スキップしたテストを表示します。<code class="docutils literal notranslate"><span class="pre">--report-detailed</span></code> と併用してください。</p>
+</dd></dl>
+
+<section id="filter-examples">
+<span id="test-filter-examples"></span><h4>フィルターの例<a class="headerlink" href="#filter-examples" title="Link to this heading"></a></h4>
+<p>次のテスト構造を持つゲームを考えます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="n">math</span><span class="p">:</span>
+    <span class="k">testcase</span> <span class="n">addition</span><span class="p">:</span> <span class="o">...</span>
+        <span class="n">parameter</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+    <span class="k">testcase</span> <span class="n">subtraction</span><span class="p">:</span> <span class="o">...</span>
+        <span class="n">parameter</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+    <span class="k">testcase</span> <span class="n">shapes</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="k">testsuite</span> <span class="n">graphs</span><span class="p">:</span>
+        <span class="k">testcase</span> <span class="n">dot</span><span class="p">:</span> <span class="o">...</span>
+        <span class="k">testcase</span> <span class="n">save</span><span class="p">:</span> <span class="o">...</span>
+
+<span class="k">testsuite</span> <span class="n">audio</span><span class="p">:</span>
+    <span class="k">testcase</span> <span class="n">save</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">testcase</span> <span class="n">load</span><span class="p">:</span> <span class="o">...</span>
+
+<span class="k">testsuite</span> <span class="n">sprites</span><span class="p">:</span>
+    <span class="k">testcase</span> <span class="n">save</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">testcase</span> <span class="n">load</span><span class="p">:</span> <span class="o">...</span>
+
+<span class="k">testsuite</span> <span class="n">screens</span><span class="p">:</span>
+    <span class="k">testcase</span> <span class="k">menu</span><span class="p">:</span> <span class="o">...</span>
+        <span class="n">parameter</span> <span class="n">kind</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"load"</span><span class="p">,</span> <span class="s2">"save"</span><span class="p">]</span>
+    <span class="k">testcase</span> <span class="n">click</span><span class="p">:</span> <span class="o">...</span>
+        <span class="n">parameter</span> <span class="n">point</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+
+<span class="k">testcase</span> <span class="n">reload</span><span class="p">:</span> <span class="o">...</span>
+</pre></div>
+</div>
+<p>すべてのテストは暗黙のルートスイート <code class="docutils literal notranslate"><span class="pre">global</span></code> に属します。</p>
+<p>すべてのテストを実行する</p>
+<p>フィルターを省略するか <code class="docutils literal notranslate"><span class="pre">global</span></code> を指定すると、すべてのテストを実行します。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>コマンド</p></th>
+<th class="head"><p>選択されたテスト</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span></code></p></td>
+<td><p>すべてのテスト</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">global</span></code></p></td>
+<td><p>すべてのテスト</p></td>
+</tr>
+</tbody>
+</table>
+<p>スイートやテストケースの選択</p>
+<p>スイート名は <code class="docutils literal notranslate"><span class="pre">.</span></code> で区切ります。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>コマンド</p></th>
+<th class="head"><p>選択されたテスト</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">reload</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reload</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">audio</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code>, <code class="docutils literal notranslate"><span class="pre">audio.load</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">audio.save</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.addition</span></code>, <code class="docutils literal notranslate"><span class="pre">math.subtraction</span></code>, <code class="docutils literal notranslate"><span class="pre">math.shapes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">math.graphs.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">math.graphs.save</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math.graphs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.graphs.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">math.graphs.save</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math.graphs.dot</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.graphs.dot</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>フィルターの先頭の <code class="docutils literal notranslate"><span class="pre">global.</span></code> は任意です。例えば <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math</span></code> と <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">global.math</span></code> は同じテストを選択します。</p>
+<p>ワイルドカード</p>
+<p><code class="docutils literal notranslate"><span class="pre">*</span></code> は一つの名前セグメント内で任意の文字列に一致します。一つの <code class="docutils literal notranslate"><span class="pre">*</span></code> は <code class="docutils literal notranslate"><span class="pre">.</span></code> の区切りを越えません。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>コマンド</p></th>
+<th class="head"><p>選択されたテスト</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">re*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reload</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math.s*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.subtraction</span></code>, <code class="docutils literal notranslate"><span class="pre">math.shapes</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">*.save</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code>, <code class="docutils literal notranslate"><span class="pre">sprites.save</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>パラメーター</p>
+<p>テストケースで <code class="docutils literal notranslate"><span class="pre">parameter</span></code> キーワードを使うと、値の組ごとに個別に実行されます。フィルターでパラメーターの一部または全部をキーワード引数として指定でき、値が等しい実行を選択します。値には数値や文字列、タプルなどの Python リテラルを使います。</p>
+<p><code class="docutils literal notranslate"><span class="pre">float("nan")</span></code> やオブジェクトなど、Python リテラルで表せない値を持つテストはフィルターで指定できず、フィルターがあればスキップされます。該当するパラメーターを持つスイート内のテストも含みます。フィルターを省略すれば実行できます。</p>
+<p>詳細は <a class="reference internal" href="#parameterized-tests"><span class="std std-ref">Parameterized Tests</span></a> を参照してください。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>コマンド</p></th>
+<th class="head"><p>選択されたテスト</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"math.addition(a=2,</span> <span class="pre">b=1)"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.addition(a=2,</span> <span class="pre">b=1)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"math.addition(a=3)"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.addition(a=3,</span> <span class="pre">b=1)</span></code>, <code class="docutils literal notranslate"><span class="pre">math.addition(a=3,</span> <span class="pre">b=2)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"math.*(a=3,</span> <span class="pre">b=2)"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.addition(a=3,</span> <span class="pre">b=2)</span></code>, <code class="docutils literal notranslate"><span class="pre">math.subtraction(a=3,</span> <span class="pre">b=2)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"screens.menu(kind='load')"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">screens.menu(kind='load')</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"screens.click(point=(5,</span> <span class="pre">5))"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">screens.click(point=(5,</span> <span class="pre">5))</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">注記</p>
+<p>括弧を含むフィルターは引用符で囲み、シェルによる解釈を防ぎます。</p>
+</div>
+<p>複数のフィルター</p>
+<p>フィルターは空白で区切ります。いずれかに一致するテストが選択されます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>コマンド</p></th>
+<th class="head"><p>選択されたテスト</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">audio</span> <span class="pre">sprites</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code>, <code class="docutils literal notranslate"><span class="pre">audio.load</span></code>, <code class="docutils literal notranslate"><span class="pre">sprites.save</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sprites.load</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">*.save</span> <span class="pre">math</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code>、<code class="docutils literal notranslate"><span class="pre">sprites.save</span></code>、および <code class="docutils literal notranslate"><span class="pre">math</span></code> のすべてのテスト</p></td>
+</tr>
+</tbody>
+</table>
+<p>早見表</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>記号</p></th>
+<th class="head"><p>意味</p></th>
+<th class="head"><p>例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>テストスイートの区切り</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.graphs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*</span></code></p></td>
+<td><p>ワイルドカード（1 階層のみ）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*.save</span></code>, <code class="docutils literal notranslate"><span class="pre">math.s*</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>パラメーター値</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">addition(a=2,</span> <span class="pre">b=1)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<p>テストケースは2つの方法で実行できます。1つ目は、ランチャーから "Run Testcases" ボタンを選択して行われます。2つ目はコマンドラインから、 <a class="reference internal" href="cli.html#cli-test"><span class="std std-ref">テストコマンド</span></a> を使います。いずれの場合も、 <code class="docutils literal notranslate"><span class="pre">global</span></code> と名付けられたテストケースまたはテストスイートはデフォルトで実行されます。</p>
+<p>”Run Testcases" ボタンは、グローバルテストスイートに少なくとも1つのテストケースがある場合のみランチャーに出現します。 Ren'Py スクリプトファイルの最上位にあるテストケースやテストスイートは、自動的にグローバルテストスイートに追加されます。最初のテストケースをプロジェクトに追加する際は、通常通りゲームを起動し、ランチャーで <cite>refresh</cite> を押すと <code class="docutils literal notranslate"><span class="pre">Run</span> <span class="pre">Testcases</span></code> ボタンが表示されます。</p>
+</section>
+<section id="testcase-statement">
+<span id="id2"></span><h2>Testcase ステートメント<a class="headerlink" href="#testcase-statement" title="Link to this heading"> link</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">testcase</span></code> ステートメントは名前付きテストケースを作成します。各ケースにはテストステートメントのブロックを含みます(下記参照)。テストケースはRen'Pyの <a class="reference internal" href="label.html#label-statement"><span class="std std-ref">label</span></a> に似ていますが、いくつかの違いがあります :</p>
+<ul class="simple">
+<li><p>Ren'Pyの label ステートメントは Ren'Py のコードを扱い、 testcase ステートメントは(このページにリストされた)テストステートメントを扱います。これらは相互に排他的なものです。</p></li>
+<li><p>return ステートメントに等しいテストケースはありません。</p></li>
+<li><p>テストブロックの外にテストステートメントはおけませんが、ラベルの外(initブロック内など)にRen'Pyコードは置けます。</p></li>
+</ul>
+<p>これは次のプロパティーを受け取ります。 :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#var-description" title="Link to this definition"> link</a></dt>
+<dd><p>テストケースを説明する文字列です。これはテストレポートで使用されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><a class="headerlink" href="#var-enabled" title="Link to this definition"> link</a></dt>
+<dd><p>この式が <code class="docutils literal notranslate"><span class="pre">False</span></code> と評価された場合、このテストはスキップされます。デフォルトは <code class="docutils literal notranslate"><span class="pre">True</span></code> です。</p>
+<p>これは例えば、サポートされないプラットフォーム上など、条件によってテストを無効化します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">windows</span><span class="p">:</span>
+    <span class="n">enabled</span> <span class="n">renpy</span><span class="o">.</span><span class="n">windows</span>
+    <span class="o">...</span>
+
+<span class="k">testcase</span> <span class="n">not_on_mobile</span><span class="p">:</span>
+    <span class="n">enabled</span> <span class="k">not</span> <span class="n">renpy</span><span class="o">.</span><span class="n">mobile</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>詳細は <a class="reference internal" href="#skipping-testcases"><span class="std std-ref">テストケースのスキップ</span></a> をご覧ください。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-only">
+<span class="sig-name descname"><span class="pre">only</span></span><a class="headerlink" href="#var-only" title="Link to this definition"> link</a></dt>
+<dd><p>この式が <code class="docutils literal notranslate"><span class="pre">True</span></code> と評価された場合、このテストケース(および <code class="docutils literal notranslate"><span class="pre">only</span> <span class="pre">True</span></code> を含む他のテスト)のみが実行されます。デフォルトは <code class="docutils literal notranslate"><span class="pre">False</span></code> です。</p>
+<p>詳細は <a class="reference internal" href="#skipping-testcases"><span class="std std-ref">テストケースのスキップ</span></a> をご覧ください。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-xfail">
+<span class="sig-name descname"><span class="pre">xfail</span></span><a class="headerlink" href="#var-xfail" title="Link to this definition"> link</a></dt>
+<dd><p>この式が <code class="docutils literal notranslate"><span class="pre">True</span></code> と評価された場合、このテストケースは失敗が期待されます。テストが失敗すれば、 failed の代わりに xfailed とマークされます。デフォルトでは <code class="docutils literal notranslate"><span class="pre">False</span></code> です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-parameter">
+<span class="sig-name descname"><span class="pre">parameter</span></span><a class="headerlink" href="#var-parameter" title="Link to this definition"> link</a></dt>
+<dd><p>変数名(または変数名のタプル)と値のリスト(または値のタプルのリスト)です。このテストはリスト内の各値(または値のタプル)に対して1回ずつ実行されます。</p>
+<p>テストには複数の <code class="docutils literal notranslate"><span class="pre">parameter</span></code> プロパティーを持てる場合があり、その場合テストはすべての可能な値の組み合わせに対して実行されます。</p>
+<p>詳細は <a class="reference internal" href="#parameterized-tests"><span class="std std-ref">パラメーター化されたテスト</span></a> を参照してください。</p>
+</dd></dl>
+
+</section>
+<section id="testsuite-statement">
+<h2>Testsuiteステートメント<a class="headerlink" href="#testsuite-statement" title="Link to this heading"> link</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">testsuite</span></code> ステートメントはテストケースをまとめるために使われます。テストスイートはテストケース、他のテストスイート、フック(下記参照)を含みます。</p>
+<p>デフォルトのテストスイートは <code class="docutils literal notranslate"><span class="pre">global</span></code> という名づけられ、ユーザーが指定しなければ Ren'Py によって自動的に作成されます。これは、ゲーム内の他のすべてのトップレベルのテストスイートとテストケースが含みます。</p>
+<p><a class="reference internal" href="#testcase-statement"><span class="std std-ref">testcase ステートメント</span></a> と同じプロパティーを受け取ります。</p>
+<section id="hooks">
+<h3>フック<a class="headerlink" href="#hooks" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">testsuite</span></code> ステートメントは以下のフックを含められます:</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">setup</span></span></dt>
+<dd><p>現在のスイートに含まれるテストを実行する前に一度だけ実行されるテストステートメントのブロックです。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">before</span> <span class="pre">testsuite</span></span></dt>
+<dd><p>現在のスイート内の各テストスイート前に繰り返し実行されるテストステートメントのブロックです。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">before</span> <span class="pre">testcase</span></span></dt>
+<dd><p>現在のスイート内の各テストケース前に繰り返し実行されるテストステートメントのブロックです。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">after</span> <span class="pre">testcase</span></span></dt>
+<dd><p>現在のスイート内の各テストケース後に繰り返し実行されるテストステートメントのブロックです。テストケースが失敗したり例外が発生しても、このプログラムは実行されます。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">after</span> <span class="pre">testsuite</span></span></dt>
+<dd><p>現在のスイート内の各テストスイート後に繰り返し実行されるテストステートメントのブロックです。テストスイートが失敗したり例外を発生させても、このプログラムは実行されます。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">teardown</span></span></dt>
+<dd><p>現在のスイートに含まれるすべてのテスト実行後に一度だけ実行されるテストステートメントのブロックです。テストが失敗したり例外が発生しても、この動作は実行されます。</p>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">*</span></code> と <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">*</span></code> フックは以下のプロパティーを持ちます :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-depth">
+<span class="sig-name descname"><span class="pre">depth</span></span><a class="headerlink" href="#var-depth" title="Link to this definition"> link</a></dt>
+<dd><p>フックを適用する深さを指定する整数です。</p>
+<p>テストケースに対してはデフォルトでは <code class="docutils literal notranslate"><span class="pre">-1</span></code> なり、すべてのネストされたテストスイートとテストケースに適用されます。</p>
+<p>テストスイート に対してはデフォルトでは <code class="docutils literal notranslate"><span class="pre">0</span></code> となり、現在のスイートに直接含まれているテストスイートにのみ適用されます。</p>
+<p>詳細については、<a class="reference internal" href="#lifecycle-of-a-test-run"><span class="std std-ref">テスト実行のライフサイクル</span></a> をご覧ください。</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="lifecycle-of-a-test-run">
+<span id="id3"></span><h2>テスト実行のライフサイクル<a class="headerlink" href="#lifecycle-of-a-test-run" title="Link to this heading"> link</a></h2>
+<p>この章では、テストケースとテストスイートの実行順序と、フックの呼び出し方法について説明します。次の例ではこれを示しています。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%">
+<col style="width: 50.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>コード</p></th>
+<th class="head"><p>実行順序</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="k">global</span><span class="p">:</span>
+    <span class="c1"># Hooks</span>
+    <span class="n">setup</span><span class="p">:</span>
+        <span class="n">skip</span> <span class="n">until</span> <span class="n">main_menu</span>
+
+    <span class="n">before</span> <span class="k">testsuite</span><span class="p">:</span>
+        <span class="k">if</span> <span class="k">not</span> <span class="k">screen</span> <span class="s2">"main_menu"</span><span class="p">:</span>
+            <span class="n">run</span> <span class="n">MainMenu</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">click</span> <span class="s2">"Start"</span>
+
+    <span class="n">before</span> <span class="k">testcase</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Starting a testcase."</span><span class="p">)</span>
+
+    <span class="n">after</span> <span class="k">testcase</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Finished a testcase."</span><span class="p">)</span>
+
+    <span class="n">after</span> <span class="k">testsuite</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Finished a testsuite."</span><span class="p">)</span>
+
+    <span class="n">teardown</span><span class="p">:</span>
+        <span class="n">exit</span>
+
+    <span class="c1"># Subtests</span>
+    <span class="k">testsuite</span> <span class="n">basic</span><span class="p">:</span>
+        <span class="k">testcase</span> <span class="n">first_testcase</span><span class="p">:</span>
+            <span class="n">advance</span>
+
+    <span class="k">testsuite</span> <span class="n">test_choices</span><span class="p">:</span>
+        <span class="c1"># Hooks</span>
+        <span class="n">setup</span><span class="p">:</span>
+            <span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"chapter1"</span><span class="p">)</span>
+
+        <span class="n">before</span> <span class="k">testcase</span><span class="p">:</span>
+            <span class="n">advance</span> <span class="n">until</span> <span class="k">menu</span> <span class="k">choice</span>
+
+        <span class="n">after</span> <span class="k">testcase</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Finished a choice test."</span><span class="p">)</span>
+
+        <span class="n">teardown</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Finished all choice tests."</span><span class="p">)</span>
+
+        <span class="c1"># Subtests</span>
+        <span class="k">testcase</span> <span class="n">choice1</span><span class="p">:</span>
+            <span class="n">click</span> <span class="s2">"First Choice"</span>
+
+        <span class="k">testcase</span> <span class="n">choice2</span><span class="p">(</span><span class="n">enabled</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+            <span class="n">click</span> <span class="s2">"Second Choice"</span>
+
+        <span class="k">testcase</span> <span class="n">choice3</span><span class="p">:</span>
+            <span class="n">click</span> <span class="s2">"Third Choice"</span>
+</pre></div>
+</div>
+</td>
+<td><div class="execution-block docutils container">
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: setup</p>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: before testsuite</p>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: before testcase</p>
+</div>
+<div class="execution-entry3 docutils container">
+<p><strong>simple</strong> :: first_testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: after testcase</p>
+</div>
+</div>
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: after testsuite</p>
+</div>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: before testsuite</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: setup</p>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: before testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: before testcase</p>
+</div>
+<div class="execution-entry3 docutils container">
+<p><strong>test_choices</strong> :: choice1</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: after testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: after testcase</p>
+</div>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: before testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: before testcase</p>
+</div>
+<div class="execution-entry3 docutils container">
+<p><strong>test_choices</strong> :: choice3</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: after testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: after testcase</p>
+</div>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: teardown</p>
+</div>
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: after testsuite</p>
+</div>
+</div>
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: teardown</p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>なお、 <code class="docutils literal notranslate"><span class="pre">global</span> <span class="pre">::</span> <span class="pre">before</span> <span class="pre">testcase</span></code> と <code class="docutils literal notranslate"><span class="pre">global</span> <span class="pre">::</span> <span class="pre">after</span> <span class="pre">testcase</span></code> は、たとえネストされたテストスイート内であっても、各テストケースの前後に実行されます。</p>
+<p>フックの範囲を制限するには、その <code class="docutils literal notranslate"><span class="pre">depth</span></code> プロパティーを設定します。これを <code class="docutils literal notranslate"><span class="pre">0</span></code> に設定すると、フックはそのフックを含むテストスイート直下のテストのみを実行します。</p>
+<p>例 :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="k">global</span><span class="p">:</span>
+    <span class="n">before</span> <span class="k">testcase</span><span class="p">:</span>
+        <span class="n">depth</span> <span class="mi">0</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Starting a testcase."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>一方、 <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testsuite</span></code> と <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testsuite</span></code> フックはデフォルトの <code class="docutils literal notranslate"><span class="pre">depth</span></code> が <code class="docutils literal notranslate"><span class="pre">0</span></code> であり、そのフックを含むテストスイート直下のテストスイートのみが実行されます。</p>
+<p>ネストされたテストスイートやテストケースを含むようにフックの範囲を拡大するには、その <code class="docutils literal notranslate"><span class="pre">depth</span></code> プロパティーを <code class="docutils literal notranslate"><span class="pre">-1</span></code> (無限深さの場合)または正の整数(特定の深さの場合)に設定します。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>テストスイートの実行が終わっても、ゲームは自動的には閉じません。代わりにゲームのコントロールをプレイヤーに戻し、ユーザーの入力を待ちます。</p>
+<p>テストスイートの後にゲームを閉じるには、そのテストスイートの <code class="docutils literal notranslate"><span class="pre">after</span></code> フックにある <code class="docutils literal notranslate"><span class="pre">exit</span></code> テストステートメントを使えます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="k">global</span><span class="p">:</span>
+    <span class="n">teardown</span><span class="p">:</span>
+        <span class="n">exit</span>
+</pre></div>
+</div>
+</div>
+<section id="skipping-testcases">
+<span id="id4"></span><h3>テストケースのスキップ<a class="headerlink" href="#skipping-testcases" title="Link to this heading"> link</a></h3>
+<p>テストケースがスキップされると実行されません。さらに、テストスイートの <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testcase</span></code> と <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testcase</span></code> フックは、そのテストケースでは実行されません。</p>
+<p>もしテストスイートで <em>すべての</em> テストがスキップされた場合、その <code class="docutils literal notranslate"><span class="pre">setup</span></code> と <code class="docutils literal notranslate"><span class="pre">teardown</span></code> フックも実行されません。さらに <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testsuite</span></code> および <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testsuite</span></code> フックも親テストスイートからは実行されません。</p>
+</section>
+<section id="parameterized-tests">
+<span id="id5"></span><h3>パラメーター化されたテスト<a class="headerlink" href="#parameterized-tests" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">parameter</span></code> プロパティーを用いて、異なる値で複数回テストケースを実行できます。</p>
+<p>このためには、変数名と値のリストを与えます。テストはリスト内の各値に対して1回ずつ実行されます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">example</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これは三回テストを実行し、一回目は <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">1</span></code>, 二回目は <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">2</span></code>, 三回目は <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">3</span></code> です。</p>
+<p>各実行では <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testcase</span></code> と <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testcase</span></code> フックを実行し、各テストは別々にテストレポートで報告されます。</p>
+<section id="grouped-parameters">
+<h4>グループ化されたパラメーター<a class="headerlink" href="#grouped-parameters" title="Link to this heading"> link</a></h4>
+<p>複数の変数を括弧内にまとめ、値のグループのリストを指定して、一度に複数の変数群を指定できます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">addition</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span> <span class="p">]</span>
+
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">==</span> <span class="n">z</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>この方法では3回実行され、一度に1セットの値を使用します: <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">2,</span> <span class="pre">3)</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">3,</span> <span class="pre">5)</span></code>, <code class="docutils literal notranslate"><span class="pre">(3,</span> <span class="pre">5,</span> <span class="pre">8)</span></code> です。</p>
+</section>
+<section id="parameter-combinations">
+<h4>パラメーターの組み合わせ<a class="headerlink" href="#parameter-combinations" title="Link to this heading"> link</a></h4>
+<p>複数の <code class="docutils literal notranslate"><span class="pre">parameter</span></code> プロパティーが提供されている場合、テストケースはすべての可能な値の組み合わせに対して実行されます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">combinations</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">parameter</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+    <span class="n">parameter</span> <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="k">in</span> <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>これは8回実行され、各組み合わせの <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c</span></code> に対して1回ずつ行われます :</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">3,</span> <span class="pre">5)</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">3,</span> <span class="pre">6)</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">4,</span> <span class="pre">5)</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">4,</span> <span class="pre">6)</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">3,</span> <span class="pre">5)</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">3,</span> <span class="pre">6)</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">4,</span> <span class="pre">5)</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">4,</span> <span class="pre">6)</span></code></p>
+</div></blockquote>
+<p>グループ化されたパラメーターと非グループ化パラメーターの混同も可能です。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">mixed</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">parameter</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="p">]</span>
+
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="k">in</span> <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>これは <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">(b,</span> <span class="pre">c))</span></code> の組み合わせを用いて4回実行されます:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">(3,</span> <span class="pre">5))</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">(4,</span> <span class="pre">6))</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">(3,</span> <span class="pre">5))</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">(4,</span> <span class="pre">6))</span></code></p>
+</div></blockquote>
+</section>
+<section id="using-parameters-in-expressions">
+<h4>式でのパラメーターの使用<a class="headerlink" href="#using-parameters-in-expressions" title="Link to this heading"> link</a></h4>
+<p>式を取るテストプロパティーではパラメーターを使えます。</p>
+<p>例えば、これは <code class="docutils literal notranslate"><span class="pre">x</span></code> の各値に対して3回実行されるテストです。テストは <code class="docutils literal notranslate"><span class="pre">x</span></code> が 0 または 1のときに合格し、 <code class="docutils literal notranslate"><span class="pre">x</span></code> が2のときには失敗( <code class="docutils literal notranslate"><span class="pre">xfail</span></code> )します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">choice_test</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">xfail</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">2</span>
+
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>パラメーターを使って名前でスクリーンやボタンの選択もできます。例えば、このテストでは <code class="docutils literal notranslate"><span class="pre">choice_text</span></code> の値に応じて「1つめ」または「2つめ」のどちらかを選択します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">show_menu</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">screen_name</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"preferences"</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">]</span>
+
+    <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Showing screen '</span><span class="si">{</span><span class="n">screen_name</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+    <span class="n">run</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="n">screen_name</span><span class="p">)</span>
+    <span class="k">pause</span> <span class="n">until</span> <span class="k">screen</span> <span class="n">screen_name</span>
+    <span class="n">run</span> <span class="n">Return</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>パラメーターは Python コードブロック内でも使用できます。例えば、このテストは現在の <code class="docutils literal notranslate"><span class="pre">x</span></code> と <code class="docutils literal notranslate"><span class="pre">y</span></code> の値とを表示し、その位置でクリックします:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">param_test</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]</span>
+
+    <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Clicking at position (</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">click</span> <span class="na">pos</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="parameterized-test-suites">
+<span id="test-suites"></span><h3>パラメーター化されたテストスイート<a class="headerlink" href="#parameterized-test-suites" title="Link to this heading"></a></h3>
+<p>テストスイート全体にパラメーターを渡すこともできます。スイート内のすべてのフックとテストケースは、パラメーターの組ごとに一度実行されます。</p>
+<p>パラメーターの各組について <code class="docutils literal notranslate"><span class="pre">setup</span></code>、<code class="docutils literal notranslate"><span class="pre">before/after</span> <span class="pre">testsuite</span></code>、<code class="docutils literal notranslate"><span class="pre">teardown</span></code> フックが実行されます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="n">math_tests</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span> <span class="p">]</span>
+
+    <span class="n">setup</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Running math tests with x=</span><span class="s">{</span><span class="n">x</span><span class="s">}</span><span class="s2">, y=</span><span class="s">{</span><span class="n">y</span><span class="s">}</span><span class="s2">, z=</span><span class="s">{</span><span class="n">z</span><span class="s">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">testcase</span> <span class="n">addition</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">==</span> <span class="n">z</span><span class="p">)</span>
+
+    <span class="k">testcase</span> <span class="n">multiplication</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="o">==</span> <span class="n">z</span><span class="o">*</span><span class="n">y</span> <span class="o">-</span> <span class="n">y</span><span class="o">*</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>パラメーターは入れ子にできます。すべての組み合わせでテストを実行します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="n">parameter_field</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">choice_text</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"first"</span><span class="p">,</span> <span class="s2">"second"</span><span class="p">]</span>
+
+    <span class="k">testcase</span> <span class="n">param_test2</span><span class="p">:</span>
+        <span class="n">parameter</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)]</span>
+
+        <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+        <span class="n">click</span> <span class="n">choice_text</span>
+        <span class="n">click</span> <span class="na">pos</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>このテストは <code class="docutils literal notranslate"><span class="pre">(choice_text,</span> <span class="pre">(x,</span> <span class="pre">y))</span></code> の組み合わせごとに一度、合計四回実行されます。</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">("first",</span> <span class="pre">(0.0,</span> <span class="pre">0.0))</span></code>, <code class="docutils literal notranslate"><span class="pre">("first",</span> <span class="pre">(0.5,</span> <span class="pre">0.5))</span></code>,
+<code class="docutils literal notranslate"><span class="pre">("second",</span> <span class="pre">(0.0,</span> <span class="pre">0.0))</span></code>, <code class="docutils literal notranslate"><span class="pre">("second",</span> <span class="pre">(0.5,</span> <span class="pre">0.5))</span></code></p>
+</div></blockquote>
+<div class="admonition warning">
+<p class="admonition-title">注意</p>
+<p>パラメーターは参照で渡されます。リストや辞書などの可変パラメーターを変更すると、同じオブジェクトを共有する他のテストにも変更が反映されます。</p>
+</div>
+</section>
+</section>
+<section id="exceptions-and-failures">
+<h3>例外と失敗<a class="headerlink" href="#exceptions-and-failures" title="Link to this heading"> link</a></h3>
+<p>テストケース中にエラーが発生した場合 :</p>
+<ol class="arabic simple">
+<li><p>テストケースの実行は直ぐに実行を停止します</p></li>
+<li><p>そのテストケースを含むテストスイートの <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testcase</span></code> フックが実行されます</p></li>
+<li><p>もしテストケースがまだある場合、それらは引き続き実行されます( <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testcase</span></code> フックを含む)</p></li>
+<li><p>もうテストケースがない場合、そのテストスイートの <code class="docutils literal notranslate"><span class="pre">after</span></code> フックが実行します</p></li>
+</ol>
+<p>フック中にエラーが発生した場合(例: <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testcase</span></code>) :</p>
+<ol class="arabic simple">
+<li><p>そのテストスイートは即座に実行を停止します</p></li>
+<li><p>そのスイートが他のスイートに呼ばれていたら、親スイートは実行を継続します。</p></li>
+<li><p>親スイートがなければ、ゲームはテスト実行を停止します。</p></li>
+</ol>
+</section>
+</section>
+<section id="test-reporting">
+<h2>テストレポート<a class="headerlink" href="#test-reporting" title="Link to this heading"> link</a></h2>
+<p>テスト実行後、すべてのテストケースとその結果を一覧にしたレポートがコンソールに出力されます。 <code class="docutils literal notranslate"><span class="pre">--print_details</span></code> オプションがある場合、レポートには各テストに関する追加情報が含まれます。</p>
+<p>以下は <code class="docutils literal notranslate"><span class="pre">The</span> <span class="pre">Question</span></code> を成功裏にテストした後のテストレポートの例です :</p>
+<img alt="テレスレポート例" class="screenshot" src="_images/testcases_the_question.png">
+<section id="test-results">
+<h3>テスト結果<a class="headerlink" href="#test-results" title="Link to this heading"> link</a></h3>
+<p>テスト次の結果のいずれかになります :</p>
+<ul class="simple">
+<li><p><strong>Passed</strong>: テストはエラーなく成功裏に終わりました。</p></li>
+<li><p><strong>Failed</strong>: テストは実行されましたが、ステートメントの一つが失敗しました。</p></li>
+<li><p><strong>XFailed</strong>: テストは失敗すると期待され( <code class="docutils literal notranslate"><span class="pre">xfail</span></code> プロパティーが <code class="docutils literal notranslate"><span class="pre">True</span></code> と評価されたため)、実際に失敗しました。</p></li>
+<li><p><strong>XPassed</strong>: テストは失敗すると期待された( <code class="docutils literal notranslate"><span class="pre">xfail</span></code> プロパティーが <code class="docutils literal notranslate"><span class="pre">True</span></code> と評価されたため)が、パスしました。</p></li>
+<li><p><strong>Skipped</strong>: テストがスキップされました。これは <code class="docutils literal notranslate"><span class="pre">enabled</span></code> プロパティーが <code class="docutils literal notranslate"><span class="pre">False</span></code> と評価されたか、 <code class="docutils literal notranslate"><span class="pre">Only</span> <span class="pre">True</span></code> の別のテストが存在するためです。</p></li>
+</ul>
+<p>一般的に、テストは passed または xfailed の場合は成功とみなされ、 failed または xpassed の場合は不成功とみなされます。</p>
+</section>
+</section>
+<section id="test-settings">
+<h2>テスト設定<a class="headerlink" href="#test-settings" title="Link to this heading"> link</a></h2>
+<p>以下の変数を設定してテストの挙動を変えられます :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.maximum_framerate">
+<span class="sig-name descname"><span class="pre">_test.maximum_framerate</span></span><a class="headerlink" href="#var-_test.maximum_framerate" title="Link to this definition"> link</a></dt>
+<dd><p>テスト中に最大フレームレートモードを使用するかを指定する真偽値。これにより、可能であれば画面のリフレッシュ レートを超えるフレームレートのロックが解除されます。デフォルトは <code class="docutils literal notranslate"><span class="pre">True</span></code> です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.timeout">
+<span class="sig-name descname"><span class="pre">_test.timeout</span></span><a class="headerlink" href="#var-_test.timeout" title="Link to this definition"> link</a></dt>
+<dd><p>テストステートメントが条件を満たすまで待つべき最大秒数を指定する浮動小数です。デフォルトは <code class="docutils literal notranslate"><span class="pre">10.0</span></code> です。</p>
+<p>これは( <code class="docutils literal notranslate"><span class="pre">assert</span></code> と <code class="docutils literal notranslate"><span class="pre">untill</span></code> のような) <code class="docutils literal notranslate"><span class="pre">timeout</span></code> プロパティーをサポートするステートメントにステートメント毎に指定すれば上書きできます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.force">
+<span class="sig-name descname"><span class="pre">_test.force</span></span><a class="headerlink" href="#var-_test.force" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">renpy.config.suppress_underlay</span></code> が <code class="docutils literal notranslate"><span class="pre">True</span></code> であってもテストを強制するかどうかを指定する真偽値です。デフォルトは <code class="docutils literal notranslate"><span class="pre">False</span></code> です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.transition_timeout">
+<span class="sig-name descname"><span class="pre">_test.transition_timeout</span></span><a class="headerlink" href="#var-_test.transition_timeout" title="Link to this definition"> link</a></dt>
+<dd><p>トランジションが完了するまでの最大待機秒数を指定する浮動小数であり、越えるとそれをスキップしてテストを進めます。デフォルトは <code class="docutils literal notranslate"><span class="pre">5.0</span></code> です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.focus_trials">
+<span class="sig-name descname"><span class="pre">_test.focus_trials</span></span><a class="headerlink" href="#var-_test.focus_trials" title="Link to this definition"> link</a></dt>
+<dd><p>位置指定なしでセレクターを使用するときに、何回テストシステムに <a class="reference internal" href="#test-move-statement"><span class="std std-ref">マウスを移動する</span></a> 有効な場所を探そうとさせるかを指定する整数です。デフォルトは <code class="docutils literal notranslate"><span class="pre">100</span></code> です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.screenshot_directory">
+<span class="sig-name descname"><span class="pre">_test.screenshot_directory</span></span><a class="headerlink" href="#var-_test.screenshot_directory" title="Link to this definition"> link</a></dt>
+<dd><p>スクリーンショットを保存するディレクトリーを指定する文字列です。デフォルトは <code class="docutils literal notranslate"><span class="pre">tests/screenshots</span></code> です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.vc_revision">
+<span class="sig-name descname"><span class="pre">_test.vc_revision</span></span><a class="headerlink" href="#var-_test.vc_revision" title="Link to this definition"> link</a></dt>
+<dd><p>利用可能ならば、現在のソースツリーのバージョン管理(多くはgit)リビジョンです。デフォルトは <a href="#id1"><span class="problematic">:env:`RENPY_TEST_VC_REVISION`</span></a> doc:<cite>環境変数 &lt;environment_variables&gt;</cite> または、設定していなければ空文字列になります。</p>
+</dd></dl>
+
+</section>
+<section id="test-statements">
+<span id="id6"></span><h2>テストステートメント<a class="headerlink" href="#test-statements" title="Link to this heading"> link</a></h2>
+<p>テストステートメントはテストケースの構成要素です。これらは大きく分けて、コマンドステートメント、コンディション/セレクターステートメント、コントロールステートメントの3つのカテゴリーに分けられます。</p>
+<section id="basic-commands">
+<h3>基本的コマンド<a class="headerlink" href="#basic-commands" title="Link to this heading"> link</a></h3>
+<section id="advance">
+<span id="test-advance-statement"></span><h4>Advance<a class="headerlink" href="#advance" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">advance</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>ゲームを1行進めます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">advance</span>
+<span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+</pre></div>
+</div>
+</section>
+<section id="exit">
+<h4>Exit<a class="headerlink" href="#exit" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">exit</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>確認スクリーンを呼ばずにゲームを終了します。終了時にセーブしません。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="nb">eval</span> <span class="n">need_to_confirm</span><span class="p">:</span>
+    <span class="c1"># Asks for confirmation, and autosaves if config.autosave_on_quit is True</span>
+    <span class="n">run</span> <span class="n">Quit</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="nb">eval</span> <span class="n">persistent</span><span class="o">.</span><span class="n">quit_test_using_action</span><span class="p">:</span>
+    <span class="c1"># Does not ask, but still autosaves if config.autosave_on_quit is True</span>
+    <span class="n">run</span> <span class="n">Quit</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">exit</span> <span class="c1"># neither asks nor autosaves</span>
+</pre></div>
+</div>
+</section>
+<section id="pass">
+<h4>Pass<a class="headerlink" href="#pass" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">pass</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>何もしません。空のテストケースように何もしないことができます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">not_yet_implemented</span><span class="p">:</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="pause">
+<h4>Pause<a class="headerlink" href="#pause" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">pause</span> <span class="pre">[time</span> <span class="pre">(float)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>テスト実行を一定秒間停止します。<a class="reference internal" href="quickstart.html#pause-statement"><span class="std std-ref">Pause ステートメント</span></a> に似ていますが、値が必要です。もしくは <cite>until</cite> 節を付ければ時間を指定しないことも可能です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">pause</span> <span class="mf">5.0</span>
+<span class="k">pause</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"inventory"</span>
+</pre></div>
+</div>
+</section>
+<section id="run">
+<h4>Run<a class="headerlink" href="#run" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">run</span> <span class="pre">&lt;action&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>提供された <a class="reference internal" href="screen_actions.html"><span class="doc">スクリーン言語アクション</span></a> (またはアクションのリスト)を実行します。</p>
+<p>提供されたアクション (またはリスト) を含むボタンが有効である場合に使用可能です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">chapter_3</span><span class="p">:</span>
+    <span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"chapter_3"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="skip">
+<span id="test-skip-statement"></span><h4>Skip<a class="headerlink" href="#skip" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">skip</span> <span class="pre">[fast]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>ゲームのスキップを開始します。 menu コンテキストの内部にいる場合はゲームに戻ってから開始し、それ以外の場合は単にスキップを開始します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">fast</span></code> が指定されている場合、ゲームは直接次の選択肢にスキップします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">skip</span>
+<span class="n">skip</span> <span class="n">fast</span>
+<span class="n">skip</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="mouse-commands">
+<h3>マウスコマンド<a class="headerlink" href="#mouse-commands" title="Link to this heading"> link</a></h3>
+<section id="click">
+<h4>Click<a class="headerlink" href="#click" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">click</span> <span class="pre">[button</span> <span class="pre">(int)]</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>画面上で仮想のクリックを実行します。以下の任意のプロパティーを取ります :</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">button</span></code> は、シミュレートされたマウスのどのボタンをクリックするかを指定します</dt><dd><p>これは整数を取り、デフォルトは 1 です。 1 は左クリック、 2 は右クリック、 3 はミドルクリック、 4 と 5 は一部のマウスに見られる追加ボタンです。通常 Ren'Py は 1 と 2 にのみ反応はします。</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">selector</span></code> や <code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されると、クリック送信前に仮想のテストマウスが <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move ステートメント</span></a> のルールに従って動きます。</p>
+<p>Click は <a class="reference internal" href="#test-text-selector"><span class="std std-ref">パターン</span></a> を受け取る節のように動作します。-taking clause which would not be given a pattern: <code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されないと、フォーカス可能な要素がない中間の場所を探します。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>ゲームの会話を進めたい場合は、<a class="reference internal" href="#test-advance-statement"><span class="std std-ref">advance</span></a> や <a class="reference internal" href="#test-skip-statement"><span class="std std-ref">skip</span></a> のステートメントを使ってください。クリックでは、マウスの位置や画面上の内容によって予測不能な結果になりえます。</p>
+</div>
+</section>
+<section id="drag">
+<h4>Drag<a class="headerlink" href="#drag" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">drag</span> <span class="pre">&lt;[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]&gt;</span> <span class="pre">to</span> <span class="pre">&lt;[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]&gt;</span> <span class="pre">[button</span> <span class="pre">(int)]</span> <span class="pre">[steps</span> <span class="pre">(int)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>画面上でドラッグアクションをシミュレートします。以下のプロパティーを取ります :</p>
+<ul class="simple">
+<li><p>( <code class="docutils literal notranslate"><span class="pre">to</span></code> の前の) 最初の部分はドラッグの開始点を指定します。オプションで <code class="docutils literal notranslate"><span class="pre">selector</span></code> や <code class="docutils literal notranslate"><span class="pre">pos</span></code> プロパティーを取り、これらは <span class="xref std std-ref">move ステートメント</span> のルールに従って解釈されます。</p></li>
+<li><p>(<code class="docutils literal notranslate"><span class="pre">to</span></code> の後の) 2 番目の部分はドラッグの終点を指定します。同様にオプションの <code class="docutils literal notranslate"><span class="pre">selector</span></code> や <code class="docutils literal notranslate"><span class="pre">pos</span></code> プロパティーを取り、これらは <span class="xref std std-ref">move ステートメント</span> のルールに従って解釈されます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">button</span></code> は、仮想マウスのどのボタンをドラッグに使うかを指定します。整数を取り、デフォルトは 1 です。 1 は左クリック、 2 は右クリック、 3 はミドルクリック、 4 と 5 は一部のマウスに見られる追加ボタンです。通常、Ren'Py は 1 と 2 にのみ反応します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">steps</span></code> は、ドラッグが取る中間ステップの数を指定します。整数を取り、デフォルトは <cite>10</cite> です。ステップが多いほどドラッグはスムーズになりますが、時間がかかります。</p></li>
+</ul>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">drag</span> <span class="na">id</span> <span class="s2">"item_icon"</span> <span class="n">to</span> <span class="na">id</span> <span class="s2">"inventory_slot_3"</span> <span class="k">button</span> <span class="mi">1</span> <span class="n">steps</span> <span class="mi">20</span>
+<span class="k">drag</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span> <span class="n">to</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span> <span class="k">button</span> <span class="mi">1</span>
+<span class="k">drag</span> <span class="na">id</span> <span class="s2">"item_icon"</span> <span class="na">pos</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="n">to</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span> <span class="n">steps</span> <span class="mi">5</span>
+<span class="k">drag</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span> <span class="n">to</span> <span class="na">id</span> <span class="s2">"inventory_slot_1"</span>
+<span class="k">drag</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span> <span class="n">to</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="move">
+<span id="test-move-statement"></span><h4>Move<a class="headerlink" href="#move" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">move</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>仮想のテストマウスを画面上の特定の位置に移動します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">selector</span></code> が指定されかつ :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されている場合、マウスはセレクターに対して相対的な指定の移動します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されていない場合、マウスはクリックすればそのセレクターにフォーカスするピクセルを探します。これは <a class="reference internal" href="style_properties.html#style-property-focus_mask"><code class="xref std std-propref docutils literal notranslate"><span class="pre">focus_mask</span></code></a> のような要素も考慮に入れています。</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">selector</span></code> が指定されず、かつ :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されている場合、マウスは画面に対して相対的な指定位置に移動します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されていない場合はエラーが出されます。</p></li>
+</ul>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Move to a random clickable point within `back_btn`</span>
+<span class="n">move</span> <span class="na">id</span> <span class="s2">"back_btn"</span>
+
+<span class="c1"># Move to the center of `back_btn`</span>
+<span class="n">move</span> <span class="na">id</span> <span class="s2">"back_btn"</span> <span class="na">pos</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># Move to a point 20 pixels right and 10 pixels down from the top-left corner of `back_btn`</span>
+<span class="n">move</span> <span class="na">id</span> <span class="s2">"back_btn"</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># Move to the top right corner of the screen</span>
+<span class="n">move</span> <span class="na">pos</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+<span class="c1"># Move to a point 20 pixels right and 10 pixels down from the top-left corner of the screen</span>
+<span class="n">move</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="scroll">
+<h4>Scroll<a class="headerlink" href="#scroll" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">scroll</span> <span class="pre">[amount</span> <span class="pre">(int)]</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>スクロールイベントをシミュレートします。以下の任意のプロパティーを取ります :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">amount</span></code> は、スクロールする「ノッチ」の数を指定します。これは整数を取り、デフォルトでは <code class="docutils literal notranslate"><span class="pre">1</span></code> です。正の値は下にスクロールし、負の値は上にスクロールします。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">selector</span></code> や <code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されている場合、仮想テストマウスはスクロール送信前に <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move ステートメント</span></a> のルールに従って移動されます。</p></li>
+</ul>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">scroll</span> <span class="s2">"bar"</span>
+<span class="n">scroll</span> <span class="na">id</span> <span class="s2">"inventory_scroll"</span>
+<span class="n">scroll</span> <span class="n">amount</span> <span class="mi">10</span> <span class="na">id</span> <span class="s2">"inventory_scroll"</span> <span class="na">pos</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+<span class="n">scroll</span> <span class="c1"># scrolls down at the current mouse position</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>これはマウスホイールイベントをシミュレートするのみです。 <a class="reference internal" href="screen_actions.html"><span class="doc">Screen Actions, Values および Functions</span></a> の Scroll アクションの使用も検討できます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="n">Scroll</span><span class="p">(</span><span class="s2">"inventory_scroll"</span><span class="p">,</span> <span class="s2">"increase"</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="s2">"step"</span><span class="p">,</span> <span class="na">delay</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="keyboard-commands">
+<h3>キーボードコマンド<a class="headerlink" href="#keyboard-commands" title="Link to this heading"> link</a></h3>
+<section id="keysym">
+<h4>Keysym<a class="headerlink" href="#keysym" title="Link to this heading"> link</a></h4>
+<blockquote id="test-keysym-statement">
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">keysym</span> <span class="pre">&lt;keysym&gt;</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>キーシムイベントをシミュレートします。これには <a class="reference internal" href="keymap.html"><span class="doc">config.keymap</span></a> のキーを含みます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">selector</span></code> や <code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されている場合、仮想テストマウスが <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move ステートメント</span></a> のルールに従って動かされ、その後キーシムが送信されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="na">keysym</span> <span class="s2">"skip"</span>
+<span class="na">keysym</span> <span class="s2">"help"</span>
+<span class="na">keysym</span> <span class="s2">"ctrl_K_a"</span>
+<span class="na">keysym</span> <span class="s2">"K_BACKSPACE"</span> <span class="k">repeat</span> <span class="mi">30</span>
+<span class="na">keysym</span> <span class="s2">"pad_a_press"</span>
+</pre></div>
+</div>
+</section>
+<section id="type">
+<span id="test-type-statement"></span><h4>Type<a class="headerlink" href="#type" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">type</span> <span class="pre">&lt;string&gt;</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>指定の文字列をキーボードで入力したかのように入力します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">selector</span></code> や <code class="docutils literal notranslate"><span class="pre">pos</span></code> が指定されている場合、仮想テストマウスが <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move ステートメント</span></a> のルールに従って動かされ、その後テキストが送信されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span> <span class="s2">"Hello, World!"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="condition-statements">
+<span id="test-conditions"></span><h3>コンディションステートメント<a class="headerlink" href="#condition-statements" title="Link to this heading"> link</a></h3>
+<p>コンディションは、ある条件が真かを検証するのに使われます。これらは <code class="docutils literal notranslate"><span class="pre">if</span></code> や <code class="docutils literal notranslate"><span class="pre">assert</span></code>, <code class="docutils literal notranslate"><span class="pre">until</span></code> といったコンディションを受け取るテストステートメントで使われます。</p>
+<section id="boolean-values">
+<h4>ブール値<a class="headerlink" href="#boolean-values" title="Link to this heading"> link</a></h4>
+<p>テストでは文字通りの真偽値 <code class="docutils literal notranslate"><span class="pre">True</span></code> と <code class="docutils literal notranslate"><span class="pre">False</span></code> を利用できます。これらはいつでも準備できています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">click</span> <span class="s2">"Start"</span>
+
+<span class="k">if</span> <span class="kc">False</span><span class="p">:</span>
+    <span class="n">click</span> <span class="s2">"Settings"</span> <span class="c1"># does not execute, since the condition is always false</span>
+</pre></div>
+</div>
+</section>
+<section id="boolean-operations">
+<h4>ブール演算<a class="headerlink" href="#boolean-operations" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>コンディションは <code class="docutils literal notranslate"><span class="pre">not</span></code> と <code class="docutils literal notranslate"><span class="pre">and</span></code>, <code class="docutils literal notranslate"><span class="pre">or</span></code> 演算子をサポートします。式は括弧に含まれる場合もそうでない場合もあります</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">renpy</span><span class="o">.</span><span class="n">is_in_test</span><span class="p">()</span> <span class="k">and</span> <span class="k">screen</span> <span class="s2">"main_menu"</span><span class="p">)</span>
+<span class="n">advance</span> <span class="n">until</span> <span class="s2">"ask her right"</span> <span class="k">or</span> <span class="k">label</span> <span class="s2">"chapter_five"</span>
+<span class="n">click</span> <span class="s2">"Next"</span> <span class="n">until</span> <span class="k">not</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="eval">
+<span id="test-eval-statement"></span><h4>Eval<a class="headerlink" href="#eval" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Condition</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">eval</span> <span class="pre">&lt;expression&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>提供された Python 式を評価します。これは <code class="docutils literal notranslate"><span class="pre">assert</span></code> や <code class="docutils literal notranslate"><span class="pre">if</span></code>, <code class="docutils literal notranslate"><span class="pre">until</span></code> のようなコンディションを受け取られるテストステートメント内部での使用でのみ使われます。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">renpy</span><span class="o">.</span><span class="n">is_in_test</span><span class="p">()</span> <span class="k">and</span> <span class="p">(</span><span class="s2">"Ren'Py"</span> <span class="k">in</span> <span class="n">renpy</span><span class="o">.</span><span class="n">version_string</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>$で始まる行と eval 節との違い :</p>
+<ul class="simple">
+<li><p>Eval は単独で行に使えず、 <code class="docutils literal notranslate"><span class="pre">if</span></code> や <code class="docutils literal notranslate"><span class="pre">until</span></code> のようなステートメントの中に使う必要があります。一方、 $行 はそれぞれ独立した行に置かなければなりません。</p></li>
+<li><p>$行は必ずしも値を持つわけではない任意の Python ステートメントを実行します(例えば <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">import</span> <span class="pre">math</span></code> など)。一方、 eval 節は返り値を必要とします。</p></li>
+</ul>
+</div>
+</section>
+<section id="label">
+<h4>Label<a class="headerlink" href="#label" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Condition</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">label</span> <span class="pre">&lt;labelname&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>テストステートメントが最後に実行された時点から、指定された Ren'Py ラベルに到達しているかを確認します。</p>
+<p>以下の例を考えると :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"chapter_1"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="k">label</span> <span class="n">chapter_1</span> <span class="c1"># works</span>
+<span class="k">assert</span> <span class="k">label</span> <span class="n">chapter_1</span> <span class="c1"># fails</span>
+</pre></div>
+</div>
+<p>最初の <code class="docutils literal notranslate"><span class="pre">assert</span></code> ステートメントは、 <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">Jump("chapter_1")</span></code> ステートメントによってラベル <code class="docutils literal notranslate"><span class="pre">chapter_1</span></code> に到達したため機能します。2つ目の <code class="docutils literal notranslate"><span class="pre">assert</span></code> ステートメントは、最初の <code class="docutils literal notranslate"><span class="pre">assert</span></code> ステートメント以降、 <code class="docutils literal notranslate"><span class="pre">chapter_1</span></code> というラベルに再び到達していないため失敗します。</p>
+<p>つまり、以下の例は機能しません。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"chapter_1"</span><span class="p">)</span>
+<span class="n">advance</span> <span class="k">repeat</span> <span class="mi">3</span>
+<span class="k">assert</span> <span class="k">label</span> <span class="n">chapter_1</span> <span class="c1"># fails</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>このテストステートメントを、 Ren'Py ネイティブの <a class="reference internal" href="label.html#label-statement"><span class="std std-ref">label</span></a> ステートメントやスクリーンで使用される無関係な <a class="reference internal" href="label.html#label-statement"><span class="std std-ref">label要素</span></a> と混同しないようにしてください。</p>
+</div>
+</section>
+</section>
+<section id="selector-statements">
+<h3>セレクターステートメント<a class="headerlink" href="#selector-statements" title="Link to this heading"> link</a></h3>
+<p>セレクターステートメントを使用してある要素が画面にあるかを確認して、さらにその要素を操作できます。</p>
+<p>セレクターは特別な種類のコンディションです。</p>
+<section id="displayable-selector">
+<h4>Displayable のセレクター<a class="headerlink" href="#displayable-selector" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Condition, Selector</em></p>
+</div></blockquote>
+<p>あるスクリーンまたは指定の id の要素が現在表示されているかを確認します。</p>
+<p>パラメーターを一つ受け取り、そのスクリーンの名前です。次のプロパティーを受け取ります :</p>
+<blockquote>
+<div><dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">screen</span> <span class="pre">&lt;name&gt;</span></span></dt>
+<dd><p>確認するスクリーンの名前です。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">id</span> <span class="pre">&lt;name&gt;</span></span></dt>
+<dd><p>確認する要素の id です。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">layer</span> <span class="pre">&lt;name&gt;</span></span></dt>
+<dd><p>そのスクリーンが表示されるレイヤーです。未指定ならそのレイヤーが自動的にスクリーン名から指定されます。</p>
+</dd></dl>
+
+</div></blockquote>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="k">screen</span> <span class="s2">"main_menu"</span><span class="p">:</span>
+    <span class="n">click</span> <span class="s2">"Start"</span>
+
+<span class="n">advance</span> <span class="n">until</span> <span class="na">id</span> <span class="s2">"inventory_viewport"</span> <span class="na">layer</span> <span class="s2">"overlay"</span>
+
+<span class="n">click</span> <span class="s2">"Close"</span> <span class="n">until</span> <span class="k">not</span> <span class="na">id</span> <span class="s2">"close_button"</span>
+</pre></div>
+</div>
+</section>
+<section id="text-selector">
+<span id="test-text-selector"></span><h4>テキストのセレクター<a class="headerlink" href="#text-selector" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Condition, Selector</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">"&lt;text&gt;"</span> <span class="pre">[raw]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">text</span></code> セレクターは文字列を受け取り、スクリーン上のターゲットを見つけます。検索はスクリーン上のフォーカス可能なすべての要素(通常はボタンやメインテキストボックス)をすべて確認し、それらのテキストと <a class="reference internal" href="style_properties.html#style-property-alt"><code class="xref std std-propref docutils literal notranslate"><span class="pre">alt</span></code></a> テキスト) を確認して行われます。</p>
+<p>この検索は大文字に区別されず、最も短いマッチを探します。例えば、文字列 <code class="docutils literal notranslate"><span class="pre">"log"</span></code> が指定され、スクリーンに <code class="docutils literal notranslate"><span class="pre">"CATALOG"</span></code> と <code class="docutils literal notranslate"><span class="pre">"illogical"</span></code> というテキストが含まれている場合、ターゲットは <code class="docutils literal notranslate"><span class="pre">"CATALOG"</span></code> のテキストとなります。</p>
+<p><code class="docutils literal notranslate"><span class="pre">raw</span></code> が指定されている場合、検索は翻訳と <a class="reference internal" href="text.html#text-interpolation"><span class="std std-ref">補間</span></a> 以前にスクリプトで指定されたテキストで処理されます。指定されない場合は、翻訳と補間の後にスクリーンに表示されるテキストそのままを検索します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># This may be in a button</span>
+<span class="n">skip</span> <span class="n">until</span> <span class="s2">"Start Game"</span>
+
+<span class="c1"># This may be in the main textbox</span>
+<span class="n">advance</span> <span class="n">until</span> <span class="s2">"Hey, that's not fair!"</span>
+
+<span class="c1"># Case-insensitive search</span>
+<span class="k">assert</span> <span class="s2">"AsK HeR RighT AwaY"</span>
+
+<span class="c1"># Search unsubstituted text</span>
+<span class="k">assert</span> <span class="s2">"Welcome, Eileen!"</span>
+<span class="k">assert</span> <span class="s2">"Welcome, [player_name]!"</span> <span class="n">raw</span>
+
+<span class="c1"># Search untranslated text after changing the language</span>
+<span class="n">run</span> <span class="n">Language</span><span class="p">(</span><span class="s2">"japanese"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="s2">"スタート"</span>
+<span class="k">assert</span> <span class="s2">"Start"</span> <span class="n">raw</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="control-statements">
+<h3>コントロールステートメント<a class="headerlink" href="#control-statements" title="Link to this heading"> link</a></h3>
+<section id="while">
+<h4>While<a class="headerlink" href="#while" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>種類は制御です。</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">while</span> <span class="pre">&lt;condition&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>条件が成立している間、テストステートメントのブロックを繰り返し実行します。break と continue でループを制御できます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">should_advance</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">while</span> <span class="nb">eval</span> <span class="n">should_advance</span><span class="p">:</span>
+    <span class="n">advance</span>
+    <span class="k">if</span> <span class="k">screen</span> <span class="s2">"main_menu"</span><span class="p">:</span>
+        <span class="k">break</span>
+
+    <span class="k">$</span> <span class="n">should_advance</span> <span class="o">=</span> <span class="n">some_evaluation_function</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+<section id="for">
+<h4>For<a class="headerlink" href="#for" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>種類は制御です。</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">for</span> <span class="pre">&lt;variable&gt;</span> <span class="pre">in</span> <span class="pre">&lt;iterable&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>指定したイテラブルの各要素に対して、テストステートメントのブロックを実行します。<code class="docutils literal notranslate"><span class="pre">&lt;iterable&gt;</span></code> は Python 式として評価します。break と continue でループを制御できます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Click "Next" three times</span>
+<span class="k">for</span> <span class="n">_</span> <span class="k">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">click</span> <span class="s2">"Next"</span>
+
+<span class="c1"># Click each of the choices, skipping "Trade" if the shop is not unlocked</span>
+<span class="k">for</span> <span class="k">choice</span> <span class="k">in</span> <span class="p">[</span><span class="s2">"Talk"</span><span class="p">,</span> <span class="s2">"Trade"</span><span class="p">,</span> <span class="s2">"Leave"</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="nb">eval</span> <span class="p">(</span><span class="k">choice</span> <span class="o">==</span> <span class="s2">"Trade"</span> <span class="k">and</span> <span class="k">not</span> <span class="n">persistent</span><span class="o">.</span><span class="n">shop_unlocked</span><span class="p">):</span>
+        <span class="k">continue</span>
+    <span class="n">click</span> <span class="k">text</span> <span class="k">choice</span>
+    <span class="k">if</span> <span class="k">screen</span> <span class="s2">"shop"</span><span class="p">:</span>
+        <span class="k">break</span>
+
+<span class="c1"># Click each of the tabs in the stats screen, skipping "Quests" if quests are not enabled</span>
+<span class="k">for</span> <span class="n">stat_tab</span> <span class="k">in</span> <span class="p">[</span><span class="s2">"Stats"</span><span class="p">,</span> <span class="s2">"Skills"</span><span class="p">,</span> <span class="s2">"Quests"</span><span class="p">]:</span>
+    <span class="n">click</span> <span class="k">text</span> <span class="n">stat_tab</span>
+    <span class="k">if</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">stat_tab</span> <span class="o">==</span> <span class="s2">"Quests"</span> <span class="k">and</span> <span class="k">not</span> <span class="n">persistent</span><span class="o">.</span><span class="n">quests_enabled</span><span class="p">):</span>
+        <span class="k">continue</span>
+    <span class="k">assert</span> <span class="k">text</span> <span class="n">stat_tab</span> <span class="n">timeout</span> <span class="mf">2.0</span>
+</pre></div>
+</div>
+</section>
+<p>これらのステートメントはテスト実行の流れを制御します。</p>
+<section id="assert">
+<h4>Assert<a class="headerlink" href="#assert" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Control</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">assert</span> <span class="pre">&lt;condition&gt;</span> <span class="pre">[timeout</span> <span class="pre">(float)]</span> <span class="pre">[xfail</span> <span class="pre">(bool)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>このステートメントはコンディションを受け取り、 asser ステートメントが実行された時点でそのコンディションが満たされない場合、 RenpyTestAssertionError を発生させます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">timeout</span></code> が指定された場合、コンディションが満たされるまでその数秒間ステートメントは待ちます。その期間内にコンディションが満たされなければ、その assert は失敗します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">xfail</span></code> が <code class="docutils literal notranslate"><span class="pre">True</span></code> に設定されている場合、 assert ステートメントは失敗すると期待されます。これによりステートメントの意味が逆になり、コンディションが満たされれば assert は失敗し、コンディションが満たされなければ、 assert はパスします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="k">screen</span> <span class="s2">"main_menu"</span>
+<span class="k">assert</span> <span class="nb">eval</span> <span class="n">some_function</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+<span class="k">assert</span> <span class="na">id</span> <span class="s2">"start_button"</span> <span class="n">timeout</span> <span class="mf">5.0</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">参考</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/reference/simple_stmts.html#the-assert-statement">Python asserts</a></p></li>
+<li><p><a class="reference external" href="https://docs.python.org/library/stdtypes.html#truth-value-testing">Boolean evaluation</a></p></li>
+</ul>
+</div>
+</section>
+<section id="if">
+<h4>If<a class="headerlink" href="#if" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Control</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">if</span> <span class="pre">&lt;condition&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>このステートメントは、指定されたコンディションが満たされたときにテストステートメントのブロックを実行します。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="k">label</span> <span class="s2">"chapter_five"</span><span class="p">:</span>
+    <span class="n">exit</span>
+
+<span class="k">if</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">persistent</span><span class="o">.</span><span class="n">should_advance</span> <span class="k">and</span> <span class="n">i_should_advance</span><span class="p">[</span><span class="s2">"now"</span><span class="p">]):</span>
+    <span class="n">advance</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">elif</span></code> や <code class="docutils literal notranslate"><span class="pre">else</span></code> ステートメントを使用して、 <code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントに追加条件を加えられます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="nb">eval</span> <span class="n">persistent</span><span class="o">.</span><span class="n">should_advance</span><span class="p">:</span>
+    <span class="n">advance</span>
+<span class="k">elif</span> <span class="nb">eval</span> <span class="n">i_should_advance</span><span class="p">[</span><span class="s2">"now"</span><span class="p">]:</span>
+    <span class="n">advance</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">click</span> <span class="s2">"Start"</span>
+</pre></div>
+</div>
+</section>
+<section id="repeat">
+<h4>Repeat<a class="headerlink" href="#repeat" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Control</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;command&gt;</span> <span class="pre">repeat</span> <span class="pre">&lt;number&gt;</span> <span class="pre">[timeout</span> <span class="pre">(float)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>指定回数ステートメントを繰り返します。左側にコマンドステートメント、右側に <code class="docutils literal notranslate"><span class="pre">repeat</span></code> という単語で区切られた繰り返し回数で構成されています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">click</span> <span class="s2">"+"</span> <span class="k">repeat</span> <span class="mi">3</span>
+<span class="na">keysym</span> <span class="s2">"K_BACKSPACE"</span> <span class="k">repeat</span> <span class="mi">10</span>
+<span class="n">advance</span> <span class="k">repeat</span> <span class="mi">3</span>
+</pre></div>
+</div>
+</section>
+<section id="screenshot">
+<span id="test-screenshot-statement"></span><h4>Screenshot<a class="headerlink" href="#screenshot" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">screenshot</span> <span class="pre">&lt;path&gt;</span> <span class="pre">[max_pixel_difference</span> <span class="pre">(int</span> <span class="pre">or</span> <span class="pre">float)]</span> <span class="pre">[crop</span> <span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>現在の画面のスクリーンショットを撮り、指定されたパスに保存します。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code> はスクリーンショットが保存される( <code class="docutils literal notranslate"><span class="pre">_test.screenshot_directory</span></code> に対する相対)パスを指定します。ファイル拡張子を含む場合もあります。サポートされているのは <code class="docutils literal notranslate"><span class="pre">.png</span></code> のみです。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_pixel_difference</span></code> は、テストが合格するために撮られたスクリーンショットと既存のスクリーンショットの間にどれだけピクセルが差をつけられるかを指定します。整数値はピクセル数を示し、浮動小数値はピクセル数の割合を示します。デフォルトは <code class="docutils literal notranslate"><span class="pre">0</span></code> です。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crop</span></code> はスクリーンショットをトリミングする長方形を指定し、 <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height)</span></code> と表されます。座標は整数で指定しなければなりません。</p></li>
+</ul>
+<p>プロジェクトがgitリポジトリにある場合、現在のコミットのハッシュが自動的にファイル名に付加されて <code class="docutils literal notranslate"><span class="pre">@{hash}.png</span></code> となります。これにより、開発者はスクリーンショットの変更を時間とともに追跡できます。</p>
+<p>ファイルがすでにあれば、現在のスクリーンショットと既存のファイルを比較します。ファイルが <code class="docutils literal notranslate"><span class="pre">max_pixel_difference</span></code> ピクセル以上差があると、 RenpyTestScreenshotError が発生します。</p>
+<p>既存のスクリーンショットを上書きするには、ファイルを削除するか、コマンドラインの <code class="docutils literal notranslate"><span class="pre">--overwrite_screenshots</span></code> オプションでテストを実行してください。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">screenshot</span> <span class="s2">"screens/main_menu.png"</span>
+<span class="n">screenshot</span> <span class="s2">"screens/inventory"</span> <span class="n">max_pixel_difference</span> <span class="mf">0.01</span>
+<span class="n">screenshot</span> <span class="s2">"button.png"</span> <span class="na">crop</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これはパラメーター化されたテストで使用して複数のスクリーンショットを撮影できます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">screen_tester</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">screen_name</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"inventory"</span><span class="p">,</span> <span class="s2">"stats"</span><span class="p">,</span> <span class="s2">"map"</span><span class="p">]</span>
+
+    <span class="n">run</span> <span class="n">Show</span><span class="p">(</span><span class="n">screen_name</span><span class="p">)</span>
+    <span class="n">screenshot</span> <span class="sa">f</span><span class="s2">"screens/</span><span class="si">{</span><span class="n">screen_name</span><span class="si">}</span><span class="s2">.png"</span>
+</pre></div>
+</div>
+</section>
+<section id="until">
+<h4>Until<a class="headerlink" href="#until" title="Link to this heading"> link</a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Control</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;command&gt;</span> <span class="pre">until</span> <span class="pre">&lt;condition&gt;</span> <span class="pre">[timeout</span> <span class="pre">(float)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>コンディションが満たされるまでステートメントを繰り返します。左側にコマンドステートメント、右側にコンディションステートメントが入り、 <code class="docutils literal notranslate"><span class="pre">until</span></code> という単語で区切られています。</p>
+<p>右のコンディションが満たされた場合、次のステートメントに制御が移ります。そうでなければ、左のステートメントはコンディションが満たされるまで繰り返し実行されます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">timeout</span></code> が指定された場合、コンディションが満たされるまでその数秒間ステートメントが続きます。その期間内にコンディションが満たされない場合、 RenpyTestTimeoutError が発生します。</p>
+<p>このタイムアウトは、グローバルな <code class="docutils literal notranslate"><span class="pre">_test.timeout</span></code> 設定を一時的に上輪書きします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+<span class="n">click</span> <span class="s2">"Next"</span>
+<span class="n">advance</span> <span class="n">until</span> <span class="k">label</span> <span class="s2">"chapter_5"</span>
+
+<span class="n">skip</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"inventory"</span> <span class="n">timeout</span> <span class="mf">20.0</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="python-blocks-and-dollar-lines">
+<h3>Python ブロックと一行 Python<a class="headerlink" href="#python-blocks-and-dollar-lines" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="python.html#python-statement"><span class="std std-ref">python ブロック</span></a> または <a class="reference internal" href="python.html#dollar-line"><span class="std std-ref">一行 python</span></a> はテストケース内に追加できます。通常のRen'Pyコードとは異なり、Pythonブロックは <code class="docutils literal notranslate"><span class="pre">in</span> <span class="pre">substore</span></code> パラメーターを受け取りませんが、 <code class="docutils literal notranslate"><span class="pre">hide</span></code> キーワードを受け取ります。これら(両方)は、任意の Python コードの実行を可能にします。</p>
+<p>init コードはテストが行われる前に実行されるため、 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> ブロックで定義された関数とクラスは、テスト Python ブロックとテストの一行 Python で呼び出せます。例えば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span> <span class="k">in</span> <span class="n">test</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">afunction</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">renpy</span><span class="o">.</span><span class="n">is_in_test</span><span class="p">():</span>
+            <span class="k">return</span> <span class="s2">"test"</span>
+        <span class="k">return</span> <span class="s2">"not test"</span>
+
+<span class="k">testcase</span> <span class="k">default</span><span class="p">:</span>
+    <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">afunction</span><span class="p">())</span> <span class="c1"># ends up in the console</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="see-also">
+<h2>関連項目<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<p>Ren'Py のソースコードには実際のテストがあります。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/tutorial/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/tutorial/game/testcases.rpy</a></p></li>
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/gui/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/gui/game/testcases.rpy</a></p></li>
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/launcher/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/launcher/game/testcases.rpy</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="director.html" class="btn btn-neutral float-left" title="Interactive Director" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nvl_mode.html" class="btn btn-neutral float-right" title="NVL モード" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

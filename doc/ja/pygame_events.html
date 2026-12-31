@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pygame のイベント — Ren’Py</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../index.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="クイックスタート" href="quickstart.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../pygame_events.html">English</a> <a lang="zh-CN" href="../zh-CN/pygame_events.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/pygame_events.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Ren'Py のドキュメントにようこそ！</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../pygame_events.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="pygame-events">
+<h1>pygame のイベント<a class="headerlink" href="#pygame-events" title="Link to this heading"></a></h1>
+<p>このページには、<a class="reference internal" href="pygame.html"><span class="doc">renpy.pygame</span></a> が生成するイベントと、それぞれの属性、<a class="reference external" href="https://pyga.me/docs/ref/event.html">pygame-ce</a> のイベントとの違いを記載しています。</p>
+<p>イベントは、<a class="reference internal" href="cdd.html"><span class="doc">creator-defined displayable</span></a> の <code class="docutils literal notranslate"><span class="pre">event</span></code> メソッドを通じてゲームに届きます。Ren'Py の使用しないイベント型は遮断されます。下の「既定」欄は設定なしで displayable に届くイベント型を示します。それ以外を受け取るには、<a class="reference internal" href="config.html#var-config.pygame_events"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.pygame_events</span></code></a> に追加してください。</p>
+<p>各イベントは <code class="docutils literal notranslate"><span class="pre">pygame.Event</span></code>（<code class="docutils literal notranslate"><span class="pre">pygame.event.Event</span></code> としても利用可能）のインスタンスで、「イベント」欄の定数を使って <code class="docutils literal notranslate"><span class="pre">ev.type</span> <span class="pre">==</span> <span class="pre">pygame.KEYDOWN</span></code> のように比較できます。属性は辞書 <code class="docutils literal notranslate"><span class="pre">ev.dict</span></code> でも取得でき、<code class="docutils literal notranslate"><span class="pre">pygame.event.event_name(ev.type)</span></code> は「イベント」欄の最初の名前を返します。</p>
+<p>すべてのイベントには <code class="docutils literal notranslate"><span class="pre">timestamp</span></code> 属性があります。SDL がイベントをキューに入れた時刻を、SDL 起動後の秒数として浮動小数点数で表します。ゲーム自身が作成したイベントでは 0.0 です。この属性は <code class="docutils literal notranslate"><span class="pre">ev.dict</span></code> に含まれません。</p>
+<p>SDL がイベントをメインウィンドウに関連付けている場合、<code class="docutils literal notranslate"><span class="pre">window</span></code> 属性は <code class="docutils literal notranslate"><span class="pre">pygame.display.get_window()</span></code> が返すメインウィンドウになります。それ以外は None です。</p>
+<p>「イベント」欄には、各型について Ren'Py の名前、pygame-ce などの別名、SDL での名前の順に記載しています。位置とサイズは SDL の報告する単位です。Ren'Py はイベントの位置を仮想ピクセルでも提供し、<code class="docutils literal notranslate"><span class="pre">event</span></code> メソッドの <code class="docutils literal notranslate"><span class="pre">x</span></code> と <code class="docutils literal notranslate"><span class="pre">y</span></code> の引数で渡します。</p>
+<p>使用できるイベント型とその属性は、Ren'Py が使用する SDL のバージョンに依存し、Ren'Py のメジャーバージョンで変わる場合があります。</p>
+<section id="application-events">
+<h2>アプリケーションイベント<a class="headerlink" href="#application-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">QUIT</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_QUIT</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">TERMINATING</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">APP_TERMINATING</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_TERMINATING</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">LOWMEMORY</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">APP_LOWMEMORY</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_LOW_MEMORY</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WILLENTERBACKGROUND</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">APP_WILLENTERBACKGROUND</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WILL_ENTER_BACKGROUND</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DIDENTERBACKGROUND</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">APP_DIDENTERBACKGROUND</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DID_ENTER_BACKGROUND</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WILLENTERFOREGROUND</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">APP_WILLENTERFOREGROUND</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WILL_ENTER_FOREGROUND</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DIDENTERFOREGROUND</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">APP_DIDENTERFOREGROUND</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DID_ENTER_FOREGROUND</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">LOCALECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_LOCALE_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">SYSTEMTHEMECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_SYSTEM_THEME_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CLIPBOARDUPDATE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_CLIPBOARD_UPDATE</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="display-events">
+<h2>ディスプレイイベント<a class="headerlink" href="#display-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYORIENTATION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DISPLAY_ORIENTATION</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYADDED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DISPLAY_ADDED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYREMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DISPLAY_REMOVED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DISPLAY_MOVED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYDESKTOPMODECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DISPLAY_DESKTOP_MODE_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYCURRENTMODECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DISPLAY_CURRENT_MODE_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYCONTENTSCALECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DISPLAY_CONTENT_SCALE_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYUSABLEBOUNDSCHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DISPLAY_USABLE_BOUNDS_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">display_index</span></code> は SDL におけるディスプレイの ID です。ディスプレイ一覧中の位置とは限りません。</p>
+</section>
+<section id="window-events">
+<h2>ウィンドウイベント<a class="headerlink" href="#window-events" title="Link to this heading"></a></h2>
+<p>ウィンドウイベントには、いずれも <code class="docutils literal notranslate"><span class="pre">data1:</span> <span class="pre">int</span></code>、<code class="docutils literal notranslate"><span class="pre">data2:</span> <span class="pre">int</span></code>、<code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code> が含まれます。<code class="docutils literal notranslate"><span class="pre">data1</span></code> と <code class="docutils literal notranslate"><span class="pre">data2</span></code> の意味は SDL の説明に従いイベント型ごとに異なります。「フィールド」欄にはそれ以外のフィールドが記載されています。</p>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWSHOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_SHOWN</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWHIDDEN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_HIDDEN</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWEXPOSED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_EXPOSED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_MOVED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">int</span></code></div>
+<div class="line">(the window's new position)</div>
+</div>
+</td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWRESIZED</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWSIZECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_RESIZED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">int</span></code></div>
+<div class="line">(the window's new size)</div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WINDOWSIZECHANGED</span></code> は pygame-ce の名前です。pygame-ce にはウィンドウサイズの変化に対する 2 つのイベントがありますが、ここではどちらも同じものを指します。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWPIXELSIZECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">int</span></code></div>
+<div class="line">(the window's new size in pixels)</div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。高 DPI のディスプレイでは、ピクセル単位のサイズが <code class="docutils literal notranslate"><span class="pre">WINDOWRESIZED</span></code> によるサイズと異なる場合があります。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWMETALVIEWRESIZED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_METAL_VIEW_RESIZED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWMINIMIZED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_MINIMIZED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWMAXIMIZED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_MAXIMIZED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWRESTORED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_RESTORED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWMOUSEENTER</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWENTER</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_MOUSE_ENTER</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WINDOWENTER</span></code> は pygame-ce の名前です。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWMOUSELEAVE</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWLEAVE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_MOUSE_LEAVE</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WINDOWLEAVE</span></code> は pygame-ce の名前です。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWFOCUSGAINED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_FOCUS_GAINED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWFOCUSLOST</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_FOCUS_LOST</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWCLOSEREQUESTED</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWCLOSE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_CLOSE_REQUESTED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">WINDOWCLOSE</span></code> は pygame-ce の名前です。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWHITTEST</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_HIT_TEST</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWICCPROFCHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_ICCPROF_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWDISPLAYCHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_DISPLAY_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display_index:</span> <span class="pre">int</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">display_index</span></code> は SDL のディスプレイ ID で、ディスプレイ一覧の位置ではありません。pygame-ce はさらに <code class="docutils literal notranslate"><span class="pre">x</span></code> と <code class="docutils literal notranslate"><span class="pre">y</span></code> を返します。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWDISPLAYSCALECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWSAFEAREACHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_SAFE_AREA_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWOCCLUDED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_OCCLUDED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWENTERFULLSCREEN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_ENTER_FULLSCREEN</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWLEAVEFULLSCREEN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_LEAVE_FULLSCREEN</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWDESTROYED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_DESTROYED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWHDRSTATECHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_WINDOW_HDR_STATE_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+<p>pygame-ce の <code class="docutils literal notranslate"><span class="pre">WINDOWTAKEFOCUS</span></code> に対応する SDL 3 のイベントはないため利用できません。pygame-ce のウィンドウイベントには同ライブラリのドキュメントにあるフィールドのみがあり、<code class="docutils literal notranslate"><span class="pre">data1</span></code> と <code class="docutils literal notranslate"><span class="pre">data2</span></code> はありません。</p>
+</section>
+<section id="keyboard-and-text-events">
+<h2>キーボードとテキストのイベント<a class="headerlink" href="#keyboard-and-text-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">KEYDOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_KEY_DOWN</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">key:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">mod:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">scancode:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">unicode:</span> <span class="pre">str</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">repeat:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>テキスト入力中、文字を入力するキーの <code class="docutils literal notranslate"><span class="pre">unicode</span></code> は空で、入力文字は TEXTINPUT イベントで届きます。Return や Backspace などの制御キーに限ってこの属性に文字が入ります。pygame-ce に <code class="docutils literal notranslate"><span class="pre">repeat</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">KEYUP</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_KEY_UP</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">key:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">mod:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">scancode:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">unicode:</span> <span class="pre">str</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">repeat:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">unicode</span></code> は常に空です。pygame-ce に <code class="docutils literal notranslate"><span class="pre">repeat</span></code> はありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">TEXTEDITING</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_TEXT_EDITING</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">text:</span> <span class="pre">str</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">start:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">length:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>SDL から得たテキストが有効な UTF-8 でなければ <code class="docutils literal notranslate"><span class="pre">text</span></code> は空です。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">TEXTINPUT</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_TEXT_INPUT</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">text:</span> <span class="pre">str</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>SDL から得たテキストが有効な UTF-8 でなければ <code class="docutils literal notranslate"><span class="pre">text</span></code> は空です。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">TEXTEDITINGCANDIDATES</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_TEXT_EDITING_CANDIDATES</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">candidates:</span> <span class="pre">list[str]</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">selected:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">horizontal:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">KEYMAPCHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_KEYMAP_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">KEYBOARDADDED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_KEYBOARD_ADDED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">KEYBOARDREMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_KEYBOARD_REMOVED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">SCREENKEYBOARDSHOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_SCREEN_KEYBOARD_SHOWN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">SCREENKEYBOARDHIDDEN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_SCREEN_KEYBOARD_HIDDEN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mouse-events">
+<h2>マウスイベント<a class="headerlink" href="#mouse-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MOUSEMOTION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_MOUSE_MOTION</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pos:</span> <span class="pre">(float,</span> <span class="pre">float)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">rel:</span> <span class="pre">(float,</span> <span class="pre">float)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">buttons:</span> <span class="pre">(int,</span> <span class="pre">int,</span> <span class="pre">int)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">touch:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pos</span></code> と <code class="docutils literal notranslate"><span class="pre">rel</span></code> は浮動小数点数です。pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MOUSEBUTTONDOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_MOUSE_BUTTON_DOWN</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">button:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pos:</span> <span class="pre">(float,</span> <span class="pre">float)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">touch:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">clicks:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pos</span></code> は浮動小数点数の組です。pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。既定では、マウスホイールが縦に 1 段以上動くと、段数にかかわらずボタン 4（上）または 5（下）の押下と解放を 1 回ずつ生成し、<code class="docutils literal notranslate"><span class="pre">clicks</span></code> を 1 にします。SDL で番号 4 以上のマウスボタンには 6 から番号を振ります。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MOUSEBUTTONUP</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_MOUSE_BUTTON_UP</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">button:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pos:</span> <span class="pre">(float,</span> <span class="pre">float)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">touch:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">clicks:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MOUSEBUTTONDOWN</span></code> と同じです。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MOUSEWHEEL</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_MOUSE_WHEEL</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#wheel" id="id1" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">precise_x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">precise_y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">flipped:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pos:</span> <span class="pre">(float,</span> <span class="pre">float)</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">touch:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x</span></code> と <code class="docutils literal notranslate"><span class="pre">y</span></code> は浮動小数点数で、それぞれ <code class="docutils literal notranslate"><span class="pre">precise_x</span></code> と <code class="docutils literal notranslate"><span class="pre">precise_y</span></code> に等しくなります。<code class="docutils literal notranslate"><span class="pre">pos</span></code> も浮動小数点数の組です。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MOUSEADDED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_MOUSE_ADDED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MOUSEREMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_MOUSE_REMOVED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+<p>pygame-ce と同様に、SDL がタッチからマウスイベントを合成した場合、<code class="docutils literal notranslate"><span class="pre">touch</span></code> は True になります。</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="wheel" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>Ren'Py はホイール操作をボタン 4 と 5 の押下と解放として通知します。MOUSEWHEEL イベントが生成されるのは <code class="docutils literal notranslate"><span class="pre">pygame.event.set_mousewheel_buttons(False)</span></code> を呼び出した後だけです。</p>
+</aside>
+</aside>
+</section>
+<section id="joystick-events">
+<h2>ジョイスティックイベント<a class="headerlink" href="#joystick-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKAXISMOTION</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYAXISMOTION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_AXIS_MOTION</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#joystick" id="id2" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">joy:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">axis:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">value:</span> <span class="pre">float</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joy</span></code> は <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> と同じ値です。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKBALLMOTION</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYBALLMOTION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_BALL_MOTION</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#joystick" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">joy:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">ball:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">rel:</span> <span class="pre">(int,</span> <span class="pre">int)</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joy</span></code> は <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> と同じ値です。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKHATMOTION</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYHATMOTION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_HAT_MOTION</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#joystick" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">joy:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">hat:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">value:</span> <span class="pre">(int,</span> <span class="pre">int)</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joy</span></code> は <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> と同じ値です。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKBUTTONDOWN</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYBUTTONDOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_BUTTON_DOWN</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#joystick" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">joy:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">button:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joy</span></code> は <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> と同じ値です。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKBUTTONUP</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYBUTTONUP</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_BUTTON_UP</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#joystick" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">joy:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">button:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">joy</span></code> は <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> と同じ値です。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKADDED</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYDEVICEADDED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_ADDED</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#joystick" id="id7" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">device_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">guid:</span> <span class="pre">str</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">device_index</span></code> は <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> と同じ値で、<code class="docutils literal notranslate"><span class="pre">pygame.joystick.Joystick</span></code> はこの値を受け取ります。pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> と <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> はありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKREMOVED</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYDEVICEREMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_REMOVED</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#joystick" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKBATTERYUPDATED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_BATTERY_UPDATED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">state:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">percent:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">JOYSTICKUPDATECOMPLETE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_JOYSTICK_UPDATE_COMPLETE</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+<p>ハットイベントの <code class="docutils literal notranslate"><span class="pre">value</span></code> は <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> のタプルです。<code class="docutils literal notranslate"><span class="pre">x</span></code> は左で -1、右で 1 です。<code class="docutils literal notranslate"><span class="pre">y</span></code> は上で 1、下で -1 です。各軸で中央の場合は 0 になります。</p>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="joystick" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id2">1</a>,<a role="doc-backlink" href="#id3">2</a>,<a role="doc-backlink" href="#id4">3</a>,<a role="doc-backlink" href="#id5">4</a>,<a role="doc-backlink" href="#id6">5</a>,<a role="doc-backlink" href="#id7">6</a>,<a role="doc-backlink" href="#id8">7</a>)</span>
+<p><a class="reference internal" href="config.html#var-config.pass_joystick_events"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.pass_joystick_events</span></code></a> が True でない限り、これらのイベントは Ren'Py が消費します。</p>
+</aside>
+</aside>
+</section>
+<section id="gamepad-events">
+<h2>ゲームパッドイベント<a class="headerlink" href="#gamepad-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADAXISMOTION</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CONTROLLERAXISMOTION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_AXIS_MOTION</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#gamepad" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">axis:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">value:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce と同様に、<code class="docutils literal notranslate"><span class="pre">value</span></code> は -32768 から 32767 までの生の整数値です。pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADBUTTONDOWN</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CONTROLLERBUTTONDOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_BUTTON_DOWN</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#gamepad" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">button:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">state:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> と <code class="docutils literal notranslate"><span class="pre">state</span></code> はありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADBUTTONUP</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CONTROLLERBUTTONUP</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_BUTTON_UP</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#gamepad" id="id11" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">button:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">state:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> と <code class="docutils literal notranslate"><span class="pre">state</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADADDED</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CONTROLLERDEVICEADDED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_ADDED</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#gamepad" id="id12" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">device_index:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">guid:</span> <span class="pre">str</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">device_index</span></code> は <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> と同じ値で、<code class="docutils literal notranslate"><span class="pre">pygame.controller.Controller</span></code> はこの値を受け取ります。pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> と <code class="docutils literal notranslate"><span class="pre">instance_id</span></code> はありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADREMOVED</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CONTROLLERDEVICEREMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_REMOVED</span></code>)</div>
+</div>
+</td>
+<td><p>はい <a class="footnote-reference brackets" href="#gamepad" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a></p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADREMAPPED</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CONTROLLERDEVICEREMAPPED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_REMAPPED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce に <code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADTOUCHPADDOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_TOUCHPAD_DOWN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">touch_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">finger_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pressure:</span> <span class="pre">float</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce では <code class="docutils literal notranslate"><span class="pre">CONTROLLERTOUCHPADDOWN</span></code> と呼ばれ、<code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADTOUCHPADMOTION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_TOUCHPAD_MOTION</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">touch_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">finger_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pressure:</span> <span class="pre">float</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce では <code class="docutils literal notranslate"><span class="pre">CONTROLLERTOUCHPADMOTION</span></code> と呼ばれ、<code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADTOUCHPADUP</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_TOUCHPAD_UP</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">touch_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">finger_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pressure:</span> <span class="pre">float</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce では <code class="docutils literal notranslate"><span class="pre">CONTROLLERTOUCHPADUP</span></code> と呼ばれ、<code class="docutils literal notranslate"><span class="pre">which</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADSENSORUPDATE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_SENSOR_UPDATE</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">sensor:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data:</span> <span class="pre">(float,</span> <span class="pre">float,</span> <span class="pre">float)</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce では <code class="docutils literal notranslate"><span class="pre">CONTROLLERSENSORUPDATE</span></code> と呼ばれ、フィールドはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADUPDATECOMPLETE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_UPDATE_COMPLETE</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">GAMEPADSTEAMHANDLEUPDATED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_GAMEPAD_STEAM_HANDLE_UPDATED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="gamepad" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></span>
+<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id10">2</a>,<a role="doc-backlink" href="#id11">3</a>,<a role="doc-backlink" href="#id12">4</a>,<a role="doc-backlink" href="#id13">5</a>)</span>
+<p><a class="reference internal" href="config.html#var-config.pass_controller_events"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.pass_controller_events</span></code></a> が True でない限り、Ren'Py は内蔵のゲームパッド対応に使うため、このイベントを自ら消費します。</p>
+</aside>
+</aside>
+</section>
+<section id="touch-events">
+<h2>タッチイベント<a class="headerlink" href="#touch-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">FINGERDOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_FINGER_DOWN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">touch_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">finger_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">dx:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">dy:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pressure:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p><code class="docutils literal notranslate"><span class="pre">touchId</span></code> と <code class="docutils literal notranslate"><span class="pre">fingerId</span></code> は、それぞれ <code class="docutils literal notranslate"><span class="pre">touch_id</span></code> と <code class="docutils literal notranslate"><span class="pre">finger_id</span></code> の旧名として利用できます。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">FINGERUP</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_FINGER_UP</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FINGERDOWN</span></code> と同じです。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FINGERDOWN</span></code> と同じです。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">FINGERMOTION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_FINGER_MOTION</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FINGERDOWN</span></code> と同じです。</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FINGERDOWN</span></code> と同じです。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">FINGERCANCELED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_FINGER_CANCELED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FINGERDOWN</span></code> と同じです。</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PINCHBEGIN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PINCH_BEGIN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">scale:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PINCHUPDATE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PINCH_UPDATE</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">scale:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PINCHEND</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PINCH_END</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">scale:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+<p>タッチ座標はウィンドウ全体を対象に、0.0 から 1.0 へ正規化されます。</p>
+</section>
+<section id="drop-events">
+<h2>ドロップイベント<a class="headerlink" href="#drop-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DROPFILE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DROP_FILE</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">file:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce に <code class="docutils literal notranslate"><span class="pre">x</span></code>、<code class="docutils literal notranslate"><span class="pre">y</span></code>、<code class="docutils literal notranslate"><span class="pre">window_id</span></code> はありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DROPTEXT</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DROP_TEXT</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">text:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">file:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce に <code class="docutils literal notranslate"><span class="pre">file</span></code>（<code class="docutils literal notranslate"><span class="pre">text</span></code> と同じ）、<code class="docutils literal notranslate"><span class="pre">x</span></code>、<code class="docutils literal notranslate"><span class="pre">y</span></code>、<code class="docutils literal notranslate"><span class="pre">window_id</span></code> はありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DROPBEGIN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DROP_BEGIN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">file:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce は <code class="docutils literal notranslate"><span class="pre">window</span></code> のみを返します。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DROPCOMPLETE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DROP_COMPLETE</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">file:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce は <code class="docutils literal notranslate"><span class="pre">window</span></code> のみを返します。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DROPPOSITION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_DROP_POSITION</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">file:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+<p>SDL がイベントのファイル名やテキストを提供しない場合、<code class="docutils literal notranslate"><span class="pre">file</span></code> は None です。</p>
+</section>
+<section id="device-pen-camera-and-sensor-events">
+<h2>デバイス、ペン、カメラ、センサーのイベント<a class="headerlink" href="#device-pen-camera-and-sensor-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AUDIODEVICEADDED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_AUDIO_DEVICE_ADDED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">iscapture:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AUDIODEVICEREMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_AUDIO_DEVICE_REMOVED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">iscapture:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">AUDIODEVICEFORMATCHANGED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_AUDIO_DEVICE_FORMAT_CHANGED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">iscapture:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">SENSORUPDATE</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_SENSOR_UPDATE</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">instance_id:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">data:</span> <span class="pre">(float,</span> <span class="pre">float,</span> <span class="pre">float,</span> <span class="pre">float,</span> <span class="pre">float,</span> <span class="pre">float)</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PENPROXIMITYIN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PEN_PROXIMITY_IN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PENPROXIMITYOUT</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PEN_PROXIMITY_OUT</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PENDOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PEN_DOWN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pen_state:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">eraser:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">down:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PENUP</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PEN_UP</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pen_state:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">eraser:</span> <span class="pre">bool</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">down:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PENBUTTONDOWN</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PEN_BUTTON_DOWN</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pen_state:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">button:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">down:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PENBUTTONUP</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PEN_BUTTON_UP</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pen_state:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">button:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">down:</span> <span class="pre">bool</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PENMOTION</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PEN_MOTION</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pen_state:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PENAXIS</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_PEN_AXIS</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">window:</span> <span class="pre">Window</span> <span class="pre">|</span> <span class="pre">None</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">pen_state:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">x:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">y:</span> <span class="pre">float</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">axis:</span> <span class="pre">int</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">value:</span> <span class="pre">float</span></code></div>
+</div>
+</td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CAMERADEVICEADDED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_CAMERA_DEVICE_ADDED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CAMERADEVICEREMOVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_CAMERA_DEVICE_REMOVED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CAMERADEVICEAPPROVED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_CAMERA_DEVICE_APPROVED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">CAMERADEVICEDENIED</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_CAMERA_DEVICE_DENIED</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which:</span> <span class="pre">int</span></code></p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="render-events">
+<h2>レンダリングイベント<a class="headerlink" href="#render-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">RENDERTARGETSRESET</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">RENDER_TARGETS_RESET</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_RENDER_TARGETS_RESET</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">RENDERDEVICERESET</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">RENDER_DEVICE_RESET</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_RENDER_DEVICE_RESET</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><p>なし</p></td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">RENDERDEVICELOST</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">RENDER_DEVICE_LOST</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_RENDER_DEVICE_LOST</span></code>)</div>
+</div>
+</td>
+<td><p>いいえ</p></td>
+<td><p>なし</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="user-and-ren-py-events">
+<h2>ユーザーイベントと Ren'Py のイベント<a class="headerlink" href="#user-and-ren-py-events" title="Link to this heading"></a></h2>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">USEREVENT</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">USER</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_USER</span></code>)</div>
+</div>
+</td>
+<td><p>はい</p></td>
+<td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">code:</span> <span class="pre">int</span></code></div>
+<div class="line">or the attributes of a posted event</div>
+</div>
+</td>
+<td><p>なし</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TIMEEVENT</span></code></p></td>
+<td><p>はい</p></td>
+<td><p>Ren'Py の内部で使用します。</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PERIODIC</span></code></p></td>
+<td><p>はい</p></td>
+<td><p>Ren'Py の内部で使用します。</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">REDRAW</span></code></p></td>
+<td><p>はい</p></td>
+<td><p>Ren'Py の内部で使用します。</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">EVENTNAME</span></code></p></td>
+<td><p>はい</p></td>
+<td><p>Ren'Py の内部で使用します。</p></td>
+<td><p>pygame-ce にはありません。</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">USEREVENT</span></code> 以上のイベント型が遮断されることはありません。<code class="docutils literal notranslate"><span class="pre">pygame.event.post</span></code> で投稿したイベントは、作成時の属性を持つ同じオブジェクトとして届きます。<code class="docutils literal notranslate"><span class="pre">pygame.event.register</span></code> は新しいイベント型を返して名前を付けます。名前は <code class="docutils literal notranslate"><span class="pre">event_name()</span></code> から取得できます。<code class="docutils literal notranslate"><span class="pre">TIMEEVENT</span></code>、<code class="docutils literal notranslate"><span class="pre">PERIODIC</span></code>、<code class="docutils literal notranslate"><span class="pre">REDRAW</span></code>、<code class="docutils literal notranslate"><span class="pre">EVENTNAME</span></code> は Ren'Py が自ら使用するため登録しているため、Ren'Py がこれらの型で投稿するイベントには依存しないでください。</p>
+</section>
+<section id="markers-and-obsolete-names">
+<h2>マーカーと廃止された名前<a class="headerlink" href="#markers-and-obsolete-names" title="Link to this heading"></a></h2>
+<p>ゲームが受信するイベントの型に、これらの名前は使われません。</p>
+<table class="pygame-events docutils align-default">
+<colgroup>
+<col style="width: 30.0%">
+<col style="width: 10.0%">
+<col style="width: 25.0%">
+<col style="width: 35.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>イベント</p></th>
+<th class="head"><p>既定</p></th>
+<th class="head"><p>フィールド</p></th>
+<th class="head"><p>pygame(-ce) との違い</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">NOEVENT</span></code></div>
+<div class="line">(<code class="docutils literal notranslate"><span class="pre">SDL_EVENT_FIRST</span></code>)</div>
+</div>
+</td>
+<td><p>該当なし</p></td>
+<td><p>なし</p></td>
+<td><p>キューが空の場合に <code class="docutils literal notranslate"><span class="pre">pygame.event.poll()</span></code> が返すイベントの型です。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYFIRST</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYLAST</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWFIRST</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWLAST</span></code></div>
+</div>
+</td>
+<td><p>該当なし</p></td>
+<td><p>なし</p></td>
+<td><p>ディスプレイイベントとウィンドウイベントの最初と最後の型です。pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PRIVATE0</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PRIVATE1</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PRIVATE2</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">PRIVATE3</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">POLLSENTINEL</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">LAST</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">ENUMPADDING</span></code></div>
+</div>
+</td>
+<td><p>該当なし</p></td>
+<td><p>なし</p></td>
+<td><p>SDL が予約している型です。pygame-ce にはありません。</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DISPLAYEVENT</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">WINDOWEVENT</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">SYSWMEVENT</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DOLLARGESTURE</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">DOLLARRECORD</span></code></div>
+<div class="line"><code class="docutils literal notranslate"><span class="pre">MULTIGESTURE</span></code></div>
+</div>
+</td>
+<td><p>該当なし</p></td>
+<td><p>なし</p></td>
+<td><p>SDL 3 で削除された SDL 2 のイベント型です。これらの名前を使ったコードが読み込めるよう名前は残っていますが、この型を持つイベントは生成されません。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-right" title="クイックスタート" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

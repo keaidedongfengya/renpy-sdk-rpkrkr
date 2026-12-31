@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>レイヤー画像 — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../layeredimage.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="3D ステージ" href="3dstage.html">
+    <link rel="prev" title="Matrixcolor" href="matrixcolor.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">レイヤー画像</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#defining-layered-images">レイヤー画像の定義</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#layeredimage">Layeredimage</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#always">Always</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#if">If</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#attribute">Attribute</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#group">Group</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#when">When</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#deprecated-properties">非推奨のプロパティー</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#pattern-and-format-function">パターンとフォーマット関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#layeredimage.format_function"><code class="docutils literal notranslate"><span class="pre">layeredimage.format_function()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#proxying-layered-images">Proxying Layered Images</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#LayeredImageProxy"><code class="docutils literal notranslate"><span class="pre">LayeredImageProxy</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#selecting-attributes-to-display">表示する属性の選択</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#advice">アドバイス</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#examples">例</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../layeredimage.html">English</a> <a lang="zh-CN" href="../zh-CN/layeredimage.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/layeredimage.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">レイヤー画像</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/layeredimage.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../layeredimage.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="layered-images">
+<h1>レイヤー画像<a class="headerlink" href="#layered-images" title="Link to this heading"> link</a></h1>
+<p>スプライトの組み合わせがある程度複雑になると、すべての可能な組み合わせの定義は難しくなります。例えば4つの服装と4つの髪型、6つの表情のキャラクターの組み合わせはすでに 96 組あります。すべての可能な組み合わせの静止画像作成は多くのディスクスペースとプログラマーの時間を消費します。</p>
+<p>このような状況に対処するため、Ren'Py にはレイヤーに分けられた複数のスプライトで構成される画像を定義する方法があります(ここで言うレイヤーは Photoshop やGIMP のようなペイントソフトでのレイヤーであり、Ren'Py の他の場所で語られているようなレイヤーではありません)。これらのレイヤーの要素はその画像に指定された <a class="reference internal" href="displaying_images.html#concept-image"><span class="std std-ref">属性</span></a> や実行時に評価された条件によって選択されます。</p>
+<p>これらの画像は特別な言語により <code class="docutils literal notranslate"><span class="pre">layerdimage</span></code> ステートメントを使用して宣言できます。レイヤー画像の定義をより簡単に定義するため、 Ren'Py には <code class="docutils literal notranslate"><span class="pre">layerdimage</span></code> ステートメントがあります。 <code class="xref py py-func docutils literal notranslate"><span class="pre">LayerdImage()</span></code> オブジェクトはその python に相当するものであり、 <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> ではありませんが、 image ステートメントに代入して画像のように使用出来ます。</p>
+<p>このページの末尾には使用に対するアドバイスと例があります。</p>
+<section id="defining-layered-images">
+<h2>レイヤー画像の定義<a class="headerlink" href="#defining-layered-images" title="Link to this heading"> link</a></h2>
+<p>レイヤー画像を定義するのに使用される言語はレイヤーを導入する僅かなステートメントで構成されます。こちらは実用的な意味はあまりありませんが、技術的には正しく、レイヤー画像の構文概要を示す例です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">augustina</span><span class="p">:</span>
+    <span class="na">zoom</span> <span class="mf">1.4</span>
+    <span class="k">at</span> <span class="n">recolor_transform</span>
+
+    <span class="k">always</span><span class="p">:</span>
+        <span class="s2">"augustina_base"</span>
+
+    <span class="k">attribute</span> <span class="n">base2</span> <span class="k">default</span>
+
+    <span class="k">group</span> <span class="n">outfit</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">dress</span> <span class="k">default</span><span class="p">:</span>
+            <span class="s2">"augustina_dress"</span>
+        <span class="k">attribute</span> <span class="n">uniform</span>
+        <span class="k">attribute</span> <span class="n">psychedelic</span><span class="p">:</span>
+            <span class="k">image</span><span class="p">:</span>
+                <span class="s2">"augustina_dress"</span>
+                <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#f00"</span><span class="p">)</span>
+                <span class="n">linear</span> <span class="mi">1</span> <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#0f0"</span><span class="p">)</span>
+                <span class="n">linear</span> <span class="mi">1</span> <span class="na">matrixcolor</span> <span class="n">TintMatrix</span><span class="p">(</span><span class="s2">"#00f"</span><span class="p">)</span>
+                <span class="k">repeat</span>
+
+    <span class="k">group</span> <span class="n">face</span> <span class="k">auto</span><span class="p">:</span>
+        <span class="na">pos</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+        <span class="k">attribute</span> <span class="n">neutral</span> <span class="k">default</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">augustina</span> <span class="c1"># displaying dress and neutral</span>
+    <span class="n">aug</span> <span class="s2">"I like this dress."</span>
+
+    <span class="k">show</span> <span class="n">augustina</span> <span class="n">happy</span> <span class="c1"># auto-defined in the auto group</span>
+    <span class="n">aug</span> <span class="s2">"But what I like even more..."</span>
+
+    <span class="k">show</span> <span class="n">augustina</span> <span class="n">uniform</span> <span class="o">-</span><span class="n">happy</span> <span class="c1"># uniform replaces dress, neutral replaces happy</span>
+    <span class="n">aug</span> <span class="s2">"Is this uniform !"</span>
+</pre></div>
+</div>
+<section id="layeredimage">
+<span id="layeredimage-statement"></span><h3>Layeredimage<a class="headerlink" href="#layeredimage" title="Link to this heading"> link</a></h3>
+<p>まず、 <code class="docutils literal notranslate"><span class="pre">layeredimage</span></code> ステートメントを紹介します。このステートメントは Ren'Py スクリプト言語の一部であり、 <a class="reference internal" href="lifecycle.html#init-phase"><span class="std std-ref">初期化時</span></a> に実行されます。 <a class="reference internal" href="transforms.html#atl-image-statement"><span class="std std-ref">image ステートメントの ATL ブロック</span></a> と同様に、画像名を受け取ってブロックを開きますが、ブロックの中身は大きく異なっています。画像名には、 Ren'Py の他の画像名と同じように、スペースを含めるられます。</p>
+<p>ブロックの中には後述するステートメントと次の任意のプロパティーが収まります。</p>
+<dl>
+<dt><cite>image_format</cite></dt><dd><p>文字列で画像が与えられており、かつこのプロパティーが与えられていると、<cite>image_format</cite> にその画像名が補完され、画像ファイルになります。例えば、 "sprites/eileen/{image}.png" ならsptritesのサブディレクトリーからその画像を探します ( 自動グループは画像ファイルではなく定義された画像を探すためこれは自動グループでは使用されません)。</p>
+</dd>
+<dt><cite>format_function</cite></dt><dd><p><a class="reference internal" href="#layeredimage.format_function" title="layeredimage.format_function"><code class="xref py py-func docutils literal notranslate"><span class="pre">layeredimage.format_function()</span></code></a> の代わりに初期化時の画像定義中に使用して画像の情報を displayable 形式にする関数です。</p>
+</dd>
+<dt><cite>attribute_function</cite></dt><dd><p>表示される属性を調整する関数やコールバックです。画像に渡される属性の set で呼び出され、レイヤーの選択に使用される属性の set を返します。属性間の複雑な依存関係を表現したり、属性をランダムに選択するのに使用出来ます。いつどのように呼び出されるかは <a class="reference internal" href="#attribute-selection-process"><span class="std std-ref">表示する属性の選択</span></a> を参照してください。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>指定されレイヤー画像に適用される transform または transform のリスト。 <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">transform:</span></code> の後に ATL ブロックが続く形式で使用して、 レイヤー画像に適用される ATL transform を定義もできます。</p>
+</dd>
+<dt><a class="reference internal" href="transform_properties.html#id1"><span class="std std-ref">transform プロパティー</span></a></dt><dd><p>与えられれば、 Displayable に適用される transform を構築するのに使用されます。</p>
+</dd>
+<dt><cite>offer_screen</cite></dt><dd><p>これが True ならゲームの画面全体と同じ領域が与えられたかのようにレイヤー画像はその子を配置し、可変サイズの子のサイズを合わせます。 False なら、利用可能な領域を考慮しながらこれらの動作が行われ、例えば他の要素を含む hbox では小さくなり、レイヤー画像の表示は表示されるたびに一貫しなくなります。</p>
+<p>None の場合、デフォルトの <a class="reference internal" href="config.html#var-config.layeredimage_offer_screen"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.layeredimage_offer_screen</span></code></a> に戻ります。これはデフォルトでは True です。</p>
+</dd>
+</dl>
+</section>
+<section id="always">
+<h3>Always<a class="headerlink" href="#always" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">always</span></code> ステートメントは常にレイヤー画像に表示され、属性には所属しない画像を宣言します。 displayable が与えられなければならず、プロパティーも受け取れます。両方を同じ行にもブロック内にも配置できます。 Displayable は <code class="docutils literal notranslate"><span class="pre">image:</span></code> に続く ATL ブロックを使用しても宣言でき、これは <a class="reference internal" href="transforms.html#atl-image-statement"><span class="std std-ref">image ステートメントの ATL ブロック</span></a> と同じです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">always</span></code> ステートメントは次のプロパティーを受け取ります。 :</p>
+<dl class="simple">
+<dt><cite>when</cite></dt><dd><p>括弧内の <a class="reference internal" href="#when"><span class="std std-ref">When</span></a> 式。指定された場合、 layeredimage で呼び出される属性のセットが when 式を満たす場合にのみこのレイヤーは表示されます。</p>
+</dd>
+<dt><a class="reference internal" href="transform_properties.html#id1"><span class="std std-ref">transform プロパティー</span></a></dt><dd><p>与えられれば、 Displayable に適用される transform を構築するのに使用されます。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>指定された displayable に適用される transform または transform のリスト。 <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">transform:</span></code> の後に ATL ブロックが続く形式で使用して、 displayable に適用される ATL transform を定義もできます。</p>
+</dd>
+</dl>
+<section id="if">
+<h4>If<a class="headerlink" href="#if" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメント (または if-elif-else ステートメント) には実行時に評価される 1 つ以上の条件を渡せられます。各条件は Displayable に関連付けられ、最初に True となる条件のものが表示されます。 True となる条件がなく、 <code class="docutils literal notranslate"><span class="pre">else</span></code> レイヤーがあれば、それが表示されます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントのより完全な例は次のようになります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">glasses</span> <span class="o">==</span> <span class="s2">"evil"</span><span class="p">:</span>
+    <span class="s2">"augustina_glasses_evil"</span>
+<span class="k">elif</span> <span class="n">glasses</span> <span class="o">==</span> <span class="s2">"normal"</span><span class="p">:</span>
+    <span class="s2">"augustina_glasses"</span>
+<span class="k">elif</span> <span class="n">glasses</span> <span class="o">==</span> <span class="s2">"funky"</span><span class="p">:</span>
+    <span class="s2">"augustina_glasses_clown"</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="s2">"augustina_nose_mark"</span>
+</pre></div>
+</div>
+<p>各節には displayable が与えられなければならず、前述の <code class="docutils literal notranslate"><span class="pre">image</span></code> 構文で出来ます。次のプロパティーも与えられます。 :</p>
+<dl class="simple">
+<dt><cite>when</cite></dt><dd><p>括弧内の <a class="reference internal" href="#when"><span class="std std-ref">When</span></a> 式。指定された場合、 layeredimage で呼び出される属性のセットが when 式を満たす場合にのみこの条件は表示されます。</p>
+</dd>
+<dt><a class="reference internal" href="transform_properties.html#id1"><span class="std std-ref">transform プロパティー</span></a></dt><dd><p>与えられれば、 Displayable に適用される transform を構築するのに使用されます。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>displayable に適用される transform または transform のリスト。 <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">transform:</span></code> の後に ATL ブロックが続く形式で使用して、 displayable に適用される ATL transform を定義もできます。</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントは <code class="docutils literal notranslate"><span class="pre">layerdimage</span></code> ステートメント実行時に <a class="reference internal" href="displayables.html#ConditionSwitch" title="ConditionSwitch"><code class="xref py py-func docutils literal notranslate"><span class="pre">ConditionSwitch()</span></code></a> に変換されます。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-layeredimage.predict_all">
+<span class="sig-name descname"><span class="pre">layeredimage.predict_all</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-layeredimage.predict_all" title="Link to this definition"> link</a></dt>
+<dd><p><cite>predict_all</cite> の値をレイヤー画像の <code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントで生成された ConditionSwitch に対して設定します。</p>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">predict_all</span></code> が True でなければ、レイヤー画像が表示されている、またはまさに表示されるときは <code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントの条件の変更は避け、予測不能な画像の読み込みを避けるべきです。これはめったに変更されない character のカスタマイズオプションでの使用を意図しています。</p>
+</section>
+</section>
+<section id="attribute">
+<h3>Attribute<a class="headerlink" href="#attribute" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">attribute</span></code> ステートメントは、指定の属性が使用されたときに表示にされる最終的な画像の一部となる Displayable を追加します。例えば前述の例では、 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">augustina</span> <span class="pre">dress</span></code> を呼び出すと、 "augustina_dress" が "augustina" 画像の一部として表示されます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">attribute</span></code> 節は属性名を受け取り、それは1つの単語(正確には画像名の要素の一つであり、 <a class="reference internal" href="language_basics.html#elements-of-statements"><span class="std std-ref">ステートメントの要素</span></a> 参照)です。さらに 2 つのキーワードも受け取れます。 <code class="docutils literal notranslate"><span class="pre">default</span></code> キーワードは同じグループの属性が呼ばれていなければデフォルトで与えられる属性であることを示します。 <code class="docutils literal notranslate"><span class="pre">null</span></code> キーワードはこの節が Displayable を所得しないようにます。これは場所を空けておくことや <cite>when</cite> や <cite>attribute_function</cite>, <a class="reference internal" href="config.html#var-config.adjust_attributes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.adjust_attributes</span></code></a>, <a class="reference internal" href="config.html#var-config.default_attribute_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_attribute_callbacks</span></code></a> を使用して表示する条件を構築するのに便利です。</p>
+<p>同じ属性名を複数の <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 節 ( および <code class="docutils literal notranslate"><span class="pre">auto</span></code> グループの一部としての自動定義の属性 ) で使用して、対応するすべての Dsiplayable を同時に表示できます ( <cite>when</cite> プロパティーでこれを調整出来ます)。</p>
+<p>Displayable を指定でき、前述の <code class="docutils literal notranslate"><span class="pre">image:</span></code> 構文も使えます。Displayable が明示的に指定されなければ、レイヤー画像名と(あれば)グループ、(あれば)グループまたは属性の variant,, 属性の組み合わせから算出されます。詳細は <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">pattern</span></a> を参照ください。</p>
+<p>attribute ステートメントは次のプロパティーを受け取ります :</p>
+<dl class="simple">
+<dt><cite>when</cite></dt><dd><p>括弧内の <a class="reference internal" href="#when"><span class="std std-ref">When</span></a> 式。指定された場合、 layeredimage で呼び出される属性のセットが when 式を満たす場合にのみこのレイヤーは表示されます。</p>
+</dd>
+<dt><a class="reference internal" href="transform_properties.html#id1"><span class="std std-ref">transform プロパティー</span></a></dt><dd><p>与えられれば、レイヤーに適用される transform を構築するのに使用されます。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>レイヤーに適用される transform または transform のリスト。 <code class="docutils literal notranslate"><span class="pre">at</span> <span class="pre">transform:</span></code> の後に ATL ブロックが続く形式で使用して、レイヤーに適用される ATL transform を定義もできます。</p>
+</dd>
+<dt><cite>variant</cite></dt><dd><p>その属性の displayable を検索するときに、属性名の前に (アンダースコア付きで) 付加される単語です。このプロパティーは、特定の displayable がなく、 variant を持つグループに既󠄂に属していない属性に対してのみ有効です。</p>
+</dd>
+</dl>
+<p><cite>when</cite> 節のテストは、 <a class="reference internal" href="displaying_images.html#concept-image"><span class="std std-ref">こちらで</span></a> 説明されているように、結果となる画像の属性のリストに基づいていますが、そのリストを変更は <strong>しません</strong></p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eileen</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">a</span>
+    <span class="k">attribute</span> <span class="n">b</span> <span class="k">default</span> <span class="n">when</span> <span class="k">not</span> <span class="n">a</span>
+    <span class="k">attribute</span> <span class="n">c</span> <span class="k">default</span> <span class="n">when</span> <span class="k">not</span> <span class="n">b</span>
+</pre></div>
+</div>
+<p>この例では <code class="docutils literal notranslate"><span class="pre">b</span></code> と <code class="docutils literal notranslate"><span class="pre">c</span></code> 属性が ( それらの <code class="docutils literal notranslate"><span class="pre">default</span></code> 節のために ) <em>常に</em> 属性リストにあります。 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">a</span></code> を呼び出すと、 <code class="docutils literal notranslate"><span class="pre">a</span></code> 属性が要求どおり表示され、 <code class="docutils literal notranslate"><span class="pre">b</span></code> 属性はその <code class="docutils literal notranslate"><span class="pre">when</span></code> プロパティーにより表示されません。しかし、表示されなくとも <code class="docutils literal notranslate"><span class="pre">b</span></code> 属性は属性リストにはまだ残っています。つまり <code class="docutils literal notranslate"><span class="pre">c</span></code> 属性はまだ表示されません。</p>
+</section>
+<section id="group">
+<h3>Group<a class="headerlink" href="#group" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">group</span></code> ステートメントは属性をグループ化し、相互に排他的にします。グループが <code class="docutils literal notranslate"><span class="pre">multiple</span></code> でない限り、属性 <cite>a</cite> と <cite>b</cite> が同じグループであるときに <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">a</span> <span class="pre">b</span></code> のように同時に両方の属性を含めるとエラーになります。同様に、属性 <cite>a</cite> を呼び出すと属性 <cite>b</cite> が非表示になり逆もしかりです。ただし、 <em>同じグループ内であっても</em> 複数の <code class="docutils literal notranslate"><span class="pre">attribute</span></code> 節に同じ名前が渡されてもよいので注意してください。その場合、それらは複数のスプライトを含む1つの属性として扱われます - 詳しくはこの章の最後で説明します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">group</span></code> ステートメントは名前を受け取ります。その名前はあまり使用されず、グループ内の属性のデフォルト名を生成するのに使われるのみです。</p>
+<p>グループ名 <code class="docutils literal notranslate"><span class="pre">multiple</span></code> は予約されており、それはグループを <code class="docutils literal notranslate"><span class="pre">multiple</span></code> にする特別な動作をします。その場合、ブロック内で宣言された属性に非排他性が適用されます。これは排他的ではない複数の属性を自動定義するグループや同じプロパティーを一度に属性のセットに適用するのに便利です。これは属性の1つに <code class="docutils literal notranslate"><span class="pre">default</span></code> キーワードが与えられていると衝突します。 <code class="docutils literal notranslate"><span class="pre">multiple</span></code> グループは他の通常のグループとかなり異なることに注意してください。通常のグループに当てはまることはほとんど当てはまりません。特に、それらは名前を持っていないものとして扱われます。</p>
+<p>名前の後に <code class="docutils literal notranslate"><span class="pre">auto</span></code> キーワードを続けられます。これがあるとそのグループのすべての属性が宣言された後、 Ren'Py は画像のリストをスキャンしてグループパターン( <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">下記</span></a> 参照)にマッチするものを探しますが、このとき layerdimage に渡された <code class="docutils literal notranslate"><span class="pre">format_function</span></code> は無視されます。見つかった画像は明示的に宣言された属性に対応する物を除いて、すべての画像がそのグループのブロック内で <code class="docutils literal notranslate"><span class="pre">attribute</span></code> ステートメントで宣言されたかのようにグループに追加されます。実践的なデモとして <a class="reference internal" href="#layeredimage-examples"><span class="std std-ref">例</span></a> を参照してください。</p>
+<p>これらの任意のキーワードに続いて、プロパティーはグループの最初の行で宣言できます。グループはプロパティーや属性を含むブロックも持てます。</p>
+<p>group ステートメントは <code class="docutils literal notranslate"><span class="pre">when</span></code> や <code class="docutils literal notranslate"><span class="pre">at</span></code> などのように、 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> プロパティーを受け取ります。グループに提供されたプロパティーは、属性自身の同じプロパティーに上書きされない限りそのグループ内の属性に渡されます。加えてグループに限定の 2 つのプロパティーがあります。</p>
+<dl class="simple">
+<dt><cite>variant</cite></dt><dd><p>これは <code class="docutils literal notranslate"><span class="pre">attribute</span></code> が取るプロパティと似ていますが、 グループ_と_その中の属性の両方に渡すことはできません。指定するならこれは単語である必要があります。存在する場合は、明示的に displayable が渡されていない属性の画像名を自動的に生成するための variant として使用され (詳細は <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">pattern</span></a> セクションを参照)、 <code class="docutils literal notranslate"><span class="pre">auto</span></code> グループで属性を自動的に定義するときに画像を検索するために使用されるパターンで使用されます (上記参照)。</p>
+</dd>
+<dt><cite>prefix</cite></dt><dd><p>指定されるなら、手動または自動で定義された属性名とアンダースコアで連結される接頭辞です。つまり prefix が <code class="docutils literal notranslate"><span class="pre">leftarm</span></code> で、属性名が <code class="docutils literal notranslate"><span class="pre">attribute</span> <span class="pre">hip</span></code> なら、 "show eileen leftarm_hip" でそれが表示されます。</p>
+</dd>
+</dl>
+<p>ある属性が複数のグループに属すこともでき、その場合、その属性は属するグループ内の他のすべての属性と排他的です。これは、例えば <cite>dress</cite> 属性の場合、表示されたときにトップとパンツの両方を非表示するのに便利です</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eileen</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">base</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">bottom</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">jeans</span> <span class="k">default</span>
+        <span class="k">attribute</span> <span class="n">dress</span> <span class="k">null</span>
+    <span class="k">group</span> <span class="n">top</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">shirt</span> <span class="k">default</span>
+        <span class="k">attribute</span> <span class="n">dress</span>
+</pre></div>
+</div>
+<p>同じレイヤー画像で同じ名前の <code class="docutils literal notranslate"><span class="pre">group</span></code> ブロックが定義されると、1つのグループの異なるパーツとして考慮されます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eileen</span> <span class="n">sitting</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">base</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">arms</span> <span class="na">variant</span> <span class="k">behind</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">on_hips</span>
+        <span class="k">attribute</span> <span class="n">on_knees</span>
+        <span class="k">attribute</span> <span class="n">mixed</span>
+    <span class="k">attribute</span> <span class="n">table</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">arms</span> <span class="na">variant</span> <span class="n">infront</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">on_table</span> <span class="k">default</span>
+        <span class="k">attribute</span> <span class="n">holding_margarita</span>
+        <span class="k">attribute</span> <span class="n">mixed</span>
+</pre></div>
+</div>
+<p>この例では、 <code class="docutils literal notranslate"><span class="pre">eileen_sitting_arms_behind_mixed.png</span></code> にはテーブルの後ろの左手があり、 <code class="docutils literal notranslate"><span class="pre">eileen_sitting_arms_infront_mixed.png</span></code> にはテーブルの上の右手があります。 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">sitting</span> <span class="pre">mixed</span></code> を呼び出すと、その二つの画像がそれぞれテーブルの後ろと前に同時に表示されます。同じブロックで宣言されていなくても、両方が同じグループなのでこの例では、 <cite>on_hips</cite> 属性は <cite>on_table</cite> 属性に対して排他的です。</p>
+</section>
+</section>
+<section id="when">
+<span id="id1"></span><h2>When<a class="headerlink" href="#when" title="Link to this heading"> link</a></h2>
+<p>when 式は、 layeredimage で現在アクティブな属性のセットに応じた真偽条件を表します。</p>
+<p>"and" キーワードと "or" キーワードで区切られた 1 つ以上の属性名で構成され、"not" で否定できます。括弧を使用して優先度を表せます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">always</span><span class="p">:</span>
+    <span class="s2">"eileen_red_dress"</span>
+    <span class="n">when</span> <span class="n">b</span> <span class="k">and</span> <span class="k">not</span> <span class="n">c</span>
+    <span class="c1"># the image will be shown when attribute b is active and attribute c is not</span>
+
+<span class="k">if</span> <span class="n">var</span><span class="p">:</span>
+    <span class="s2">"eileen_blue_ribbon"</span>
+    <span class="n">when</span> <span class="k">not</span> <span class="p">(</span><span class="n">a</span> <span class="k">or</span> <span class="n">b</span><span class="p">)</span>
+    <span class="c1"># the image will be shown when the var variable is true</span>
+    <span class="c1"># and neither attributes a nor b are active</span>
+
+<span class="k">attribute</span> <span class="n">a</span><span class="p">:</span>
+    <span class="s2">"eileen_a"</span>
+    <span class="n">when</span> <span class="n">b</span> <span class="k">or</span> <span class="n">e</span>
+    <span class="c1"># the image will be shown when attribute "a" is active</span>
+    <span class="c1"># and either attribute "b" or "e" are active</span>
+</pre></div>
+</div>
+<section id="deprecated-properties">
+<h3>非推奨のプロパティー<a class="headerlink" href="#deprecated-properties" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">always</span></code>, <code class="docutils literal notranslate"><span class="pre">if</span></code>, および <code class="docutils literal notranslate"><span class="pre">attribute</span></code> ステートメントの次の プロパティは非推奨ですが、 <code class="docutils literal notranslate"><span class="pre">when</span></code> 節の追加前に記述されたゲームにはあるかもしれません。これらはまだ機能しますが、 <code class="docutils literal notranslate"><span class="pre">when</span></code> が好ましいです。</p>
+<dl class="simple">
+<dt><cite>if_all</cite></dt><dd><p>属性の名前の文字列または文字列リストです。これがあれば、このレイヤーはそのすべての属性名が与えられなければ表示されません。</p>
+</dd>
+<dt><cite>if_any</cite></dt><dd><p>属性の名前の文字列または文字列リストです。これがあれば、このレイヤーはその属性名のどれかが与えられなければ表示されません。</p>
+</dd>
+<dt><cite>if_not</cite></dt><dd><p>属性の名の文字列または文字列リストです。これがあれば、このレイヤーはその属性名がすべて与えられなければ表示されます。</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">when</span></code> 構文に変換するには、次のように置き換えられます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">if_any</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]</span>
+<span class="n">if_all</span> <span class="p">[</span><span class="s2">"c"</span><span class="p">,</span> <span class="s2">"d"</span><span class="p">]</span>
+<span class="n">if_not</span> <span class="p">[</span><span class="s2">"e"</span><span class="p">,</span> <span class="s2">"f"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>より簡潔にすると:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">when</span> <span class="p">(</span><span class="n">a</span> <span class="k">or</span> <span class="n">b</span><span class="p">)</span> <span class="k">and</span> <span class="n">c</span> <span class="k">and</span> <span class="n">d</span> <span class="k">and</span> <span class="k">not</span> <span class="p">(</span><span class="n">e</span> <span class="k">or</span> <span class="n">f</span><span class="p">)</span><span class="o">.</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="pattern-and-format-function">
+<span id="layeredimage-pattern"></span><h2>パターンとフォーマット関数<a class="headerlink" href="#pattern-and-format-function" title="Link to this heading"> link</a></h2>
+<p>属性に明示的に画像が与えられていないときに属性に対する画像を探すのに使用されるパターンです。次で構成されます。 :</p>
+<ul class="simple">
+<li><p>スペースがアンダースコアで置換されたレイヤー画像名</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">multiple</span></code> グループでなければ、そのグループの名前です。</p></li>
+<li><p>あれば variant の名前</p></li>
+<li><p>属性の名前</p></li>
+</ul>
+<p>すべてはアンダースコアで結合されます。例えば、レイヤー画像 "augustina work" とグループ "eyes" があれば、これはパターン augustina_work_eyes_<cite>attribute</cite> にマッチする画像にマッチします。 <cite>variant</cite> が <cite>bule</cite> なら、パターン augustina_work_eyes_blue_<cite>attribute</cite> にマッチします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">augustina</span> <span class="n">work</span><span class="p">:</span>
+    <span class="k">group</span> <span class="n">eyes</span> <span class="na">variant</span> <span class="n">blue</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">closed</span>
+</pre></div>
+</div>
+<p>この例では、属性は画像 <code class="docutils literal notranslate"><span class="pre">"augustina_work_eyes_blue_closed"</span></code> にリンクされます。それにより <code class="file docutils literal notranslate"><span class="pre">augustina_work_eyes_blue_closed.png</span></code> の名前を持つ画像ファイルに名前解決されますが、例えば <a class="reference internal" href="displaying_images.html#image-statement"><span class="std std-ref">image ステートメント</span></a> を使用して明示的にも定義できます。</p>
+<p>フォーマット関数を使用してパターンの動作を変更できます。 <a class="reference internal" href="#layeredimage.format_function" title="layeredimage.format_function"><code class="xref py py-func docutils literal notranslate"><span class="pre">layeredimage.format_function()</span></code></a> 上述の動作を実装するために内部で使用されている関数です。自身のフォーマット関数で置き換えたいなら、これが何の引数をとるかを参照しましょう。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="layeredimage.format_function">
+<span class="sig-prename descclassname"><span class="pre">layeredimage.</span></span><span class="sig-name descname"><span class="pre">format_function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">what</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">variant</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">image_format</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#layeredimage.format_function" title="Link to this definition"> link</a></dt>
+<dd><p>これを呼び出して属性や条件を displayable の情報にフォーマットします。制作者によって置き換えられますが、新しい関数は未知のキーワード引数を無視するべきです。</p>
+<dl class="simple">
+<dt><cite>what</cite></dt><dd><p>フォーマットされるものを記述する文字列で、よりよいエラーメッセージを作成するために使用されます。</p>
+</dd>
+<dt><cite>name</cite></dt><dd><p>レイヤー画像の文字列です。</p>
+</dd>
+<dt><cite>group</cite></dt><dd><p>属性のグループで、 提供されないか条件内での使用なら None になります。</p>
+</dd>
+<dt><cite>variant</cite></dt><dd><p>グループへの variant 引数で、提供されなければ None です。</p>
+</dd>
+<dt><cite>attribute</cite></dt><dd><p>属性です。</p>
+</dd>
+<dt><cite>image</cite></dt><dd><p>displayable または文字列です。</p>
+</dd>
+<dt><cite>image_format</cite></dt><dd><p>LayerdImage の image_format 引数です。</p>
+</dd>
+</dl>
+<p><cite>image</cite> が None なら、 <cite>name</cite> と (あれば) <cite>group</cite>,(あれば)  <cite>variant</cite>, <cite>attribute</cite> がアンダースコアで結合され、 <cite>image</cite> の文字列になります。</p>
+<p><cite>images</cite> が文字列で <cite>image_format</cite> が None でなければ、 <cite>image</cite> は最終的な displayable を所得する文字列にフォーマットされます。</p>
+<p>つまり <cite>name</cite> が "eileen", <cite>group</cite> が "expression", <cite>attribute</cite> が "happy" なら、 <cite>image</cite> は "eileen_expression_happy" に設定されます。 <cite>image_format</cite> が "images/{image}.png" なら、Ren'Py が見つける最終的な画像は "images/eileen_expression_happy.png" です。ただしフォーマット引数なしでも同じ画像を見るので注意してください。</p>
+</dd></dl>
+
+<p>ただし、渡された <cite>format_function</cite> は <code class="docutils literal notranslate"><span class="pre">auto</span></code> グループがそれらの画像を検索する方法は変更しないことに注意してください。それらは常に正確に上述のパターンを使用します。</p>
+</section>
+<section id="proxying-layered-images">
+<h2>レイヤー画像のプロキシ<a class="headerlink" href="#proxying-layered-images" title="Link to this heading"> link</a></h2>
+<p>レイヤー画像を使い回して同じレイヤー画像を複数の場所で使用しなければならないときがあります。これは例えば、特定のレイヤー画像の transform を適用したバージョンを作成して、サイドイメージとして使用するためです。</p>
+<p><a class="reference internal" href="#LayeredImageProxy" title="LayeredImageProxy"><code class="xref py py-func docutils literal notranslate"><span class="pre">LayeredImageProxy()</span></code></a> オブジェクトでこれを行います。レイヤー画像を1つ受け取ってどこかに複製します。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">dupe</span> <span class="o">=</span> <span class="n">LayeredImageProxy</span><span class="p">(</span><span class="s2">"augustina"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>独立して表示出来る画像の複製を作成します。これはこのように transform を引数に受け取るのでサイドイメージを配置するのに便利です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="k">side</span> <span class="n">augustina</span> <span class="o">=</span> <span class="n">LayeredImageProxy</span><span class="p">(</span><span class="s2">"augustina"</span><span class="p">,</span> <span class="n">Transform</span><span class="p">(</span><span class="na">crop</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">362</span><span class="p">,</span> <span class="mi">362</span><span class="p">),</span> <span class="na">xoffset</span><span class="o">=-</span><span class="mi">80</span><span class="p">))</span>
+</pre></div>
+</div>
+<p>次の例の違いに注目してください。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">sepia_augustina_one</span> <span class="o">=</span> <span class="n">Transform</span><span class="p">(</span><span class="s2">"augustina"</span><span class="p">,</span> <span class="na">matrixcolor</span><span class="o">=</span><span class="n">SepiaMatrix</span><span class="p">())</span>
+<span class="k">image</span> <span class="n">sepia_augustina_two</span> <span class="o">=</span> <span class="n">LayeredImageProxy</span><span class="p">(</span><span class="s2">"augustina"</span><span class="p">,</span> <span class="n">Transform</span><span class="p">(</span><span class="na">matrixcolor</span><span class="o">=</span><span class="n">SepiaMatrix</span><span class="p">()))</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">sepia_augustina_one</span></code> はレイヤー画像 "augustina" の <em>デフォルトバージョン</em> のセピアバージョンであり、言い換えると表示されるものは属性を何も与えないときのものです。対照的に、 <code class="docutils literal notranslate"><span class="pre">sepia_augustina_two</span></code> は "augustina" が受け取るどの属性も受け取られ、それらにセピア調のエフェクトを適用します。元々次ができるとすると、</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">augustina</span> <span class="n">happy</span> <span class="n">eyes_blue</span> <span class="n">dress</span>
+</pre></div>
+</div>
+<p>このようになります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">sepia_augustina_one</span> <span class="n">happy</span> <span class="n">eyes_blue</span> <span class="n">dress</span>
+<span class="c1"># won't work, because Transform doesn't take attributes</span>
+
+<span class="k">show</span> <span class="n">sepia_augustina_two</span> <span class="n">happy</span> <span class="n">eyes_blue</span> <span class="n">dress</span>
+<span class="c1"># will work, and show "augustina happy eyes_blue dress" in sepia effect</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="LayeredImageProxy">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">LayeredImageProxy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transform</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#LayeredImageProxy" title="Link to this definition"> link</a></dt>
+<dd><p>これは画像のようなオブジェクトです。渡される属性を他のレイヤー画像に中継します。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>中継するレイヤー画像の名前の文字列です。</p>
+</dd>
+<dt><cite>transform</cite></dt><dd><p>与えるなら、中継先の画像に適用される transform または transform のリストです。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="selecting-attributes-to-display">
+<span id="attribute-selection-process"></span><h2>表示する属性の選択<a class="headerlink" href="#selecting-attributes-to-display" title="Link to this heading"> link</a></h2>
+<p>指定された <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show ステートメント</span></a> に続いて何が表示されるかにはいくつかの要素が影響します。どのような順番で何が起こるかをより明確にするために、このセクションでは show ステートメントから画面上の表示まで、一連の属性の一生を紹介します。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">show</span></code> ステートメントは画像タグに続いて最初の属性のセットを提供します。</p></li>
+<li><p><a class="reference internal" href="config.html#var-config.adjust_attributes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.adjust_attributes</span></code></a> 関数があり、その画像タグに一致すれば呼び出されて変更された可能性のある属性のセットを返します。そうであれば以前のセットは置き換えられ、忘れられます。</p></li>
+<li><p><a class="reference internal" href="config.html#var-config.default_attribute_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_attribute_callbacks</span></code></a> 関数があって、その実行条件が満たされていれば、呼び出されてそのセットに属性が追加される可能性があります。</p></li>
+</ul>
+<p>前述の段階はレイヤー画像に限定されません。この後の段階で Ren'Py はどの画像またはレイヤー画像が呼び出されて表示するか決定します。そのために、与えられた属性のセットは、 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show statement section</span></a> で説明されている動作で、1つの、そして唯一の定義された画像 ( または layeredimage, Live2D...) につながる必要があります。</p>
+<ul class="simple">
+<li><p>次に、提供された属性はレイヤー画像に定義された属性と結合され、先に表示されていた属性のいくつかは破棄され、他の属性は保存されます。認識されない属性はここで検出され、エラーが発生します。そのようなエラーが発生しなければ、新しい属性と捨てられなかった属性が renpyによってその画像タグに関連する属性のセットとして認識されます。この計算では排他性の制約の一部を考慮に入れていますが、すべてではありません。例えば、属性が同じ非 multiple グループにあることによる排他性はこの時点で発生しますが、<code class="docutils literal notranslate"><span class="pre">when</span></code> 節ではエラーは発生しません。そのため、このような節で否定された属性も renpy ではアクティブとみなされ、例えば、 if_x 節の条件が満たされなくなった時点で再度呼び出されなくとも表示されるようになるのです。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">attribute_function</span></code> がレイヤー画像に提供されている場合、残りの属性のセットで呼び出されます。これは潜在的に異なる可能性のある属性のセットを返します。</p></li>
+<li><p>このセットは、もう一度レイヤー画像の非排他性の制約に直面します。これが最終段階であり、残っている属性が表示されます。</p></li>
+</ul>
+</section>
+<section id="advice">
+<h2>アドバイス<a class="headerlink" href="#advice" title="Link to this heading"> link</a></h2>
+<p><strong>画像ファイル名ではアンダースコアを使用してください</strong></p>
+<p>デフォルトでは、 Ren'Py のレイヤー画像はアンダースコアで画像名をパーツに分割します。パーツ間にスペースがある画像の使用は魅力的かもしれませんが、後述の問題に発展しかねません。</p>
+<p>Ren'Py には既に表示されているものと正確に同じ名前の画像を表示するときは置き換えて表示するルールがあります。これにより定義したレイヤー画像ではなく、直接スプライトを表示する可能性があり、これはなにもない空間に目が浮かぶような妙な問題に繋がる可能性があります。</p>
+<p>各レイヤーがメインの画像と異なるタグを持てばこれは問題ではなくなります。</p>
+<p><strong>レイヤーの切り取りは不要です</strong></p>
+<p>Ren'Py は画像を RAM に読み込む前に、不透明なピクセルの矩形領域に切り取って画像を最適化します。つまり画像が適切に予測されれば、自分で画像を切り取ってもパフォーマンスや画像サイズは一般的にあまり改善しません。</p>
+<p><strong>レイヤー画像には実行時に変化するデータを使用するべきではありません</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントの条件を除いて、 <code class="docutils literal notranslate"><span class="pre">layeredimage</span></code> に記述されたすべての式はそのレイヤー画像が最初に定義される初期化時に評価されることに注意してください。これは例えば ATL transform や <a class="reference internal" href="config.html#var-config.adjust_attributes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.adjust_attributes</span></code></a>, <a class="reference internal" href="config.html#var-config.default_attribute_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_attribute_callbacks</span></code></a>, <code class="docutils literal notranslate"><span class="pre">attribute_function</span></code> の場合はその限りではなく、レイヤー画像定義時にのみ呼び出される <code class="docutils literal notranslate"><span class="pre">format_function</span></code> には当てはまります。</p>
+<p><strong>使用する構文を選んでください</strong></p>
+<p>あるスプライトが常に見えるようにしたければ <code class="docutils literal notranslate"><span class="pre">always</span></code> 節や <code class="docutils literal notranslate"><span class="pre">attribute</span> <span class="pre">x</span> <span class="pre">default</span></code> 構文を使用してください。 <code class="docutils literal notranslate"><span class="pre">always</span></code> は明示的な Displayable の提供を要求します( <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">pattern</span></a> を使用した自動的な属性は利用不能です)。一方 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> は "x" を属性名としてそのレイヤー画像で常にアクティブにします。</p>
+<p><code class="docutils literal notranslate"><span class="pre">show</span></code> ステートメントを使用してレイヤー画像に渡された属性にもとづいて表示したいなら、例えば <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">jeans</span></code> の代わりに <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">happy</span></code> など、 <code class="docutils literal notranslate"><span class="pre">attribute</span></code> ステートメントを <code class="docutils literal notranslate"><span class="pre">group</span></code> ブロックの内と外で (もしくは明示的に <code class="docutils literal notranslate"><span class="pre">auto</span></code> グループで定義して) 使用してください。</p>
+<p>python 変数や条件にもとづいて表示したいなら、 <code class="docutils literal notranslate"><span class="pre">if</span></code> ステートメントを使用してください。</p>
+<p>両方に基づかせたい ( 例えば <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">ribbon</span></code> が青と赤どちらのリボンを表示するかを変数に基づき、 <code class="docutils literal notranslate"><span class="pre">ribbon</span></code> 属性でリボンを表示するかを決めたい場合)は、すべてのバージョンを属性として定義し、 <a class="reference internal" href="config.html#var-config.adjust_attributes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.adjust_attributes</span></code></a> 関数を使用して調整してください。</p>
+</section>
+<section id="examples">
+<span id="layeredimage-examples"></span><h2>例<a class="headerlink" href="#examples" title="Link to this heading"> link</a></h2>
+<p><strong>パターンと自動グループ</strong></p>
+<p>images/ ディレクトリ ( またはそのサブディレクトリの1つ)に次のファイルがあり、次のコードを記述します :</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>francis_base.png
+francis_face_neutral.png
+francis_face_angry.png
+francis_face_happy.png
+francis_face_very_happy.png
+francis_face annoyed.png
+francis_supersad.png
+</pre></div>
+</div>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">francis</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">base</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">face</span> <span class="k">auto</span>
+        <span class="k">attribute</span> <span class="n">neutral</span> <span class="k">default</span>
+    <span class="k">attribute</span> <span class="n">supersad</span> <span class="k">image</span><span class="p">:</span>
+        <span class="s2">"#00c3"</span>
+        <span class="na">xysize</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">francis</span></code> レイヤー画像は <code class="docutils literal notranslate"><span class="pre">base</span></code> 属性をデフォルトとして宣言し、 <a class="reference internal" href="#layeredimage-pattern"><span class="std std-ref">パターン</span></a> を使用して(自動定義により)それを "francis_base" 画像に紐付けます。: レイヤー画像名("francis")、グループ名(ここではなし)、 variant 名(ここではなし)、属性名 ("base") がアンダースコアで分割されます。</p>
+<p>次に <code class="docutils literal notranslate"><span class="pre">face</span></code> グループで明示的な <code class="docutils literal notranslate"><span class="pre">neutral</span></code> 属性が "francis_face_neutral" 画像に紐付けられます。上記と同じパターンですが、ここではグループ名として "face" を属性名として "neutral" を使用します。</p>
+<p>すべての明示的な属性が画像を受け取ると、 <code class="docutils literal notranslate"><span class="pre">face</span></code> は <code class="docutils literal notranslate"><span class="pre">auto</span></code> であるので、既存の画像（自動定義されているかどうかは別として）がパターンにマッチするかどうかスキャンされます。ここでは、"francis_face_angry", "francis_face_happy", "francis_face_very_happy" の3つが検出されました。これらはそれぞれ、先ほどと同じパターンを使用して <code class="docutils literal notranslate"><span class="pre">angry</span></code>, <code class="docutils literal notranslate"><span class="pre">happy</span></code>, <code class="docutils literal notranslate"><span class="pre">very_happy</span></code> 属性と関連付けられます。しかし、"francis_face annoyed" 画像にはアンダースコアが必要なところにスペースが含まれているため、<code class="docutils literal notranslate"><span class="pre">annoyed</span></code> 属性は定義されません。</p>
+<p>最後に、 <code class="docutils literal notranslate"><span class="pre">supersad</span></code> 属性が宣言されますが、 displayable が明示的に指定されているため、パターンではマッチする画像を探しません。</p>
+<p>"francis_supersad" と "francis_face annoyed" 画像は Ren'Py の通常の <a class="reference internal" href="displaying_images.html#images-directory"><span class="std std-ref">プロトコル</span></a> の一環として、ファイル名から自動定義されますが、これらのスプライトはどのような属性やグループにもマッチされないため <code class="docutils literal notranslate"><span class="pre">francis</span></code> レイヤー画像には結局使用されません。</p>
+<p>見ての通り、パターンの使用により画像を属性に対応させ、自動グループによりコードを有意に省略できます。同じレイヤー画像をすべて明示的に宣言しようとすると、13 行必要になり、この構文により、スプライトの組み合わせの幾何学的な増加が可能になります(新しい顔をいくつか追加しても、コードを変更する必要がなくなります)。</p>
+<p><strong>動的な属性</strong></p>
+<p>こちらは(本章で述べたように)変数にもとづく属性を定義する例です</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eileen</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">base</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">outfit</span> <span class="k">auto</span>
+    <span class="k">group</span> <span class="n">ribbon</span> <span class="na">prefix</span> <span class="n">ribbon</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">red</span>
+        <span class="k">attribute</span> <span class="n">blue</span>
+
+<span class="k">default</span> <span class="n">eileen_ribbon_color</span> <span class="o">=</span> <span class="s2">"red"</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">eileen_adjuster</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>
+        <span class="n">atts</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
+        <span class="k">if</span> <span class="s2">"ribbon"</span> <span class="k">in</span> <span class="n">atts</span><span class="p">:</span>
+            <span class="n">atts</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"ribbon"</span><span class="p">)</span>
+            <span class="n">atts</span><span class="o">.</span><span class="k">add</span><span class="p">(</span><span class="s2">"ribbon_"</span> <span class="o">+</span> <span class="n">eileen_ribbon_color</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">names</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="o">*</span><span class="n">atts</span>
+
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">adjust_attributes</span><span class="p">[</span><span class="s2">"eileen"</span><span class="p">]</span> <span class="o">=</span> <span class="n">eileen_adjuster</span>
+</pre></div>
+</div>
+<p><strong>when を含むグループ</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">when</span></code> プロパティーにはグループ名を指定できないため、特定のグループ内の属性のいずれかが表示されるか、またはまったく表示されていない場合にのみ、特定のレイヤーは表示されます。ただし、まだ layeredimage 構文の他のさまざまなバーツを使用してそれを行う方法があります。</p>
+<p>グループにデフォルトの属性がなければ、デフォルトの <code class="docutils literal notranslate"><span class="pre">null</span></code> 属性を任意の名前で追加できます。これにより、グループの他の属性が表示されていなければ、その属性がアクティブ化され (ただし、何も表示されません)、また、グループの他の属性が非表示になったときにもアクティブ化されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">layeredimage</span> <span class="n">eliza</span><span class="p">:</span>
+    <span class="k">attribute</span> <span class="n">head_and_hair</span> <span class="k">default</span>
+    <span class="k">group</span> <span class="n">top</span> <span class="k">auto</span>
+    <span class="k">group</span> <span class="n">headtop</span> <span class="na">prefix</span> <span class="n">headtop</span><span class="p">:</span>
+        <span class="k">attribute</span> <span class="n">notop</span> <span class="k">null</span> <span class="k">default</span>
+        <span class="k">attribute</span> <span class="n">hat</span>
+        <span class="k">attribute</span> <span class="n">cap</span>
+    <span class="k">attribute</span> <span class="n">hair_patch</span> <span class="n">when</span> <span class="n">notop</span>
+</pre></div>
+</div>
+<p>ここで、hair_patch 属性は、 Eliza の髪を隠す帽子がない場合のみ、彼女の最上位レイヤー(例えば彼女の肩)より上に Eliza の髪の毛をより多く表示します。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="matrixcolor.html" class="btn btn-neutral float-left" title="Matrixcolor" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="3dstage.html" class="btn btn-neutral float-right" title="3D ステージ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

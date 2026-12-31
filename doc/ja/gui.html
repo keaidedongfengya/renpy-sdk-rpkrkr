@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUI カスタマイズガイド — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../gui.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="言語の基本" href="language_basics.html">
+    <link rel="prev" title="クイックスタート" href="quickstart.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">GUI カスタマイズガイド</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#simple-gui-customization">簡単な GUI のカスタマイズ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#change-size-and-colors">サイズと色の変更</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#options-rpy">Options.rpy</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game-and-main-menu-background-images">ゲーム、メインメニュー背景画像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#window-icon">Window Icon</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#intermediate-gui-customization">中級 GUI カスタマイズ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dialogue">台詞</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choice-menus">選択肢</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overlay-images">オーバーレイ画像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#colors-fonts-and-font-sizes">色、フォント、サイズ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#borders">Borders</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#buttons">Buttons</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#save-slot-buttons">セーブスロットボタン</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sliders">スライダー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scrollbars">スクロールバー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bars">バー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#skip-and-notify">スキップと通知</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dialogue-continued">台詞</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#textbox">テキストボックス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#name-and-namebox">名前とネームボックス</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id1">台詞</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#examples">例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#history">ヒストリー</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl">NVL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text">テキスト</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#translation-and-gui-variables">翻訳と GUI 変化</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-customization">高度なカスタマイズ</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#styles">スタイル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#screens-navigation">ナビゲーションスクリーン</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#screens-game-menu">ゲームメニュースクリーン</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#screens-click-to-continue">クリック待ちスクリーン</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#total-gui-replacement">完全な GUI 置き換え</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">こちらも参照してください。</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#incompatible-gui-changes">非互換の GUI の変更</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">6.99.12.3</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../gui.html">English</a> <a lang="zh-CN" href="../zh-CN/gui.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/gui.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">GUI カスタマイズガイド</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/gui.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../gui.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="gui-customization-guide">
+<span id="gui"></span><h1>GUI カスタマイズガイド<a class="headerlink" href="#gui-customization-guide" title="Link to this heading"> link</a></h1>
+<p>Ren'Py の GUI はデフォルトでも魅力的 (そうであることを望みます) ですが、かなりカスタマイズ可能であり、必要ならば完全に置き換えられます。 このページでは簡単なものから中級レベルのものまで GUI カスタマイズの方法を説明します。</p>
+<p>さらに高度なカスタマイズはドキュメントの <a class="reference internal" href="style.html"><span class="doc">スタイル</span></a> ( <a class="reference internal" href="style_properties.html"><span class="doc">スタイルプロパティー</span></a> のリストを含む) や <a class="reference internal" href="screens.html"><span class="doc">スクリーン</span></a> ( <a class="reference internal" href="screen_actions.html"><span class="doc">アクション</span></a> と <a class="reference internal" href="screen_special.html"><span class="doc">特別な名前のスクリーン</span></a> を含む ) を参照してください。</p>
+<p>ここでは ( <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> ファイルにある) 新しい形式の Ren'Py GUI の使用を前提とします。 ( <code class="file docutils literal notranslate"><span class="pre">screens.rpy</span></code> を使用する) 以前の GUI は、このガイドでは高度な GUI カスタマイズとして扱います。</p>
+<section id="simple-gui-customization">
+<h2>簡単な GUI のカスタマイズ<a class="headerlink" href="#simple-gui-customization" title="Link to this heading"> link</a></h2>
+<p>最も単純なものを除いて、すべてのビジュアルノベルに影響する GUI カスタマイズが少数あります。これらのカスタマイズでは <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> を編集する必要はありません。これらのカスタマイズは GUI を変更しますが、その外観を劇的に変化させはしません。</p>
+<section id="change-size-and-colors">
+<h3>サイズと色の変更<a class="headerlink" href="#change-size-and-colors" title="Link to this heading"> link</a></h3>
+<p>GUI の最も簡単な変更は GUI の色とサイズの変更です。 Ren'Py はプロジェウト作成時にユーザーにこれらを決めるよう促しますが、ランチャーの "Change/Update GUI(GUIの変更と更新)" からも変更出来ます。</p>
+<p>ランチャーから GUI を変更するとき、 Ren'Py は単にランチャーを変更したいのか、 gui.rpy を更新するかを尋ねます。どちらの選択肢もほとんどの画像ファイルを上書きし、 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> の更新はそのファイルの変更を失わせます。</p>
+<p>このため、他のどのカスタマイズより先にこれをするべきです。</p>
+<p>Ren'Py はプロジェクトのデフォルト解像度と使用するカラースチームを選択するよう求めます。一旦選択すると GUI を選択に合わせて更新します。</p>
+</section>
+<section id="options-rpy">
+<h3>Options.rpy<a class="headerlink" href="#options-rpy" title="Link to this heading"> link</a></h3>
+<p><code class="file docutils literal notranslate"><span class="pre">options.rpy</span></code> には GUI に使用されるいくつもの変数があります。</p>
+<dl class="simple">
+<dt><a class="reference internal" href="config.html#var-config.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.name</span></code></a></dt><dd><p>ゲームのタイトルです。これはウィンドウタイトルや他のゲームタイトルを必要とする GUI で使用されます。</p>
+</dd>
+<dt><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.show_name</span></code></dt><dd><p>メインメニューのタイトルとバージョンナンバーを非表示にするなら、これを False にしてください(タイトルは メインメニュー画像に焼き込まれます)。</p>
+</dd>
+<dt><a class="reference internal" href="config.html#var-config.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.version</span></code></a></dt><dd><p>ゲームのバージョンを与える文字列です。これはデフォルト GUI の様々な場所でユーザーに表示されます。そのほかにもエラーメッセージや traceback にも使用されます。</p>
+</dd>
+<dt><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.about</span></code></dt><dd><p>about スクリーンに表示される追加のテキストです。複数行のクレジットが欲しければ、\n\nを使用して段落を分けられます。</p>
+</dd>
+</dl>
+<p>こちらは、これらの定義の例です</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s1">'Old School High School'</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">show_name</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">version</span> <span class="o">=</span> <span class="s2">"1.0"</span>
+
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">about</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Created by PyTom.</span><span class="se">\n\n</span><span class="s2">High school backgrounds by Mugenjohncel."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>トリプルクウォートを使用して gui.about を定義すると行末がそのま反映され便利です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">about</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"""</span><span class="se">\</span>
+<span class="s2">Created by PyTom.</span>
+
+<span class="s2">High school backgrounds by Mugenjohncel."""</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="game-and-main-menu-background-images">
+<h3>ゲーム、メインメニュー背景画像<a class="headerlink" href="#game-and-main-menu-background-images" title="Link to this heading"> link</a></h3>
+<p>GUI に使用される画像は game/gui ディレクトリーで見付けられます。ランチャーの "Open Directory: gui" を選択すると開けます。以下は関連するファイルです :</p>
+<dl class="simple">
+<dt>gui/main_menu.png</dt><dd><p>メインメニューのすべてのスクリーンで背景に使用される画像ファイル</p>
+</dd>
+<dt>gui/game_menu.png</dt><dd><p>ゲームメニューのすべてのスクリーンで背景に使用される画像ファイル</p>
+</dd>
+</dl>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="_images/easy_main_menu.jpg"><img alt="_images/easy_main_menu.jpg" src="_images/easy_main_menu.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/main_menu.png</span></code> を置き換えただけのメインメニューです。</span><a class="headerlink" href="#id3" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="_images/easy_game_menu.jpg"><img alt="_images/easy_game_menu.jpg" src="_images/easy_game_menu.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">about スクリーンはゲームメニュー(背景に <code class="file docutils literal notranslate"><span class="pre">gui/game_menu.png</span></code> を使用)やメインメニュー(背景に <code class="file docutils literal notranslate"><span class="pre">gui/main_menu.png</span></code> を使用)の一部です。共に同じ画像を設定できます。</span><a class="headerlink" href="#id4" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="window-icon">
+<h3>ウィンドウのアイコン<a class="headerlink" href="#window-icon" title="Link to this heading"> link</a></h3>
+<p>ウィンドウアイコンはアプリケーション起動で(ウィンドウズのタスクバーやマックのドックのような場所に)表示されるアイコンです。</p>
+<p>ウィンドウアイコンは <code class="file docutils literal notranslate"><span class="pre">gui/window_icon.png</span></code> の置き換えで変更可能です。</p>
+<p>これはゲーム起動で使用されるアイコンのみを変更することに注意してください。ウォンドウズの .exe や マックの app に使用されるアイコンを変更するには、  <a class="reference internal" href="build.html#special-files"><span class="std std-ref">build documentation</span></a> を参照してください。</p>
+</section>
+</section>
+<section id="intermediate-gui-customization">
+<h2>中級 GUI カスタマイズ<a class="headerlink" href="#intermediate-gui-customization" title="Link to this heading"> link</a></h2>
+<p>次に、中級レベルの GUI カスタマイズを示します。中級では、ゲームに使用される色とフォント、画像を変更できます。一般的に中級カスタマイズは同じ場所にボタンやバーがあるほとんど同じスクリーンを保ちますが、新しい機能を追加するスクリーンの修正も可能です。</p>
+<p>これらの変更の多くは <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> の変数の編集を含みます。例えば、セリフのフォントサイズを大きくするには次の行を見付け</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">22</span>
+</pre></div>
+</div>
+<p>例えば以下のように変更します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">20</span>
+</pre></div>
+</div>
+<p>デフォルト値がドキュメントと違うはことよくあるので注意してください。デフォルト値は選択したゲームのサイズや色によって変更され、このファイルの値は広大な GUI カスタマイズの1例です。知りたい定義と変数で <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> を検索するのがベストです(例 <code class="docutils literal notranslate"><span class="pre">define</span> <span class="pre">gui.font_size</span></code>) 。</p>
+<p>下記の調整のいくつかは、部分的または完全に画像ファイルに影響します。そのためランチャーから "Change GUI" を選択して、画像ファイルを再生成して更新するまで変更は影響しません( これによってすでに変更した画像ファイルが上書きされることに気を付けてください)。</p>
+<p>この方法で <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> をカスタマイズする前にゲームを完成させるとよいでしょう。 古い <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> は新しい Ren'Py で動作しますが、新しい <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> には古いバージョンに欠けている機能と修正があるでしょう。最初にカスタマイズをすると、そのような改善の利点を利用するのが難しくなります。</p>
+<section id="dialogue">
+<h3>台詞<a class="headerlink" href="#dialogue" title="Link to this heading"> link</a></h3>
+<p>台詞がプレイヤーにどう表示されるかを変更する、比較的簡単なカスタマイズがいくつかあります。一つ目はテキストボックスの変更です。</p>
+<dl class="simple">
+<dt>gui/textbox.png</dt><dd><p>テキストウィンドウの背景画像で、say スクリーンの一部として表示されます。これはゲームの最大幅であるべきですが、テキストは中央の 60% にのみ表示され、20% は両サイドの境界になります。</p>
+</dd>
+</dl>
+<p>さらに、台詞を変更するいくつかの変数があります。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.text_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.text_color</span></span> <span class="pre">=</span> <span class="pre">"#402000"</span><a class="headerlink" href="#var-gui.text_color" title="Link to this definition"> link</a></dt>
+<dd><p>台詞の色を変更します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.text_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.text_font</span></span> <span class="pre">=</span> <span class="pre">"ArchitectsDaughter.ttf"</span><a class="headerlink" href="#var-gui.text_font" title="Link to this definition"> link</a></dt>
+<dd><p>台詞、選択肢、入力、その他ゲーム内テキストのフォントを設定します。フォントファイルはゲームディレクトリ内にあるべきです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.text_size</span></span> <span class="pre">=</span> <span class="pre">33</span><a class="headerlink" href="#var-gui.text_size" title="Link to this definition"> link</a></dt>
+<dd><p>台詞のサイズを設定します。これは割り当てられた空間に選択したフォントがフィットするよう調整する必要があります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.name_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.name_text_size</span></span> <span class="pre">=</span> <span class="pre">45</span><a class="headerlink" href="#var-gui.name_text_size" title="Link to this definition"> link</a></dt>
+<dd><p>キャラクター名のサイズを設定します。</p>
+</dd></dl>
+
+<p>デフォルトでは、キャラクター名はアクセントカラーを使用します。色はキャラクター定義時に簡単に変更できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#104010"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="_images/textbox.png"><img alt="_images/textbox.png" src="_images/textbox.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">テキストボックス画像の例</span><a class="headerlink" href="#id5" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="_images/easy_say_screen.jpg"><img alt="_images/easy_say_screen.jpg" src="_images/easy_say_screen.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">テキストボックス画像と上述の様々な変数によってカスタマイズされた台詞</span><a class="headerlink" href="#id6" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="choice-menus">
+<h3>選択肢<a class="headerlink" href="#choice-menus" title="Link to this heading"> link</a></h3>
+<p>choice スクリーンはプレイヤーに選択肢を表示するために menu ステートメントで使用されます。比較的簡単に choice スクリーンをカスタマイズするいくつかの方法があります。一つ目は二つの画像ファイルです :</p>
+<dl class="simple">
+<dt>gui/button/choice_idle_background.png</dt><dd><p>フォーカスされていない選択肢ボタンの背景に使用されます。</p>
+</dd>
+<dt>gui/button/choice_hover_background.png</dt><dd><p>フォーカスされた選択肢ボタンの背景に使用されます。</p>
+</dd>
+</dl>
+<p>デフォルトでは、テキストはこれら画像の中央 75% に配置されます。選択肢ボタンテキストの色を変更する変数もいくつかあります。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.choice_button_text_idle_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.choice_button_text_idle_color</span></span> <span class="pre">=</span> <span class="pre">'#888888'</span><a class="headerlink" href="#var-gui.choice_button_text_idle_color" title="Link to this definition"> link</a></dt>
+<dd><p>フォーカスされていない選択肢ボタンテキストの色です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.choice_button_text_hover_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.choice_button_text_hover_color</span></span> <span class="pre">=</span> <span class="pre">'#0066cc'</span><a class="headerlink" href="#var-gui.choice_button_text_hover_color" title="Link to this definition"> link</a></dt>
+<dd><p>フォーカスされた選択肢ボタンテキストの色です。</p>
+</dd></dl>
+
+<p>画像サイズを変更する必要がない単純なカスタマイズには、これらで十分なはずです。さらに複雑なカスタマイズには後述のボタンの項をチェックしてください。</p>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="_images/choice_idle_background.png"><img alt="_images/choice_idle_background.png" src="_images/choice_idle_background.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/idle_background.png</span></code> 画像の例。</span><a class="headerlink" href="#id7" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="_images/choice_hover_background.png"><img alt="_images/choice_hover_background.png" src="_images/choice_hover_background.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/choice_hover_background.png</span></code> 画像の例。</span><a class="headerlink" href="#id8" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="_images/easy_choice_screen.jpg"><img alt="_images/easy_choice_screen.jpg" src="_images/easy_choice_screen.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">上述の画像と変数を使用してカスタマイズした choice スクリーンの例</span><a class="headerlink" href="#id9" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="overlay-images">
+<h3>オーバーレイ画像<a class="headerlink" href="#overlay-images" title="Link to this heading"> link</a></h3>
+<p>オーバーレイ画像のペアもあります。これらは背景画像を暗く、または明るくして他のユーザーインターフェースを読み易くします。これらの画像は overlay ディレクトリーにあります。</p>
+<dl class="simple">
+<dt>gui/overlay/main_menu.png</dt><dd><p>オーバーレイはメインメニュースクリーンで使用されます。</p>
+</dd>
+<dt>gui/overlay/game_menu.png</dt><dd><p>ロード、セーブ、設定、アバウト、ヘルプのようなゲームメニュースクリーンで使用されるオーバーレイです。このオーバーレイは該当のスクリーンで選択され、メインメニューでも使用されます。</p>
+</dd>
+<dt>gui/overlay/confirm.png</dt><dd><p>confirm スクリーンで、背景を暗くするのに使用されるオーバーレイです。</p>
+</dd>
+</dl>
+<p>こちらはオーバーレイ画像の例で、オーバーレイ画像を追加したゲームの外観です。</p>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="_images/main_menu.png"><img alt="_images/main_menu.png" src="_images/main_menu.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/overlay/main_menu.png</span></code> 画像の例。</span><a class="headerlink" href="#id10" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="_images/game_menu.png"><img alt="_images/game_menu.png" src="_images/game_menu.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/overlay/game_menu.png</span></code> 画像の例</span><a class="headerlink" href="#id11" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="_images/overlay_main_menu.jpg"><img alt="_images/overlay_main_menu.jpg" src="_images/overlay_main_menu.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">オーバーレイ変更後のメインメニューです。</span><a class="headerlink" href="#id12" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id13">
+<a class="reference internal image-reference" href="_images/overlay_game_menu.jpg"><img alt="_images/overlay_game_menu.jpg" src="_images/overlay_game_menu.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">オーバーレイ変更後のゲームメニュー</span><a class="headerlink" href="#id13" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="colors-fonts-and-font-sizes">
+<h3>色、フォント、サイズ<a class="headerlink" href="#colors-fonts-and-font-sizes" title="Link to this heading"> link</a></h3>
+<p>テキストの色、フォント、サイズを変更する GUI 変数がいくつかあります。</p>
+<p>これらの変数には通常、ウェブブラウザーと同様に "#rrggbb" 形式の 16 進数のカラーコードを指定します。アルファ成分も指定する場合は "#rrggbbaa" を使います。たとえば "#663399" は <a href="http://www.economist.com/blogs/babbage/2014/06/digital-remembrance" style="text-decoration: none; color: rebeccapurple">purple</a> の一色です。HTML カラーコードを作るには <a href="http://htmlcolorcodes.com/color-picker/">this one</a> のようなオンラインツールを使えます。</p><p>ドキュメントで上述された <a class="reference internal" href="#var-gui.text_color"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.text_color</span></code></a> や <code class="xref std std-var docutils literal notranslate"><span class="pre">gui.choice_idle_color</span></code>, <code class="xref std std-var docutils literal notranslate"><span class="pre">gui.choice_hover_color</span></code> に加えて、以下の変数があります。 :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.accent_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.accent_color</span></span> <span class="pre">=</span> <span class="pre">'#000060'</span><a class="headerlink" href="#var-gui.accent_color" title="Link to this definition"> link</a></dt>
+<dd><p>タイトルやラベルを含む、GUI の多くの場所で使用されるアクセントカラーです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.idle_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.idle_color</span></span> <span class="pre">=</span> <span class="pre">'#606060'</span><a class="headerlink" href="#var-gui.idle_color" title="Link to this definition"> link</a></dt>
+<dd><p>フォーカスまたは選択されていないときに、ほとんどのボタンに使用される色です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.idle_small_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.idle_small_color</span></span> <span class="pre">=</span> <span class="pre">'#404040'</span><a class="headerlink" href="#var-gui.idle_small_color" title="Link to this definition"> link</a></dt>
+<dd><p>非フォーカス時の ( セーブスロットのデータや名前、クイックメニューボタンのような) スモールテキストに使用される色です。この色にはより小さなフォントサイズを補強するため、 idle_color より少し明るいか暗い色がよく使用されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.hover_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.hover_color</span></span> <span class="pre">=</span> <span class="pre">'#3284d6'</span><a class="headerlink" href="#var-gui.hover_color" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンのテキストやスライダーやスクロールバーのつまみのような GUI 要素がフォーカスされているとき使用される色です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.selected_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.selected_color</span></span> <span class="pre">=</span> <span class="pre">'#555555'</span><a class="headerlink" href="#var-gui.selected_color" title="Link to this definition"> link</a></dt>
+<dd><p>選択されたボタンのテキストに使用される色です(これは hover や idle の色より優先度が高いです)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.insensitive_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.insensitive_color</span></span> <span class="pre">=</span> <span class="pre">'#8888887f'</span><a class="headerlink" href="#var-gui.insensitive_color" title="Link to this definition"> link</a></dt>
+<dd><p>ユーザーの入力が無効なボタンのテキストに使用される色です(例: ロールバックができないときのロールバックボタン)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.interface_text_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.interface_text_color</span></span> <span class="pre">=</span> <span class="pre">'#404040'</span><a class="headerlink" href="#var-gui.interface_text_color" title="Link to this definition"> link</a></dt>
+<dd><p>help や about スクリーンのようなゲームインターフェースの静的テキストに使用される色です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.muted_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.muted_color</span></span> <span class="pre">=</span> <span class="pre">'#6080d0'</span><a class="headerlink" href="#var-gui.muted_color" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.hover_muted_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.hover_muted_color</span></span> <span class="pre">=</span> <span class="pre">'#8080f0'</span><a class="headerlink" href="#var-gui.hover_muted_color" title="Link to this definition"> link</a></dt>
+<dd><p>値や表示位置を表さない無効なバーやスクロールバー、スライダーに使用されるカラーです(これらは画像生成時のみ使用され、ランチャーで画像が再生成するまでは効果がありません)。</p>
+</dd></dl>
+
+<p><a class="reference internal" href="#var-gui.text_font"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.text_font</span></code></a> に加えて、以下の変数でテキストに使用するフォントを選択します。これらのフォントは game ディレクトリに配置されるべきです。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.interface_text_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.interface_text_font</span></span> <span class="pre">=</span> <span class="pre">"ArchitectsDaughter.ttf"</span><a class="headerlink" href="#var-gui.interface_text_font" title="Link to this definition"> link</a></dt>
+<dd><p>メインメニューやゲームメニュー、ボタンのようなユーザーインターフェースに使用されるテキストのフォントです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.system_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.system_font</span></span> <span class="pre">=</span> <span class="pre">"DejaVuSans.ttf"</span><a class="headerlink" href="#var-gui.system_font" title="Link to this definition"> link</a></dt>
+<dd><p>例外メッセージや shift+A のアクセシビリティーメニューのようなシステムテキストに使われるフォントです。これは ASCII とそのゲームが翻訳された言語の両方を扱えるべきです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.glyph_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.glyph_font</span></span> <span class="pre">=</span> <span class="pre">"DejaVuSans.ttf"</span><a class="headerlink" href="#var-gui.glyph_font" title="Link to this definition"> link</a></dt>
+<dd><p>スキップインディケーターの矢印のような特定の標識に使用されるフォントです。 DejaVuSans はこれらの標識のデフォルトで、自動的に Ren'Py のゲームに含まれます。</p>
+</dd></dl>
+
+<p><a class="reference internal" href="#var-gui.text_size"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.text_size</span></code></a> や <a class="reference internal" href="#var-gui.name_text_size"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.name_text_size</span></code></a> に加えて、以下の変数がテキストサイズを制御します。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.interface_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.interface_text_size</span></span> <span class="pre">=</span> <span class="pre">36</span><a class="headerlink" href="#var-gui.interface_text_size" title="Link to this definition"> link</a></dt>
+<dd><p>ユーザーインターフェースの静的なテキストのサイズで、ボタンテキストのデフォルトサイズでもあります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.label_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.label_text_size</span></span> <span class="pre">=</span> <span class="pre">45</span><a class="headerlink" href="#var-gui.label_text_size" title="Link to this definition"> link</a></dt>
+<dd><p>ユーザーインターフェースのセクションラベルのサイズです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.notify_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.notify_text_size</span></span> <span class="pre">=</span> <span class="pre">24</span><a class="headerlink" href="#var-gui.notify_text_size" title="Link to this definition"> link</a></dt>
+<dd><p>通知テキストのサイズです</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.title_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.title_text_size</span></span> <span class="pre">=</span> <span class="pre">75</span><a class="headerlink" href="#var-gui.title_text_size" title="Link to this definition"> link</a></dt>
+<dd><p>ゲームタイトルのサイズです。</p>
+</dd></dl>
+
+<figure class="align-default" id="id14">
+<a class="reference internal image-reference" href="_images/text.jpg"><img alt="_images/text.jpg" src="_images/text.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">テキストの色、フォント、サイズのカスタマイズ後のゲームメニューです。</span><a class="headerlink" href="#id14" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="borders">
+<h3>Borders<a class="headerlink" href="#borders" title="Link to this heading"> link</a></h3>
+<p>ボタンやバーのような、 Border オブジェクトを使用して設定される拡大可能な背景を持つ GUI 要素がいくつかあります。どのようにボタンやバーをカスタマイズするかを語る前に、これがどのように働くかを語ります。</p>
+<p>Borders は <a class="reference internal" href="displayables.html#Frame" title="Frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">Frame()</span></code></a> displayable に指定されます。 フレームは一つの画像を受け取ってそれを四隅と四つの側面、中央の九つのパーツに分けます。隅は常に同じサイズのままで、左右両サイドは縦に伸ばされ、上下端は横に伸ばされ、中央は両方向に伸ばされます。</p>
+<p>Borders オブジェクトは左上右下の順に各境界のサイズを指定します。以下のボーダー画像が :</p>
+<img alt="_images/borders.png" src="_images/borders.png">
+<p>次の Borders で使用されると</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">Borders</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>結果は次の通りです。</p>
+<img alt="_images/borders1.png" src="_images/borders1.png">
+<p>Child はサイズを変えるので、背景として使用できます。</p>
+<p>Border オブジェクトには child をボーダーに重ねられるネガティブパディングを含むパディングも指定できます。例えば、これらの Borders は</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">Borders</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>child に両サイドと重なることを許可します。この重なりにより、Borders 自身のスペースが狭くなり、結果が小さくなるので注意してください。</p>
+<img alt="_images/borders2.png" src="_images/borders2.png">
+<p>Borders はスケーリングではなくタイリング ( 拡大縮小ではなくタイルのように敷き詰める ) でも使用できます。これは変数で指定され、次の結果となります。</p>
+<img alt="_images/borders3.png" src="_images/borders3.png">
+<p>これらの例の画像は、何が起きるかを示すために少し歪ですが、実際はこのシステムはかなりよい結果になります。これは Frame displayable がフレームウィンドウの背景として使用された場合です。</p>
+<p>これらのフレームウィンドウは二つの方法でカスタマイズできます。一つ目は背景画像ファイルの変更です。 :</p>
+<dl class="simple">
+<dt>gui/frame.png</dt><dd><p>フレームウィンドウの背景として使用される画像です。</p>
+</dd>
+</dl>
+<p>二つ目は設定変数によるものです。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.frame_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.frame_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(15,</span> <span class="pre">15,</span> <span class="pre">15,</span> <span class="pre">15)</span><a class="headerlink" href="#var-gui.frame_borders" title="Link to this definition"> link</a></dt>
+<dd><p>Borders がフレームウィンドウに適用されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.confirm_frame_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.confirm_frame_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(60,</span> <span class="pre">60,</span> <span class="pre">60,</span> <span class="pre">60)</span><a class="headerlink" href="#var-gui.confirm_frame_borders" title="Link to this definition"> link</a></dt>
+<dd><p>Borders が confirm スクリーンのフレームに使用されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.frame_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.frame_tile</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-gui.frame_tile" title="Link to this definition"> link</a></dt>
+<dd><p>True、 なら confirm スクリーンのサイドと中央はタイリングされます。False なら、スケーリングされます。</p>
+</dd></dl>
+
+<figure class="align-default" id="id15">
+<a class="reference internal image-reference" href="_images/frame.png"><img alt="_images/frame.png" src="_images/frame.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/frame.png</span></code> 画像の例です。</span><a class="headerlink" href="#id15" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id16">
+<a class="reference internal image-reference" href="_images/frame_confirm.jpg"><img alt="_images/frame_confirm.jpg" src="_images/frame_confirm.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">上記のカスタマイズ後の confirm スクリーンです。</span><a class="headerlink" href="#id16" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="buttons">
+<h3>Buttons<a class="headerlink" href="#buttons" title="Link to this heading"> link</a></h3>
+<p>Ren'Py のユーザーインターフェースには多くのボタンがあり、ボタンは様々なサイズと目的で使用されます。以下は様々な種類のボタンです。 :</p>
+<dl class="simple">
+<dt>button</dt><dd><p>基本的なボタン ユーザーインターフェースのナビゲーションで使用されます。</p>
+</dd>
+<dt>choice_button</dt><dd><p>選択肢の選択肢ボタンに使用されます。</p>
+</dd>
+<dt>quick_button</dt><dd><p>ゲームメニューに迅速にアクセスできるよう、ゲーム中に表示されるボタンです。</p>
+</dd>
+<dt>navigation_button</dt><dd><p>main, game スクリーンで使用されるボタンで、ゲームを開始します。</p>
+</dd>
+<dt>page_button</dt><dd><p>load, save スクリーンでページを切り替えるためのボタンです</p>
+</dd>
+<dt>slot_button</dt><dd><p>サムネイルとセーブ時間、任意のセーブ名を含んだファイルスロットを表示するボタンです。詳しくは後述します。</p>
+</dd>
+<dt>radio_button</dt><dd><p>preferences スクリーンで複数の選択肢を設定するボタンです。</p>
+</dd>
+<dt>check_button</dt><dd><p>preferences スクリーンで設定をトグルするボタンです。</p>
+</dd>
+<dt>test_button</dt><dd><p>preferences スクリーンで音声をテスト再生するボタンです。これは水平スライダーと同じ高さであるべきです。</p>
+</dd>
+<dt>help_button</dt><dd><p>プレイヤーがヘルプを求めるときのボタンです。</p>
+</dd>
+<dt>confirm_button</dt><dd><p>confirm スクリーンで yes または no を選択するボタンです。</p>
+</dd>
+<dt>nvl_button</dt><dd><p>NVL モードで選択肢に使用するボタンです。</p>
+</dd>
+</dl>
+<p>以下の画像ファイルがあると、ボタンの背景を設定するために使用されます。</p>
+<dl class="simple">
+<dt>gui/button/idle_background.png</dt><dd><p>フォーカスされてないときのボタン背景の画像です。</p>
+</dd>
+<dt>gui/button/hover_background.png</dt><dd><p>フォーカスされているときのボタン背景の画像です。</p>
+</dd>
+<dt>gui/button/selected_idle_background.png</dt><dd><p>選択されているがフォーカスされてないときのボタン背景の画像です。これは任意で、存在すれば <code class="file docutils literal notranslate"><span class="pre">idle_background.png</span></code> に優先して使用されます。</p>
+</dd>
+<dt>gui/button/selected_hover_background.png</dt><dd><p>選択されていてフォーカスされているときのボタン背景の画像です。これは任意で、存在すれば <code class="file docutils literal notranslate"><span class="pre">hover_background.png</span></code> に優先して使用されます。</p>
+</dd>
+</dl>
+<p>より具体的な背景が、接頭辞によって各ボタンに指定できます。例えば、 <code class="file docutils literal notranslate"><span class="pre">gui/button/check_idle_background.png</span></code> はフォーカスされていないチェックボタンに使用されます。</p>
+<p>オプションの選択状態を示すため、四つの画像ファイルがラジオボタンやチェクボタンの前掲に使用されます。</p>
+<dl class="simple">
+<dt>gui/button/check_foreground.png, gui/button/radio_foreground.png</dt><dd><p>これらの画像はチェックまたはラジオボタンが選択されてないとき使用されます。</p>
+</dd>
+<dt>gui/button/check_selected_foreground.png, gui/button/radio_selected_foreground.png</dt><dd><p>これらの画像はチェックまたはラジオボタンが選択されているとき使用されます。</p>
+</dd>
+</dl>
+<p>以下の変数はボタンのプロパティーを設定するために使用されます。 :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_width</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-gui.button_width" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_height</span></span> <span class="pre">=</span> <span class="pre">64</span><a class="headerlink" href="#var-gui.button_height" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンの幅と高さをピクセルで指定します。 None なら、サイズは自動的にボタン内のテキストのサイズに応じて決定され、 borders は以下が指定されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(10,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.button_borders" title="Link to this definition"> link</a></dt>
+<dd><p>左上右下の順にボタンを囲む borders です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_tile</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-gui.button_tile" title="Link to this definition"> link</a></dt>
+<dd><p>True ならボタンのサイドと中央はサイズの増減に合わせてタイリングされます。 False ならサイドと中央はスケーリングされます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_font</span></span> <span class="pre">=</span> <span class="pre">gui.interface_font</span><a class="headerlink" href="#var-gui.button_text_font" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_size</span></span> <span class="pre">=</span> <span class="pre">gui.interface_text_size</span><a class="headerlink" href="#var-gui.button_text_size" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンテキストのフォントとサイズです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_idle_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_idle_color</span></span> <span class="pre">=</span> <span class="pre">gui.idle_color</span><a class="headerlink" href="#var-gui.button_text_idle_color" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_hover_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_hover_color</span></span> <span class="pre">=</span> <span class="pre">gui.hover_color</span><a class="headerlink" href="#var-gui.button_text_hover_color" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_selected_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_selected_color</span></span> <span class="pre">=</span> <span class="pre">gui.accent_color</span><a class="headerlink" href="#var-gui.button_text_selected_color" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_insensitive_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_insensitive_color</span></span> <span class="pre">=</span> <span class="pre">gui.insensitive_color</span><a class="headerlink" href="#var-gui.button_text_insensitive_color" title="Link to this definition"> link</a></dt>
+<dd><p>様々な状態でのボタンテキストの色です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_xalign</span></span> <span class="pre">=</span> <span class="pre">0.0</span><a class="headerlink" href="#var-gui.button_text_xalign" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンテキストの水平方向のアラインです。0.0 は左揃え、0.5 は中央、1.0 が右揃えです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_image_extension">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_image_extension</span></span> <span class="pre">=</span> <span class="pre">".png"</span><a class="headerlink" href="#var-gui.button_image_extension" title="Link to this definition"> link</a></dt>
+<dd><p>ボタン画像のための拡張です。これを .webp に変更して WEBP ボタン画像を png の代わりに使用出来ます。</p>
+</dd></dl>
+
+<p>これらの変数にはボタンの種類ごとに接頭辞を付けて、特定の種類のボタンに対するプロパティーを設定できます。例えば、 <a class="reference internal" href="#var-gui.choice_button_text_idle_color"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.choice_button_text_idle_color</span></code></a> はフォーカスされていない選択肢ボタンの色を変更します。</p>
+<p>例えば、サンプルゲームではこれらの変数をカスタマイズします。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.navigation_button_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.navigation_button_width</span></span> <span class="pre">=</span> <span class="pre">290</span><a class="headerlink" href="#var-gui.navigation_button_width" title="Link to this definition"> link</a></dt>
+<dd><p>ナビゲーションボタンの幅を設定します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.radio_button_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.radio_button_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(40,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.radio_button_borders" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.check_button_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.check_button_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(40,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.check_button_borders" title="Link to this definition"> link</a></dt>
+<dd><p>ラジオまたはチェックボタンの borders を設定し、チェックマークのために左にスペースを空けています。</p>
+</dd></dl>
+
+<p>こちらはどのようにスクリーンをカスタマイズできるかの例となります。</p>
+<figure class="align-default" id="id17">
+<img alt="_images/idle_background.png" src="_images/idle_background.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/idle_background.png</span></code> 画像の例。</span><a class="headerlink" href="#id17" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id18">
+<img alt="_images/hover_background.png" src="_images/hover_background.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/hover_background.png</span></code> の例です。</span><a class="headerlink" href="#id18" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id19">
+<img alt="_images/check_foreground.png" src="_images/check_foreground.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/check_foreground.png</span></code> や <code class="file docutils literal notranslate"><span class="pre">gui/button/radio_foreground.png</span></code> として使用できる画像の例です。</span><a class="headerlink" href="#id19" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id20">
+<img alt="_images/check_selected_foreground.png" src="_images/check_selected_foreground.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/check_selected_foreground.png</span></code> や <code class="file docutils literal notranslate"><span class="pre">gui/button/radio_selected_foreground.png</span></code> として使用できる画像の例です。</span><a class="headerlink" href="#id20" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id21">
+<a class="reference internal image-reference" href="_images/button_preferences.jpg"><img alt="_images/button_preferences.jpg" src="_images/button_preferences.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">このセクションで述べたカスタマイズを施した preferences スクリーンです。</span><a class="headerlink" href="#id21" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="save-slot-buttons">
+<h3>セーブスロットボタン<a class="headerlink" href="#save-slot-buttons" title="Link to this heading"> link</a></h3>
+<p>load, save スクリーンでは、サムネイルといつセーブされたかの情報を表示するスロットボタンを使います。以下の変数はセーブスロットのサイズをカスタマイズするにはかなり便利です。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slot_button_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slot_button_width</span></span> <span class="pre">=</span> <span class="pre">414</span><a class="headerlink" href="#var-gui.slot_button_width" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slot_button_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slot_button_height</span></span> <span class="pre">=</span> <span class="pre">309</span><a class="headerlink" href="#var-gui.slot_button_height" title="Link to this definition"> link</a></dt>
+<dd><p>セーブスロットボタンの幅と高さ。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slot_button_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slot_button_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(15,</span> <span class="pre">15,</span> <span class="pre">15,</span> <span class="pre">15)</span><a class="headerlink" href="#var-gui.slot_button_borders" title="Link to this definition"> link</a></dt>
+<dd><p>各セーブスロットボタンに適用される Borders です。</p>
+</dd></dl>
+
+<p><a class="reference internal" href="config.html#var-config.thumbnail_width"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.thumbnail_width</span></code></a> = 384 と <a class="reference internal" href="config.html#var-config.thumbnail_height"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.thumbnail_height</span></code></a> = 216 はセーブサムネイルの幅と高さを設定します。これらは config 名前空間にあり、 gui 名前空間にはないことに注意してください。これらはそのセーブファイルがセーブ、ロードされないと効果がありません。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.file_slot_cols">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.file_slot_cols</span></span> <span class="pre">=</span> <span class="pre">3</span><a class="headerlink" href="#var-gui.file_slot_cols" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.file_slot_rows">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.file_slot_rows</span></span> <span class="pre">=</span> <span class="pre">2</span><a class="headerlink" href="#var-gui.file_slot_rows" title="Link to this definition"> link</a></dt>
+<dd><p>セーブスロットのグリッド行列の数です。</p>
+</dd></dl>
+
+<p>これらはセーブスロットで使用される背景画像です。</p>
+<dl class="simple">
+<dt>gui/button/slot_idle_background.png</dt><dd><p>フォーカスされていないセーブスロットの背景画像です。</p>
+</dd>
+<dt>gui/button/slot_hover_background.png</dt><dd><p>フォーカスされているセーブスロットの背景画像です。</p>
+</dd>
+</dl>
+<p>画像例です。 :</p>
+<figure class="align-default" id="id22">
+<img alt="_images/slot_idle_background.png" src="_images/slot_idle_background.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/slot_idle_background.png</span></code> の例です。</span><a class="headerlink" href="#id22" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id23">
+<img alt="_images/slot_hover_background.png" src="_images/slot_hover_background.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/slot/slot_hover_background.png</span></code> の例です。</span><a class="headerlink" href="#id23" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id24">
+<img alt="_images/slot_save.jpg" src="_images/slot_save.jpg">
+<figcaption>
+<p><span class="caption-text">このセクションで掲示されたカスタマイズを適用した後の save スクリーン</span><a class="headerlink" href="#id24" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="sliders">
+<h3>スライダー<a class="headerlink" href="#sliders" title="Link to this heading"> link</a></h3>
+<p>スライダーは preferences スクリーンでプレイヤーが設定の値を調整するのに使用されるバーです。デフォルトでは、 GUI は水平スライダーのみを使用しますが、垂直スライダーも使用できます。</p>
+<p>スライダーは以下の画像でカスタマイズできます。 :</p>
+<dl class="simple">
+<dt>gui/slider/horizontal_idle_bar.png, gui/slider/horizontal_hover_bar.png, gui/slider/vertical_idle_bar.png, gui/slider/vertical_hover_bar.png</dt><dd><p>idle 状態とフォーカス状態の垂直または水平バーの背景に使用される画像です。</p>
+</dd>
+<dt>gui/slider/horizontal_idle_thumb.png, gui/slider/horizontal_hover_thumb.png, gui/slider/vertical_idle_thumb.png, gui/slider/vertical_hover_thumb.png</dt><dd><p>バーの移動可能な部分、つまみに使用される画像です。</p>
+</dd>
+</dl>
+<p>以下の変数も使用できます。 :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slider_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slider_size</span></span> <span class="pre">=</span> <span class="pre">64</span><a class="headerlink" href="#var-gui.slider_size" title="Link to this definition"> link</a></dt>
+<dd><p>水平スライダーの長さと垂直スライダーの幅です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slider_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slider_tile</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-gui.slider_tile" title="Link to this definition"> link</a></dt>
+<dd><p>True ならスライダーのバーを含むフレームはタイリングされます。 False なら、スケーリングされます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slider_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slider_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(6,</span> <span class="pre">6,</span> <span class="pre">6,</span> <span class="pre">6)</span><a class="headerlink" href="#var-gui.slider_borders" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.vslider_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.vslider_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(6,</span> <span class="pre">6,</span> <span class="pre">6,</span> <span class="pre">6)</span><a class="headerlink" href="#var-gui.vslider_borders" title="Link to this definition"> link</a></dt>
+<dd><p>バー画像のフレームに使用されられる borders です。</p>
+</dd></dl>
+
+<p>こちらは、水平スライダーのカスタマイズ例です。</p>
+<figure class="align-default" id="id25">
+<img alt="_images/horizontal_idle_bar.png" src="_images/horizontal_idle_bar.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/slider/horizontal_idle_bar.png</span></code> の例</span><a class="headerlink" href="#id25" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id26">
+<img alt="_images/horizontal_hover_bar.png" src="_images/horizontal_hover_bar.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/slider/horizontal_hover_bar.png</span></code> 画像の例</span><a class="headerlink" href="#id26" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id27">
+<img alt="_images/horizontal_idle_thumb.png" src="_images/horizontal_idle_thumb.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/slider/horizontal_idle_thumb.png</span></code> の例</span><a class="headerlink" href="#id27" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id28">
+<img alt="_images/horizontal_hover_thumb.png" src="_images/horizontal_hover_thumb.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/slider/horizontal_hover_thumb.png</span></code> の例</span><a class="headerlink" href="#id28" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id29">
+<a class="reference internal image-reference" href="_images/slider_preferences.jpg"><img alt="_images/slider_preferences.jpg" src="_images/slider_preferences.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">このセクションで掲示されたカスタマイズ適用後の preferences スクリーンです。</span><a class="headerlink" href="#id29" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="scrollbars">
+<h3>スクロールバー<a class="headerlink" href="#scrollbars" title="Link to this heading"> link</a></h3>
+<p>スクロールバーは viewport をスクロールするのに使用されるバーです。 GUI において、スクロールバーが使用されるもっとも確実な場所は history スクリーンですが、他のスクリーンでも同様に垂直スクロールバーを使用できます。</p>
+<p>スライダーは以下の画像でカスタマイズできます。 :</p>
+<dl class="simple">
+<dt>gui/scrollbar/horizontal_idle_bar.png, gui/scrollbar/horizontal_hover_bar.png, gui/scrollbar/vertical_idle_bar.png, gui/scrollbar/vertical_hover_bar.png</dt><dd><p>idle 状態とフォーカス状態の垂直または水平バーの背景に使用される画像です。</p>
+</dd>
+<dt>gui/scrollbar/horizontal_idle_thumb.png, gui/scrollbar/horizontal_hover_thumb.png, gui/scrollbar/vertical_idle_thumb.png, gui/scrollbar/vertical_hover_thumb.png</dt><dd><p>バーの移動可能な部分、つまみに使用される画像です。</p>
+</dd>
+</dl>
+<p>以下の変数も使用できます。 :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.scrollbar_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.scrollbar_size</span></span> <span class="pre">=</span> <span class="pre">24</span><a class="headerlink" href="#var-gui.scrollbar_size" title="Link to this definition"> link</a></dt>
+<dd><p>水平スクロールバーの高さと、垂直スクロールバーの幅です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.scrollbar_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.scrollbar_tile</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-gui.scrollbar_tile" title="Link to this definition"> link</a></dt>
+<dd><p>True ならスクロールバーのバーを含むフレームはタイリングされます。 False なら、スケーリングされます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.scrollbar_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.scrollbar_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(10,</span> <span class="pre">6,</span> <span class="pre">10,</span> <span class="pre">6)</span><a class="headerlink" href="#var-gui.scrollbar_borders" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.vscrollbar_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.vscrollbar_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(6,</span> <span class="pre">10,</span> <span class="pre">6,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.vscrollbar_borders" title="Link to this definition"> link</a></dt>
+<dd><p>バー画像のフレームに使用されられる borders です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.unscrollable">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.unscrollable</span></span> <span class="pre">=</span> <span class="pre">"hide"</span><a class="headerlink" href="#var-gui.unscrollable" title="Link to this definition"> link</a></dt>
+<dd><p>バーがスクロールできないときどうするかを制御します。 "hide" はバーを非表示にし、 None は表示し続けます。</p>
+</dd></dl>
+
+<p>こちらは垂直スクロールバーのカスタマイズ例です。</p>
+<figure class="align-default" id="id30">
+<a class="reference internal image-reference" href="_images/vertical_idle_bar.png"><img alt="_images/vertical_idle_bar.png" src="_images/vertical_idle_bar.png" style="height: 150px;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/scrollbar/vertical_idle_bar.png</span></code> の例</span><a class="headerlink" href="#id30" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id31">
+<a class="reference internal image-reference" href="_images/vertical_hover_bar.png"><img alt="_images/vertical_hover_bar.png" src="_images/vertical_hover_bar.png" style="height: 150px;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/scrollbar/vertical_hover_bar.png</span></code> の例</span><a class="headerlink" href="#id31" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id32">
+<a class="reference internal image-reference" href="_images/vertical_idle_thumb.png"><img alt="_images/vertical_idle_thumb.png" src="_images/vertical_idle_thumb.png" style="height: 150px;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/scrollbar/vertical_idle_thumb.png</span></code> の例</span><a class="headerlink" href="#id32" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id33">
+<a class="reference internal image-reference" href="_images/vertical_hover_thumb.png"><img alt="_images/vertical_hover_thumb.png" src="_images/vertical_hover_thumb.png" style="height: 150px;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/scrollbar/vertical_hover_thumb.png</span></code> の例</span><a class="headerlink" href="#id33" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id34">
+<a class="reference internal image-reference" href="_images/scrollbar_history.jpg"><img alt="_images/scrollbar_history.jpg" src="_images/scrollbar_history.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">このセクションで掲示されたカスタマイズ後の history スクリーンです。</span><a class="headerlink" href="#id34" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="bars">
+<h3>バー<a class="headerlink" href="#bars" title="Link to this heading"> link</a></h3>
+<p>簡単なバーはプレイヤーに数字を表示するのに使用されます。それらは GUI では使用されませんが、ユーザー定義スクリーンでは使用できます。</p>
+<p>バーは以下の画像を編集してカスタマイズできます。 :</p>
+<dl class="simple">
+<dt>gui/bar/left.png, gui/bar/bottom.png</dt><dd><p>水平、垂直バーの、最大状態の画像です。</p>
+</dd>
+<dt>gui/bar/right.png, gui/bar/top.png</dt><dd><p>水平、垂直バーの、最大状態の画像です。</p>
+</dd>
+</dl>
+<p>バーを制御する変数もあります。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.bar_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.bar_size</span></span> <span class="pre">=</span> <span class="pre">64</span><a class="headerlink" href="#var-gui.bar_size" title="Link to this definition"> link</a></dt>
+<dd><p>水平バーの高さと垂直バーの幅です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.bar_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.bar_tile</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-gui.bar_tile" title="Link to this definition"> link</a></dt>
+<dd><p>True ならバー画像はタイリングされます。 False なら、画像はスケーリングされます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.bar_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.bar_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(10,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.bar_borders" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.vbar_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.vbar_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(10,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.vbar_borders" title="Link to this definition"> link</a></dt>
+<dd><p>バー画像を含むフレームに使用される Borders です。</p>
+</dd></dl>
+
+<p>こちらは、水平バーのカスタマイズ例です。</p>
+<figure class="align-default" id="id35">
+<a class="reference internal image-reference" href="_images/left.png"><img alt="_images/left.png" src="_images/left.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/bar/left.png</span></code> の例</span><a class="headerlink" href="#id35" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id36">
+<a class="reference internal image-reference" href="_images/right.png"><img alt="_images/right.png" src="_images/right.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/bar/right.png</span></code> の例</span><a class="headerlink" href="#id36" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id37">
+<a class="reference internal image-reference" href="_images/bar.jpg"><img alt="_images/bar.jpg" src="_images/bar.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">例にあるバーを定義したスクリーンです。</span><a class="headerlink" href="#id37" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="skip-and-notify">
+<h3>スキップと通知<a class="headerlink" href="#skip-and-notify" title="Link to this heading"> link</a></h3>
+<p>skip, notify スクリーンは、共にメッセージを表示するスクリーンです。どちらも背景画像を使用します。</p>
+<dl class="simple">
+<dt>gui/skip.png</dt><dd><p>スキップインディケーターの背景です。</p>
+</dd>
+<dt>gui/notify.png</dt><dd><p>通知インディケーターの背景です。</p>
+</dd>
+</dl>
+<p>これらを制御する変数です。 :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.skip_frame_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.skip_frame_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(24,</span> <span class="pre">8,</span> <span class="pre">75,</span> <span class="pre">8)</span><a class="headerlink" href="#var-gui.skip_frame_borders" title="Link to this definition"> link</a></dt>
+<dd><p>skip スクリーンに使用されるフレームの borders です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.notify_frame_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.notify_frame_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(24,</span> <span class="pre">8,</span> <span class="pre">60,</span> <span class="pre">8)</span><a class="headerlink" href="#var-gui.notify_frame_borders" title="Link to this definition"> link</a></dt>
+<dd><p>notify スクリーンに使用されるフレームの borders です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.skip_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.skip_ypos</span></span> <span class="pre">=</span> <span class="pre">15</span><a class="headerlink" href="#var-gui.skip_ypos" title="Link to this definition"> link</a></dt>
+<dd><p>スキップインディケーターの垂直位置で、ウィンドウの頂点からのピクセル数です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.notify_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.notify_ypos</span></span> <span class="pre">=</span> <span class="pre">68</span><a class="headerlink" href="#var-gui.notify_ypos" title="Link to this definition"> link</a></dt>
+<dd><p>通知インディケーターの垂直位置で、ウィンドウの頂点からのピクセル数です。</p>
+</dd></dl>
+
+<p>こちらは、 skip, notify スクリーンのカスタマイズ例です。</p>
+<figure class="align-default" id="id38">
+<a class="reference internal image-reference" href="_images/skip.png"><img alt="_images/skip.png" src="_images/skip.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/skip.png</span></code> の例</span><a class="headerlink" href="#id38" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id39">
+<a class="reference internal image-reference" href="_images/notify.png"><img alt="_images/notify.png" src="_images/notify.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/notify.png</span></code> の例</span><a class="headerlink" href="#id39" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id40">
+<img alt="_images/skip_notify.jpg" src="_images/skip_notify.jpg">
+<figcaption>
+<p><span class="caption-text">アクションに対する skip, notify スクリーン</span><a class="headerlink" href="#id40" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="dialogue-continued">
+<h3>台詞<a class="headerlink" href="#dialogue-continued" title="Link to this heading"> link</a></h3>
+<p>上述の簡単なカスタマイズに加えて、プレイヤーへの台詞の表示の仕方を制御する方法がいくつかあります。</p>
+<section id="textbox">
+<h4>テキストボックス<a class="headerlink" href="#textbox" title="Link to this heading"> link</a></h4>
+<p>テキストボックス (またはウィンドウ) は台詞が表示されるウィンドウです。 gui/textbox.png の変更に加えて、以下の変数でテキストボックスの表示を制御します。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.textbox_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.textbox_height</span></span> <span class="pre">=</span> <span class="pre">278</span><a class="headerlink" href="#var-gui.textbox_height" title="Link to this definition"> link</a></dt>
+<dd><p>テキストボックスの高さです。これは gui/textbox.png の高さと同じであるべきです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.textbox_yalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.textbox_yalign</span></span> <span class="pre">=</span> <span class="pre">1.0</span><a class="headerlink" href="#var-gui.textbox_yalign" title="Link to this definition"> link</a></dt>
+<dd><p>ボタンテキストの垂直方向の位置です。 0.0 が頂点、0.5 は中央、1.0 が底部です。</p>
+</dd></dl>
+
+</section>
+<section id="name-and-namebox">
+<h4>名前とネームボックス<a class="headerlink" href="#name-and-namebox" title="Link to this heading"> link</a></h4>
+<p>キャラクター名は gui/namebox.png を背景に使用してフレーム内に配置されます。さらに、名前の表示を制御する変数があります。ネームボックスは話しているキャラクターが名前を持つとき (" " のような空の名前も含みます ) のみ表示されます。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.name_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.name_xpos</span></span> <span class="pre">=</span> <span class="pre">360</span><a class="headerlink" href="#var-gui.name_xpos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.name_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.name_ypos</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.name_ypos" title="Link to this definition"> link</a></dt>
+<dd><p>名前とネームボックスの水平、垂直方向の位置です。これらは通常テキストボックスの左または上からのピクセル数です。 0.5 に設定するとテキストボックス(下記参照)の名前は中央になります。これらの数字はマイナスにもなります。例えば、 gui.name_ypos を -22 にするとテキストボックスの上 22 ピクセルに配置されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.name_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.name_xalign</span></span> <span class="pre">=</span> <span class="pre">0.0</span><a class="headerlink" href="#var-gui.name_xalign" title="Link to this definition"> link</a></dt>
+<dd><p>キャラクター名の水平方向のアラインです。これは 0.0 で左揃え、 0.5 で中央、 1.0 で右揃えとなります(大体は 0.0 か 0.5 です)。 これは gui.name_xpos に対するキャラクター名の相対位置と xpos とともにネームボックスのアラインされる側面を選択の両方に使用されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.namebox_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.namebox_width</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-gui.namebox_width" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.namebox_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.namebox_height</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-gui.namebox_height" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.namebox_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.namebox_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(5,</span> <span class="pre">5,</span> <span class="pre">5,</span> <span class="pre">5)</span><a class="headerlink" href="#var-gui.namebox_borders" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.namebox_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.namebox_tile</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-gui.namebox_tile" title="Link to this definition"> link</a></dt>
+<dd><p>これらの変数はネームボックスを含むフレームの表示を制御します。</p>
+</dd></dl>
+
+</section>
+<section id="id1">
+<h4>台詞<a class="headerlink" href="#id1" title="Link to this heading"> link</a></h4>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.dialogue_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.dialogue_xpos</span></span> <span class="pre">=</span> <span class="pre">402</span><a class="headerlink" href="#var-gui.dialogue_xpos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.dialogue_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.dialogue_ypos</span></span> <span class="pre">=</span> <span class="pre">75</span><a class="headerlink" href="#var-gui.dialogue_ypos" title="Link to this definition"> link</a></dt>
+<dd><p>実際の台詞の水平、垂直位置です。これらは通常テキストボックスの左、または上からのピクセル数です。 0.5 に設定すると テキストボックスの中央に台詞が来ます。(以下を参照)</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.dialogue_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.dialogue_width</span></span> <span class="pre">=</span> <span class="pre">1116</span><a class="headerlink" href="#var-gui.dialogue_width" title="Link to this definition"> link</a></dt>
+<dd><p>台詞行の最大幅をピクセルで指定する変数です。台詞がこの幅に到達すると、Ren'Py によって折り返されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.dialogue_text_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.dialogue_text_xalign</span></span> <span class="pre">=</span> <span class="pre">0.0</span><a class="headerlink" href="#var-gui.dialogue_text_xalign" title="Link to this definition"> link</a></dt>
+<dd><p>水平方向の台詞テキストのアラインです。 0.0 は左揃え、 0.5 は中央、 1.0 は右揃えです。</p>
+</dd></dl>
+
+</section>
+<section id="examples">
+<h4>例<a class="headerlink" href="#examples" title="Link to this heading"> link</a></h4>
+<p>キャラクター名を中央によせるなら以下を使います。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">name_xpos</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">name_xalign</span> <span class="o">=</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>台詞テキストを中央にするなら以下を使います。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">dialogue_xpos</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">dialogue_text_xalign</span> <span class="o">=</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>サンプルゲームでは、これらのステートメントを使用して中央寄せのネームボックスを設定しています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">namebox_width</span> <span class="o">=</span> <span class="mi">300</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">name_ypos</span> <span class="o">=</span> <span class="o">-</span><span class="mi">22</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">namebox_borders</span> <span class="o">=</span> <span class="n">Borders</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">namebox_tile</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id41">
+<img alt="_images/namebox.png" src="_images/namebox.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/overlay/main_menu.png</span></code> の例</span><a class="headerlink" href="#id41" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id42">
+<a class="reference internal image-reference" href="_images/intermediate_dialogue.jpg"><img alt="_images/intermediate_dialogue.jpg" src="_images/intermediate_dialogue.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">上述の設定でのカスタマイズ例です。</span><a class="headerlink" href="#id42" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="history">
+<h3>ヒストリー<a class="headerlink" href="#history" title="Link to this heading"> link</a></h3>
+<p>history スクリーンの表示を制御する変数がいくつかあります。</p>
+<p><a class="reference internal" href="config.html#var-config.history_length"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.history_length</span></code></a> 変数は Ren'Py が履歴に保持する台詞のブロック数を設定し、デフォルトでは 250 です。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_height</span></span> <span class="pre">=</span> <span class="pre">210</span><a class="headerlink" href="#var-gui.history_height" title="Link to this definition"> link</a></dt>
+<dd><p>履歴のピクセル数での高さです。これを None にすると、エントリの高さが可変になりますが、パフォーマンスは低下します。これが None なら、 config.history_length はかなり小さ目にする必要があります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_spacing">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_spacing</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.history_spacing" title="Link to this definition"> link</a></dt>
+<dd><p>履歴間のスペースのピクセル単位の量です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_name_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_name_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.history_name_xpos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_text_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_text_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.history_text_xpos" title="Link to this definition"> link</a></dt>
+<dd><p>名前と台詞の水平位置です。これらはエントリの左側面からのピクセル数で、 0.5 なら中央です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_name_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_name_ypos</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.history_name_ypos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_text_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_text_ypos</span></span> <span class="pre">=</span> <span class="pre">60</span><a class="headerlink" href="#var-gui.history_text_ypos" title="Link to this definition"> link</a></dt>
+<dd><p>名前と台詞の、エントリの上端からのピクセル数での垂直位置です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_name_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_name_width</span></span> <span class="pre">=</span> <span class="pre">225</span><a class="headerlink" href="#var-gui.history_name_width" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_text_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_text_width</span></span> <span class="pre">=</span> <span class="pre">1110</span><a class="headerlink" href="#var-gui.history_text_width" title="Link to this definition"> link</a></dt>
+<dd><p>名前と台詞のピクセル数での幅です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_name_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_name_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.history_name_xalign" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_text_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_text_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.history_text_xalign" title="Link to this definition"> link</a></dt>
+<dd><p>これはテキストと xpos でアラインされているテキストの側面のアラインを制御します。 0.0 なら左揃え、 0.5 なら中央、 1.0 なら右揃えです。</p>
+</dd></dl>
+
+<figure class="align-default" id="id43">
+<a class="reference internal image-reference" href="_images/history.png"><img alt="_images/history.png" src="_images/history.png" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">上述のカスタマイズがされた history スクリーン</span><a class="headerlink" href="#id43" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="nvl">
+<h3>NVL<a class="headerlink" href="#nvl" title="Link to this heading"> link</a></h3>
+<p>nvl スクリーンは NVL モードで台詞を表示します。設定方法はいくつかありますが、一つ目は NVL モードの背景画像をカスタマイズすることです。 :</p>
+<dl class="simple">
+<dt>gui/nvl.png</dt><dd><p>NVL モードで使用される背景画像です。これはゲームウィンドウと同じサイズであるべきです。</p>
+</dd>
+</dl>
+<p>NVL モードのテキスト表示をカスタマイズするのに使用する変数もいくつかあります。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(0,</span> <span class="pre">15,</span> <span class="pre">0,</span> <span class="pre">30)</span><a class="headerlink" href="#var-gui.nvl_borders" title="Link to this definition"> link</a></dt>
+<dd><p>NVL モード背景の borders です。背景はフレームではないので、これは NVL モードを詰め込んで、スクリーンの側面に押し寄せるのを防ぐためにのみ使用されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_height</span></span> <span class="pre">=</span> <span class="pre">173</span><a class="headerlink" href="#var-gui.nvl_height" title="Link to this definition"> link</a></dt>
+<dd><p>NVL モードの一つのエントリの高さです。これを固定された高さに設定すると、一度に特定数のエントリを表示する、ページ分けのない NVL モードがつくれます。これを None に設定すると、要素は可変サイズになります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_spacing">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_spacing</span></span> <span class="pre">=</span> <span class="pre">15</span><a class="headerlink" href="#var-gui.nvl_spacing" title="Link to this definition"> link</a></dt>
+<dd><p>NVL モード選択肢間と gui.nvl_height が None のときの要素間のスペースです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_name_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_name_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_name_xpos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_text_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_text_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_text_xpos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_thought_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_thought_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_thought_xpos" title="Link to this definition"> link</a></dt>
+<dd><p>キャラクター名と台詞テキスト、ナレーションテキストの、要素の左端からの相対位置です。これはピクセル数で、 0.5 なら要素の中央です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_name_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_name_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_name_xalign" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_text_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_text_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_text_xalign" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_thought_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_thought_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_thought_xalign" title="Link to this definition"> link</a></dt>
+<dd><p>テキストのアラインです。これはテキストのアラインと、xpos に配置されるテキストの側面を制御します。これが 0.0 なら左揃え、 0.5 なら中央、 1.0 なら右揃えです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_name_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_name_ypos</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.nvl_name_ypos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_text_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_text_ypos</span></span> <span class="pre">=</span> <span class="pre">60</span><a class="headerlink" href="#var-gui.nvl_text_ypos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_thought_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_thought_ypos</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.nvl_thought_ypos" title="Link to this definition"> link</a></dt>
+<dd><p>キャラクター名と台詞テキスト、ナレーションテキストの、要素の上端からのピクセル数での相対位置です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_name_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_name_width</span></span> <span class="pre">=</span> <span class="pre">740</span><a class="headerlink" href="#var-gui.nvl_name_width" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_text_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_text_width</span></span> <span class="pre">=</span> <span class="pre">740</span><a class="headerlink" href="#var-gui.nvl_text_width" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_thought_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_thought_width</span></span> <span class="pre">=</span> <span class="pre">740</span><a class="headerlink" href="#var-gui.nvl_thought_width" title="Link to this definition"> link</a></dt>
+<dd><p>各種テキストのピクセル数での幅です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_button_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_button_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_button_xpos" title="Link to this definition"> link</a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_button_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_button_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_button_xalign" title="Link to this definition"> link</a></dt>
+<dd><p>NVL モード選択肢ボタンの位置とアラインです。</p>
+</dd></dl>
+
+<p>Ren'Py はデフォルトでは NVL モードを使用しません。 NVL モードキャラクターの使用や <code class="file docutils literal notranslate"><span class="pre">script.rpy</span></code> でいくつかの変数の定義で実行されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">narrator</span> <span class="o">=</span> <span class="n">nvl_narrator</span>
+<span class="k">define</span> <span class="k">menu</span> <span class="o">=</span> <span class="n">nvl_menu</span>
+</pre></div>
+</div>
+<p>こちらは上述の設定がされた NVL screen の例です。</p>
+<figure class="align-default" id="id44">
+<img alt="_images/nvl.png" src="_images/nvl.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/overlay/main_menu.png</span></code> の例</span><a class="headerlink" href="#id44" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id45">
+<a class="reference internal image-reference" href="_images/nvl.jpg"><img alt="_images/nvl.jpg" src="_images/nvl.jpg" style="width: 100%;"></a>
+<figcaption>
+<p><span class="caption-text">上述の設定でのカスタマイズ例です。</span><a class="headerlink" href="#id45" title="Link to this image"> link</a></p>
+</figcaption>
+</figure>
+</section>
+<section id="text">
+<h3>テキスト<a class="headerlink" href="#text" title="Link to this heading"> link</a></h3>
+<p>ほとんどのテキストは GUI 変数を使用してカスタマイズできます。変数は以下のものが使用されます。 :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.kind_text_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.kind_text_font</span></span><a class="headerlink" href="#var-gui.kind_text_font" title="Link to this definition"> link</a></dt>
+<dd><p>存在すれば、テキストに使用されるフォントです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.kind_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.kind_text_size</span></span><a class="headerlink" href="#var-gui.kind_text_size" title="Link to this definition"> link</a></dt>
+<dd><p>存在すれば、テキストのサイズです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.kind_text_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.kind_text_color</span></span><a class="headerlink" href="#var-gui.kind_text_color" title="Link to this definition"> link</a></dt>
+<dd><p>存在すれば、テキストの色です。</p>
+</dd></dl>
+
+<p>その他の <a class="reference internal" href="style_properties.html#text-style-properties"><span class="std std-ref">テキストスタイルプロパティー</span></a> も同様に設定できます。例えば、 gui.kind_text_outlines は <a class="reference internal" href="style_properties.html#style-property-outlines"><code class="xref std std-propref docutils literal notranslate"><span class="pre">outlines</span></code></a> プロパティーを設定します。</p>
+<p>kind 接頭辞は省略され、テキストのデフォルトの外観をカスタマイズします。 kind 以外なら、上述、または以下のボタンの一つです :</p>
+<dl class="simple">
+<dt>interface</dt><dd><p>ゲームインターフェース外のデフォルトテキストです。</p>
+</dd>
+<dt>input</dt><dd><p>テキストインプットウィジェットのテキストです。</p>
+</dd>
+<dt>input_prompt</dt><dd><p>テキストインプットのプロンプト部分です。</p>
+</dd>
+<dt>label</dt><dd><p>装飾ラベルです。</p>
+</dd>
+<dt>prompt</dt><dd><p>プレイヤーに対する確認プロンプトです。</p>
+</dd>
+<dt>name</dt><dd><p>キャラクター名です。</p>
+</dd>
+<dt>dialogue</dt><dd><p>台詞です。</p>
+</dd>
+<dt>notify</dt><dd><p>通知テキストです。</p>
+</dd>
+</dl>
+<p>例 :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">dialogue_text_outlines</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"#00000080"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>台詞テキストの右下に影を落とします。</p>
+</section>
+<section id="translation-and-gui-variables">
+<h3>翻訳と GUI 変化<a class="headerlink" href="#translation-and-gui-variables" title="Link to this heading"> link</a></h3>
+<p>gui 名前空間は特別で、初期化後、 <code class="docutils literal notranslate"><span class="pre">translate</span> <span class="pre">python</span></code> ブロックの前に保存されます。これにより <code class="docutils literal notranslate"><span class="pre">translate</span> <span class="pre">python</span></code> ブロックで GUI 変数を変更して、第二言語に反映させられます。例えば、以下のコードはデフォルトのテキストフォントとサイズを変更します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="n">japanese</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_font</span> <span class="o">=</span> <span class="s2">"MTLc3m.ttf"</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">24</span>
+</pre></div>
+</div>
+<p>翻訳が気を付けるべき問題が一つあり、それは <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> のどこかで、ある変数に別の値を代入することです。例えば、デフォルトの <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> に以下があり :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">interface_text_font</span> <span class="o">=</span> <span class="s2">"DejaVuSans.ttf"</span>
+</pre></div>
+</div>
+<p>後に次があるとします。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">button_text_font</span> <span class="o">=</span> <span class="n">gui</span><span class="o">.</span><span class="n">interface_text_font</span>
+</pre></div>
+</div>
+<p>これらのステートメントの両方が <code class="docutils literal notranslate"><span class="pre">translate</span></code> ブロックの前に実行されるので、両変数が変更される必要があります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="n">japanese</span> <span class="k">python</span><span class="p">::</span>
+
+    <span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">interface_text_font</span> <span class="o">=</span> <span class="s2">"MTLc3m.ttf"</span>
+    <span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">button_text_font</span> <span class="o">=</span> <span class="s2">"MTLc3m.ttf"</span>
+</pre></div>
+</div>
+<p>二つ目のステートメントがなければ、 DejaVuSans がまだ使用されます。</p>
+</section>
+</section>
+<section id="advanced-customization">
+<span id="more-advanced-gui"></span><h2>高度なカスタマイズ<a class="headerlink" href="#advanced-customization" title="Link to this heading"> link</a></h2>
+<p>さらに高度なカスタマイズが <code class="file docutils literal notranslate"><span class="pre">screeens.rpy</span></code> のすべての削除や置き換えによって可能です。ここでは一部分から始めます。</p>
+<section id="styles">
+<h3>スタイル<a class="headerlink" href="#styles" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="style.html"><span class="doc">スタイル</span></a> と <a class="reference internal" href="style_properties.html"><span class="doc">スタイルプロパティー</span></a> は displayables の表示を制御します。何のスタイルを displayable が使用しているか知るには、それをマウスで触れて、shift+I を押してください。これにより、スタイル名を表示するスタイルインスペクターが起動されます。スタイル名が分かれば、 style ステートメントを使用してカスタマイズが出来ます。</p>
+<p>例えば、明るい赤いアウトラインを台詞テキストに追加したいなら、テキストにマウスを合わせて、 shift+I を押し、そのスタイルが say_dialogue と名付けられていることを調べます。そしたら、 (<code class="file docutils literal notranslate"><span class="pre">screens.rpy</span></code> の終端や <code class="file docutils literal notranslate"><span class="pre">options.rpy</span></code> のどこかに ) style ステートメントを追加します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="n">say_dialogue</span><span class="p">:</span>
+    <span class="na">outlines</span> <span class="p">[</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#f00"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span> <span class="p">)</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>多くのカスタマイズが style ステートメントの使用で可能になります。</p>
+</section>
+<section id="screens-navigation">
+<h3>ナビゲーションスクリーン<a class="headerlink" href="#screens-navigation" title="Link to this heading"> link</a></h3>
+<p>次のレベルのカスタマイズはスクリーンの変更です。スクリーンに関する詳細は <a class="reference internal" href="screens.html"><span class="doc">スクリーンとスクリーン言語</span></a> と <a class="reference internal" href="screen_actions.html"><span class="doc">Screen Actions, Values および Functions</span></a> のセクションにあります。</p>
+<p>最も重要なスクリーンのひとつは navigation スクリーンで、メインメニューとゲームメニューに対するナビゲーションの両方を提供します。このスクリーンを編集して、それらの一つまたは、両方にボタンをさらに追加できます。例えば、 navigation スクリーンを以下のように変更します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">navigation</span><span class="p">():</span>
+
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="na">style_prefix</span> <span class="s2">"navigation"</span>
+
+        <span class="na">xpos</span> <span class="n">gui</span><span class="o">.</span><span class="n">navigation_xpos</span>
+        <span class="na">yalign</span> <span class="mf">0.5</span>
+
+        <span class="na">spacing</span> <span class="n">gui</span><span class="o">.</span><span class="n">navigation_spacing</span>
+
+        <span class="k">if</span> <span class="n">main_menu</span><span class="p">:</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Start"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Start</span><span class="p">()</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Prologue"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Start</span><span class="p">(</span><span class="s2">"prologue"</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Codex"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"codex"</span><span class="p">)</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"History"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"history"</span><span class="p">)</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Save"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"save"</span><span class="p">)</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Load"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"load"</span><span class="p">)</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Preferences"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"preferences"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">_in_replay</span><span class="p">:</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"End Replay"</span><span class="p">)</span> <span class="na">action</span> <span class="n">EndReplay</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="k">not</span> <span class="n">main_menu</span><span class="p">:</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Main Menu"</span><span class="p">)</span> <span class="na">action</span> <span class="n">MainMenu</span><span class="p">()</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"About"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"about"</span><span class="p">)</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Extras"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"extras"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">renpy</span><span class="o">.</span><span class="na">variant</span><span class="p">(</span><span class="s2">"pc"</span><span class="p">):</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Help"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"help"</span><span class="p">)</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Quit"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Quit</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="k">not</span> <span class="n">main_menu</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>メインメニューから prologue スクリーンや、ゲームメニューから codex スクリーン、両方のスクリーンからの extra スクリーンへのアクセスを追加します。</p>
+</section>
+<section id="screens-game-menu">
+<h3>ゲームメニュースクリーン<a class="headerlink" href="#screens-game-menu" title="Link to this heading"> link</a></h3>
+<p>カスタマイズされたゲームメニューも作成可能です。これらのスクリーンは game_menu スクリーンを使用して、タイトルやスクロール可能な viewport を表示します。カスタマイズされた簡単なゲームメニューです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">codex</span><span class="p">():</span>
+
+    <span class="k">tag</span> <span class="k">menu</span>
+
+    <span class="k">use</span> <span class="n">game_menu</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Codex"</span><span class="p">),</span> <span class="n">scroll</span><span class="o">=</span><span class="s2">"viewport"</span><span class="p">):</span>
+
+        <span class="na">style_prefix</span> <span class="s2">"codex"</span>
+
+        <span class="k">has</span> <span class="k">vbox</span><span class="p">:</span>
+            <span class="na">spacing</span> <span class="mi">20</span>
+
+        <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"</span><span class="si">{b}</span><span class="s2">Mechanical Engineering:{/b} Where we learn to build things like missiles and bombs."</span><span class="p">)</span>
+
+        <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"</span><span class="si">{b}</span><span class="s2">Civil Engineering:{/b} Where we learn to build targets."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>関数の codex はより推敲される必要があります。</p>
+<p>"tag menu" の行に注目してください。この行は重要で、 codex が表示されるとき、他のメニュースクリーンを非表示します。これがないと、他の メニュースクリーンから切り替えるのが困難となります。</p>
+</section>
+<section id="screens-click-to-continue">
+<h3>クリック待ちスクリーン<a class="headerlink" href="#screens-click-to-continue" title="Link to this heading"> link</a></h3>
+<p>だれもを望むスクリーンはクリック待ちのスクリーンです。これはテキストが表示を完了すると表示されるスクリーンです。こちらは簡単な例となります。 :</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">ctc</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="k">at</span> <span class="n">ctc_appear</span>
+        <span class="na">xalign</span> <span class="mf">.99</span>
+        <span class="na">yalign</span> <span class="mf">.99</span>
+
+        <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"(click to continue)"</span><span class="p">):</span>
+            <span class="na">size</span> <span class="mi">18</span>
+
+<span class="k">transform</span> <span class="n">ctc_appear</span><span class="p">:</span>
+    <span class="na">alpha</span> <span class="mf">0.0</span>
+    <span class="k">pause</span> <span class="mf">5.0</span>
+    <span class="n">linear</span> <span class="mf">0.5</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>この ctc スクリーンは 5 秒後にフレームを表示する transform を使用します。CTC のアニメーションを数秒遅らせて、Ren'Py に画像を読み込ませる時間が与えるとよいでしょう。</p>
+</section>
+<section id="total-gui-replacement">
+<h3>完全な GUI 置き換え<a class="headerlink" href="#total-gui-replacement" title="Link to this heading"> link</a></h3>
+<p>上級開発者は :file`screeens.rpy` の 一部またはすべてを置き換えられます。このとき、 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> の一部またはすべての内容が余分となります。 <a class="reference internal" href="gui_advanced.html#gui.init" title="gui.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.init()</span></code></a> を呼び出して、スタイルをリセットするとよいかもしれません。 <a class="reference internal" href="screen_special.html"><span class="doc">特別な名前のスクリーン</span></a> の一部またはすべてを含むことは、プレイヤーが Ren'Py のすべての機能にアクセスできるようになるためよいでしょう。</p>
+</section>
+</section>
+<section id="see-also">
+<h2>こちらも参照してください。<a class="headerlink" href="#see-also" title="Link to this heading"> link</a></h2>
+<p>GUI についての詳細は <a class="reference internal" href="gui_advanced.html"><span class="doc">Advanced GUI</span></a> を参照してください。</p>
+</section>
+<section id="incompatible-gui-changes">
+<span id="gui-changes"></span><h2>非互換の GUI の変更<a class="headerlink" href="#incompatible-gui-changes" title="Link to this heading"> link</a></h2>
+<p>GUI の変更のため、時折変数のいくつかが名前を変えます。これらの変更は GUI が再生成されるときのみ影響します。そのときまで、更新された Ren'Py でゲームは古い変数名を使用し続けます。</p>
+<section id="id2">
+<h3>6.99.12.3<a class="headerlink" href="#id2" title="Link to this heading"> link</a></h3>
+<ul class="simple">
+<li><p>gui.default_font -&gt; gui.text_font</p></li>
+<li><p>gui.name_font -&gt; gui.name_text_font</p></li>
+<li><p>gui.interface_font -&gt; gui.interface_text_font</p></li>
+<li><p>gui.text_xpos -&gt; gui.dialogue_xpos</p></li>
+<li><p>gui.text_ypos -&gt; gui.dialogue_ypos</p></li>
+<li><p>gui.text_width -&gt; gui.dialogue_width</p></li>
+<li><p>gui.text_xalign -&gt; gui.dialogue_text_xalign</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="クイックスタート" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="language_basics.html" class="btn btn-neutral float-right" title="言語の基本" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

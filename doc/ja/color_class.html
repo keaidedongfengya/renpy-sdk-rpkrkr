@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color クラス — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../color_class.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="Matrix" href="matrix.html">
+    <link rel="prev" title="ファイルアクセス" href="file_python.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Color クラス</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#Color"><code class="docutils literal notranslate"><span class="pre">Color</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Color.hls"><code class="docutils literal notranslate"><span class="pre">Color.hls</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.hsv"><code class="docutils literal notranslate"><span class="pre">Color.hsv</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.rgb"><code class="docutils literal notranslate"><span class="pre">Color.rgb</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.rgba"><code class="docutils literal notranslate"><span class="pre">Color.rgba</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.premultiplied"><code class="docutils literal notranslate"><span class="pre">Color.premultiplied</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.alpha"><code class="docutils literal notranslate"><span class="pre">Color.alpha</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.hexcode"><code class="docutils literal notranslate"><span class="pre">Color.hexcode</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.interpolate"><code class="docutils literal notranslate"><span class="pre">Color.interpolate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.interpolate_hls"><code class="docutils literal notranslate"><span class="pre">Color.interpolate_hls()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.interpolate_hsv"><code class="docutils literal notranslate"><span class="pre">Color.interpolate_hsv()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.multiply_hls_saturation"><code class="docutils literal notranslate"><span class="pre">Color.multiply_hls_saturation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.multiply_hsv_saturation"><code class="docutils literal notranslate"><span class="pre">Color.multiply_hsv_saturation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.multiply_value"><code class="docutils literal notranslate"><span class="pre">Color.multiply_value()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.normalize"><code class="docutils literal notranslate"><span class="pre">Color.normalize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.opacity"><code class="docutils literal notranslate"><span class="pre">Color.opacity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.replace_hls_saturation"><code class="docutils literal notranslate"><span class="pre">Color.replace_hls_saturation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.replace_hsv_saturation"><code class="docutils literal notranslate"><span class="pre">Color.replace_hsv_saturation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.replace_hue"><code class="docutils literal notranslate"><span class="pre">Color.replace_hue()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.replace_lightness"><code class="docutils literal notranslate"><span class="pre">Color.replace_lightness()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.replace_opacity"><code class="docutils literal notranslate"><span class="pre">Color.replace_opacity()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.replace_value"><code class="docutils literal notranslate"><span class="pre">Color.replace_value()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.rotate_hue"><code class="docutils literal notranslate"><span class="pre">Color.rotate_hue()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.shade"><code class="docutils literal notranslate"><span class="pre">Color.shade()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Color.tint"><code class="docutils literal notranslate"><span class="pre">Color.tint()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../color_class.html">English</a> <a lang="zh-CN" href="../zh-CN/color_class.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/color_class.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Color クラス</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/color_class.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../color_class.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="color-class">
+<h1>Color クラス<a class="headerlink" href="#color-class" title="Link to this heading"> link</a></h1>
+<p>Ren'Py にはある色空間から他の色空間への変換や、様々な色理論の操作の処理のために Color クラスがあります。 Color オブジェクトは immutable です。カラータプルが使用出来る場所ならどこでも使用出来ます。</p>
+<p>カラータプルは 3 つの色空間のいずれか 1 つで処理します。</p>
+<ul class="simple">
+<li><p>RGB - 赤、緑、青</p></li>
+<li><p>HLS - 色相、輝度、彩度</p></li>
+<li><p>HSV - 色相、彩度、明度</p></li>
+</ul>
+<p>いくつかの処理を例示します。以下のカラーはすべて明るい緑です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Standard Ren'Py Colors.</span>
+<span class="n">Color</span><span class="p">(</span><span class="s2">"#0f0"</span><span class="p">)</span>
+<span class="n">Color</span><span class="p">(</span><span class="s2">"#00ff00"</span><span class="p">)</span>
+<span class="n">Color</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">))</span>
+
+<span class="c1"># Convert from other color spaces.</span>
+<span class="n">Color</span><span class="p">(</span><span class="n">hls</span><span class="o">=</span><span class="p">(</span><span class="mf">.333</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+<span class="n">Color</span><span class="p">(</span><span class="n">hsv</span><span class="o">=</span><span class="p">(</span><span class="mf">.333</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+
+<span class="c1"># Turns red into green via a method that returns a new color.</span>
+<span class="n">Color</span><span class="p">(</span><span class="s2">"#f00"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_hue</span><span class="p">(</span><span class="mf">.333</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="Color">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Color</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hls</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hsv</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rgb</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Color" title="Link to this definition"> link</a></dt>
+<dd><p>Color クラスは様々な色空間での色の表現や操作に使用されます。アルファの形式で不透明度も表現します。</p>
+<p>Color 作成時、 <cite>color</cite> または <cite>hls</cite>, <cite>hsv</cite>, <cite>rgb</cite> 引数の少なくとも一つが与えられるべきです ( すべて None なら、 None が返されます )。</p>
+<dl class="simple">
+<dt><cite>color</cite></dt><dd><p>color には次の Ren'Py が理解出来る標準フォーマットのいずれか 1 つを指定します。 :</p>
+<ul class="simple">
+<li><p>Color オブジェクト</p></li>
+<li><p>(r, g, b) や (r, g, b, a) のタプル、ここですべての数字は 0 から 255 です。</p></li>
+<li><p>"#rgb" または "#rgba", "#rrggbb", "#rrggbbaa" の形式で 16 進数で指定する文字列</p></li>
+</ul>
+</dd>
+<dt><cite>hls</cite></dt><dd><p>色相、輝度、彩度の色空間のカラーです。これは 3 つの要素からなるタプルで与えられ、各要素は 0.0 から 1.0 までです。</p>
+</dd>
+<dt><cite>hsv</cite></dt><dd><p>色相、彩度、明度の色空間のカラーです。これは 3 つの要素からなるタプルで与えられ、各要素は 0.0 から 1.0 までです。</p>
+</dd>
+<dt><cite>rgb</cite></dt><dd><p>赤、青、緑の色空間のカラーです。これは 3 つの要素からなるタプルで与えられ、各要素は 0.0 から 1.0 までです。</p>
+</dd>
+</dl>
+<p>与えられた Color にアルファチャンネルがなければ、 <cite>alpha</cite> が使用されます。 <cite>alpha</cite> は 0.0 から 1.0 でなければなりません。</p>
+<p>Color オブジェクトは 4 つの要素のタプルとして使用でき、各要素は (red, green, blue, and alpha) です。タプルとして使用されるとき各要素の値は 0 から 255 です。</p>
+<p>Color オブジェクトは + と -, * 演算子をサポートし、要素を考慮して加算、減算、乗算をします。これらの処理を使用すると要素がサポート外の範囲にある color を作成出来てしまいます。そのような color は Ren'Py の他の部分に渡さないべきです ( normalize メソッドは 要素が適切な範囲に制限された新しい Color を返します)。</p>
+<p>Color オブジェクトは以下のプロパティーを持ちます。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Color.hls">
+<span class="sig-name descname"><span class="pre">hls</span></span><a class="headerlink" href="#Color.hls" title="Link to this definition"> link</a></dt>
+<dd><p>色相、輝度、明度を指定する 3 つの浮動小数点のタプルとしてカラーを返します。各要素は 0.0 から 1.0 までの範囲です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Color.hsv">
+<span class="sig-name descname"><span class="pre">hsv</span></span><a class="headerlink" href="#Color.hsv" title="Link to this definition"> link</a></dt>
+<dd><p>色相、彩度、明度を指定する 3 つの浮動小数点のタプルとしてカラーを返します。各要素は 0.0 から 1.0 までの範囲です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Color.rgb">
+<span class="sig-name descname"><span class="pre">rgb</span></span><a class="headerlink" href="#Color.rgb" title="Link to this definition"> link</a></dt>
+<dd><p>赤青緑を指定する 3 つの浮動小数点のタプルとしてカラーを返します。各要素は 0.0 から 1.0 までの範囲です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Color.rgba">
+<span class="sig-name descname"><span class="pre">rgba</span></span><a class="headerlink" href="#Color.rgba" title="Link to this definition"> link</a></dt>
+<dd><p>赤青緑、アルファを指定する 4 つの浮動小数点のタプルとしてカラーを返します。各要素は 0.0 から 1.0 までの範囲です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Color.premultiplied">
+<span class="sig-name descname"><span class="pre">premultiplied</span></span><a class="headerlink" href="#Color.premultiplied" title="Link to this definition"> link</a></dt>
+<dd><p>赤青緑、アルファを指定する 4 つの浮動小数点のタプルとしてカラーを返します。各要素は 0.0 から 1.0 までの範囲です。赤青緑はアルファで乗算されます。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Color.alpha">
+<span class="sig-name descname"><span class="pre">alpha</span></span><a class="headerlink" href="#Color.alpha" title="Link to this definition"> link</a></dt>
+<dd><p>0.0 から 1.0 までの範囲で、このカラーのアルファ(透明度)を返します。 0.0 では透明度で、 1.0 では不透明です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Color.hexcode">
+<span class="sig-name descname"><span class="pre">hexcode</span></span><a class="headerlink" href="#Color.hexcode" title="Link to this definition"> link</a></dt>
+<dd><p>#rrggbb または #rrggbbaa の形式の 16 進数カラーコードを含む文字列を返します。</p>
+</dd></dl>
+
+<p>Color オブジェクトは以下のメソッドを持ちます。 Color は immutable なので、これらのメソッドは常に新しい Color オブジェクトを返します。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.interpolate">
+<span class="sig-name descname"><span class="pre">interpolate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ColorLike</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.interpolate" title="Link to this definition"> link</a></dt>
+<dd><p>RGB色空間でこの Color と <cite>other</cite> を補間し、新しい Color を返します。 <cite>fraction</cite> が 0.0 なら結果はこの color と同じで、 1.0 なら <cite>other</cite> と同じです。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.interpolate_hls">
+<span class="sig-name descname"><span class="pre">interpolate_hls</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">Color</span> <span class="pre">|</span> <span class="pre">tuple[float,</span> <span class="pre">float,</span> <span class="pre">float]'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.interpolate_hls" title="Link to this definition"> link</a></dt>
+<dd><p>HLS色空間でこの Color と <cite>other</cite> を補間し、新しい Color を返します。 <cite>fraction</cite> が 0.0 なら結果はこの color と同じで、 1.0 なら <cite>other</cite> と同じです。</p>
+<p><cite>other</cite> は文字列か、 Color, HLS タプルです。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.interpolate_hsv">
+<span class="sig-name descname"><span class="pre">interpolate_hsv</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">Color</span> <span class="pre">|</span> <span class="pre">tuple[float,</span> <span class="pre">float,</span> <span class="pre">float]'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.interpolate_hsv" title="Link to this definition"> link</a></dt>
+<dd><p>HSV色空間でこの Color と <cite>other</cite> を補間し、新しい Color を返します。 <cite>fraction</cite> が 0.0 なら結果はこの color と同じで、 1.0 なら <cite>other</cite> と同じです。</p>
+<p><cite>other</cite> は文字列か、 Color, HSV タプルです。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.multiply_hls_saturation">
+<span class="sig-name descname"><span class="pre">multiply_hls_saturation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">saturation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.multiply_hls_saturation" title="Link to this definition"> link</a></dt>
+<dd><p><cite>saturation</cite> でこの Color の彩度を乗算し、新しい Color を返します。これは HLS色空間で処理されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.multiply_hsv_saturation">
+<span class="sig-name descname"><span class="pre">multiply_hsv_saturation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">saturation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.multiply_hsv_saturation" title="Link to this definition"> link</a></dt>
+<dd><p><cite>saturation</cite> でこの Color の彩度を乗算し、新しい Color を返します。これは HSV色空間で処理されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.multiply_value">
+<span class="sig-name descname"><span class="pre">multiply_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.multiply_value" title="Link to this definition"> link</a></dt>
+<dd><p><cite>value</cite> でこの Color の明度を乗算し、新しい Color を返します。これは HVS色空間で処理されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.normalize">
+<span class="sig-name descname"><span class="pre">normalize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Color.normalize" title="Link to this definition"> link</a></dt>
+<dd><p>すべての要素が 0 から 255 までにノーマライズされたバージョンの Color を返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.opacity">
+<span class="sig-name descname"><span class="pre">opacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.opacity" title="Link to this definition"> link</a></dt>
+<dd><p><cite>opacity</cite> でこの Color のアルファチャンネルを乗算し、新しい Color を返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.replace_hls_saturation">
+<span class="sig-name descname"><span class="pre">replace_hls_saturation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">saturation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.replace_hls_saturation" title="Link to this definition"> link</a></dt>
+<dd><p>この Color の彩度を <cite>saturation</cite> で置き換え、新しい Color を返します。これは HLS 色空間で処理されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.replace_hsv_saturation">
+<span class="sig-name descname"><span class="pre">replace_hsv_saturation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">saturation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.replace_hsv_saturation" title="Link to this definition"> link</a></dt>
+<dd><p>この Color の彩度を <cite>saturation</cite> で置き換え、新しい Color を返します。これは HSV 色空間で処理されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.replace_hue">
+<span class="sig-name descname"><span class="pre">replace_hue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hue</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.replace_hue" title="Link to this definition"> link</a></dt>
+<dd><p>この Color の色相を 0.0 から 1.0 までの <cite>hue</cite> で置き換え、新しい Color を返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.replace_lightness">
+<span class="sig-name descname"><span class="pre">replace_lightness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lightness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.replace_lightness" title="Link to this definition"> link</a></dt>
+<dd><p>この Color の輝度を <cite>lightness</cite> で置き換え、新しい Color を返します。これは HLS 色空間で処理されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.replace_opacity">
+<span class="sig-name descname"><span class="pre">replace_opacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">opacity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.replace_opacity" title="Link to this definition"> link</a></dt>
+<dd><p><cite>opacity</cite> でこの Color のアルファチャンネルを置換し、新しい Color を返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.replace_value">
+<span class="sig-name descname"><span class="pre">replace_value</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.replace_value" title="Link to this definition"> link</a></dt>
+<dd><p>この Color の明度を <cite>value</cite> で置き換え、新しい Color を返します。これは HSV 色空間で処理されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.rotate_hue">
+<span class="sig-name descname"><span class="pre">rotate_hue</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rotation</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.rotate_hue" title="Link to this definition"> link</a></dt>
+<dd><p><cite>rotation</cite> でこの Color の色相を回転し、新しい Color を返します。<cite>rotation</cite> は 1 回転に対する( 0.0 から 1.0 までの) 割合です。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.shade">
+<span class="sig-name descname"><span class="pre">shade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.shade" title="Link to this definition"> link</a></dt>
+<dd><p>黒と混ぜてこの Color の影を作成します。 <cite>fraction</cite> は新しいカラーに対するこの color の割合です。 <cite>fraction</cite> が 1.0 なら color は変更されず、0.0 なら黒が返されます。</p>
+<p>アルファチャンネルは変更されません。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Color.tint">
+<span class="sig-name descname"><span class="pre">tint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fraction</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="s"><span class="pre">'Color'</span></span></span></span><a class="headerlink" href="#Color.tint" title="Link to this definition"> link</a></dt>
+<dd><p>白と混合してこの color の淡色を作成します。  <cite>fraction</cite> は新しいカラーに対するこの color の割合です。 <cite>fraction</cite> が 1.0 なら color は変更されず、0.0 なら白が返されます。</p>
+<p>アルファチャンネルは変更されません。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="file_python.html" class="btn btn-neutral float-left" title="ファイルアクセス" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="matrix.html" class="btn btn-neutral float-right" title="Matrix" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ユーザー定義ステートメント — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../cds.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="カスタムテキストタグ" href="custom_text_tags.html">
+    <link rel="prev" title="ユーザー定義 Displayable" href="cdd.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">ユーザー定義ステートメント</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#usage">使用方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#api-reference">API リファレンス</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.register_statement"><code class="docutils literal notranslate"><span class="pre">renpy.register_statement()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#lexer-object">Lexer オブジェクト</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Lexer"><code class="docutils literal notranslate"><span class="pre">Lexer</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.lex_string"><code class="docutils literal notranslate"><span class="pre">renpy.lex_string()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#lint-utility-functions">Lint 用ユーティリティー関数</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.check_text_tags"><code class="docutils literal notranslate"><span class="pre">renpy.check_text_tags()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.error"><code class="docutils literal notranslate"><span class="pre">renpy.error()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.try_compile"><code class="docutils literal notranslate"><span class="pre">renpy.try_compile()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.try_eval"><code class="docutils literal notranslate"><span class="pre">renpy.try_eval()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../cds.html">English</a> <a lang="zh-CN" href="../zh-CN/cds.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/cds.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">ユーザー定義ステートメント</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/cds.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../cds.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="creator-defined-statements">
+<h1>ユーザー定義ステートメント<a class="headerlink" href="#creator-defined-statements" title="Link to this heading"> link</a></h1>
+<p>ユーザー定義ステートメント (Creator-Defined Statements CDS) は独自のステートメントを Ren'Py に追加出来るようにします。これにより現在の文法ではサポートされない機能が追加出来ます。</p>
+<p>CDS は直接的な同等の Python コードより柔軟です。</p>
+<p>例えば、ランダムに1行の台詞を所得します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">introduction</span><span class="p">:</span>
+    <span class="k">python</span><span class="p">:</span>
+        <span class="n">greetings</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'Hello.'</span><span class="p">,</span> <span class="s1">'Welcome.'</span><span class="p">,</span> <span class="s1">'Can I help you?'</span><span class="p">]</span>
+        <span class="n">greeting</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="k">choice</span><span class="p">(</span><span class="n">greetings</span><span class="p">)</span>
+
+    <span class="s2">"[greeting]"</span>
+</pre></div>
+</div>
+<p>Ren'Py のパーサーでは Python ブロック内で何が起こり、どのように実行されるはずか予め分かりません。実行までこのコードにできることはなく、例外が発生するとエラーとなります。</p>
+<p>CDS を使用すれば次のことができます。 :</p>
+<ul class="simple">
+<li><p>パースされた文法の妥当性確認 (例えば、 renpy.random.choice に送られるリストの要素が妥当なテキストか確認します)</p></li>
+<li><p>実行時の不正なデータの無視 (クリティカルでない関数に対しては、例外を投げるよりも実行をスキップする方がしばしばよいです)</p></li>
+<li><p>Displayable の予測 (関数が使用する場合)</p></li>
+<li><p><a class="reference internal" href="developer_tools.html#lint"><span class="std std-ref">Lint</span></a> 実行中の追加情報の掲示 (実行時エラーが無視されるなら、ここでレポートとして受け取られます)</p></li>
+</ul>
+<p>例えば、上記のような動作は CDS では次のように書けます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="n">early</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">parse_random</span><span class="p">(</span><span class="n">lexer</span><span class="p">):</span>
+        <span class="n">subblock_lexer</span> <span class="o">=</span> <span class="n">lexer</span><span class="o">.</span><span class="n">subblock_lexer</span><span class="p">()</span>
+        <span class="n">choices</span> <span class="o">=</span> <span class="p">[]</span>
+
+        <span class="k">while</span> <span class="n">subblock_lexer</span><span class="o">.</span><span class="n">advance</span><span class="p">():</span>
+            <span class="k">with</span> <span class="n">subblock_lexer</span><span class="o">.</span><span class="n">catch_error</span><span class="p">():</span>
+                <span class="n">statement</span> <span class="o">=</span> <span class="n">subblock_lexer</span><span class="o">.</span><span class="n">renpy_statement</span><span class="p">()</span>
+                <span class="n">choices</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">statement</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">choices</span>
+
+
+    <span class="k">def</span> <span class="nf">next_random</span><span class="p">(</span><span class="n">choices</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">renpy</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="k">choice</span><span class="p">(</span><span class="n">choices</span><span class="p">)</span>
+
+
+    <span class="k">def</span> <span class="nf">lint_random</span><span class="p">(</span><span class="n">parsed_object</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="n">parsed_object</span><span class="p">:</span>
+                <span class="n">check</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">check_text_tags</span><span class="p">(</span><span class="n">i</span><span class="o">.</span><span class="k">block</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">what</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">check</span><span class="p">:</span>
+                    <span class="n">renpy</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">check</span><span class="p">)</span>
+
+
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_statement</span><span class="p">(</span>
+        <span class="n">name</span><span class="o">=</span><span class="s2">"random"</span><span class="p">,</span>
+        <span class="k">block</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+        <span class="n">parse</span><span class="o">=</span><span class="n">parse_random</span><span class="p">,</span>
+        <span class="nb">next</span><span class="o">=</span><span class="n">next_random</span><span class="p">,</span>
+        <span class="n">lint</span><span class="o">=</span><span class="n">lint_random</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">random</span></code> がステートメントとして利用できるようになります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">introduction</span><span class="p">:</span>
+    <span class="n">random</span><span class="p">:</span>
+        <span class="s2">"Hello."</span>
+        <span class="s2">"Welcome."</span>
+        <span class="s2">"Can I help you?"</span>
+</pre></div>
+</div>
+<p>CDS の使用は実行の安全を保証しませんが、あなたのステートメントのコードが良ければ、その分 Ren'Py はあなたがそれに何を期待しているか "理解" できます。</p>
+<section id="usage">
+<h2>使用方<a class="headerlink" href="#usage" title="Link to this heading"> link</a></h2>
+<p>ユーザー定義ステートメント (CDS) は次のルールに準拠しなければなりません :</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">early</span></code> ブロックで定義されなければならない</p></li>
+<li><p>ユーザー定義ステートメントはそれが定義されたファイル内では使用不能です。</p></li>
+<li><p>CDS を含むファイルはそれを使用するどのファイルよりも先にロードされる必要があります( Ren'Py のファイルロードはそのパスのユニコーン順なので、 CDS を含むファイル名に 01 やその他小さな数値の接頭辞を付けると良いです)。 Ren'Py のファイルロード順と game/libs/ および game/mods/ ディレクトリーの詳細は <a class="reference internal" href="lifecycle.html#early-phase"><span class="std std-ref">スクリプト解析フェーズ</span></a> を参照してください。</p></li>
+</ul>
+<p>ユーザー定義ステートメントは <a class="reference internal" href="#renpy.register_statement" title="renpy.register_statement"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.register_statement()</span></code></a> 関数を使用して登録されます。この関数は CDS 内の処理を実行する他の関数を受け取ります。</p>
+<p>ここでは新しいステートメント <code class="docutils literal notranslate"><span class="pre">line</span></code> を作成し、クォーテーションを付けずにテキストを指定できるようにしています。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">line</span> <span class="n">e</span> <span class="s2">"These quotes will show up,"</span> <span class="n">Eileen</span> <span class="n">said</span><span class="p">,</span> <span class="s2">"and don't need to be backslashed."</span>
+</pre></div>
+</div>
+<p>parse 関数には、パースのための字句解析されたコンテンツが送られます。 execute 関数はパースされたコンテンツに対して操作を実行するべきです。 lint 関数は、パースされたコンテンツにエラーがあればそれを報告します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="n">early</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">parse_smartline</span><span class="p">(</span><span class="n">lexer</span><span class="p">):</span>
+        <span class="n">who</span> <span class="o">=</span> <span class="n">lexer</span><span class="o">.</span><span class="n">simple_expression</span><span class="p">()</span>
+        <span class="n">what</span> <span class="o">=</span> <span class="n">lexer</span><span class="o">.</span><span class="n">rest</span><span class="p">()</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">execute_smartline</span><span class="p">(</span><span class="n">parsed_object</span><span class="p">):</span>
+        <span class="n">who</span><span class="p">,</span> <span class="n">what</span> <span class="o">=</span> <span class="n">parsed_object</span>
+        <span class="n">renpy</span><span class="o">.</span><span class="n">say</span><span class="p">(</span><span class="nb">eval</span><span class="p">(</span><span class="n">who</span><span class="p">),</span> <span class="n">what</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">lint_smartline</span><span class="p">(</span><span class="n">parsed_object</span><span class="p">):</span>
+        <span class="n">who</span><span class="p">,</span> <span class="n">what</span> <span class="o">=</span> <span class="n">parsed_object</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="nb">eval</span><span class="p">(</span><span class="n">who</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>
+            <span class="n">renpy</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="s2">"Character not defined: </span><span class="si">{}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">who</span><span class="p">))</span>
+
+        <span class="n">tte</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">check_text_tags</span><span class="p">(</span><span class="n">what</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tte</span><span class="p">:</span>
+            <span class="n">renpy</span><span class="o">.</span><span class="n">error</span><span class="p">(</span><span class="n">tte</span><span class="p">)</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_statement</span><span class="p">(</span>
+        <span class="s2">"line"</span><span class="p">,</span>
+        <span class="n">parse</span><span class="o">=</span><span class="n">parse_smartline</span><span class="p">,</span>
+        <span class="n">execute</span><span class="o">=</span><span class="n">execute_smartline</span><span class="p">,</span>
+        <span class="n">lint</span><span class="o">=</span><span class="n">lint_smartline</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="api-reference">
+<h2>API リファレンス<a class="headerlink" href="#api-reference" title="Link to this heading"> link</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_statement">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_statement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lint</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">execute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">translatable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">execute_init</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">init_priority</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">translation_strings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force_begin_rollback</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_execute</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">post_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict_all</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">predict_next</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">execute_default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reachable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_statement" title="Link to this definition"> link</a></dt>
+<dd><p>これはユーザー定義ステートメントを登録します。</p>
+<dl>
+<dt><cite>name</cite></dt><dd><p>これはステートメントを開始する名前のスペース区切りのリストか、または空の文字列にして新しいデフォルトステートメントを定義します ( デフォルトステートメントは say ステートメントを置き換えるでしょう )。</p>
+</dd>
+<dt><cite>block</cite></dt><dd><p>次のいずれかです :</p>
+<ul class="simple">
+<li><p>False: このステートメントがブロックを想定していないことを示します。</p></li>
+<li><p>True は、ステートメントがブロックを想定し、そのブロックを解析することを示します。</p></li>
+<li><p>"possible" は、ステートメントがブロックを取る場合と取らない場合があることを示します。</p></li>
+<li><p>"script" は、そのブロックが Ren'Py スクリプト言語ステートメントのブロックとして解釈されることを示します。これを使用して制御フローを実装する方法については、 <cite>next</cite> を参照してください。</p></li>
+<li><p>"script-possible" は、ブロックが存在する場合は "script" のように扱われ、それ以外の場合は False のように扱われます。</p></li>
+<li><p>"atl" は、ブロックが ATL トランスフォームとして解釈されることを示します。これは、 <cite>execute</cite> の追加引数として渡されます。</p></li>
+<li><p>"atl-possible" は、ブロックが存在する場合は "atl" のように扱われ、それ以外の場合は False として扱われます。</p></li>
+</ul>
+</dd>
+<dt><cite>parse</cite></dt><dd><p>これは Lexer オブジェクトを引数に受け取る関数です。この関数はステートメントを解析し、任意のオブジェクトを返すべきです。このオブジェクトは他のすべての関数に引数として渡されます。</p>
+</dd>
+<dt><cite>lint</cite></dt><dd><p>これはステートメントをチェックするために呼び出され、 parse から返されたオブジェクトを引数として渡されます。 renpy.error を呼び出してエラーを報告するとよいでしょう。</p>
+</dd>
+<dt><cite>execute</cite></dt><dd><p>これはステートメントが実行されると呼び出される関数で、 parse から返されたオブジェクトを引数として渡されます。 ATL ブロックがある場合はそのキーワード引数 <cite>atl</cite> で ATL transform が渡されます。</p>
+</dd>
+<dt><cite>execute_init</cite></dt><dd><p>これは初期化時に優先度0で呼び出される関数で、 parse から返されたオブジェクトを引数として渡されます。</p>
+</dd>
+<dt><cite>predict</cite></dt><dd><p>これはステートメントに使用される画像を予測するために呼び出される関数で、 parse から返されたオブジェクトを引数として渡されます。 ステートメントに使用される displayable のリストを返すべきです。</p>
+</dd>
+<dt><cite>next</cite></dt><dd><p>これは次のステートメントを決定するために呼び出される関数です。</p>
+<p><cite>block</cite> が "script" でないなら、これには parse 関数から返されたオブジェクトが引数に渡されます。 <cite>block</cite> が "script" ならそのブロックの最初のステートメントの名前のオブジェクトが追加の引数に渡されます。</p>
+<p>この関数はジャンプ先のラベルを指定する文字列、ブロックへ制御を移すなら第二引数、この後のステートメントに制御を移すなら None を返すべきです。 <cite>parse</cite> function. 関数内で呼び出されれば <a class="reference internal" href="#Lexer.renpy_statement" title="Lexer.renpy_statement"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Lexer.renpy_statement()</span></code></a> または <a class="reference internal" href="#Lexer.renpy_block" title="Lexer.renpy_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Lexer.renpy_block()</span></code></a> の結果も返せます。</p>
+</dd>
+<dt><cite>label</cite></dt><dd><p>ステートメントのラベルを決定する関数です。返した文字列がステートメントのラベルとして使用され、その他のラベル同様に呼び出しやジャンプが出来ます。</p>
+</dd>
+<dt><cite>warp</cite></dt><dd><p>ステートメントがワープ中に実行されるかを決定する関数です。関数が存在し、 True を返せばワープ中に実行され、そうでなければ実行されません。</p>
+</dd>
+<dt><cite>scry</cite></dt><dd><p>Ren'Py 内部で使用されます。</p>
+</dd>
+<dt><cite>init</cite></dt><dd><p>このステートメントが初期化時にのみ実行されるべきなら True にします ( ステートメントが init ブロック内になければ自動的に init ブロックに配置されます)。</p>
+<p>ステートメントを init ブロックに含めると、<cite>execute_init</cite> と <cite>execute</cite> 関数が同時に呼び出されるため、 <cite>execute_init</cite> 関数があるなら恐らくこれは望まないでしょう。</p>
+</dd>
+<dt><cite>translatable</cite></dt><dd><p>True に設定すると、このステートメントは translation ブロック、一般的には後続のsay ステートメントを含むブロックに含まれるようになります。これは1行のステートメントに対してのみ true に設定されるでしょう。これは <code class="docutils literal notranslate"><span class="pre">nvl</span> <span class="pre">clear</span></code> や <code class="docutils literal notranslate"><span class="pre">voice</span></code> のような、ダイアログで変更する必要のあるステートメントに使用されます。</p>
+</dd>
+<dt><cite>init_priority</cite></dt><dd><p><cite>init</cite> と <cite>execute_init</cite> 関数によって作成される init ブロックの初期化優先順位を決定する整数です。解析されたブロックを引数に呼び出される関数にもでき、整数を返すべきです。</p>
+</dd>
+<dt><cite>translation_strings</cite></dt><dd><p>パースされたブロックを引数に呼び出される関数であり、翻訳可能として報告される文字列のリストまたは(文字列の行数, 文字列)形式のタプルを返します。</p>
+</dd>
+<dt><cite>force_begin_rollback</cite></dt><dd><p>これは <code class="docutils literal notranslate"><span class="pre">menu</span></code> や <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code>  のようなファストスキップを停止するステートメントでは  True にするべきです。</p>
+</dd>
+<dt><cite>post_execute</cite></dt><dd><p>次のステートメントの一部として実行される関数です( post_execute 関数の追加により RPYC ファイルの内容が変化するため、強制コンパイルが必要になります )。</p>
+</dd>
+<dt><cite>post_label</cite></dt><dd><p>post_execute ステートメントのラベルを決定する関数です。返した文字列がステートメントのラベルとして使用され、その他のラベル同様に呼び出しやジャンプが出来ます。これを使用して他と被らないリターンポイントを作成できます。</p>
+</dd>
+<dt><cite>predict_all</cite></dt><dd><p>True なら、このステートメントと次のステートメントのすべての sub-parse を予測します。</p>
+</dd>
+<dt><cite>predict_next</cite></dt><dd><p>これはこのステートメントの次のステートメントのラベルを引数とする関数です。</p>
+<p>これは次に実行するステートメントを予測するために呼び出されるべきです。ラベルか SubParse オブジェクトのリストを返します。 predict_all が True だと呼び出されません。</p>
+</dd>
+<dt><cite>execute_default</cite></dt><dd><p>これは初期化後、ゲーム開始前に default ステートメントが実行されるのと同時に呼び出される関数です。セーブのロード時、ロールバック後、 lint 前、その他の場合もあります。</p>
+<p>これは parse から返されたオブジェクトを引数に呼び出されます。</p>
+</dd>
+<dt><cite>reachable</cite></dt><dd><p>これは、呼び出すとこのステートメントが lint の到達可能性の解析にどのように参加するかをカスタマイズできる関数です。</p>
+<p>デフォルトでは、ステートメントのカスタムブロック、 Lexer.renpy_block() で作成されたサブパースブロック、ステートメントの後のステートメントは、そのステートメント自体が到達可能であれば到達可能です。また、ステートメントがラベル関数を持つ場合も到達可能です。</p>
+<p>これには reachable 関数を提供してカスタマイズできます。これは 5 つの引数を取る関数です ( 以下、 「ラベル」 は文字列でも不透明なオブジェクトでもかまいません) :</p>
+<ul class="simple">
+<li><p>parse 関数から返されたオブジェクト</p></li>
+<li><p>ステートメントが到達可能ならば True である真偽値</p></li>
+<li><p>ステートメントのラベル</p></li>
+<li><p>次のステートメントのラベルまたは次のステートメントがないときは None</p></li>
+<li><p><cite>block</cite> が "script" に設定されていれば、そのブロックの最初のステートメントのラベル、そうではなくブロックがないときは None</p></li>
+</ul>
+<p>次を含む set を返すと期待されます :</p>
+<ul class="simple">
+<li><p>到達可能なステートメントのラベルまたは subparse オブジェクト</p></li>
+<li><p>True でこのステートメントが lint で報告されるべきでないと示しますが、本質的には到達可能ではありません(他のステートメントで到達可能と報告されると到達可能になります)。</p></li>
+<li><p>None なら無視されます</p></li>
+</ul>
+<p>この関数は、 is_reachable の両方の値で複数回呼び出せ、ステートメントが到達可能かどうかに基づいてその動作をカスタマイズできます ( 例えば、次のステートメントは、このステートメントが到達可能である場合にのみ到達可能である可能性があります)。</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>空文字列を名前として使用した say ステートメントの再定義は、通常、悪い考え方です。なぜならば Ren'Pyのネイティブステートメントを置き換えると、その動作は <a class="reference internal" href="statement_equivalents.html"><span class="doc">ステートメントに相当するもの</span></a> に依存することになるからです。say ステートメントの場合、これらの等価物は <cite>id</cite> と翻訳システムをサポートしていません。つまり、デフォルトのステートメントを再定義したゲームでは、これらの機能を（完全に再実装しない限り）使用できません。</p>
+</div>
+</dd></dl>
+
+<section id="lexer-object">
+<h3>Lexer オブジェクト<a class="headerlink" href="#lexer-object" title="Link to this heading"> link</a></h3>
+<p>ユーザー定義ステートメントを解釈する関数は Lexer オブジェクトのインスタンスを受け取ります。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Lexer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Lexer</span></span><a class="headerlink" href="#Lexer" title="Link to this definition"> link</a></dt>
+<dd><dl class="py property">
+<dt class="sig sig-object py" id="Lexer.init">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init</span></span><a class="headerlink" href="#Lexer.init" title="Link to this definition"> link</a></dt>
+<dd><p>lexer が init ステートメント内部にいれば True を返し、そうでなければ False を返します。</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="Lexer.init_priority">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">init_priority</span></span><a class="headerlink" href="#Lexer.init_priority" title="Link to this definition"> link</a></dt>
+<dd><p>ini が True ならば、これはその init ブロックの優先度です。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.error">
+<span class="sig-name descname"><span class="pre">error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.error" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">パラメータ<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>msg</strong> (<em>str</em>) -- 検出したパースエラーのリストに追加されるメッセージです。</p>
+</dd>
+</dl>
+<p>検出されたパースエラーのリストに(現在位置とともに) <cite>msg</cite> を追加します。これは現在のステートメントのパースを停止しますが、以降のパースは妨げません。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.require">
+<span class="sig-name descname"><span class="pre">require</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">thing</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.require" title="Link to this definition"> link</a></dt>
+<dd><p><cite>thing</cite> のパースを試み、出来なければエラーを返します。</p>
+<p><cite>thing</cite> が文字列なら、 <a class="reference internal" href="#Lexer.match" title="Lexer.match"><code class="xref py py-func docutils literal notranslate"><span class="pre">match()</span></code></a> を使用してそれをパースしようとします。</p>
+<p>そうでなければ、 thing はこの lexer オブジェクトの引数無しで呼び出される他のメソッドでなければいけません。</p>
+<p><cite>name</cite> が指定されなければ、メソッド名が (文字列であるなら <cite>thing</cite> が) メッセージに使用され、そうでないければ <cite>name</cite> が使用されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.eol">
+<span class="sig-name descname"><span class="pre">eol</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.eol" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>lexerが行の末端に達していれば True を返し、そうでなければ False を返します。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.expect_eol">
+<span class="sig-name descname"><span class="pre">expect_eol</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.expect_eol" title="Link to this definition"> link</a></dt>
+<dd><p>行の末端に達していなければエラーを投げます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.expect_noblock">
+<span class="sig-name descname"><span class="pre">expect_noblock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stmt</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.expect_noblock" title="Link to this definition"> link</a></dt>
+<dd><p>このステートメントがブロックを使用しないと示すために呼び出されます。ブロックが発見されると、例外が投げられます。 <cite>stmt</cite> はエラーとともにメッセージに追加される文字列です。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.expect_block">
+<span class="sig-name descname"><span class="pre">expect_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stmt</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.expect_block" title="Link to this definition"> link</a></dt>
+<dd><p>このステートメントが空でないブロックを必要とする示すために呼び出されます。 <cite>stmt</cite> はエラーとともにメッセージに追加される文字列です。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.has_block">
+<span class="sig-name descname"><span class="pre">has_block</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.has_block" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>現在行に空でないブロックがあれば True 、そうでなければ False です。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.match">
+<span class="sig-name descname"><span class="pre">match</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">re</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.match" title="Link to this definition"> link</a></dt>
+<dd><p>任意の正規表現文字列にマッチします。</p>
+<p>何かをマッチさせる lexer のすべてのステートメントは、この関数と同様な方法で実装されています。最初に空白をスキップし、その行に対してマッチするかを試みます。マッチが成功すればマッチしたテキストが返され、そうでなければ None が返され、 Lexer は変更されません。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.keyword">
+<span class="sig-name descname"><span class="pre">keyword</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.keyword" title="Link to this definition"> link</a></dt>
+<dd><p>キーワードとして <cite>s</cite> にマッチします。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.name" title="Link to this definition"> link</a></dt>
+<dd><p>名前にマッチしますが組み込みのキーワードにはマッチしません。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.word">
+<span class="sig-name descname"><span class="pre">word</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.word" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>マッチされた単語のテキストです。</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+<p>キーワードを含むどのような単語にもマッチします。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.image_name_component">
+<span class="sig-name descname"><span class="pre">image_name_component</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.image_name_component" title="Link to this definition"> link</a></dt>
+<dd><p>画像名にマッチします。単語と違い画像名は数字で始められます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.string">
+<span class="sig-name descname"><span class="pre">string</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.string" title="Link to this definition"> link</a></dt>
+<dd><p>文字列にマッチします。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.integer">
+<span class="sig-name descname"><span class="pre">integer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.integer" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>整数を含む文字列</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+<p>整数にマッチします。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.float">
+<span class="sig-name descname"><span class="pre">float</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.float" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>浮動小数点を含む文字列</p>
+</dd>
+<dt class="field-even">戻り値の型<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+<p>浮動小数にマッチします。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.label_name">
+<span class="sig-name descname"><span class="pre">label_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">declare</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.label_name" title="Link to this definition"> link</a></dt>
+<dd><p>ラベル名または、absolute, relative にマッチします。 <cite>declare</cite> が True なら、グローバルラベルが設定されます ( ステートメントは <cite>label</cite> 関数からラベルを返す必要あるためにそうしているだけで、これはは実際にはラベルを宣言しないことに注意してください)。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.simple_expression">
+<span class="sig-name descname"><span class="pre">simple_expression</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.simple_expression" title="Link to this definition"> link</a></dt>
+<dd><p>単純式にマッチし、それを文字列として返します。これはしばしば変数名を期待する時に使用されます。結果の変更は推奨されません。正しいアクションは future(訳注: python3互換モジュールのこと?) で結果を評価することです。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.delimited_python">
+<span class="sig-name descname"><span class="pre">delimited_python</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delim</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.delimited_python" title="Link to this definition"> link</a></dt>
+<dd><p>':' のような <cite>delim</cite> で終わる Python 式にマッチします。これはしばしばデリミタまでを条件として期待する場合に使用されます。結果の変更は推奨されません。正しいアクションは future(訳注: python3互換モジュールのこと?) で結果を評価することです。デリミタの前に行端に達すればエラーを投げます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.arguments">
+<span class="sig-name descname"><span class="pre">arguments</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.arguments" title="Link to this definition"> link</a></dt>
+<dd><p>これは引数リストの丸括弧の前に呼び出されなければなりません。引数リストが確認されなければ None を返し、そうでなければ引数を表すオブジェクトを関数呼び出しに渡します。このオブジェクトには <cite>scope</cite> 辞書を省略可能な引数にとる  <code class="docutils literal notranslate"><span class="pre">evalute</span></code> メソッドがあり、1番目が位置引数のタプル、二番目がキーワード引数の辞書であるタプルを返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.rest">
+<span class="sig-name descname"><span class="pre">rest</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.rest" title="Link to this definition"> link</a></dt>
+<dd><p>空白をスキップし、行の残りを返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.checkpoint">
+<span class="sig-name descname"><span class="pre">checkpoint</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.checkpoint" title="Link to this definition"> link</a></dt>
+<dd><p>現在の lexer の状態を表現する opaque オブジェクトを返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.revert">
+<span class="sig-name descname"><span class="pre">revert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">o</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.revert" title="Link to this definition"> link</a></dt>
+<dd><p><cite>o</cite> が checkpoint() から返されたオブジェクトなら、 lexer の状態を checkpoint() が呼び出されたときにまで戻します ( これはバックトラッキングのために使用されます )。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.subblock_lexer">
+<span class="sig-name descname"><span class="pre">subblock_lexer</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.subblock_lexer" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">戻り値<span class="colon">:</span></dt>
+<dd class="field-odd"><p>現在行と対応するブロックに対する Lexer</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.advance">
+<span class="sig-name descname"><span class="pre">advance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.advance" title="Link to this definition"> link</a></dt>
+<dd><p>サブブロック lexer 内で次の行に解析を進めます。一行目を解析できるようにするために、一行目よりも前で呼び出される必要があります。そのブロック内の行に進めれば、 True を返し、末端を越えていれば False を返します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.renpy_statement">
+<span class="sig-name descname"><span class="pre">renpy_statement</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.renpy_statement" title="Link to this definition"> link</a></dt>
+<dd><p>呼び出されると、 Ren'Py スクリプトステートメントとして現在行をパースし、不可能ならエラーを生成します。このメソッドは <a class="reference internal" href="#renpy.register_statement" title="renpy.register_statement"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.register_statement()</span></code></a> から渡された <cite>next</cite> 関数から返されたり <a class="reference internal" href="statement_equivalents.html#renpy.jump" title="renpy.jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.jump()</span></code></a> や <a class="reference internal" href="statement_equivalents.html#renpy.call" title="renpy.call"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.call()</span></code></a> に渡される opaque オブジェクトを返します。このオブジェクトはステートメントのパース結果としてを除いて保存されるべきではありません。</p>
+<p>ステートメントがこの処理を完了すると、制御はユーザー定義ステートメントの次のステートメント( post_execute を使用して作成されたステートメントもありえます)に渡されます。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.renpy_block">
+<span class="sig-name descname"><span class="pre">renpy_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">empty</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.renpy_block" title="Link to this definition"> link</a></dt>
+<dd><p>これは現在ブロックの残りの行を Ren'Py スクリプトとしてパースし、ブロックの最初のステートメントに対応する SubParse を返します。そのブロック内で実行されるすべてのステートメントとともにブロックが処理されると、制御はこのユーザー定義ステートメントの次のステートメントに渡されます。</p>
+<p>これは現在のブロックをパースすることに注意してください。。現在のステートメントのサブブロックをパースしたい場合は、以下のようにしてください。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">mystatement_parse</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+
+    <span class="n">l</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="s1">':'</span><span class="p">)</span>
+    <span class="n">l</span><span class="o">.</span><span class="n">expect_eol</span><span class="p">()</span>
+    <span class="n">l</span><span class="o">.</span><span class="n">expect_block</span><span class="p">(</span><span class="s2">"mystatement"</span><span class="p">)</span>
+
+    <span class="na">child</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">subblock_lexer</span><span class="p">()</span><span class="o">.</span><span class="n">renpy_block</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="p">{</span> <span class="s2">"child"</span> <span class="p">:</span> <span class="na">child</span> <span class="p">}</span>
+</pre></div>
+</div>
+<dl>
+<dt><cite>empty</cite></dt><dd><p>True なら、空のブロックもパースされます( 空のブロックは <code class="docutils literal notranslate"><span class="pre">pass</span></code> ステートメントのみのブロックに相当します)。</p>
+<p>False なら、空のブロックでエラーとなります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Lexer.catch_error">
+<span class="sig-name descname"><span class="pre">catch_error</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Lexer.catch_error" title="Link to this definition"> link</a></dt>
+<dd><p>これは with ステートメントと共に使用され、そのコンテキストブロック内で Lexer エラーをキャッチしてレポートし、次のブロックに続ける context decorator です。</p>
+<p>こちらは1つのサブブロック内での複数のエラーをどのようにレポートするかの例です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">mystatement_parse</span><span class="p">(</span><span class="n">l</span><span class="p">):</span>
+
+    <span class="n">l</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="s1">':'</span><span class="p">)</span>
+    <span class="n">l</span><span class="o">.</span><span class="n">expect_eol</span><span class="p">()</span>
+    <span class="n">l</span><span class="o">.</span><span class="n">expect_block</span><span class="p">(</span><span class="s2">"mystatement"</span><span class="p">)</span>
+
+    <span class="k">strings</span> <span class="o">=</span> <span class="p">[</span> <span class="p">]</span>
+    <span class="n">ll</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">subblock_lexer</span><span class="p">()</span>
+
+    <span class="k">while</span> <span class="n">ll</span><span class="o">.</span><span class="n">advance</span><span class="p">():</span>
+        <span class="k">with</span> <span class="n">ll</span><span class="o">.</span><span class="n">catch_error</span><span class="p">():</span>
+            <span class="k">strings</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ll</span><span class="o">.</span><span class="n">require</span><span class="p">(</span><span class="n">ll</span><span class="o">.</span><span class="n">string</span><span class="p">))</span>
+            <span class="n">ll</span><span class="o">.</span><span class="n">expect_noblock</span><span class="p">(</span><span class="s2">"string inside mystatement"</span><span class="p">)</span>
+            <span class="n">ll</span><span class="o">.</span><span class="n">expect_eol</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="p">{</span> <span class="s2">"strings"</span> <span class="p">:</span> <span class="k">strings</span> <span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<p>任意の文字列を解釈するための関数です。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.lex_string">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">lex_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'&lt;string&gt;'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linenumber</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">advance</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">renpy.lexer.Lexer</span></span></span><a class="headerlink" href="#renpy.lex_string" title="Link to this definition"> link</a></dt>
+<dd><p>指定されたテキストの解釈に使用できる Lexer オブジェクトを返します。</p>
+<dl class="simple">
+<dt><cite>text</cite></dt><dd><p>解釈するテキスト。</p>
+</dd>
+<dt><cite>filename</cite></dt><dd><p>エラー報告時のるファイル名。</p>
+</dd>
+<dt><cite>linenumber</cite></dt><dd><p>エラー報告時の行番号</p>
+</dd>
+<dt><cite>advance</cite></dt><dd><p>True なら、Lexer 内で .advanced() メソッドが呼び出されます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="lint-utility-functions">
+<h3>Lint 用ユーティリティー関数<a class="headerlink" href="#lint-utility-functions" title="Link to this heading"> link</a></h3>
+<p>これらの関数は lint 関数を記述するのに便利です。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.check_text_tags">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">check_text_tags</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_unclosed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.check_text_tags" title="Link to this definition"> link</a></dt>
+<dd><p>s 内部のテキストタグが正しいかチェックします。エラーがあればエラー文字列を、なければ None を返します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.error">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">error</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.error" title="Link to this definition"> link</a></dt>
+<dd><p>ユーザーに対して文字列 <cite>msg</cite> をエラーとして表示します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.try_compile">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">try_compile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">where</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">additional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.try_compile" title="Link to this definition"> link</a></dt>
+<dd><p>式をコンパイルし、エラーがあればそれを lint.txt に書き出します。</p>
+<dl class="simple">
+<dt><cite>where</cite></dt><dd><p>式が見つかる場所を指定する文字列です。 "<cite>where</cite> で  <cite>expr</cite> を評価できません。 " のような形式でエラーメッセージを生成するために使用されます。</p>
+</dd>
+<dt><cite>expr</cite></dt><dd><p>コンパイルを試みる式です。</p>
+</dd>
+<dt><cite>additional</cite></dt><dd><p>指定すると、エラーメッセージへ追加される情報の行になります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.try_eval">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">try_eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">where</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">additional</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.try_eval" title="Link to this definition"> link</a></dt>
+<dd><p>式の評価を試み、 失敗すると lint.txt にエラーを書き込みます。</p>
+<dl class="simple">
+<dt><cite>where</cite></dt><dd><p>式が見つかる場所を指定する文字列です。 "<cite>where</cite> で  <cite>expr</cite> を評価できません。 " のような形式でエラーメッセージを生成するために使用されます。</p>
+</dd>
+<dt><cite>expr</cite></dt><dd><p>評価を試みる式です。</p>
+</dd>
+<dt><cite>additional</cite></dt><dd><p>指定すると、エラーメッセージへ追加される情報の行になります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="cdd.html" class="btn btn-neutral float-left" title="ユーザー定義 Displayable" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="custom_text_tags.html" class="btn btn-neutral float-right" title="カスタムテキストタグ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>构建发行版 — Ren'Py 中文文档</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/build.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="安卓(Android)" href="android.html">
+    <link rel="prev" title="用户年龄" href="age.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空间
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 说明文档首页</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 插件开发</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 插件快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 插件开发指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 插件 API 参考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入门</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(图形用户接口)定制化指导</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py语言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">编程语言基础</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">脚本标签(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">对话(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">显示图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">游戏内菜单</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音频</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音频滤波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可视组件、变换和转场</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多语言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">变换</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">变换特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">转场(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">层叠式图像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">定制化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">样式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">样式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面语言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行为(action)、值(value)和函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名称</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面语言优化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置项变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">环境设定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">存储区配置项</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">定制鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可视组件鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用鼠标光标</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本着色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">启动器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">开发者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">交互式编导器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自动化测试</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">气泡式台词</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本输入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">头像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">画廊、音乐空间和场景回放</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精灵(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">定制按键映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">对话历史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色对话</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">启动界面和加载等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py游戏的生命周期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存档、读档和回滚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化数据</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高级GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面与Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">创作者定义的可视组件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">创作者定义的语句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">定制文本标签</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回调函数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件读写</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color类</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基于模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函数和配置变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP请求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截图</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪贴板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用户年龄</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分发版、更新和其他平台</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">构建发行版</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#basic-configuration">基本配置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#special-files">特殊文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#classifying-and-ignoring-files">归类和省略文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#documentation">文档</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#packages">Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#archives">归档文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#old-game">old-game目录</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">运行环境要求</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build">构建(build)函数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#build.archive"><code class="docutils literal notranslate"><span class="pre">build.archive()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.classify"><code class="docutils literal notranslate"><span class="pre">build.classify()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.clear"><code class="docutils literal notranslate"><span class="pre">build.clear()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.documentation"><code class="docutils literal notranslate"><span class="pre">build.documentation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.executable"><code class="docutils literal notranslate"><span class="pre">build.executable()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.package"><code class="docutils literal notranslate"><span class="pre">build.package()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#build-info">构建信息</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-configuration">高级配置项</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome浏览器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">树莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序内购</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手机端下载大容量游戏</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手势</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">终端用户文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全问题</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">处理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">环境变量</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自动语音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">库和开发工具文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">项目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行交互界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎开发者文档</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本编辑器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮肤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多语言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">变更、许可和制作人员</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">变更日志(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">变更日志 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不兼容的变更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">许可证</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">制作人员</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py开发赞助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文档语言"><a lang="en" href="../build.html">English</a> <span lang="zh-CN" aria-current="true">简体中文</span> <a lang="zh-TW" href="../zh-TW/build.html">繁體中文</a> <a lang="ja" href="../ja/build.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">构建发行版</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/build.rst" class="fa fa-git-square"> 文档捉虫</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此译本保留了已有译文，部分章节已按随 SDK 附带的 Ren’Py 8.6.2 修订。 <a href="../build.html" lang="zh-CN">查看本页完整的 8.6.2 英文原文</a></p><section id="building-distributions">
+<span id="id1"></span><h1>构建发行版<a class="headerlink" href="#building-distributions" title="Link to this heading"></a></h1>
+<p>Ren’Py包含了对构建游戏发行版的支持。在启动器(laucher)选择“构建发行版”，Ren’Py会扫描自身和项目，决定发行版中包含哪些文件，并创建需要的归档文件，以及构建包(package)和升级文件。</p>
+<p>不需要额外设置，Ren’Py就可以构建下列类型的包(package)：</p>
+<dl class="simple">
+<dt>PC: Windows and Linux</dt><dd><p>一个运行在Windows x86_64和Linux x86_64平台的zip文件。</p>
+</dd>
+<dt>Linux</dt><dd><p>一个运行在Linux x86_64平台的tar.bz2文件。
+包括32位和64位的ARM版本。(如果装了sdkarm的Ren’Py包)</p>
+</dd>
+<dt>Macintosh</dt><dd><p>一个运行在使用Intel或苹果Silicon处理器Macintosh OS X系统的zip文件，文件中包含一个Macintosh可执行文件。
+游戏数据可以包含在可执行文件中，在用户看来只有一个文件。
+更新器对这个包没用。</p>
+</dd>
+<dt>Windows</dt><dd><p>一个运行在Windows x86_64平台的zip文件。</p>
+</dd>
+<dt>Windows, Mac, and Linux for Markets</dt><dd><p>包含软件市场(比如itch.io和Steam)必要信息的发行版。这个版本不用于直接运行(可能在Mac上根本无法启动)，而用于上传到app商店。</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Ren’Py生成的zip和tar.bz2文件包含Ren’Py在Linux和Macintosh平台运行的授权信息。在Windows平台解包zip并重新打包，不能在Linux和Macintosh平台运行。</p>
+</div>
+<section id="basic-configuration">
+<span id="id2"></span><h2>基本配置<a class="headerlink" href="#basic-configuration" title="Link to this heading"></a></h2>
+<p>通过在build命名空间中设置变量和调用函数，可以对构建过程进行配置。这些工作必须在 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> 语句块(block)中进行。
+这些配置项默认都设置在 <code class="file docutils literal notranslate"><span class="pre">options.rpy</span></code> 中。</p>
+<p>有一些基本变量和函数在很多游戏中都会使用。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.name">
+<span class="sig-name descname"><span class="pre">build.name</span></span> <span class="pre">=</span> <span class="pre">"..."</span><a class="headerlink" href="#var-build.name" title="Link to this definition"></a></dt>
+<dd><p>这个变量用于自动生成build.directory_name和build.executable_name，前提是那两项都没有设置。这个变量不包含空格、冒号或分号。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.directory_name">
+<span class="sig-name descname"><span class="pre">build.directory_name</span></span> <span class="pre">=</span> <span class="pre">"..."</span><a class="headerlink" href="#var-build.directory_name" title="Link to this definition"></a></dt>
+<dd><p>这个变量用于在归档文件中创建的目录名称。例如，如果这个变量设置为“mygame-1.0”，项目的Linux版本解包后就是“mygame-1.0-linux”。</p>
+<p>这个变量也用于决定包(package)文件中的目录名称。例如，如果将build.directory_name设置为“mygame-1.0”，最终归档文件里就会在基目录里放一个“mygame-1.0-dists”目录。</p>
+<p>这个变量不能包含特殊字符，比如空格、冒号或分号。如果没有配置，这个变量默认使用 <a class="reference internal" href="#var-build.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.name</span></code></a> 加英文连接符“-”，再加上版本号。
+版本号优先取 <a class="reference internal" href="#var-build.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.version</span></code></a> 的配置，若未配置则取 <a class="reference internal" href="config.html#var-config.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.version</span></code></a>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.executable_name">
+<span class="sig-name descname"><span class="pre">build.executable_name</span></span> <span class="pre">=</span> <span class="pre">"..."</span><a class="headerlink" href="#var-build.executable_name" title="Link to this definition"></a></dt>
+<dd><p>这个变量控制用于点击并启动游戏的可执行程序名称。</p>
+<p>这个变量不能包含特殊字符，比如空格、冒号或分号。
+如果没有配置，这个变量默认使用 <a class="reference internal" href="#var-build.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.name</span></code></a>。</p>
+<p>例如，如果把变量设置为“mygame”，用户在Windows平台运行mygame.exe，在Macintosh上运行mygame.app，在Linux平台运行mygame.sh。</p>
+</dd></dl>
+
+</section>
+<section id="special-files">
+<span id="id3"></span><h2>特殊文件<a class="headerlink" href="#special-files" title="Link to this heading"></a></h2>
+<p>有两个在游戏基目录下的文件，可以用于定制化构建过程。</p>
+<dl class="simple">
+<dt><code class="file docutils literal notranslate"><span class="pre">icon.ico</span></code></dt><dd><p>Windows平台使用的图标。</p>
+</dd>
+<dt><code class="file docutils literal notranslate"><span class="pre">icon.icns</span></code></dt><dd><p>Macintosh使用的图标。</p>
+</dd>
+</dl>
+<p>这些图标文件必须使用特殊格式。
+你可能需要使用一个程序或网络服务 (比如 <a class="reference external" href="https://anyconv.com/png-to-ico-converter/">https://anyconv.com/png-to-ico-converter/</a> 和  <a class="reference external" href="https://anyconv.com/png-to-icns-converter/">https://anyconv.com/png-to-icns-converter/</a>) 转换图片。</p>
+</section>
+<section id="classifying-and-ignoring-files">
+<span id="id4"></span><h2>归类和省略文件<a class="headerlink" href="#classifying-and-ignoring-files" title="Link to this heading"></a></h2>
+<p>构建过程的第一步，是将Ren’Py发行版和你游戏中的文件分类并添加至各个文件列表。这些文件列表会添加为包(package)文件。</p>
+<p>文件分类通过build.classify函数实现。这个函数使用一个正则表达式和空格分隔的文件名列表。正则表达式会从头到尾对文件名进行匹配，第一个匹配到的对象优先处理(尽管后面可能有个比较级正则表达式)。正则表达式可以匹配开头的 “/” 符号。正则表达式包含下列特殊字符：</p>
+<dl class="simple">
+<dt>/</dt><dd><p>目录分隔符。</p>
+</dd>
+<dt>*</dt><dd><p>匹配所有字符，除了目录分隔符。</p>
+</dd>
+<dt>**</dt><dd><p>匹配所有字符。</p>
+</dd>
+</dl>
+<p>举例：</p>
+<dl class="simple">
+<dt>**.txt</dt><dd><p>匹配所有txt文件。</p>
+</dd>
+<dt>game/*.txt</dt><dd><p>匹配game目录下的txt文件。</p>
+</dd>
+</dl>
+<p>默认总共有7个文件列表用于文件的分类。(Ren’Py将自身文件放入前6个。)</p>
+<dl class="simple">
+<dt>all</dt><dd><p>这些文件会包含在所有包(package)中，构建安卓版本。</p>
+</dd>
+<dt>linux</dt><dd><p>这些文件会包含在Linux平台的包(package)中。</p>
+</dd>
+<dt>mac</dt><dd><p>这些文件会包含在Mactintosh平台的包(package)中。</p>
+</dd>
+<dt>windows</dt><dd><p>这些文件会包含在Windows平台的包(package)中。</p>
+</dd>
+<dt>renpy</dt><dd><p>需要Ren’Py引擎文件的包(package)内文件。(Linux、Macintosh和Windows平台。)</p>
+</dd>
+<dt>android</dt><dd><p>这些文件会包含在安卓版本中。</p>
+</dd>
+</dl>
+<p>可以使用 <a class="reference internal" href="#build.classify" title="build.classify"><code class="xref py py-func docutils literal notranslate"><span class="pre">build.classify()</span></code></a> 函数的 <code class="docutils literal notranslate"><span class="pre">file_list</span></code> 参数扩展这个合法文件集。</p>
+<p>文件也可以使用传统的归档方式。“archive”规定的定义如下：</p>
+<dl class="simple">
+<dt>archive</dt><dd><p>这些文件会包含在archive.rpa归档文件中。</p>
+</dd>
+</dl>
+<p>归档文件集也可以使用 <a class="reference internal" href="#build.archive" title="build.archive"><code class="xref py py-func docutils literal notranslate"><span class="pre">build.archive()</span></code></a> 函数扩展。</p>
+<p>不在任何分类下的文件都会放入“all”文件列表中。</p>
+<p>如果要在发行版中排除某些文件，就将文件归类为None或空字符串。
+使用时，文件名表达式通配符中的 * 和 ** 必须至少能匹配到一个字符。</p>
+<p>举例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 包含README.txt。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"README.txt"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+
+<span class="c1"># 排除所有其他txt文件。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"**.txt"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+<span class="c1"># 将game目录下的所有png和jpg文件放入归档中。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.png"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.jpg"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="documentation">
+<span id="id5"></span><h2>文档<a class="headerlink" href="#documentation" title="Link to this heading"></a></h2>
+<p>使用正则表达式调用build.documentation函数可以把匹配到的文件标记为文档。在Macntosh版本里包含两份文档文件——程序里一份，程序外一份。</p>
+<p>例如，将所有基目录的txt和html文件标记为文档：:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">build</span><span class="o">.</span><span class="n">documentation</span><span class="p">(</span><span class="s2">"*.txt"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">documentation</span><span class="p">(</span><span class="s2">"*.html"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="packages">
+<span id="id6"></span><h2>Packages<a class="headerlink" href="#packages" title="Link to this heading"></a></h2>
+<p>在Ren’Py构建过程中添加新类型的包(package)也是可行的。调用build.package函数可以实现这点。调用时传入一个包名、类型和一个包含的文件列表。</p>
+<p>假设我们想要构建一个游戏的普通版本，以及一个包含奖励材料的版本。我们可以将奖励文件归类到“bonus”文件列表中，然后使用如下语句定义一个“all-premuim”包(package)：:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 在“bonus”文件列表中定义一个新的归档。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">archive</span><span class="p">(</span><span class="s2">"bonus_archive"</span><span class="p">,</span> <span class="s2">"bonus"</span><span class="p">)</span>
+
+<span class="c1"># 将bonux文件放入新归档中。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/bonus/**"</span><span class="p">,</span> <span class="s2">"bonus_archive"</span><span class="p">)</span>
+
+<span class="c1"># 定义包文件。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">package</span><span class="p">(</span><span class="s2">"all-premium"</span><span class="p">,</span> <span class="s2">"zip"</span><span class="p">,</span> <span class="s2">"windows mac linux renpy all bonus"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>支持构建的包类型包括“zip”和“tar.bz2”格式，以及用于装文件的目录“direcroty”。</p>
+</section>
+<section id="archives">
+<span id="id7"></span><h2>归档文件<a class="headerlink" href="#archives" title="Link to this heading"></a></h2>
+<p>Ren’Py支持将多个文件合并为单个归档格式的文件。这个机制能保护文件免于被临时复制。</p>
+<p>默认情况下，所有归类为“archive”的文件都会放入归档文件archive.rpa中，这个归档文件包含所有“archive”列表中的文件。</p>
+<p>调用build.archive函数，可以定义一个新的归档文件，以及这个归档文件中包含的文件列表。(虽然，很少指明具体文件而是包含所有文件列表。)需要归档文件时，就将目标文件名分类到归档的列表中。</p>
+<p>例如，下面脚本将所有图片归档到 <code class="file docutils literal notranslate"><span class="pre">images.rpa</span></code>，游戏脚本归档到 <code class="file docutils literal notranslate"><span class="pre">scripts.rpa</span></code>：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 定义两个归档文件。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">archive</span><span class="p">(</span><span class="s2">"scripts"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">archive</span><span class="p">(</span><span class="s2">"images"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+
+<span class="c1"># 将脚本放入scripts归档。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.rpy"</span><span class="p">,</span> <span class="s2">"scripts"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.rpyc"</span><span class="p">,</span> <span class="s2">"scripts"</span><span class="p">)</span>
+
+<span class="c1"># 将图片放入images归档。</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.jpg"</span><span class="p">,</span> <span class="s2">"images"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.png"</span><span class="p">,</span> <span class="s2">"images"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>如果某个归档文件为空，就不会构建。</p>
+<p>关于游戏归档的问题，请三思。使用开放文件可能有助于后人在未来的平台上运行你的游戏——那些你离开这个世界之后才出现的平台。</p>
+</section>
+<section id="old-game">
+<span id="id8"></span><h2>old-game目录<a class="headerlink" href="#old-game" title="Link to this heading"></a></h2>
+<p>Ren’Py使用预编译的脚本文件(文件后缀名为 <cite>.rpyc</cite> )让游戏更快运行。
+这些预编译的文件也存储一些重要信息，比如某些对话或场景的唯一ID。
+当更新游戏后，<cite>.rpy</cite> 脚本可能改变。游戏启动时，Ren’Py会更新或创建对应的 <cite>.rpyc</cite> 文件。</p>
+<p>原生的 <cite>.rpyc</cite> 文件更新机制对于同时维持多个发布版本的开发者可能是个挑战。
+比如，游戏需要发布早期公测(Eearly Access)版或同时在Patreon之类的平台发布，以及多人合作开发的情况。
+在开发时，修改 <cite>.rpy</cite> 文件后往往会使对应的 <cite>.rpyc</cite> 文件中的ID与之前的版本有相当大的差异。
+团队开发遭遇的问题往往更严重，因为可能存在多人同时修改同一个 <cite>.rpy</cite> 文件的情况。
+若没有指定来源的一个 <cite>.rpyc</cite> 文件，Ren’Py又如何保存对应的ID呢？</p>
+<p>为了保留更改同时兼顾兼容性，开发者可以使用 <cite>old-game</cite> 目录。
+这是一个特殊文件夹，与 <cite>game</cite> 在同一个项目文件夹中。开发者可以将上一个发布版的 <cite>.rpyc</cite> 文件备份在 <cite>old-game</cite> 中。
+其目录结构应该与 <cite>game</cite> 一致，可以将例如名为 <cite>game/scripts/day1.rpyc</cite> 的文件移动为 <cite>old-game/scripts/day1.rpyc</cite>。
+非 <cite>.rpyc</cite> 文件则会忽略。</p>
+<p>当项目中存在 <cite>old-game</cite> 目录并且其中包含上一个版本的 <cite>.rpyc</cite> 文件时，Ren’Py会自动引用并结合最新的 <cite>.rpy</cite> 脚本生成新的 <cite>.rpyc</cite> 文件。
+这样生成的ID就能保持前后一致，并可以正确加载旧版本的存档文件。</p>
+<p><strong>`old-game` 目录的大多数使用和更新流程：</strong></p>
+<ul class="simple">
+<li><p>启动游戏时，如果某个 <cite>.rpy</cite> 文件已修改并且 <cite>old-game</cite> 目录下有匹配的 <cite>.rpyc</cite> 文件，
+Ren’Py会使用该 <cite>.rpyc</cite> 文件更新 <cite>game</cite> 目录下的同名文件。
+这样可以保证不同版本中ID的一致性，并最大限度实现存档兼容。</p></li>
+<li><p>构建新的发行版前，在Ren’Py启动器的“构建发行版”界面启用“强制重新编译”选项，然后点击“更新old-game”，最后在点击“构建”。
+这样就会使用 <cite>old-game</cite> 中所有的 <cite>.rpyc</cite> 文件作为重新编译起始点，使用新的 <cite>.rpyc</cite> 更新 <cite>old-game</cite>，以便于在下个发布版中继续使用。</p></li>
+<li><p>对于已经发布的游戏，可以在保持目录结构的前提下，将最后一个版本game目录中的 <cite>.rpyc</cite> 文件复制到 <cite>old-game</cite> 目录里。</p></li>
+</ul>
+<p>关于在游戏变更后，如何使用.rpyc文件帮助实现存档继承的信息，可以查看下面的链接:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.patreon.com/posts/under-hood-rpyc-23035810">Under the hood: .rpyc files</a></p></li>
+<li><p><a class="reference external" href="https://www.patreon.com/posts/renpy-developer-48146908">Ren’Py developer update: February 2021</a></p></li>
+</ul>
+</section>
+<section id="requirements">
+<span id="id9"></span><h2>运行环境要求<a class="headerlink" href="#requirements" title="Link to this heading"></a></h2>
+<p>一些网上商店会询问Ren’Py程序的运行环境要求。虽然各个游戏的实际要求并不相同，这里还是给出了运行大多数视觉小说的最基础配置。</p>
+<p><strong>Windows</strong></p>
+<ul class="simple">
+<li><p>版本：Windows 7或以高。</p></li>
+<li><p>处理器：2.0 GHz Core 2 Duo</p></li>
+<li><p>内存：2.0 GB</p></li>
+<li><p>显卡支持：OpenGL 3.0或DirectX 11</p></li>
+</ul>
+<p><strong>macOS</strong></p>
+<ul class="simple">
+<li><p>版本：10.6+</p></li>
+<li><p>CPU: 2.0 Ghz 64-bit Intel-compatible (Apple silicon supported through Rosetta 2)</p></li>
+<li><p>处理器：2.0 GHz 64位英特尔兼容(苹果silicon系列使用Rosetta 2支持)</p></li>
+<li><p>内存：2.0 GB</p></li>
+<li><p>显卡支持：OpenGL 3.0</p></li>
+</ul>
+<p><strong>Linux</strong></p>
+<ul class="simple">
+<li><p>版本：Ubuntu 20.04+</p></li>
+<li><p>处理器：2.0 GHz 64位英特尔兼容</p></li>
+<li><p>内存：2.0 GB</p></li>
+<li><p>显卡支持：OpenGL 3.0</p></li>
+</ul>
+<p>对磁盘空闲空间的大小则完全取决于游戏自身，并且对处理器和内存的要求可能会不同。
+Ren’Py可以运行在OpenGL 2，以便使用某些扩展。</p>
+</section>
+<section id="build">
+<span id="build-functions"></span><h2>构建(build)函数<a class="headerlink" href="#build" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="build.archive">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">archive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_list</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.archive" title="Link to this definition"></a></dt>
+<dd><p>声明某个归档文件。如果一个或多个文件归类为 <em>name</em> ，就会生成一个 <em>name</em>.rpa 归档文件。归档包含对应名称的列表中的文件。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.classify">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">classify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_list</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.classify" title="Link to this definition"></a></dt>
+<dd><p>将匹配 <em>pattern</em> 的文件归类为 <em>file_list</em> 。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.clear">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#build.clear" title="Link to this definition"></a></dt>
+<dd><p>清空用于文件分类的正则表达式列表。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.documentation">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">documentation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.documentation" title="Link to this definition"></a></dt>
+<dd><p>定义正则表达式 <em>pattern</em> 用于匹配文档类文件。在生成mac版本app时，匹配文档正则表达式的文件会存储两份——app包内一份，app包外另一份。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.executable">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">executable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.executable" title="Link to this definition"></a></dt>
+<dd><p>添加将文件标识为支持平台(Linux和Macintosh)可执行程序的正则表达式。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.package">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">package</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_lists</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dlc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.package" title="Link to this definition"></a></dt>
+<dd><p>定义一个包(package)，这个包由打包工具生成。</p>
+<dl>
+<dt><cite>name</cite></dt><dd><p>包(package)名称。</p>
+</dd>
+<dt><cite>format</cite></dt><dd><p>包的格式。这是一个由空格分隔的字符串，由下列要素组成：</p>
+<dl class="simple">
+<dt>zip</dt><dd><p>zip文件。</p>
+</dd>
+<dt>tar.bz2</dt><dd><p>tar.bz2文件。</p>
+</dd>
+<dt>directory</dt><dd><p>包含文件的目录。</p>
+</dd>
+<dt>dmg</dt><dd><p>包含文件的Macintosh平台DMG文件。</p>
+</dd>
+<dt>app-zip</dt><dd><p>包含Macintosh应用程序的zip文件。</p>
+</dd>
+<dt>app-directory</dt><dd><p>包含mac应用程序的目录。</p>
+</dd>
+<dt>app-dmg</dt><dd><p>包含dmg文件的macintosh镜像。(仅限Mac平台。)</p>
+</dd>
+</dl>
+<p>空字符串则不构建任何格式的包(package)。(这个机制可以实现DLC需求。)</p>
+</dd>
+<dt><cite>file_lists</cite></dt><dd><p>包含在包(package)中的文件列表。</p>
+</dd>
+<dt><cite>description</cite></dt><dd><p>构建包(package)的可选项描述。</p>
+</dd>
+<dt><cite>update</cite></dt><dd><p>若为True并且构建了更新，就会为这个包(package)构建更新文件。</p>
+</dd>
+<dt><cite>dlc</cite></dt><dd><p>若为True，会在独立的DLC模式下构建zip或tar.bz2文件，而不是update目录下构建。</p>
+</dd>
+<dt><cite>hidden</cite></dt><dd><p>若为True，会在启动器(launcher)的包(package)列表中隐藏这个包。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="build-info">
+<span id="id10"></span><h2>构建信息<a class="headerlink" href="#build-info" title="Link to this heading"></a></h2>
+<p>有两个变量会用作提供构建信息。这些信息会用于生成game/cache/build_info.json文件，并在Ren’Py启动时加载。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.time">
+<span class="sig-name descname"><span class="pre">build.time</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-build.time" title="Link to this definition"></a></dt>
+<dd><p>该变量默认值为None。一旦生成游戏包，会变为一个时间戳，即从1970年1月1日开始计算的秒数。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.info">
+<span class="sig-name descname"><span class="pre">build.info</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">}</span><a class="headerlink" href="#var-build.info" title="Link to this definition"></a></dt>
+<dd><p>该变量可以在构建游戏时将创作者设置的信息存储在game/cache/build_info.json文件中。
+游戏启动时，game/cache/build_info.json会被加载，并将信息放入同名变量。</p>
+<p>总体上，创作者只需要检查文件是否存在，并使用setdefault方法获取对应信息。</p>
+<p>例如，下面的代码可以在在build_info.json文件中存储构建游戏包的计算机名：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="k">hide</span><span class="p">:</span>
+    <span class="kn">import</span> <span class="nn">socket</span>
+    <span class="n">build</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"build_host"</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">gethostname</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>该变量能存储的信息自身必须是JSON文件能保存的类型。(包括None、布尔型、字符串、数值、列表和字典)</p>
+</dd></dl>
+
+</section>
+<section id="advanced-configuration">
+<span id="id11"></span><h2>高级配置项<a class="headerlink" href="#advanced-configuration" title="Link to this heading"></a></h2>
+<p>下列配置变量提供了对构建过程的更多控制项：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.allow_integrated_gpu">
+<span class="sig-name descname"><span class="pre">build.allow_integrated_gpu</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.allow_integrated_gpu" title="Link to this definition"></a></dt>
+<dd><p>在同时包含集成显卡和独立显卡的平台上，允许Ren’Py运行在集成显卡上。目前，这个功能仅在Mac OS X上支持。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.destination">
+<span class="sig-name descname"><span class="pre">build.destination</span></span> <span class="pre">=</span> <span class="pre">"{directory_name}-dists"</span><a class="headerlink" href="#var-build.destination" title="Link to this definition"></a></dt>
+<dd><p>指定了构建的归档文件放的目录路径。可以是绝对路径也可以是相对路径。相对路径将项目(project)目录作为当前位置。</p>
+<p>下列值会使用Python的str.format函数进行替换。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">{directory_name}</span></code></dt><dd><p>build.directory_name的值。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{executable_name}</span></code></dt><dd><p>build.executable_name的值。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{version}</span></code></dt><dd><p>build.version的值。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.change_icon_i686">
+<span class="sig-name descname"><span class="pre">build.change_icon_i686</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.change_icon_i686" title="Link to this definition"></a></dt>
+<dd><p>若为True并且 icon.ico 文件存在，32位Windows可执行程序的图标可以被修改。
+若为False，图标不能修改。将该值设置为False可以防止某些杀毒软件对游戏文件更改导致的问题。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.exclude_empty_directories">
+<span class="sig-name descname"><span class="pre">build.exclude_empty_directories</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.exclude_empty_directories" title="Link to this definition"></a></dt>
+<dd><p>若为True，空目录(包括文件归档后残留的空目录)会从构建的包(package)中移除。若为False，则会包含空目录。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.game_only_update">
+<span class="sig-name descname"><span class="pre">build.game_only_update</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-build.game_only_update" title="Link to this definition"></a></dt>
+<dd><p>若为True，启用 <a class="reference internal" href="#var-build.include_update"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.include_update</span></code></a>，并可以使用“Game-Only Update for Mobile”。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.include_i686">
+<span class="sig-name descname"><span class="pre">build.include_i686</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.include_i686" title="Link to this definition"></a></dt>
+<dd><p>若为True，构建Linux和Mac版本时，将包含在32位x86处理器平台运行时需要的文件。
+若为False，将不包含那些文件。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.include_old_themes">
+<span class="sig-name descname"><span class="pre">build.include_old_themes</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.include_old_themes" title="Link to this definition"></a></dt>
+<dd><p>当这项为True时，文件需要在Ren’Py 6.99.9版本之前支持的主题文件会包含在构建的包中。当这项是False时，不会包含这类文件。</p>
+<p>调用 <a class="reference internal" href="gui_advanced.html#gui.init" title="gui.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.init()</span></code></a> 时，这项会被设置为False。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.include_update">
+<span class="sig-name descname"><span class="pre">build.include_update</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-build.include_update" title="Link to this definition"></a></dt>
+<dd><p>若为True，Ren’Py会根据 <a class="reference internal" href="updater.html"><span class="doc">updater</span></a> 的设置构建文件。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.itch_project">
+<span class="sig-name descname"><span class="pre">build.itch_project</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-build.itch_project" title="Link to this definition"></a></dt>
+<dd><p>配置了这项后，就允许Ren’Py启动器将项目上传到itch.io。这项应该设置为在itch上注册的项目名。(例如，“renpytom/the-question”。)</p>
+<p>一旦设置了这项，你可以点击“构建发行版”，然后选择“上传到itch.io”，将构建的版本上传。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.wavedash_id">
+<span class="sig-name descname"><span class="pre">build.wavedash_id</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-build.wavedash_id" title="Link to this definition"></a></dt>
+<dd><p>将此项设为非空字符串后，Ren'Py 启动器在构建 Web 发行包时会写出 <code class="file docutils literal notranslate"><span class="pre">wavedash.toml</span></code> 文件。该文件包含上传到 <a class="reference external" href="https://docs.wavedash.com/engines/renpy">Wavedash</a> 所需的配置。</p>
+<p>此值用作 Wavedash 的游戏 ID。生成的文件包含当前 Ren'Py 的主版本号、次版本号和修订号，以 <code class="file docutils literal notranslate"><span class="pre">game.zip</span></code> 作为可执行项，并将 Web 发行包所在目录设为上传目录。</p>
+<p>示例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">build</span><span class="o">.</span><span class="n">wavedash_id</span> <span class="o">=</span> <span class="s2">"YOUR_GAME_ID_HERE"</span>
+</pre></div>
+</div>
+<p>完成设置后，可点击「Web」中的「Upload to wavedash.com」上传 Web 构建。如果尚未构建 Web 发行包，或构建后改过游戏 ID，启动器会提示先构建或重新构建。启动器会自动下载并更新 Wavedash CLI。如果尚未登录，会在上传前通过浏览器打开登录页面。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.itch_channels">
+<span class="sig-name descname"><span class="pre">build.itch_channels</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span><a class="headerlink" href="#var-build.itch_channels" title="Link to this definition"></a></dt>
+<dd><p>该项将一个文件名通配表达式(比如 *-win.zip)映射为一个字符串，对应 itch 平台对应的上传通道。
+默认值如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"*-all.zip"</span> <span class="p">:</span> <span class="s2">"win-osx-linux"</span><span class="p">,</span>
+    <span class="s2">"*-market.zip"</span> <span class="p">:</span> <span class="s2">"win-osx-linux"</span><span class="p">,</span>
+    <span class="s2">"*-pc.zip"</span> <span class="p">:</span> <span class="s2">"win-linux"</span><span class="p">,</span>
+    <span class="s2">"*-win.zip"</span> <span class="p">:</span> <span class="s2">"win"</span><span class="p">,</span>
+    <span class="s2">"*-mac.zip"</span> <span class="p">:</span> <span class="s2">"osx"</span><span class="p">,</span>
+    <span class="s2">"*-linux.tar.bz2"</span> <span class="p">:</span> <span class="s2">"linux"</span><span class="p">,</span>
+    <span class="s2">"*-release.apk"</span> <span class="p">:</span> <span class="s2">"android"</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.mac_info_plist">
+<span class="sig-name descname"><span class="pre">build.mac_info_plist</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">}</span><a class="headerlink" href="#var-build.mac_info_plist" title="Link to this definition"></a></dt>
+<dd><p>该配置项是一个字典型数据，键和值都是字符串。用于添加或覆盖mac中的Info.plist文件。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.update_formats">
+<span class="sig-name descname"><span class="pre">build.update_formats</span></span> <span class="pre">=</span> <span class="pre">[</span> <span class="pre">"rpu"</span> <span class="pre">]</span><a class="headerlink" href="#var-build.update_formats" title="Link to this definition"></a></dt>
+<dd><p>更新器支持的格式列表。默认值为“rpu”，在Ren’Py 7.7和8.2以上版本支持。
+若需要支持更早基于zsync的更新，则在列表中添加“zsync”。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.version">
+<span class="sig-name descname"><span class="pre">build.version</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-build.version" title="Link to this definition"></a></dt>
+<dd><p>在构建过程时就添加build版本号。若为None，默认值为 config.version。
+该项可以使用一些文件或目录名称不允许的字符作为版本号。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="age.html" class="btn btn-neutral float-left" title="用户年龄" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="android.html" class="btn btn-neutral float-right" title="安卓(Android)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

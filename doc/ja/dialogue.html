@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台詞とナレーション — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../dialogue.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="画像の表示" href="displaying_images.html">
+    <link rel="prev" title="ラベルと制御フロー" href="label.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">台詞とナレーション</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#say-statement">say ステートメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#defining-character-objects">Character オブジェクトの定義</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Character"><code class="docutils literal notranslate"><span class="pre">Character()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#say-with-image-attributes">画像属性を伴う say</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#example-characters">キャラクターの例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#special-characters">特殊なキャラクター</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#dialogue-window-management">テキストウィンドウの管理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#say-with-arguments">引数つきの say</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#monologue-mode">モノローグモード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-character-store"><code class="docutils literal notranslate"><span class="pre">character</span></code> Store</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#alternative-presentations">代替の方法</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#see-also">次も参照してください。</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../dialogue.html">English</a> <a lang="zh-CN" href="../zh-CN/dialogue.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/dialogue.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">台詞とナレーション</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/dialogue.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../dialogue.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="dialogue-and-narration">
+<h1>台詞とナレーション<a class="headerlink" href="#dialogue-and-narration" title="Link to this heading"> link</a></h1>
+<p>テキストはビジュアルノベルの基本であり、物語を中心としたゲームにとってとても大切なものです。テキストにはそれを話しているキャラクターで分類できる台詞と、話し手のいないナレーションがあります(簡単にするため、特に分ける必要がない限り台詞もナレーションも台詞で統一します)。 また、台詞の外観はゲームに合わせてユーザーがカスタマイズできます。</p>
+<p>Ren'Py ではほとんどの台詞は say ステートメントで書かれます。台詞の見た目は Character オブジェクトを使ってキャラクター毎にカスタマイズできます。</p>
+<section id="say-statement">
+<span id="id1"></span><h2>say ステートメント<a class="headerlink" href="#say-statement" title="Link to this heading"> link</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">say</span></code> ステートメントは、台詞やナレーションに使われます。これは Ren'Py スクリプトで最も多く使われるステートメントですから、say ステートメントの構文は最小限の負荷で書けます。こちらは say ステートメントの例です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="s2">"This is narration."</span>
+
+    <span class="s2">"Eileen"</span> <span class="s2">"This is dialogue, with an explicit character name."</span>
+
+    <span class="n">e</span> <span class="s2">"This is dialogue, using a character object instead."</span>
+
+    <span class="s2">"Bam!!"</span> <span class="k">with</span> <span class="n">vpunch</span>
+</pre></div>
+</div>
+<p>最初の形式は 1 つの文字列だけで構成されています。この形式はナレーションに使われ、この文字列がナレーションの内容です</p>
+<p>第二の形式は、2 つの文字列で構成されています。最初の文字列は話者の名前で、二番目が話される台詞です。</p>
+<p>第三の形式は、単純式とその後の文字列で構成されます。ここでの単純式は、キャラクター名の文字列または Character オブジェクトであるべきです。後者では、その Character オブジェクトが台詞の見た目の制御に使われます。</p>
+<p>最後の形式は文字列とトランジション付きの with 節で構成されており、文字列の表示とスクリーンの揺れが同時に起こります。</p>
+<p>say ステートメントの詳細な動作は使われる Character オブジェクトによって制御されますが、say ステートメントは通常台詞をスクリーンに表示し、ユーザーがクリックしたら台詞をスクリーンから取り除きます。</p>
+<p>文字の中には Ren'Py で特別な意味を持ち、それゆえ台詞の文字列で使えないものがあります。 <code class="docutils literal notranslate"><span class="pre">{</span></code> 文字はテキストタグを開始し、 <code class="docutils literal notranslate"><span class="pre">[</span></code> 文字は置換を開始します。これらを台詞中で使うには 2 つ重ねてください。また、クオートが文字列を閉じてしまうのを防ぐには、バックスラッシュを前置しなければなりません。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"I walked past a sign saying, </span><span class="se">\"</span><span class="s2">Let's give it 100</span><span class="si">%%</span><span class="s2">!</span><span class="se">\"</span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>character オブジェクトの代わりにプロキシ関数も使用できます。詳細は <a class="reference internal" href="statement_equivalents.html#say-proxy"><span class="std std-ref">こちらのセクション</span></a> を参照ください。</p>
+</section>
+<section id="defining-character-objects">
+<span id="id2"></span><h2>Character オブジェクトの定義<a class="headerlink" href="#defining-character-objects" title="Link to this heading"> link</a></h2>
+<p>Character オブジェクトを作成して、 say ステートメントで使用すると、会話文の見た目 (ある程度の動作も) を変更できます。キャラクターは、<code class="docutils literal notranslate"><span class="pre">define</span></code> ステートメントを使って変数に Character を代入して作成できます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これでそのキャラクターを say ステートメントで使えます:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span>
+</pre></div>
+</div>
+<p>Character は Python 関数でもあり、多くのキーワード引数を受け取ります。これらのキーワード引数は、キャラクターの動作を制御します。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Character">
+<span class="sig-name descname"><span class="pre">Character</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">adv</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Character" title="Link to this definition"> link</a></dt>
+<dd><p>台詞やナレーションの外観を制御する Character オブジェクトを作成して返します。</p>
+<dl>
+<dt><cite>name</cite></dt><dd><p><code class="docutils literal notranslate"><span class="pre">name</span></code> が文字列であれば、台詞を話すキャラクターの名前となります。 None であれば、ナレーションのように名前の表示は省略されます。 <cite>name</cite> が指定されないと <cite>kind</cite> から name が所得され、 kind がなければ None となります。</p>
+</dd>
+<dt><cite>kind</cite></dt><dd><p>このキャラクターの元になるキャラクターです。指定されると、このキャラクターに与えられなかった全ての引数のデフォルト値は、 <code class="docutils literal notranslate"><span class="pre">kind</span></code> に与えられた引数の値になります。これはテンプレートキャラクターを定義してそのキャラクターをコピーして変更するのに使われます。</p>
+<p>これには名前空間も渡せられ、その場合その名前空間の <cite>character</cite> 変数が kind として使用されます。</p>
+</dd>
+</dl>
+<p><strong>画像の関連づけ</strong> キャラクターに画像タグを関連付けられます。これにより、そのキャラクターに関わる say ステートメントでこのタグの画像を表示したり、そのキャラクターがしゃべるときに現れるサイドイメージを自動的に選んだりできます。</p>
+<dl class="simple">
+<dt><cite>image</cite></dt><dd><p>このキャラクターに関連付けられる画像タグの文字列です。</p>
+</dd>
+</dl>
+<p><strong>ボイスタグ</strong> ボイスタグを Character に指定して、そのキャラクターに関連するボイスファイルを設定画面でミュートやテスト再生可能にできます。</p>
+<dl class="simple">
+<dt><cite>voice_tag</cite></dt><dd><p>そのキャラクターに関連付けするボイスファイルを <cite>voice</cite> チャンネルでミュートにしたり再生可能にするのに使用する文字列です。</p>
+</dd>
+</dl>
+<p><strong>接頭辞と接尾辞</strong> これを使って、キャラクター名と表示されるテキストに、接頭辞や接尾辞を適用できます。これは例えば会話文のそれぞれの行をクオートで囲むのに使えます。</p>
+<dl class="simple">
+<dt><cite>what_prefix</cite></dt><dd><p>会話文が表示される前に前置される文字列です。</p>
+</dd>
+<dt><cite>what_suffix</cite></dt><dd><p>会話文が表示される前に後置される文字列です。</p>
+</dd>
+<dt><cite>who_prefix</cite></dt><dd><p>表示される前にキャラクター名に前置される文字列です。</p>
+</dd>
+<dt><cite>who_suffix</cite></dt><dd><p>表示される前にキャラクター名に後置される文字列です。</p>
+</dd>
+</dl>
+<p><strong>名前表示の変更</strong> このオプションは名前の表示を制御するのに役立ちます。</p>
+<dl class="simple">
+<dt><cite>dynamic</cite></dt><dd><p>True なら、 <cite>name</cite> は Python 式を含む文字列または関数、呼び出し可能なオブジェクトでなければなりません。文字列なら台詞のそれぞれの行の前にその文字列が評価され、その結果がキャラクター名として使われます。そうでなければ関数または呼び出し可能なオブジェクトが台詞のそれぞれの行の前に引数なしで呼び出され、返り値がキャラクター名として使用されます。</p>
+</dd>
+</dl>
+<p><strong>インタラクションの制御</strong> これらのオプションは、台詞が表示されるか、インタラクションが行われるか、そして入ったモードが表示されるかを制御します。</p>
+<dl class="simple">
+<dt><cite>condition</cite></dt><dd><p>指定するなら Python 式を含む文字列でなければなりません。この式が False なら、say ステートメントがなかったかのように、台詞は現れません。</p>
+</dd>
+<dt><cite>interact</cite></dt><dd><p>デフォルトでは True で、台詞が表示される度にインタラクションが行われます。 False の場合は、インタラクションを行わずにスクリーンに要素を追加できます。</p>
+</dd>
+<dt><cite>advance</cite></dt><dd><p>デフォルトは True で、クリックしてのステートメントの読み進めや、 (スキップやオートモードのような)他の進行も同様にできます。 False なら(ハイパーリンクへのジャンプやスクリーンのような)代替方法を除いて say ステートメントを通過できません。</p>
+</dd>
+<dt><cite>callback</cite></dt><dd><p>キャラクターが話している時に発生するイベントによって呼び出される関数です。詳細は <a class="reference internal" href="character_callbacks.html#character-callbacks"><span class="std std-ref">キャラクターコールバック</span></a> のセクションを参照してください。</p>
+</dd>
+</dl>
+<p><strong>Click-to-continue</strong> ctc は、全てのテキストが表示された後、ユーザーに進行を促すために表示される標識です。</p>
+<dl>
+<dt><cite>ctc</cite></dt><dd><p>特殊な標識が使われないときに ctc に使う Displayable です</p>
+</dd>
+<dt><cite>ctc_pause</cite></dt><dd><p>テキストの表示が {p} や {w} テキストタグで停止されているときに ctc に使う Displayable です。</p>
+</dd>
+<dt><cite>ctc_timedpause</cite></dt><dd><p>テキストの表示が {p=} や {w=} テキストタグで停止されたときに ctc に使う Displayable です。None であれば、<cite>ctc_pause</cite> をデフォルトとするので、 <cite>ctc_pause</cite> だけ使って <cite>ctc_timedpause</cite> は使わないときは、 <code class="docutils literal notranslate"><span class="pre">Null()</span></code> を使ってください。</p>
+</dd>
+<dt><cite>ctc_position</cite></dt><dd><p>ctc インジケータの位置を制御します。これは、次のいづれかです :</p>
+<dl>
+<dt>"nestled"</dt><dd><p>インジケータは、表示されるテキストの一部として、最後の文字の直後に表示されます。</p>
+</dd>
+<dt>"nestled-close"</dt><dd><p><code class="docutils literal notranslate"><span class="pre">"nestled"</span></code> と似ていますが、テキストと CTC インジケータの間に区切りが入りません。</p>
+</dd>
+<dt>"fixed"</dt><dd><p>"ctc" という名前の screen が存在する場合は、それが表示されます。そうでなければ、 CTC displayable が表示され、CTC displayable の位置スタイル プロパティーを使用して CTC インジケーターが配置されます。</p>
+</dd>
+<dt>"screen-variable"</dt><dd><p>これが指定されると、CTC インジケーターが表示されるときに、 "ctc" という名前の変数が CTC displayable に設定されます。これは、次のスクリーン言語により使用できます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">ctc</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">showif</span> <span class="n">ctc</span><span class="p">:</span>
+    <span class="k">add</span> <span class="n">ctc</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</dd>
+</dl>
+<p><strong>スクリーン</strong> 台詞の表示には <a class="reference internal" href="screens.html#screens"><span class="std std-ref">スクリーン</span></a> を使います。以下の引数により、スクリーンの選択、及びスクリーンへの引数の受け渡しができます。</p>
+<dl class="simple">
+<dt><cite>screen</cite></dt><dd><p>台詞を表示するのに使われるスクリーンの名前です。</p>
+</dd>
+<dt><cite>retain</cite></dt><dd><p>True でなければ、台詞の各行に対して使われていないタグが生成されてそのスクリーンの表示が保持されます。 <a class="reference internal" href="other.html#renpy.clear_retain" title="renpy.clear_retain"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.clear_retain()</span></code></a> を呼び出すと、保持されているスクリーンをすべて削除できます。これはほとんどの場合 <a class="reference internal" href="bubble.html"><span class="doc">吹き出し</span></a> と共に使用されます。</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">show_</span></code> で始まるキーワード引数は、接頭辞を取り除かれ、スクリーンに引数として渡されます。例えば、 <code class="docutils literal notranslate"><span class="pre">show_myflag</span></code> の値はスクリーンの <code class="docutils literal notranslate"><span class="pre">myflag</span></code> 変数の値になります (myflag 変数はデフォルトでは使われませんが、カスタマイズされた say スクリーンで使用可能です)。</p>
+<p>一つの show 変数が、歴史的な理由のため、 Ren'Py 自身によって扱われます。 :</p>
+<dl class="simple">
+<dt><cite>show_layer</cite></dt><dd><p>必要に応じて say スクリーンを表示するレイヤーの名前の文字列を指定します。</p>
+</dd>
+</dl>
+<p><strong>テキストとウィンドウのスタイル</strong> <code class="docutils literal notranslate"><span class="pre">who_</span></code>, <code class="docutils literal notranslate"><span class="pre">what_</span></code>, および <code class="docutils literal notranslate"><span class="pre">window_</span></code> で始まるキーワード引数は、接頭辞を剥ぎ取られ、それぞれキャラクター名、会話テキスト、その両方を含むウィンドウの <a class="reference internal" href="style.html"><span class="doc">スタイル</span></a> になります。</p>
+<p>例えば、キャラクターがキーワード引数 <code class="docutils literal notranslate"><span class="pre">who_color="#c8ffc8"</span></code> を与えられると、キャラクター名の色が変わり、この場合は緑になります。 <code class="docutils literal notranslate"><span class="pre">window_background="frame.png"</span></code> で、キャラクターの台詞を含むウィンドウの背景を設定します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">who_style</span></code>, <code class="docutils literal notranslate"><span class="pre">what_style</span></code> , および <code class="docutils literal notranslate"><span class="pre">window_style</span></code> 引数を使う方法でも、それぞれキャラクター名、台詞、ウィンドウに適用されるスタイルを設定できます。</p>
+<p><a class="reference internal" href="config.html#var-config.character_id_prefixes"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.character_id_prefixes</span></code></a> の設定により他の displayable もまとめてスタイルを設定できます。例えば、デフォルト GUI が使用されると、スタイル接頭辞 <code class="docutils literal notranslate"><span class="pre">namebox_</span></code> を使用して話者の名前欄のスタイルが設定できます。</p>
+</dd></dl>
+
+</section>
+<section id="say-with-image-attributes">
+<h2>画像属性を伴う say<a class="headerlink" href="#say-with-image-attributes" title="Link to this heading"> link</a></h2>
+<p>キャラクターが画像タグを伴って定義されたとき、そのキャラクターを含む say ステートメントのキャラクター名と2番目の文字列の間に画像属性を入れられます。</p>
+<p>この形式では、与えられたタグの画像が表示されていれば、Ren'Py はそのキャラクターのタグと属性を含む show コマンドを発します。その画像が表示されていなければ、Ren'Py はその画像属性をサイドイメージで使うためにプールしますが、画像の表示はしません。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+    <span class="n">e</span> <span class="s2">"I'm a little upset at you."</span>
+
+    <span class="n">e</span> <span class="n">happy</span> <span class="s2">"But it's just a passing thing."</span>
+</pre></div>
+</div>
+<p>これは以下と等しいです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+    <span class="n">e</span> <span class="s2">"I'm a little upset at you."</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+    <span class="n">e</span> <span class="s2">"But it's just a passing thing."</span>
+</pre></div>
+</div>
+<p>上記の例では <code class="docutils literal notranslate"><span class="pre">concerned</span></code> と <code class="docutils literal notranslate"><span class="pre">happy</span></code> が互いを置き換えています。しかし <code class="docutils literal notranslate"><span class="pre">concerened</span></code> 属性 を指定しなくとも <code class="docutils literal notranslate"><span class="pre">happy</span></code> でない eileen に戻せます。マイナス記号 (-) で始まる属性名が <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show ステートメント</span></a> と同様にその作用をもちます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">show</span> <span class="n">eileen</span>
+    <span class="n">e</span> <span class="n">concerned</span> <span class="s2">"I'm a little upset at you."</span>
+
+    <span class="n">e</span> <span class="n">happy</span> <span class="s2">"That's funny."</span>
+
+    <span class="n">e</span> <span class="o">-</span><span class="n">happy</span> <span class="s2">"I'm not sure what to think now."</span>
+</pre></div>
+</div>
+<p>画像属性のリストに@が含まれていると、@で始まる属性の変更は一時的で、台詞の最後の行で以前表示していた画像に戻ります。</p>
+<p>例えば、次のコードは以前の例と等しいです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+    <span class="n">e</span> <span class="s2">"I'm a little upset at you."</span>
+
+    <span class="n">e</span> <span class="o">@</span> <span class="n">happy</span> <span class="s2">"That's funny."</span>
+
+    <span class="n">e</span> <span class="s2">"I'm not sure what to think now."</span>
+</pre></div>
+</div>
+<p>2つのシンタックスは組み合わせられ、@の前に永続的な変更を、後に一時的な変更を続けます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="n">happy</span> <span class="o">@</span> <span class="n">vhappy</span> <span class="s2">"Really! That changes everything."</span>
+</pre></div>
+</div>
+<p>マイナス記号も @ 記号の後に使用出来ます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="o">@</span> <span class="n">right</span> <span class="o">-</span><span class="n">concerned</span> <span class="s2">"My anger is temporarily suspended..."</span>
+<span class="n">e</span> <span class="s2">"HOWEVER !"</span>
+</pre></div>
+</div>
+<p>画像がこのように変更される度にトランジションを起こすには、<a class="reference internal" href="config.html#var-config.say_attribute_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_attribute_transition</span></code></a> にトランジションを、さらに細かい制御をするには <a class="reference internal" href="config.html#var-config.say_attribute_transition_callback"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_attribute_transition_callback</span></code></a> を設定してください。</p>
+</section>
+<section id="example-characters">
+<h2>キャラクターの例<a class="headerlink" href="#example-characters" title="Link to this heading"> link</a></h2>
+<p>キャラクターの例をいくつか挙げます:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># A character that has its dialogue enclosed in parenthesis.</span>
+<span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">what_prefix</span><span class="o">=</span><span class="s1">'('</span><span class="p">,</span> <span class="n">what_suffix</span><span class="o">=</span><span class="s1">')'</span><span class="p">)</span>
+
+<span class="c1"># A character that pulls its name from a variable.</span>
+<span class="k">define</span> <span class="n">p</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"player_name"</span><span class="p">,</span> <span class="n">dynamic</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="special-characters">
+<h2>特殊なキャラクター<a class="headerlink" href="#special-characters" title="Link to this heading"> link</a></h2>
+<p>デフォルトでいくつかのキャラクター名が定義されていて、特定の状況で自動的に使われます。これらのキャラクターを意図的に再定義すれば Ren'Py の振る舞いを変えられますが、間違えて使ってしまうと問題になりえます。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">adv</span></code></dt><dd><p>Character によって使われるデフォルトのキャラクターの kind です。これは、画面に一度に一行ずつ表示されるようなキャラクターを設定します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">nvl</span></code></dt><dd><p>台詞が <a class="reference internal" href="nvl_mode.html"><span class="doc">NVL モード</span></a> で表示されるキャラクターの kind です。画面に一度に複数行表示されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">narrator</span></code></dt><dd><p>キャラクター名の無い say ステートメントにより、ナレーションを表示するのに使われるキャラクターです。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">name_only</span></code></dt><dd><p>キャラクター名が文字列として指定されると台詞を表示するのに使われるキャラクターです。このキャラクターは指定された名前の新しいキャラクターにコピーされ、その新しいキャラクターが台詞を表示するのに使われます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">centered</span></code></dt><dd><p>台詞をウィンドウの外、画面の中央に表示するキャラクターです。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vcentered</span></code></dt><dd><p>台詞を画面の中央、ウィンドウの外に縦書きで表示するキャラクターです。</p>
+</dd>
+</dl>
+<dl id="extend">
+<dt><code class="docutils literal notranslate"><span class="pre">extend</span></code></dt><dd><p>最後に台詞を話したキャラクターにその台詞の後に「 {fast} 」タグと extend に与えられた台詞をつなげて構築された台詞を話させます。これを使用して台詞中に画面を変化させられます。</p>
+<p>extend は NVLモードを検知して適切に扱いますが、最初の say と extend の間で言語設定が変更されると正しく動作しません。</p>
+</dd>
+</dl>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Show the first line of dialogue, wait for a click, change expression, and show</span>
+<span class="c1"># the rest.</span>
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+<span class="n">e</span> <span class="s2">"Sometimes, I feel sad."</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+<span class="n">extend</span> <span class="s2">" But I usually quickly get over it!"</span>
+
+<span class="c1"># Similar, but automatically changes the expression when the first line is finished</span>
+<span class="c1"># showing. This only makes sense when the user doesn't have text speed set all the</span>
+<span class="c1"># way up.</span>
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">concerned</span>
+<span class="n">e</span> <span class="s2">"Sometimes, I feel sad.</span><span class="si">{nw}</span><span class="s2">"</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+<span class="n">extend</span> <span class="s2">" But I usually quickly get over it!"</span>
+</pre></div>
+</div>
+</section>
+<section id="dialogue-window-management">
+<span id="id3"></span><h2>テキストウィンドウの管理<a class="headerlink" href="#dialogue-window-management" title="Link to this heading"> link</a></h2>
+<p>Ren'Py にはテキストウィンドウを管理するためのステートメントが含まれています。台詞の間、ウィンドウは常に表示されますが、台詞がない間のウィンドウの表示・非表示はこれらのステートメントによって制御できます。</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code></dt><dd><p>window show ステートメントは、ウィンドウが表示されるようにします。このステートメントはオプションとして表示時のトランジションを引数に受け取ります。トランジションが省略された場合は、 <a class="reference internal" href="config.html#var-config.window_show_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_show_transition</span></code></a> が使われます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code></dt><dd><p>window hide ステートメントは、ウィンドウが非表示になるようにします。このステートメントはオプションとして非表示時のトランジションを引数に受け取ります。トランジションが省略された場合は、 <a class="reference internal" href="config.html#var-config.window_hide_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_hide_transition</span></code></a> が使われます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span> <span class="pre">True</span></code></dt><dd><p>これはウィンドウの自動管理を有効化させます。ウィンドウは <a class="reference internal" href="config.html#var-config.window_auto_show"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_auto_show</span></code></a> にリストアップされたステートメント (デフォルトでは say ステートメント) の前で表示され、 <a class="reference internal" href="config.html#var-config.window_auto_hide"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_auto_hide</span></code></a> にリストアップされたステートメント (デフォルトでは <code class="docutils literal notranslate"><span class="pre">scene</span></code>, <code class="docutils literal notranslate"><span class="pre">call</span> <span class="pre">screen</span></code>, キャプションのない <code class="docutils literal notranslate"><span class="pre">menu</span></code> ステートメント) の前で非表示となります。</p>
+<p>考慮されるのはステートメントのみで、ステートメントに相当する関数は考慮されません。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span> <span class="pre">False</span></code></dt><dd><p>これはウィンドウの自動管理を無効にします。ウィンドウは自動的には表示・非表示されなくなります。</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span></code> ステートメントは、ウィンドウの表示・非表示にそれぞれ <a class="reference internal" href="config.html#var-config.window_show_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_show_transition</span></code></a> と <a class="reference internal" href="config.html#var-config.window_hide_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_hide_transition</span></code></a> を使います。 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span></code> は <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code> や <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code> によって中断されます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">window</span> <span class="k">show</span> <span class="c1"># shows the window with the default transition, if any.</span>
+<span class="k">pause</span>       <span class="c1"># the window is shown during this pause.</span>
+<span class="k">window</span> <span class="k">hide</span> <span class="c1"># hides the window.</span>
+<span class="k">pause</span>       <span class="c1"># the window is hidden during this pause.</span>
+
+<span class="k">window</span> <span class="k">show</span> <span class="n">dissolve</span> <span class="c1"># shows the window with dissolve.</span>
+<span class="k">pause</span>                <span class="c1"># the window is shown during this pause.</span>
+<span class="k">window</span> <span class="k">hide</span> <span class="n">dissolve</span> <span class="c1"># hides the window with dissolve.</span>
+<span class="k">pause</span>                <span class="c1"># the window is hidden during this pause.</span>
+
+
+<span class="k">window</span> <span class="k">auto</span> <span class="kc">True</span>
+
+<span class="s2">"The window is automatically shown before this line of dialogue."</span>
+<span class="k">pause</span>                <span class="c1"># the window is shown during this pause.</span>
+
+<span class="k">scene</span> <span class="n">bg</span> <span class="n">washington</span>  <span class="c1"># the window is hidden before the scene change.</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+
+<span class="k">window</span> <span class="k">show</span>     <span class="c1"># Shows the window before it normally would be shown.</span>
+
+<span class="k">show</span> <span class="n">eileen</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+
+<span class="s2">"Without window show, the window would have been shown here."</span>
+</pre></div>
+</div>
+<p>台詞ウィンドウの管理は <a class="reference internal" href="screen_actions.html#Preference" title="Preference"><code class="xref py py-func docutils literal notranslate"><span class="pre">Preference()</span></code></a> の "show empty window" に影響されます。この設定が無効化されている時、上記のステートメントでは何も起こりません。</p>
+</section>
+<section id="say-with-arguments">
+<span id="id4"></span><h2>引数つきの say<a class="headerlink" href="#say-with-arguments" title="Link to this heading"> link</a></h2>
+<p>say ステートメント後に括弧で囲んで、追加の引数を say ステートメントに渡せます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">e</span> <span class="s2">"Hello, world."</span> <span class="p">(</span><span class="n">what_color</span><span class="o">=</span><span class="s2">"#8c8"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>None が指定されなければ、 say ステートメントへの引数は最初に <a class="reference internal" href="config.html#var-config.say_arguments_callback"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_arguments_callback</span></code></a> によって処理されます。残りがあれば character に渡され、そのキャラクターが定義されたときに渡されたかのように扱います。 例えば、上記の例は台詞を緑に表示します。特別なキーワードである <cite>_with_node</cite> はキャラクターの <cite>with_none</cite> 属性を上書きします。</p>
+<p><cite>interact</cite> パラメーターは特別です。 : その Character 定義時に False を渡すと、 <code class="docutils literal notranslate"><span class="pre">interact=True</span></code> を渡しても上書きされないので、その場合インタラクションが起こりません。</p>
+<p><a class="reference internal" href="config.html#var-config.say_arguments_callback"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.say_arguments_callback</span></code></a> は引数に渡された時だけでなく say ステートメント実行のたびに呼び出されるので注意してください。キャラクターの設定を、条件によって上書き出来するのに便利でしょう。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">say_arguments_callback</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">colorblind_mode</span><span class="p">:</span>
+            <span class="n">kwargs</span><span class="p">[</span><span class="s2">"what_color"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"#000"</span>
+        <span class="k">return</span> <span class="n">args</span><span class="p">,</span> <span class="n">kwargs</span>
+
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">say_arguments_callback</span> <span class="o">=</span> <span class="n">say_arguments_callback</span>
+</pre></div>
+</div>
+</section>
+<section id="monologue-mode">
+<span id="id5"></span><h2>モノローグモード<a class="headerlink" href="#monologue-mode" title="Link to this heading"> link</a></h2>
+<p>ビジュアルノベルでは、ナレーションや同じキャラクターの台詞が続くときがあります。これらの場合、キャラクター名とクオートを何度も入力するのは煩雑です。</p>
+<p>これらのケースのため、 Ren'Py  はモノローグモードをサポートします。台詞がトリプルクオートで囲まれると、 Ren'Py は空白表で台詞をブロックに分け、各ブロックで say ステートメントを使用します。例として、三ブロックのナレーションに続いて、三行の台詞が続きます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="sd">"""</span>
+<span class="sd">This is the first line of narration. It's longer than the other two</span>
+<span class="sd">lines, so it has to wrap.</span>
+
+<span class="sd">This is the second line of narration.</span>
+
+<span class="sd">This is the third line of narration.</span>
+<span class="sd">"""</span>
+
+<span class="n">e</span> <span class="s2">"""</span>
+<span class="s2">This is the first line of dialogue. It's longer than the other two</span>
+<span class="s2">lines, so it has to wrap.</span>
+
+<span class="s2">This is the second line of dialogue.</span>
+
+<span class="s2">This is the third line of dialogue.</span>
+<span class="s2">"""</span>
+</pre></div>
+</div>
+<p>引数や属性のような追加の節も可能ですが、モノローグの各ブロックに渡されてしまうので、あまり有用ではありません。</p>
+<p>ブロック間のスペースを省略したいなら、モノローグ行の前のファイルの先頭に <code class="docutils literal notranslate"><span class="pre">rpy</span> <span class="pre">monologue</span> <span class="pre">single</span></code> と記述してください。</p>
+<p>これを無効にし、トリプルクォートで囲まれた行をすべて1つのメッセージとして表示して改行を節約したい場合は、 <code class="docutils literal notranslate"><span class="pre">rpy</span> <span class="pre">monologue</span> <span class="pre">none</span></code> とすればよいです。</p>
+</section>
+<section id="the-character-store">
+<h2><code class="docutils literal notranslate"><span class="pre">character</span></code> Store<a class="headerlink" href="#the-character-store" title="Link to this heading"> link</a></h2>
+<p><em>詳細:</em> <a class="reference internal" href="python.html#named-stores"><span class="std std-ref">その他の名前付き store</span></a></p>
+<p>say ステートメントはデフォルト store の前に <code class="docutils literal notranslate"><span class="pre">character</span></code> と名付けられた store を探します。デフォルト store で変数名と同じキャラクターを使用したければ以下のように定義できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">character</span><span class="o">.</span><span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>このキャラクターはデフォルト store の変数と平行して使用可能です。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">e</span> <span class="o">=</span> <span class="mi">0</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="c1"># This is still a terrible variable name.</span>
+    <span class="k">$</span> <span class="n">e</span> <span class="o">=</span> <span class="mi">100</span>
+
+    <span class="n">e</span> <span class="s2">"Our current energy is [e] units."</span>
+</pre></div>
+</div>
+<p>これは say ステートメントと衝突しないように、ある名前空間でキャラクターについての変数の情報を管理するために便利です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">character</span><span class="o">.</span><span class="n">naomi</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Naomi Nagata"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#8c8"</span><span class="p">)</span>
+<span class="k">default</span> <span class="n">naomi</span> <span class="o">=</span> <span class="n">PersonClass</span><span class="p">(</span><span class="n">engineering</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">max_g_force</span><span class="o">=</span><span class="mf">.7</span><span class="p">)</span> <span class="c1"># can be an object...</span>
+<span class="k">define</span> <span class="n">character</span><span class="o">.</span><span class="n">fred</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Fred Johnson"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#72f"</span><span class="p">)</span>
+<span class="k">default</span> <span class="n">fred</span><span class="o">.</span><span class="n">money</span> <span class="o">=</span> <span class="mi">1000</span> <span class="c1"># ...or a dedicated named store</span>
+<span class="k">default</span> <span class="n">fred</span><span class="o">.</span><span class="n">rank</span> <span class="o">=</span> <span class="s2">"Colonel"</span>
+
+<span class="k">label</span> <span class="n">traded</span><span class="p">:</span>
+    <span class="n">fred</span> <span class="s2">"Here you go."</span>
+    <span class="k">$</span> <span class="n">fred</span><span class="o">.</span><span class="n">money</span> <span class="o">-=</span> <span class="mi">50</span>
+    <span class="k">$</span> <span class="n">naomi</span><span class="o">.</span><span class="n">money</span> <span class="o">+=</span> <span class="mi">50</span>
+    <span class="n">naomi</span> <span class="s2">"Thanks ! I knew you would value my class-[naomi.engineering] engineering skills."</span>
+</pre></div>
+</div>
+</section>
+<section id="alternative-presentations">
+<h2>代替の方法<a class="headerlink" href="#alternative-presentations" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="nvl_mode.html"><span class="doc">NVL モード</span></a> : 台詞を画面一杯に表示するモードです。</p>
+<p><a class="reference internal" href="bubble.html"><span class="doc">吹き出し</span></a> : 動的に配置される吹き出しに台詞を表示する方法です。</p>
+</section>
+<section id="see-also">
+<h2>次も参照してください。<a class="headerlink" href="#see-also" title="Link to this heading"> link</a></h2>
+<p><a class="reference internal" href="statement_equivalents.html"><span class="doc">ステートメントに相当するもの</span></a> : python の文脈でここで記述された機能の殆どを使用する方法ですが、いくらかの欠点や制限があります。</p>
+<p><a class="reference internal" href="other.html#renpy.last_say" title="renpy.last_say"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.last_say()</span></code></a> : 最後の say ステートメントに関する情報を提供します。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="label.html" class="btn btn-neutral float-left" title="ラベルと制御フロー" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="displaying_images.html" class="btn btn-neutral float-right" title="画像の表示" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

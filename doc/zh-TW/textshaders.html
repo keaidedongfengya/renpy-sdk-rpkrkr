@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文本著色器 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/textshaders.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="啟動器" href="launcher.html">
+    <link rel="prev" title="訂製滑鼠游標" href="mouse.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">文本著色器</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#using-text-shaders">使用文本著色器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#specifying-text-shaders">指定文本著色器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text-shader-callback">文本著色器回調</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#built-in-text-shaders">內建的文本著色器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dissolve"><code class="docutils literal notranslate"><span class="pre">dissolve()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flip"><code class="docutils literal notranslate"><span class="pre">flip()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#jitter"><code class="docutils literal notranslate"><span class="pre">jitter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#linetexture"><code class="docutils literal notranslate"><span class="pre">linetexture()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#offset"><code class="docutils literal notranslate"><span class="pre">offset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#slowalpha"><code class="docutils literal notranslate"><span class="pre">slowalpha()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#texture"><code class="docutils literal notranslate"><span class="pre">texture()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#typewriter"><code class="docutils literal notranslate"><span class="pre">typewriter()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#wave"><code class="docutils literal notranslate"><span class="pre">wave()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#zoom"><code class="docutils literal notranslate"><span class="pre">zoom()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#creating-text-shaders">創建文本著色器</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.register_textshader"><code class="docutils literal notranslate"><span class="pre">renpy.register_textshader()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#variables-in-text-shaders">文本著色器中的變數</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#uniform">uniform變數</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#attribute">attribute變數</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#pseudo-glyphs">偽字形</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text-shaders-example">樣例</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../textshaders.html">English</a> <a lang="zh-CN" href="../zh-CN/textshaders.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/textshaders.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">文本著色器</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/textshaders.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../textshaders.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="text-shaders">
+<span id="id1"></span><h1>文本著色器<a class="headerlink" href="#text-shaders" title="Link to this heading"></a></h1>
+<p>Ren’Py中包含一個文本著色器(text shader)系統，可以控制文本的顯示效果。
+啟用文本著色器系統後，會使用兩個三角面片 <a class="reference internal" href="model.html"><span class="doc">基於模型的渲染器</span></a> 來渲染每一個Unicode字元。
+創作者自訂或Ren’Py內建的著色器程序都可以透過這種方式應用在模型上，並控制文本顯示效果。</p>
+<p>文本著色器的文件有三塊內容：</p>
+<ol class="arabic simple">
+<li><p>如何使用文本著色器</p></li>
+<li><p>Ren’Py內建哪些文本著色器</p></li>
+<li><p>如何創建新的文本著色器</p></li>
+</ol>
+<p>需要注意，文本著色器系統本身不複雜，遊戲創作者可以很容易掌握。
+但製作符合自己要求的文本著色器需要很多基礎知識，比如GLSL(OpenGL Shading Language)和 <a class="reference internal" href="model.html"><span class="doc">基於模型的渲染器</span></a> 等。
+其中大部分基礎知識都與Ren’Py的功能特性無關。</p>
+<section id="using-text-shaders">
+<span id="id2"></span><h2>使用文本著色器<a class="headerlink" href="#using-text-shaders" title="Link to this heading"></a></h2>
+<p>總共有三種方法可以使用文本著色器：</p>
+<p><strong>默認文本著色器</strong> 第一種方法，使用 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_textshader</span></code> 設置預設的文本著色器。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">default_textshader</span> <span class="o">=</span> <span class="s2">"wave:10"</span>
+</pre></div>
+</div>
+<p>這樣設置後，指定的文本著色器將用於所有文本，除了某些額外指定了文本著色器的內容。
+該設置項還可以合併多個文本著色器，其中大部分都是默認著色器。</p>
+<p>默認文本著色器需要小心慢速文本的情況，並且不應產生副作用。</p>
+<p><strong>樣式</strong> 第二種方法，使用樣式特性 <code class="xref std std-propref docutils literal notranslate"><span class="pre">textshader</span></code>。可以直接指定樣式特性，也可以使用Ren’Py提供的多種樣式設置方式。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="k">default</span><span class="p">:</span>
+    <span class="na">textshader</span> <span class="s2">"dissolve"</span>
+
+<span class="k">define</span> <span class="n">goldfinger</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"金手指"</span><span class="p">,</span> <span class="n">what_textshader</span><span class="o">=</span><span class="s2">"linetexture:gold.png"</span><span class="p">)</span>
+
+<span class="k">screen</span> <span class="n">purchase</span><span class="p">():</span>
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="k">text</span> <span class="s2">"購買DLC內容！"</span> <span class="na">textshader</span> <span class="s2">"wave"</span>
+        <span class="k">textbutton</span> <span class="s2">"立刻購買"</span><span class="p">:</span>
+            <span class="na">text_textshader</span> <span class="s2">"wave"</span> <span class="na">action</span> <span class="n">iap</span><span class="o">.</span><span class="n">Purchase</span><span class="p">(</span><span class="s2">"dlc"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>文本標籤</strong> 第三種方法，使用 <a class="reference internal" href="text.html#text-tag-shader"><code class="xref std std-tt docutils literal notranslate"><span class="pre">對應的文本標籤</span></code></a> 修改部分文本的顯示效果。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"這是什麼？  {shader=zoom}突然出現{/shader} 的一封信？"</span>
+</pre></div>
+</div>
+<p><strong>注意</strong> 一個文本段落要嘛都使用文本著色器，要嘛都不使用，不能混著用。
+例如，應該通過設置 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_textshader</span></code> 或樣式特性 <code class="xref std std-propref docutils literal notranslate"><span class="pre">textshader</span></code>，再使用文本標籤顯示效果。</p>
+<section id="specifying-text-shaders">
+<span id="id3"></span><h3>指定文本著色器<a class="headerlink" href="#specifying-text-shaders" title="Link to this heading"></a></h3>
+<p>在腳本中可以使用字串來指定文本著色器：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"dissolve"</span>
+<span class="s2">"jitter:u__jitter=1.0, 3.0"</span>
+<span class="s2">"texture:gold.png"</span>
+</pre></div>
+</div>
+<p>字串的第一部分，即第一個冒號前的內容，表示文本著色器的名稱。
+字串的其他部分，對應傳給著色器的一些uniform變數，使用冒號分隔。
+(uniform變數是著色器程序的控制變數。)</p>
+<p>uniform變數可以使用等號(=)賦值。也可以省略uniform變數名，按順序依次對所有uniform變數賦值。(Ren’Py 7不支持省略uniform變數名。)
+所有內建變數名均以 u_ 開頭，處於簡潔也可以省略這個 u_ 。</p>
+<p>uniform變數的值可能是以下類型：</p>
+<ul class="simple">
+<li><p>至少1個至多4個的數字，使用逗號分隔。分別用於float、vec2、vec3和vec4類型的變數。</p></li>
+<li><p>以#開頭，表示顏色。(例如，#f00和#ff0000都表示紅色。)該值會創建一個顏色對應的vec4向量。顏色會預乘上alpha通道的值。</p></li>
+<li><p>一個 <a class="reference internal" href="displayables.html"><span class="doc">可視組件</span></a>，會用做一張紋理。紋理會創建一個sampler2D對象，並用於紋理採樣。</p></li>
+</ul>
+<p>uniform值不能使用表達式或從某個變數讀取，但可以使用文本內插創建一個字串並計算出某個文本著色器的標籤或參數。</p>
+<p>最後，文本著色器可以使用 | 符號聯用。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"jitter:1.0, 3.0|wave"</span>
+</pre></div>
+</div>
+<p>上面這句腳本會在文本中同時應用jitter和wave兩個著色器，前提是兩個著色器互相相容，並且沒有同名的uniform變數
+(或具有同名且同類型的uniform變數，能夠互相相容，取值固定使用著色器列表中最後一個同名uniform變數的值)。</p>
+<p>除非文本著色器顯式將 <cite>include_default</cite> 設置為False，透過樣式或文本標籤應用文本著色器時都將聯用預設的文本著色器。</p>
+</section>
+<section id="text-shader-callback">
+<span id="id4"></span><h3>文本著色器回調<a class="headerlink" href="#text-shader-callback" title="Link to this heading"></a></h3>
+<p>配置項 <a class="reference internal" href="config.html#var-config.textshader_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.textshader_callbacks</span></code></a> 可以設置回調函數，在啟用某個文本著色器之後就會調用設置的回調函數。
+該功能可以基於個人設定(preference)訂製文本著色器。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">default</span> <span class="n">persistent</span><span class="o">.</span><span class="n">dissolve_text</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">get_default_textshader</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">persistent</span><span class="o">.</span><span class="n">dissolve_text</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"dissolve"</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"typewriter"</span>
+
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">default_textshader</span> <span class="o">=</span> <span class="s2">"default"</span>
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">textshader_callbacks</span><span class="p">[</span><span class="s2">"default"</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_default_textshader</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="built-in-text-shaders">
+<span id="id5"></span><h2>內建的文本著色器<a class="headerlink" href="#built-in-text-shaders" title="Link to this heading"></a></h2>
+<p>以下是Ren’Py內建的文本著色器：</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="dissolve">
+<span class="sig-name descname"><span class="pre">dissolve</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dissolve" title="Link to this definition"></a></dt>
+<dd><p>dissolve文本著色器可以將文本以溶解(dissolve)形式緩慢顯示出來。dissolve指定範圍的字元，按順序依次顯示，直到顯示完最後一個字元。</p>
+<dl class="simple">
+<dt><cite>u__duration = 10.0</cite></dt><dd><p>過渡效果持續時間。若設為0，立刻顯示沒有過渡效果。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="flip">
+<span class="sig-name descname"><span class="pre">flip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#flip" title="Link to this definition"></a></dt>
+<dd><p>flip文本著色器會將文本在水平方向上翻轉。開頭的字元先翻轉，最後的字元最後翻轉。</p>
+<dl class="simple">
+<dt><cite>u__duration = 10.0</cite></dt><dd><p>過渡效果持續時間。若設為0，立刻翻轉沒有過渡效果。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="jitter">
+<span class="sig-name descname"><span class="pre">jitter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#jitter" title="Link to this definition"></a></dt>
+<dd><p>jitter文本著色器會讓文本抖動，即根據文本原顯示位置添加一個隨機偏移量，且每幀的位置偏移量都重新計算。</p>
+<dl class="simple">
+<dt><cite>u__jitter=(3.0, 3.0)</cite></dt><dd><p>抖動幅度，單位為像素。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="linetexture">
+<span class="sig-name descname"><span class="pre">linetexture</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#linetexture" title="Link to this definition"></a></dt>
+<dd><p>將文本與某個紋理相乘，各行單獨計算。用到的紋理在水平方向會與文本左端對齊。
+紋理的中心點在垂直方向上會與文本底部對齊，這也意味著紋理下半部分幾乎就看不到了。</p>
+<dl class="simple">
+<dt><cite>u__texture = …</cite></dt><dd><p>與文本相乘使用的紋理。</p>
+</dd>
+<dt><cite>u__scale = (1.0, 1.0)</cite></dt><dd><p>紋理的縮放係數。例如(1.0, 0.5)可以讓紋理變為原本的一半高度。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#offset" title="Link to this definition"></a></dt>
+<dd><p>offset文本著色器可以讓文本位置偏移一個固定的值。</p>
+<dl class="simple">
+<dt><cite>u__offset = (0.0, 0.0)</cite></dt><dd><p>文本偏移量，單位為像素。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="slowalpha">
+<span class="sig-name descname"><span class="pre">slowalpha</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#slowalpha" title="Link to this definition"></a></dt>
+<dd><p>slowalpha著色器用於配合另一個慢速文本著色器，比如typewriter或dissolve。
+它可以讓未被其他文本著色器生效的文本內容以一個半透明的狀態顯示而不是完全不可見，即參數u__alpha的值。</p>
+<dl class="simple">
+<dt><cite>u__alpha = 0.2</cite></dt><dd><p>其他文本著色器還未生效部分的文本不透明度。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="texture">
+<span class="sig-name descname"><span class="pre">texture</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#texture" title="Link to this definition"></a></dt>
+<dd><p>texture文本著色器會將多行文本與某個紋理的顏色相乘。
+它不對輪廓線(outline)和偏移(offset)生效。用到的紋理將與整段文本的左上角對齊。</p>
+<dl class="simple">
+<dt><cite>u__texture = …</cite></dt><dd><p>與文本相乘使用的紋理。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="typewriter">
+<span class="sig-name descname"><span class="pre">typewriter</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#typewriter" title="Link to this definition"></a></dt>
+<dd><p>typewriter文本著色器配合低速文本，可以讓字元逐個出現，模仿人類打字員的行為。</p>
+<p>使用該著色器後，默認文本著色器將不生效。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="wave">
+<span class="sig-name descname"><span class="pre">wave</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#wave" title="Link to this definition"></a></dt>
+<dd><p>wave文本著色器可以讓文本向波浪一樣上下彈跳。</p>
+<dl class="simple">
+<dt><cite>u__amplitude = 5.0</cite></dt><dd><p>文本的上下位移幅度，單位為像素。</p>
+</dd>
+<dt><cite>u__frequency = 2.0</cite></dt><dd><p>移動頻率，表示每秒完成整個彈跳的次數。</p>
+</dd>
+<dt><cite>u__wavelength = 20.0</cite></dt><dd><p>整個波長範圍涉及的字元數。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="zoom">
+<span class="sig-name descname"><span class="pre">zoom</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#zoom" title="Link to this definition"></a></dt>
+<dd><p>zoom文本著色器可以讓低速文本從某個初始大小逐步放大到完整尺寸。初始大小的值由參數u__zoom決定，預設為0.0。</p>
+<dl class="simple">
+<dt><cite>u__zoom = 0.0</cite></dt><dd><p>字元顯示時的初始大小。</p>
+</dd>
+<dt><cite>u__duration = 10.0</cite></dt><dd><p>過渡效果持續時間。若設為0，立刻變大沒有過渡效果。</p>
+</dd>
+</dl>
+<p>使用該著色器後，默認文本著色器將不生效。</p>
+</dd></dl>
+
+</section>
+<section id="creating-text-shaders">
+<span id="id6"></span><h2>創建文本著色器<a class="headerlink" href="#creating-text-shaders" title="Link to this heading"></a></h2>
+<p>文本著色器是運行在GPU上的GLSL程序。可以使用 renpy.register_text_shader 函數註冊文本著色器。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_textshader">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_textshader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shaders</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_slow_time</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extra_slow_duration</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redraw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">redraw_when_slow</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">include_default</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adjust_function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">doc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_textshader" title="Link to this definition"></a></dt>
+<dd><p>該函數會創建一個文本著色器，並註冊著色器名 <cite>name</cite> 。</p>
+<p>該函數使用下列入參：</p>
+<dl>
+<dt><cite>name</cite></dt><dd><p>文本著色器名。同時也會註冊一個名為 <cite>name</cite> 的著色器程序。</p>
+</dd>
+<dt><cite>shaders</cite></dt><dd><p>應用到文本的著色器程序。該項可以是一個字串，字串列表或字串元組。
+該項中包含的著色器程序必須是通過 <a class="reference internal" href="model.html#renpy.register_shader" title="renpy.register_shader"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.register_shader()</span></code></a> 或本函數註冊過的著色器。
+如果著色器名前帶一個‘-’，表示從著色器列表中移除對應的著色器程序。
+(例如，“-textshader.typewriter”表示移除typerwriter著色器。)</p>
+<p>注意，通過該函數註冊的著色器名自動添加了前綴“textshader.”，在作為參數時需要傳入完整的著色器名。</p>
+</dd>
+<dt><cite>extra_slow_time</cite></dt><dd><p>添加一個額外的時間。Ren’Py計算當前字元的效果時間時將加上該時間。
+某些著色器做字元過渡效果時間不足時，該參數就可以用上。</p>
+</dd>
+<dt><cite>extra_slow_duration</cite></dt><dd><p>該參數也是一個時間值，會除以同時生效字元總數然後再加到 <cite>extra_slow_time</cite> 上。</p>
+</dd>
+<dt><cite>redraw</cite></dt><dd><p>所有低速文本顯示並且經過 <cite>extra_slow_time</cite> 時間後，再次重新繪製的時間間隔，單位為秒。</p>
+</dd>
+<dt><cite>redraw_when_slow</cite></dt><dd><p>文本已繪製並且顯示低速文本時，再次重新繪製的時間間隔，單位為秒。</p>
+</dd>
+<dt><cite>include_default</cite></dt><dd><p>若為True，將會聯用 <code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_textshader</span></code> 中的著色器。</p>
+</dd>
+<dt><cite>adjust_function</cite></dt><dd><p>該參數是一個函數，透過某個對象調用。傳給文本著色器的uniform變數會先使用該函數處理。
+該函數可以設置來源對象的 <cite>extra_slow_time</cite>、<cite>extra_slow_duration</cite>、
+<cite>redraw</cite> 和 <cite>redraw_when_slow</cite> 這4個欄位。</p>
+</dd>
+<dt><cite>doc</cite></dt><dd><p>包含文件資訊的一個字串。該參數為Ren’Py的文件系統所設計。</p>
+</dd>
+</dl>
+<p>以 <code class="docutils literal notranslate"><span class="pre">u_</span></code> 開頭的關鍵字入參會傳給著色器作為uniform變數，以 <code class="docutils literal notranslate"><span class="pre">#</span></code> 開頭的字串會識別為某種顏色。
+大多數uniform變數都應該以 <code class="docutils literal notranslate"><span class="pre">u__</span></code> 開頭，使用 <a class="reference internal" href="model.html#shader-local-variables"><span class="std std-ref">著色器本地變數</span></a> 防止與其他著色器發生變數名衝突。</p>
+<p>名為 <cite>variables</cite> 的關鍵字入參和所有以 <cite>fragment_</cite>、<cite>vertex_</cite> 開頭的關鍵字入參都會傳給 <a class="reference internal" href="model.html#renpy.register_shader" title="renpy.register_shader"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.register_shader()</span></code></a> 函數，
+並註冊對應的著色器。</p>
+</dd></dl>
+
+<section id="variables-in-text-shaders">
+<span id="id7"></span><h3>文本著色器中的變數<a class="headerlink" href="#variables-in-text-shaders" title="Link to this heading"></a></h3>
+<p>除了創作者自己設計文本著色器時指定的uniform變數(通常以 <code class="docutils literal notranslate"><span class="pre">u__</span></code> 開頭)，Ren’Py還使下列變數可以直接在文本著色器中使用。
+若要在文本著色器中使用某個變數，需要將變數名通過 <cite>variables</cite> 參數傳入 renpy.register_text_shader 函數。</p>
+<p>除此之外，針對模型還可以使用 <a class="reference internal" href="model.html#model-uniforms"><span class="std std-ref">uniform和attribute變數</span></a>，
+常用的包括 <cite>a_position</cite>、<cite>a_tex_coord</cite>、<cite>u_time</cite> 和 <cite>u_random</cite>。</p>
+<section id="uniform">
+<span id="uniforms"></span><h4>uniform變數<a class="headerlink" href="#uniform" title="Link to this heading"></a></h4>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_depth</span></code></dt><dd><p>從最頂層算起，文本的深度(depth)。最頂層的文本深度為0.0，第一層輪廓線或投影的深度為1.0，第二層羅廓線或投影的深度為2.0，以此類推。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_main</span></code></dt><dd><p>若該變數值為1.0，則對應文本為主要文本。若該變數值為0.0，則對應文本為主要文本的輪廓線或投影。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_max_depth</span></code></dt><dd><p>u_text_depth的最大值，表示能繪製的輪廓線和投影總數量。
+當u_text_depth等於u_text_max_depth時，意味著當前文本是最後一層輪廓線或投影，該功能在繪製背景時可能有用。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">u_text_offset</span></code></dt><dd><p>文本相對字元中心點的偏移量。按照先在x軸方向偏移再y軸方向偏移的順序計算，單位為像素。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_outline</span></code></dt><dd><p>文本輪廓線寬度。輪廓線只考慮能繪製的像素點。該變數表示從文本外緣到輪廓線外援的距離，單位為像素。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_slow_duration</span></code></dt><dd><p>使用低速文本時，單個字元的效果時間。設置為0.0表示不顯示低速文本。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_slow_time</span></code></dt><dd><p>低速文本效果的時間戳，從效果生效開始計算，單位為秒。僅當低速文本效果結束時該值才會增加，並輸出最大值。
+如果用戶點擊並結束了低速文本，也會輸出最大值。其應只能用於低速文本。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_time</span></code></dt><dd><p>文本效果的時間戳，從效果生效開始計算，單位為秒。只要文本顯示，該值就會不斷增長。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_to_drawable</span></code></dt><dd><p>虛擬像素向可繪製像素的轉換比例。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_text_to_virtual</span></code></dt><dd><p>可繪製像素向虛擬像素的轉換比例。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sampler2D</span> <span class="pre">tex0</span></code></dt><dd><p>在當前深度(depth)包含渲染文本的對應紋理。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">res0</span></code></dt><dd><p>tex0的解析度，以可繪製像素計。</p>
+</dd>
+</dl>
+</section>
+<section id="attribute">
+<span id="attributes"></span><h4>attribute變數<a class="headerlink" href="#attribute" title="Link to this heading"></a></h4>
+<p>繪製文本時，每個字形(glyph)都有自身對應的頂點(vertex)。多個字形可能會有一些頂點的坐標是相同的，但依然會看作不同頂點傳入著色器。</p>
+<p>(譯者註：baseline、ascent和descent是字母型文字才需要考慮的東西，純中文用戶完全不用管。)</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_ascent</span></code></dt><dd><p>當前字形的字體在基線以上的ascent高度，以可繪製像素計。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">a_text_center</span></code></dt><dd><p>字形基線的中心坐標，以可繪製像素計。該坐標並不是三角形中心，由基線與字元中心的距離決定。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_descent</span></code></dt><dd><p>The descent of the current glyph below the baseline, in drawable pixels.
+當前字形的字體在基線以下的descent高度，以可繪製像素計。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_index</span></code></dt><dd><p>正在繪製字形的索引號。頂點索引從0開始，依次遞增。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">a_text_min_time</span></code></dt><dd><p>所有字形的任意頂點需要顯示的最小時間。從左往右顯示時，即最左端頂點的顯示時間。
+若要讓文本立刻顯示，但 <code class="docutils literal notranslate"><span class="pre">u_text_slow_duration</span></code> 的值又不是0.0，該項應設置為-3600.0。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">a_text_max_time</span></code></dt><dd><p>所有字形的任意頂點需要顯示的最大時間。從左往右顯示時，即最右端頂點的顯示時間。
+若要讓文本立刻顯示，但 <code class="docutils literal notranslate"><span class="pre">u_text_slow_duration</span></code> 的值又不是0.0，該項應設置為-3600.0。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">a_text_time</span></code></dt><dd><p>對應頂點的顯示時間。
+若要讓文本立刻顯示，但 <code class="docutils literal notranslate"><span class="pre">u_text_slow_duration</span></code> 的值又不是0.0，該項應設置為-3600.0。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec4</span> <span class="pre">a_text_pos_rect</span></code></dt><dd><p>整個字形的包圍框，以可繪製像素計。該變數是一個vec4類型，分別表示包圍狂的x、y、寬度和高度，以可繪製像素計。
+可以通過除以 <code class="docutils literal notranslate"><span class="pre">res0</span></code> 來獲得紋理坐標值。</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="pseudo-glyphs">
+<span id="id8"></span><h3>偽字形<a class="headerlink" href="#pseudo-glyphs" title="Link to this heading"></a></h3>
+<p>Ren’Py繪製帶輪廓線的文本時，會創建覆蓋文本開頭和結尾的偽字形(pseudo-glyph)。
+如果遇到空行，則會創建覆蓋整行的偽字形。
+這些偽字形用於計算輪廓線超出文字頂部和底部的區域。</p>
+</section>
+<section id="text-shaders-example">
+<span id="id9"></span><h3>樣例<a class="headerlink" href="#text-shaders-example" title="Link to this heading"></a></h3>
+<p>這是一個文本著色器樣例，能讓文本顯示後轉動。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">adjust_extra_slow_time</span><span class="p">(</span><span class="n">ts</span><span class="p">,</span> <span class="n">u__delay</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        調整文本著色器的額外顯示時間，以支持旋轉文本著色器。</span>
+<span class="sd">        """</span>
+        <span class="n">ts</span><span class="o">.</span><span class="n">extra_slow_time</span> <span class="o">=</span> <span class="n">u__delay</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_textshader</span><span class="p">(</span>
+        <span class="s2">"spin"</span><span class="p">,</span>
+        <span class="n">adjust_function</span> <span class="o">=</span> <span class="n">adjust_extra_slow_time</span><span class="p">,</span>
+
+        <span class="n">variables</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">        uniform float u__delay;</span>
+<span class="s2">        uniform float u__offset;</span>
+<span class="s2">        uniform float u_text_slow_time;</span>
+<span class="s2">        attribute vec2 a_text_center;</span>
+<span class="s2">        attribute float a_text_min_time;</span>
+<span class="s2">        """</span><span class="p">,</span>
+
+        <span class="n">vertex_50</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="s2">        float l__angle = clamp((u_text_slow_time - a_text_min_time) / u__delay, 0.0, 1.0) * 2.0 * 3.1415926536;</span>
+<span class="s2">        float l__sin = sin(l__angle);</span>
+<span class="s2">        float l__cos = cos(l__angle);</span>
+
+<span class="s2">        gl_Position.y -= u__offset;</span>
+<span class="s2">        gl_Position.xy -= a_text_center;</span>
+<span class="s2">        gl_Position = vec4(</span>
+<span class="s2">            gl_Position.x * l__cos - gl_Position.y * l__sin,</span>
+<span class="s2">            gl_Position.x * l__sin + gl_Position.y * l__cos,</span>
+<span class="s2">            gl_Position.z,</span>
+<span class="s2">            gl_Position.w</span>
+<span class="s2">            );</span>
+<span class="s2">        gl_Position.xy += a_text_center;</span>
+<span class="s2">        gl_Position.y += u__offset;</span>
+<span class="s2">        """</span><span class="p">,</span>
+
+        <span class="n">u__delay</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span>
+        <span class="n">u__offset</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
+    <span class="p">)</span>
+</pre></div>
+</div>
+<p>之後就可以在如下腳本中使用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">default_textshader</span> <span class="o">=</span> <span class="s2">"typewriter"</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="s2">"這是一個 {shader=spin:0.5:-5}旋轉{/shader} 文本著色器測試。"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-dissolve">
+<span class="sig-name descname"><span class="pre">dissolve</span></span><a class="headerlink" href="#textshader-dissolve" title="Link to this definition"></a></dt>
+<dd><p>dissolve 著色器使文字從開頭到末尾依次淡入。</p>
+<dl class="simple">
+<dt><cite>u__duration</cite> = 10.0</dt><dd><p>同時改變透明度的字符數量。設為 0 時，淡入邊緣逐像素越過文字。</p>
+</dd>
+</dl>
+<p>使用此著色器會禁止使用預設文字著色器。</p>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-flip">
+<span class="sig-name descname"><span class="pre">flip</span></span><a class="headerlink" href="#textshader-flip" title="Link to this definition"></a></dt>
+<dd><p>flip 文字著色器為逐字顯示的文字添加水平翻轉，開頭先翻轉，末尾最后翻轉。</p>
+<dl class="simple">
+<dt><cite>u__duration</cite> = 10.0</dt><dd><p>同時改變透明度的字符數量。設為 0 時，字符會瞬間翻轉。</p>
+</dd>
+</dl>
+<p>使用此著色器會禁止使用預設文字著色器。</p>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-jitter">
+<span class="sig-name descname"><span class="pre">jitter</span></span><a class="headerlink" href="#textshader-jitter" title="Link to this definition"></a></dt>
+<dd><p>jitter 文字著色器會在正常位置附近隨機移動文字，每幀改變位置。</p>
+<dl class="simple">
+<dt><cite>u__jitter</cite> = (3.0, 3.0)</dt><dd><p>抖動幅度，單位為像素。</p>
+</dd>
+<dt><cite>u__duration</cite> = 0.0</dt><dd><p>從文字首次顯示開始計算的抖動持續時間，單位為秒。到時文字恢復正常位置。0（預設值）或負值會讓抖動持續。這獨立于逐字顯示的節奏。</p>
+</dd>
+<dt><cite>u__individual</cite> = 0.0</dt><dd><p>為 0（預設值）時，所有字形一起移動。為 1 時，各字形獨立移動。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-linetexture">
+<span class="sig-name descname"><span class="pre">linetexture</span></span><a class="headerlink" href="#textshader-linetexture" title="Link to this definition"></a></dt>
+<dd><p>逐行將文字與紋理相乘。紋理左側對齊文字左側，紋理的垂直中心對齊文字的基線，因此紋理下半部分大多不可見。</p>
+<dl class="simple">
+<dt><cite>u__texture</cite> = ...</dt><dd><p>與文字相乘的紋理。</p>
+</dd>
+<dt><cite>u__scale</cite> = (1.0, 1.0)</dt><dd><p>紋理的縮放倍率。例如 (1.0, 0.5) 會把紋理高度縮至原來的一半。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="#textshader-offset" title="Link to this definition"></a></dt>
+<dd><p>offset 文字著色器將文字移動固定距離。</p>
+<dl class="simple">
+<dt><cite>u__offset</cite> = (0.0, 0.0)</dt><dd><p>文字移動的距離，以虛擬像素為單位。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-slowalpha">
+<span class="sig-name descname"><span class="pre">slowalpha</span></span><a class="headerlink" href="#textshader-slowalpha" title="Link to this definition"></a></dt>
+<dd><p>slowalpha 適合和 typewriter 或 dissolve 等逐字顯示的著色器合用。尚未顯示的文字會以 u__alpha = 0.2 的透明度繪制。</p>
+<dl class="simple">
+<dt><cite>u__alpha</cite> = 0.2</dt><dd><p>尚未顯示的文字的透明度。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-texture">
+<span class="sig-name descname"><span class="pre">texture</span></span><a class="headerlink" href="#textshader-texture" title="Link to this definition"></a></dt>
+<dd><p>texture 文字著色器將文字與紋理顏色相乘。描邊和偏移文字不參與相乘。紋理對齊文字的左上角。</p>
+<dl class="simple">
+<dt><cite>u__texture</cite> = ...</dt><dd><p>與文字相乘的紋理。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-typewriter">
+<span class="sig-name descname"><span class="pre">typewriter</span></span><a class="headerlink" href="#textshader-typewriter" title="Link to this definition"></a></dt>
+<dd><p>typewriter 文字著色器讓文字如同由打字機打出一樣，逐個字符顯示。</p>
+<p>使用此著色器會禁止使用預設文字著色器。</p>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-wave">
+<span class="sig-name descname"><span class="pre">wave</span></span><a class="headerlink" href="#textshader-wave" title="Link to this definition"></a></dt>
+<dd><p>wave 文字著色器讓文字呈波浪形上下移動。</p>
+<dl class="simple">
+<dt><cite>u__amplitude</cite> = 5.0</dt><dd><p>文字向上或向下移動的像素數。</p>
+</dd>
+<dt><cite>u__frequency</cite> = 2.0</dt><dd><p>每秒產生的波形數量。</p>
+</dd>
+<dt><cite>u__wavelength</cite> = 20.0</dt><dd><p>相鄰波峰之間的字符數。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std textshader">
+<dt class="sig sig-object std" id="textshader-zoom">
+<span class="sig-name descname"><span class="pre">zoom</span></span><a class="headerlink" href="#textshader-zoom" title="Link to this definition"></a></dt>
+<dd><p>zoom 文字著色器處理逐字顯示的文字，使文字從初始大小 u__zoom = 0.0 放大到正常大小。</p>
+<dl class="simple">
+<dt><cite>u__zoom</cite> = 0.0</dt><dd><p>文字剛開始出現時的初始縮放倍率。</p>
+</dd>
+<dt><cite>u__duration</cite> = 10.0</dt><dd><p>同時改變透明度的字符數量。設為 0 時，字符會瞬間變化。</p>
+</dd>
+</dl>
+<p>使用此著色器會禁止使用預設文字著色器。</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="mouse.html" class="btn btn-neutral float-left" title="訂製滑鼠游標" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="launcher.html" class="btn btn-neutral float-right" title="啟動器" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

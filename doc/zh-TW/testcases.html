@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>自動化測試 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=a5c4661c">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/testcases.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/tabs.js?v=3030b3cb"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="NVL模式教學" href="nvl_mode.html">
+    <link rel="prev" title="互動式編導器(interactive director)" href="director.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">自動化測試</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#automated-testing-quick-start">快速入門</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-testcases">運行測試用例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#running-testcases-launcher">啟動器運行</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#running-testcases-command-line">命令行運行</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#testcase">testcase語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#testsuite">testsuite語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#hooks">hooks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#lifecycle-of-a-test-run">一次測試的生命週期</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#skipping-testcases">跳過測試用例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#parameterized-tests">參數化測試</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#grouped-parameters">參數分組</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#parameter-combinations">多個參數的組合</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-parameters-in-expressions">使用表達式中的參數</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#parameterized-test-suites">參數化的測試套件</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#exceptions-and-failures">異常和失敗處理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#test-reporting">測試報告</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#test-results">測試結果</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#test-settings">測試設置</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#test-statements">測試語句</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#basic-commands">基本命令</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#advance">advance語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#exit">exit語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pass">pass語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pause">pause語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#run">run語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#skip">skip語句</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mouse-commands">滑鼠命令</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#click">click語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#drag">drag語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#move">move語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scroll">scroll語句</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#keyboard-commands">鍵盤命令</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#keysym">keysym語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#type">type語句</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#test-condition-statements">條件語句</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#boolean-values">布林值</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#boolean-operations">布爾運算</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#eval">eval語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#label">label語句</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#selector-statements">選擇器語句</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#displayable-selector">可視組件選擇器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#test-text-selector">文本選擇器</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#control-statements">控制語句</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#assert">assert語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#for">for語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#if">if語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repeat">repeat語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#screenshot">screenshot語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#until">until語句</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#while">while語句</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#python">Python語句塊和帶$符號的單行語句</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../testcases.html">English</a> <a lang="zh-CN" href="../zh-CN/testcases.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/testcases.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">自動化測試</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/testcases.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../testcases.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="automated-testing">
+<span id="id1"></span><h1>自動化測試<a class="headerlink" href="#automated-testing" title="Link to this heading"></a></h1>
+<p>Ren’Py 允許創作者在遊戲中加入自動化測試，以確保對遊戲的修改不會破壞已有功能；對大型遊戲或經常更新的遊戲尤其有用。</p>
+<p>測試系統的兩個主要組成部分是 <code class="docutils literal notranslate"><span class="pre">testcase</span></code> 和 <code class="docutils literal notranslate"><span class="pre">testsuite</span></code> 語句。</p>
+<p><a class="reference internal" href="other.html#renpy.is_in_test" title="renpy.is_in_test"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.is_in_test()</span></code></a> 函數可用於判斷當前是否正在執行測試。</p>
+<section id="quick-start">
+<span id="automated-testing-quick-start"></span><h2>快速入門<a class="headerlink" href="#quick-start" title="Link to this heading"></a></h2>
+<p>以下用實際測試案例常見的陳述式組成最小範例。</p>
+<ul class="simple">
+<li><p>用 <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">Jump("...")</span></code> 從已知標籤開始。</p></li>
+<li><p>用 <code class="docutils literal notranslate"><span class="pre">advance</span> <span class="pre">until</span> <span class="pre">screen</span> <span class="pre">"choice"</span></code> 推進到選單。</p></li>
+<li><p>用 <code class="docutils literal notranslate"><span class="pre">click</span> <span class="pre">"Choice</span> <span class="pre">Text"</span></code> 選取一個選單項目。</p></li>
+<li><p>用 <code class="docutils literal notranslate"><span class="pre">click</span> <span class="pre">id</span> <span class="pre">"..."</span> <span class="pre">until</span> <span class="pre">not</span> <span class="pre">screen</span> <span class="pre">"..."</span></code> 重複點擊，直到指定畫面消失。</p></li>
+</ul>
+<p>將以下 Ren'Py 程式碼加入遊戲指令碼。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">quickstart_popup</span><span class="p">():</span>
+    <span class="na">modal</span> <span class="kc">True</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+        <span class="na">yalign</span> <span class="mf">0.5</span>
+
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="na">spacing</span> <span class="mi">12</span>
+            <span class="k">text</span> <span class="s2">"Quick Start Popup"</span>
+
+            <span class="k">textbutton</span> <span class="s2">"Close"</span><span class="p">:</span>
+                <span class="nb">id</span> <span class="s2">"quickstart_close"</span>
+                <span class="na">action</span> <span class="n">Hide</span><span class="p">(</span><span class="s2">"quickstart_popup"</span><span class="p">)</span>
+
+
+<span class="k">label</span> <span class="n">quickstart_demo</span><span class="p">:</span>
+    <span class="s2">"Welcome to the testcase quick start demo."</span>
+
+    <span class="k">show</span> <span class="k">screen</span> <span class="n">quickstart_popup</span>
+    <span class="s2">"Close the popup to continue."</span>
+
+    <span class="k">menu</span><span class="p">:</span>
+        <span class="s2">"Take the map"</span><span class="p">:</span>
+            <span class="s2">"You picked the map."</span>
+        <span class="s2">"Leave it"</span><span class="p">:</span>
+            <span class="s2">"You left the map behind."</span>
+
+    <span class="s2">"End of demo."</span>
+    <span class="k">return</span>
+
+<span class="c1"># ==== Test cases ====</span>
+<span class="c1"># These can go in the same file, or in a separate file (e.g. testcases.rpy).</span>
+
+<span class="k">testsuite</span> <span class="n">quick_start</span><span class="p">:</span>
+    <span class="n">before</span> <span class="k">testcase</span><span class="p">:</span>
+        <span class="c1"># Make sure each test has the same starting point</span>
+        <span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"quickstart_demo"</span><span class="p">)</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"quickstart_popup"</span>
+
+    <span class="k">testcase</span> <span class="n">choose_map</span><span class="p">:</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+        <span class="n">click</span> <span class="nb">id</span> <span class="s2">"quickstart_close"</span> <span class="n">until</span> <span class="k">not</span> <span class="k">screen</span> <span class="s2">"quickstart_popup"</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+        <span class="n">click</span> <span class="s2">"Take the map"</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="s2">"You picked the map."</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+
+    <span class="k">testcase</span> <span class="n">leave_map</span><span class="p">:</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+        <span class="n">click</span> <span class="nb">id</span> <span class="s2">"quickstart_close"</span> <span class="n">until</span> <span class="k">not</span> <span class="k">screen</span> <span class="s2">"quickstart_popup"</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+        <span class="n">click</span> <span class="s2">"Leave it"</span>
+        <span class="n">advance</span> <span class="n">until</span> <span class="s2">"You left the map behind."</span>
+        <span class="k">pause</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>儲存檔案後，透過啟動器或命令列執行測試。詳情請參閱 <a class="reference internal" href="#running-testcases"><span class="std std-ref">Running Testcases</span></a>。</p>
+<section id="launcher">
+<h3>啟動器<a class="headerlink" href="#launcher" title="Link to this heading"></a></h3>
+<p>在 Ren'Py 啟動器選擇「執行測試案例」。如果沒有看到這個按鈕，請先啟動遊戲或重新編譯，再點擊啟動器中的「重新整理」。</p>
+</section>
+<section id="command-line">
+<h3>命令列<a class="headerlink" href="#command-line" title="Link to this heading"></a></h3>
+<p>從命令列執行測試時，可以參考以下命令。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-0-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-0-0-0" name="0-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-0-0-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-0-0-1" name="0-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-0-0" class="sphinx-tabs-panel" id="panel-0-0-0" name="0-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./renpy.sh<span class="w"> </span>/path/to/game<span class="w"> </span><span class="nb">test</span><span class="w"> </span>quick_start
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-0-0-1" class="sphinx-tabs-panel" hidden="true" id="panel-0-0-1" name="0-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span>.\lib\py3-windows-x86_64\python.exe renpy.py C:\path\to\game test quick_start
+</pre></div>
+</div>
+</div></div>
+<div class="admonition note">
+<p class="admonition-title">說明</p>
+<p>範例中的暫停是為了放慢測試，讓你看清執行過程。實際測試中可以移除這些暫停，縮短執行時間。</p>
+</div>
+</section>
+</section>
+<section id="running-testcases">
+<span id="id3"></span><h2>運行測試用例<a class="headerlink" href="#running-testcases" title="Link to this heading"></a></h2>
+<section id="running-testcases-launcher">
+<span id="id4"></span><h3>啟動器運行<a class="headerlink" href="#running-testcases-launcher" title="Link to this heading"></a></h3>
+<p>如果從啟動器運行測試，選中需要測試的項目，然後點擊“Run Testcases”按鈕。
+如果看不到這個按鈕，請嘗試下列操作：</p>
+<ol class="arabic simple">
+<li><p>確保遊戲項目中至少包含一個測試用例(testcase)。</p></li>
+<li><p>點擊“啟動項目”按鈕正常啟動遊戲。</p></li>
+<li><p>點擊啟動器的“刷新”按鈕。</p></li>
+</ol>
+<p>默認情況下，這樣會運行“global”測試套件。</p>
+</section>
+<section id="test-command-line">
+<span id="running-testcases-command-line"></span><span id="test-command-line-id3"></span><h3>命令列<a class="headerlink" href="#test-command-line" title="Link to this heading"></a></h3>
+<p>透過 <a class="reference internal" href="cli.html"><span class="doc">command line</span></a> 執行測試時，請在 Ren'Py SDK 目錄開啟終端機並使用 test 命令。</p>
+<div class="sphinx-tabs docutils container">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-1-0" aria-selected="true" class="sphinx-tabs-tab" id="tab-1-1-0" name="1-0" role="tab" tabindex="0">Linux / macOS</button><button aria-controls="panel-1-1-1" aria-selected="false" class="sphinx-tabs-tab" id="tab-1-1-1" name="1-1" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-1-1-0" class="sphinx-tabs-panel" id="panel-1-1-0" name="1-0" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/path/to/renpy
+./renpy.sh<span class="w"> </span>&lt;basedir&gt;<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="o">[</span>&lt;filters&gt;<span class="o">]</span><span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</div><div aria-labelledby="tab-1-1-1" class="sphinx-tabs-panel" hidden="true" id="panel-1-1-1" name="1-1" role="tabpanel" tabindex="0"><div class="highlight-bat notranslate"><div class="highlight"><pre><span></span><span class="k">cd</span> C:\path\to\renpy
+.\lib\py3-windows-x86_64\python.exe renpy.py <span class="p">&lt;</span>basedir<span class="p">&gt;</span> test [<span class="p">&lt;</span>filters<span class="p">&gt;</span>] [options...]
+</pre></div>
+</div>
+</div></div>
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-basedir">
+<span class="sig-name descname"><span class="pre">&lt;basedir&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-basedir" title="Link to this definition"></a></dt>
+<dd><p>指定專案路徑。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-arg-filters">
+<span id="cmdoption-arg-testcase"></span><span class="sig-name descname"><span class="pre">&lt;filters&gt;</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-arg-filters" title="Link to this definition"></a></dt>
+<dd><p>指定要執行的測試案例或套件。省略時執行 global 測試套件。篩選條件區分大小寫。</p>
+<p>可以用空格分隔多個篩選條件。測試符合其中一個條件便會執行。</p>
+<p>範例請參閱 <a class="reference internal" href="#test-filter-examples"><span class="std std-ref">Filter Examples</span></a>，可用 <code class="docutils literal notranslate"><span class="pre">--list</span></code> 查詢能篩選的名稱。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-enable-all">
+<span id="cmdoption-enable_all"></span><span class="sig-name descname"><span class="pre">--enable-all</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-enable-all" title="Link to this definition"></a></dt>
+<dd><p>忽略 <code class="docutils literal notranslate"><span class="pre">enabled</span></code> 屬性，執行所有測試案例與套件。指定個別測試案例或套件時，此選項無效。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-list">
+<span class="sig-name descname"><span class="pre">--list</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-list" title="Link to this definition"></a></dt>
+<dd><p>每行列出一個符合條件的測試套件或案例，接著結束且不執行測試。參數化測試的每組參數會分開列出，套件會列在其包含的測試之前。即使測試的 <code class="docutils literal notranslate"><span class="pre">enabled</span></code> 為假，或另一個測試設定了 <code class="docutils literal notranslate"><span class="pre">only</span></code>，也會列出。清單中的名稱可用作篩選條件，但標有星號的名稱包含無法以 Python 常值表示的參數，無法用來篩選。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-persist">
+<span class="sig-name descname"><span class="pre">--persist</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-persist" title="Link to this definition"></a></dt>
+<dd><p>測試結束後讓遊戲繼續執行，玩家可使用滑鼠與鍵盤接續操作。若有測試失敗，玩家結束遊戲時，處理程序的結束狀態為 1。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-nopersist">
+<span class="sig-name descname"><span class="pre">--nopersist</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-nopersist" title="Link to this definition"></a></dt>
+<dd><p>測試完成後結束遊戲。只要 <a class="reference internal" href="config.html#var-config.persist_after_tests"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.persist_after_tests</span></code></a> 未設為 True，這就是預設行為。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-overwrite-screenshots">
+<span id="cmdoption-overwrite_screenshots"></span><span class="sig-name descname"><span class="pre">--overwrite-screenshots</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-overwrite-screenshots" title="Link to this definition"></a></dt>
+<dd><p>執行 <a class="reference internal" href="#test-screenshot-statement"><span class="std std-ref">screenshot statement</span></a> 時覆寫既有的螢幕擷取畫面。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-header">
+<span class="sig-name descname"><span class="pre">--hide-header</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-hide-header" title="Link to this definition"></a></dt>
+<dd><p>隱藏測試開始時的標頭資訊。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-execution">
+<span class="sig-name descname"><span class="pre">--hide-execution</span></span><span class="sig-prename descclassname"> <span class="pre">{no|hooks|testcases|all}</span></span><a class="headerlink" href="#cmdoption-hide-execution" title="Link to this definition"></a></dt>
+<dd><p>隱藏測試執行資訊。<code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">hooks</span></code> 隱藏掛鉤，<code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">testcases</span></code> 隱藏測試案例與掛鉤，<code class="docutils literal notranslate"><span class="pre">--hide-execution</span> <span class="pre">all</span></code> 隱藏所有執行資訊。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-hide-summary">
+<span class="sig-name descname"><span class="pre">--hide-summary</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-hide-summary" title="Link to this definition"></a></dt>
+<dd><p>隱藏測試結束時的摘要。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-report-detailed">
+<span class="sig-name descname"><span class="pre">--report-detailed</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-report-detailed" title="Link to this definition"></a></dt>
+<dd><p>執行期間顯示每項測試的詳細資訊。</p>
+</dd></dl>
+
+<dl class="std option">
+<dt class="sig sig-object std" id="cmdoption-report-skipped">
+<span class="sig-name descname"><span class="pre">--report-skipped</span></span><span class="sig-prename descclassname"></span><a class="headerlink" href="#cmdoption-report-skipped" title="Link to this definition"></a></dt>
+<dd><p>顯示已略過的測試資訊，需搭配 <code class="docutils literal notranslate"><span class="pre">--report-detailed</span></code> 使用。</p>
+</dd></dl>
+
+<section id="filter-examples">
+<span id="test-filter-examples"></span><h4>篩選範例<a class="headerlink" href="#filter-examples" title="Link to this heading"></a></h4>
+<p>假設遊戲有下列測試結構。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="n">math</span><span class="p">:</span>
+    <span class="k">testcase</span> <span class="n">addition</span><span class="p">:</span> <span class="o">...</span>
+        <span class="n">parameter</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+    <span class="k">testcase</span> <span class="n">subtraction</span><span class="p">:</span> <span class="o">...</span>
+        <span class="n">parameter</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]</span>
+    <span class="k">testcase</span> <span class="n">shapes</span><span class="p">:</span> <span class="o">...</span>
+
+    <span class="k">testsuite</span> <span class="n">graphs</span><span class="p">:</span>
+        <span class="k">testcase</span> <span class="n">dot</span><span class="p">:</span> <span class="o">...</span>
+        <span class="k">testcase</span> <span class="n">save</span><span class="p">:</span> <span class="o">...</span>
+
+<span class="k">testsuite</span> <span class="n">audio</span><span class="p">:</span>
+    <span class="k">testcase</span> <span class="n">save</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">testcase</span> <span class="n">load</span><span class="p">:</span> <span class="o">...</span>
+
+<span class="k">testsuite</span> <span class="n">sprites</span><span class="p">:</span>
+    <span class="k">testcase</span> <span class="n">save</span><span class="p">:</span> <span class="o">...</span>
+    <span class="k">testcase</span> <span class="n">load</span><span class="p">:</span> <span class="o">...</span>
+
+<span class="k">testsuite</span> <span class="n">screens</span><span class="p">:</span>
+    <span class="k">testcase</span> <span class="k">menu</span><span class="p">:</span> <span class="o">...</span>
+        <span class="n">parameter</span> <span class="n">kind</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"load"</span><span class="p">,</span> <span class="s2">"save"</span><span class="p">]</span>
+    <span class="k">testcase</span> <span class="n">click</span><span class="p">:</span> <span class="o">...</span>
+        <span class="n">parameter</span> <span class="n">point</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+
+<span class="k">testcase</span> <span class="n">reload</span><span class="p">:</span> <span class="o">...</span>
+</pre></div>
+</div>
+<p>所有測試都位於名為 <code class="docutils literal notranslate"><span class="pre">global</span></code> 的隱含根套件中。</p>
+<p>執行全部測試</p>
+<p>省略篩選條件或使用 <code class="docutils literal notranslate"><span class="pre">global</span></code>，會執行所有測試。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>選取的測試</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span></code></p></td>
+<td><p>所有測試</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">global</span></code></p></td>
+<td><p>所有測試</p></td>
+</tr>
+</tbody>
+</table>
+<p>選取套件或測試案例</p>
+<p>用 <code class="docutils literal notranslate"><span class="pre">.</span></code> 分隔各層套件名稱。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>選取的測試</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">reload</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reload</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">audio</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code>, <code class="docutils literal notranslate"><span class="pre">audio.load</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">audio.save</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.addition</span></code>, <code class="docutils literal notranslate"><span class="pre">math.subtraction</span></code>, <code class="docutils literal notranslate"><span class="pre">math.shapes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">math.graphs.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">math.graphs.save</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math.graphs</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.graphs.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">math.graphs.save</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math.graphs.dot</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.graphs.dot</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>可以在篩選條件開頭加上 <code class="docutils literal notranslate"><span class="pre">global.</span></code>，也可以省略。例如 <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math</span></code> 與 <code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">global.math</span></code> 會選取同一批測試。</p>
+<p>萬用字元</p>
+<p><code class="docutils literal notranslate"><span class="pre">*</span></code> 可比對同一名稱片段內任意長度的字元序列。單一 <code class="docutils literal notranslate"><span class="pre">*</span></code> 無法跨越 <code class="docutils literal notranslate"><span class="pre">.</span></code> 分隔字元。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>選取的測試</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">re*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reload</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">math.s*</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.subtraction</span></code>, <code class="docutils literal notranslate"><span class="pre">math.shapes</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">*.save</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code>, <code class="docutils literal notranslate"><span class="pre">sprites.save</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>參數</p>
+<p>測試案例使用 <code class="docutils literal notranslate"><span class="pre">parameter</span></code> 關鍵字時，每組參數組合會單獨執行。篩選條件可用關鍵字引數指定部分或全部參數，以選取參數值相同的執行項目。請將參數值寫成數字、字串或元組等 Python 常值。</p>
+<p><code class="docutils literal notranslate"><span class="pre">float("nan")</span></code> 或物件等無法用 Python 常值表示的參數值不能用來篩選。指定篩選條件時會略過這類測試，也會略過含此類參數的套件中的測試。省略篩選條件即可執行。</p>
+<p>詳情請參閱 <a class="reference internal" href="#parameterized-tests"><span class="std std-ref">Parameterized Tests</span></a>。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>選取的測試</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"math.addition(a=2,</span> <span class="pre">b=1)"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.addition(a=2,</span> <span class="pre">b=1)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"math.addition(a=3)"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.addition(a=3,</span> <span class="pre">b=1)</span></code>, <code class="docutils literal notranslate"><span class="pre">math.addition(a=3,</span> <span class="pre">b=2)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"math.*(a=3,</span> <span class="pre">b=2)"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.addition(a=3,</span> <span class="pre">b=2)</span></code>, <code class="docutils literal notranslate"><span class="pre">math.subtraction(a=3,</span> <span class="pre">b=2)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"screens.menu(kind='load')"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">screens.menu(kind='load')</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">"screens.click(point=(5,</span> <span class="pre">5))"</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">screens.click(point=(5,</span> <span class="pre">5))</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">說明</p>
+<p>使用引號包住含括號的篩選條件，避免殼層解讀這些括號。</p>
+</div>
+<p>多個篩選條件</p>
+<p>使用空格分隔篩選條件。符合任一條件的測試均會被選取。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>選取的測試</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">audio</span> <span class="pre">sprites</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code>, <code class="docutils literal notranslate"><span class="pre">audio.load</span></code>, <code class="docutils literal notranslate"><span class="pre">sprites.save</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sprites.load</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span> <span class="pre">*.save</span> <span class="pre">math</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">audio.save</span></code>、<code class="docutils literal notranslate"><span class="pre">sprites.save</span></code> 和 <code class="docutils literal notranslate"><span class="pre">math</span></code> 的所有測試</p></td>
+</tr>
+</tbody>
+</table>
+<p>快速參考</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>符號</p></th>
+<th class="head"><p>含義</p></th>
+<th class="head"><p>範例</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">.</span></code></p></td>
+<td><p>測試套件分隔字元</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">math.graphs</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">*</span></code></p></td>
+<td><p>萬用字元，僅比對一層</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">*.save</span></code>, <code class="docutils literal notranslate"><span class="pre">math.s*</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">()</span></code></p></td>
+<td><p>參數值</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">addition(a=2,</span> <span class="pre">b=1)</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="testcase">
+<span id="testcase-statement"></span><h2>testcase語句<a class="headerlink" href="#testcase" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">testcase</span></code> 語句用於創建一個具名測試用例，每個用例包含一塊測試語句(見下文)。
+測試用例與 Ren’Py 的 <a class="reference internal" href="label.html#label-statement"><span class="std std-ref">label</span></a> 類似，但有如下區別：</p>
+<ul class="simple">
+<li><p>Ren’Py 的 label 語句包含 Ren’Py 代碼，而testcase語句包含的是本頁所列的測試語句，二者互斥。</p></li>
+<li><p>testcase沒有與return語句等價的語句。</p></li>
+<li><p>測試語句不能出現在測試塊之外，而label之外可以有其他Ren’Py代碼。</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">testcase</span></code> 語句可包含以下特性：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#var-description" title="Link to this definition"></a></dt>
+<dd><p>描述該測試用例的字串，會出現在測試報告中。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-enabled">
+<span class="sig-name descname"><span class="pre">enabled</span></span><a class="headerlink" href="#var-enabled" title="Link to this definition"></a></dt>
+<dd><p>若該表達式結果為 <code class="docutils literal notranslate"><span class="pre">False</span></code>，則跳過該測試。預設值為 <code class="docutils literal notranslate"><span class="pre">True</span></code>。</p>
+<p>該特性可用於按條件禁用測試，例如在不支持的平台上。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">windows</span><span class="p">:</span>
+    <span class="n">enabled</span> <span class="n">renpy</span><span class="o">.</span><span class="n">windows</span>
+    <span class="o">...</span>
+
+<span class="k">testcase</span> <span class="n">not_on_mobile</span><span class="p">:</span>
+    <span class="n">enabled</span> <span class="k">not</span> <span class="n">renpy</span><span class="o">.</span><span class="n">mobile</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+<p>詳見 <a class="reference internal" href="#skipping-testcases"><span class="std std-ref">跳過測試用例</span></a>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-only">
+<span class="sig-name descname"><span class="pre">only</span></span><a class="headerlink" href="#var-only" title="Link to this definition"></a></dt>
+<dd><p>若該表達式結果為 <code class="docutils literal notranslate"><span class="pre">True</span></code>，則僅運行此測試用例(以及其它 <code class="docutils literal notranslate"><span class="pre">only</span> <span class="pre">True</span></code> 的測試)。預設值為 <code class="docutils literal notranslate"><span class="pre">False</span></code>。</p>
+<p>詳見 <a class="reference internal" href="#skipping-testcases"><span class="std std-ref">跳過測試用例</span></a>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-xfail">
+<span class="sig-name descname"><span class="pre">xfail</span></span><a class="headerlink" href="#var-xfail" title="Link to this definition"></a></dt>
+<dd><p>若該表達式結果為 <code class="docutils literal notranslate"><span class="pre">True</span></code>，表示預期該測試會失敗；若確實失敗，會將結果標記為xfailed而非failed。預設值為 <code class="docutils literal notranslate"><span class="pre">False</span></code>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-parameter">
+<span class="sig-name descname"><span class="pre">parameter</span></span><a class="headerlink" href="#var-parameter" title="Link to this definition"></a></dt>
+<dd><p>變數名(或變數名元組)與取值列表(或元組列表)。測試會對列表中每個值(或每組元組)各運行一次。</p>
+<p>一個測試用例可有多個 <code class="docutils literal notranslate"><span class="pre">parameter</span></code> 屬性，此時將針對所有取值組合各運行一次。</p>
+<p>詳見 <a class="reference internal" href="#parameterized-tests"><span class="std std-ref">參數化測試</span></a>。</p>
+</dd></dl>
+
+</section>
+<section id="testsuite">
+<span id="testsuite-statement"></span><h2>testsuite語句<a class="headerlink" href="#testsuite" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">testsuite</span></code> 語句用於將測試用例分組。測試套件可包含測試用例、其它測試套件以及hooks(見一下)。</p>
+<p>默認測試套件名為 <code class="docutils literal notranslate"><span class="pre">global</span></code>，若用戶未指定則由Ren’Py自動創建。其中包含遊戲中所有其它頂層測試套件和測試用例。</p>
+<p>其特性與 <a class="reference internal" href="#testcase-statement"><span class="std std-ref">testcase語句</span></a> 相同。</p>
+<section id="hooks">
+<span id="id6"></span><h3>hooks<a class="headerlink" href="#hooks" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">testsuite</span></code> 語句可包含以下hook：</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">setup</span></span></dt>
+<dd><p>在當前套件內所有其他測試運行之前執行的test語句塊。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">before</span> <span class="pre">testsuite</span></span></dt>
+<dd><p>在當前套件內每個測試套件運行之前重複執行的test語句塊。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">before</span> <span class="pre">testcase</span></span></dt>
+<dd><p>在當前套件內每個測試用例運行之前重複執行的test語句塊。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">after</span> <span class="pre">testcase</span></span></dt>
+<dd><p>在當前套件內每個測試用例運行之後重複執行的test語句塊；即使測試用例失敗或拋出異常也會執行。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">after</span> <span class="pre">testsuite</span></span></dt>
+<dd><p>在當前套件內每個測試套件運行之後重複執行的test語句塊；即使測試套件失敗或拋出異常也會執行。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">teardown</span></span></dt>
+<dd><p>在當前套件內所有測試運行之後執行一次的test語句塊；即使有測試失敗或拋出異常也會執行。</p>
+</dd></dl>
+
+<p><code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">*</span></code> 與 <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">*</span></code> 類型的hook可能包含以下特性：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-depth">
+<span class="sig-name descname"><span class="pre">depth</span></span><a class="headerlink" href="#var-depth" title="Link to this definition"></a></dt>
+<dd><p>一個整數，用於指定hook應用深度。</p>
+<p>對testcase，該特性預設值為 <code class="docutils literal notranslate"><span class="pre">-1</span></code>，表示作用於所有嵌套的測試套件和測試用例。</p>
+<p>對testsuite，該特性預設值為 <code class="docutils literal notranslate"><span class="pre">0</span></code>，表示僅作用於當前套件直接包含的測試套件。</p>
+<p>詳見 <a class="reference internal" href="#lifecycle-of-a-test-run"><span class="std std-ref">一次測試的生命週期</span></a>。</p>
+</dd></dl>
+
+</section>
+</section>
+<section id="lifecycle-of-a-test-run">
+<span id="id7"></span><h2>一次測試的生命週期<a class="headerlink" href="#lifecycle-of-a-test-run" title="Link to this heading"></a></h2>
+<p>本節說明測試用例與測試套件的執行順序以及hook的調用方式。
+以下範例用於說明：</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 50.0%">
+<col style="width: 50.0%">
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>代碼</p></th>
+<th class="head"><p>執行順序</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">test_demo</span><span class="p">:</span>
+    <span class="s2">"This is a demo for testcases."</span>
+    <span class="s2">"It has a few messages and a menu."</span>
+    <span class="k">menu</span><span class="p">:</span>
+        <span class="s2">"First Choice"</span><span class="p">:</span>
+            <span class="s2">"Selected first choice."</span>
+        <span class="s2">"Second Choice"</span><span class="p">:</span>
+            <span class="s2">"Selected second choice."</span>
+        <span class="s2">"Third Choice"</span><span class="p">:</span>
+            <span class="s2">"Selected third choice."</span>
+    <span class="k">return</span>
+
+<span class="k">testsuite</span> <span class="k">global</span><span class="p">:</span>
+    <span class="n">setup</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"global :: setup"</span><span class="p">)</span>
+        <span class="n">skip</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"main_menu"</span>
+
+    <span class="n">before</span> <span class="k">testsuite</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"global :: before testsuite"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="k">not</span> <span class="k">screen</span> <span class="s2">"main_menu"</span><span class="p">:</span>
+            <span class="n">run</span> <span class="n">MainMenu</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+        <span class="n">click</span> <span class="s2">"Start"</span>
+
+    <span class="n">before</span> <span class="k">testcase</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"global :: before testcase"</span><span class="p">)</span>
+
+    <span class="n">after</span> <span class="k">testcase</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"global :: after testcase"</span><span class="p">)</span>
+
+    <span class="n">after</span> <span class="k">testsuite</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"global :: after testsuite"</span><span class="p">)</span>
+
+    <span class="n">teardown</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"global :: teardown"</span><span class="p">)</span>
+        <span class="n">exit</span>
+
+    <span class="k">testsuite</span> <span class="n">basic</span><span class="p">:</span>
+        <span class="k">testcase</span> <span class="n">first_testcase</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"basic :: first_testcase"</span><span class="p">)</span>
+            <span class="n">advance</span>
+
+    <span class="k">testsuite</span> <span class="n">test_choices</span><span class="p">:</span>
+        <span class="n">setup</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"test_choices :: setup"</span><span class="p">)</span>
+
+        <span class="n">before</span> <span class="k">testcase</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"test_choices :: before testcase"</span><span class="p">)</span>
+            <span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"test_demo"</span><span class="p">)</span>
+            <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+
+        <span class="n">after</span> <span class="k">testcase</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"test_choices :: after testcase"</span><span class="p">)</span>
+
+        <span class="n">teardown</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"test_choices :: teardown"</span><span class="p">)</span>
+
+        <span class="k">testcase</span> <span class="n">choice1</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"test_choices :: choice1"</span><span class="p">)</span>
+            <span class="n">click</span> <span class="s2">"First Choice"</span>
+
+        <span class="k">testcase</span> <span class="n">choice2</span><span class="p">:</span>
+            <span class="n">enabled</span> <span class="kc">False</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"test_choices :: choice2 (disabled)"</span><span class="p">)</span>
+            <span class="n">click</span> <span class="s2">"Second Choice"</span>
+
+        <span class="k">testcase</span> <span class="n">choice3</span><span class="p">:</span>
+            <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"test_choices :: choice3"</span><span class="p">)</span>
+            <span class="n">click</span> <span class="s2">"Third Choice"</span>
+</pre></div>
+</div>
+</td>
+<td><div class="execution-block docutils container">
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: setup</p>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: before testsuite</p>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: before testcase</p>
+</div>
+<div class="execution-entry3 docutils container">
+<p><strong>basic</strong> :: first_testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: after testcase</p>
+</div>
+</div>
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: after testsuite</p>
+</div>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: before testsuite</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: setup</p>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: before testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: before testcase</p>
+</div>
+<div class="execution-entry3 docutils container">
+<p><strong>test_choices</strong> :: choice1</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: after testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: after testcase</p>
+</div>
+</div>
+<div class="execution-block2 docutils container">
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: before testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: before testcase</p>
+</div>
+<div class="execution-entry3 docutils container">
+<p><strong>test_choices</strong> :: choice3</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: after testcase</p>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>global</strong> :: after testcase</p>
+</div>
+</div>
+<div class="execution-entry2 docutils container">
+<p><strong>test_choices</strong> :: teardown</p>
+</div>
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: after testsuite</p>
+</div>
+</div>
+<div class="execution-entry docutils container">
+<p><strong>global</strong> :: teardown</p>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>注意，即使測試用例位於嵌套的測試套件中， <code class="docutils literal notranslate"><span class="pre">global</span> <span class="pre">::</span> <span class="pre">before</span> <span class="pre">testcase</span></code> 和 <code class="docutils literal notranslate"><span class="pre">global</span> <span class="pre">::</span> <span class="pre">after</span> <span class="pre">testcase</span></code> 仍會在每個測試用例之前或之後執行。</p>
+<p>要限制hook的作用範圍，可設置其 <code class="docutils literal notranslate"><span class="pre">depth</span></code> 特性。設為 <code class="docutils literal notranslate"><span class="pre">0</span></code> 時，hook僅對包含自身的測試套件內的測試生效。</p>
+<p>例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="k">global</span><span class="p">:</span>
+    <span class="n">before</span> <span class="k">testcase</span><span class="p">:</span>
+        <span class="n">depth</span> <span class="mi">0</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"Starting a testcase."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>若要讓hook作用於嵌套的測試套件和測試用例，可將其 <code class="docutils literal notranslate"><span class="pre">depth</span></code> 設為 <code class="docutils literal notranslate"><span class="pre">-1</span></code> (無限深度)或正整數(指定深度)。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>測試套件執行完畢後，遊戲不會自動關閉，而是將控制權交還玩家並等待輸入。</p>
+<p>若要在測試套件結束後關閉遊戲，可在該測試套件的 <code class="docutils literal notranslate"><span class="pre">after</span></code> hook中使用 <code class="docutils literal notranslate"><span class="pre">exit</span></code> 測試語句。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="k">global</span><span class="p">:</span>
+    <span class="n">after</span><span class="p">:</span>
+        <span class="n">exit</span>
+</pre></div>
+</div>
+</div>
+<section id="skipping-testcases">
+<span id="id8"></span><h3>跳過測試用例<a class="headerlink" href="#skipping-testcases" title="Link to this heading"></a></h3>
+<p>若某測試用例被設置為跳過，則不會執行該測試；該測試套件的 <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testcase</span></code> 和 <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testcase</span></code> 設置的hook也不會執行對應的測試用例。</p>
+<p>若某測試套件內 <em>所有</em> 測試均被設置為跳過，則其 <code class="docutils literal notranslate"><span class="pre">setup</span></code> 和 <code class="docutils literal notranslate"><span class="pre">teardown</span></code> hook也不會執行。
+父測試套件的 <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testsuite</span></code> 和 <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testsuite</span></code> 也不會執行。</p>
+</section>
+<section id="parameterized-tests">
+<span id="id9"></span><h3>參數化測試<a class="headerlink" href="#parameterized-tests" title="Link to this heading"></a></h3>
+<p>通過 <code class="docutils literal notranslate"><span class="pre">parameter</span></code> 特性，可使一個測試用例使用不同參數多次運行。</p>
+<p>方法為，指定變數名和對應的取值列表。測試時會使用列表中每個值各運行一次。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">click_buttons</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">button_name</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Load"</span><span class="p">,</span> <span class="s2">"Save"</span><span class="p">]</span>
+    <span class="n">click</span> <span class="k">expression</span> <span class="n">button_name</span>
+</pre></div>
+</div>
+<p>上述測試將運行兩次，先點擊“Load”按鈕，再點擊“Save”按鈕。</p>
+<p>設計參數時需要考慮多個測試套件或測試用例的情況，以及對應的多個hook(包括 <code class="docutils literal notranslate"><span class="pre">setup</span></code> 和 <code class="docutils literal notranslate"><span class="pre">teardown</span></code>)每次執行使用的值。</p>
+<p>每次執行都會執行 <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testcase</span></code> 和 <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testcase</span></code> hook，且測試報告中會分別列出運行結果。</p>
+<section id="grouped-parameters">
+<span id="id10"></span><h4>參數分組<a class="headerlink" href="#grouped-parameters" title="Link to this heading"></a></h4>
+<p>可將多個變數用括號分組，並給出多組取值列表，從而一次指定多個變數。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">addition</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span> <span class="p">]</span>
+
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">==</span> <span class="n">z</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>將運行三次，每次使用一組值： <code class="docutils literal notranslate"><span class="pre">``(x=1,</span> <span class="pre">y=2,</span> <span class="pre">z=3)``</span></code> 、 <code class="docutils literal notranslate"><span class="pre">`(x=2,</span> <span class="pre">y=3,</span> <span class="pre">z=5)</span></code> 、 <code class="docutils literal notranslate"><span class="pre">(x=3,</span> <span class="pre">y=5,</span> <span class="pre">z=8)</span></code>。</p>
+</section>
+<section id="parameter-combinations">
+<span id="id11"></span><h4>多個參數的組合<a class="headerlink" href="#parameter-combinations" title="Link to this heading"></a></h4>
+<p>若存在多個 <code class="docutils literal notranslate"><span class="pre">parameter</span></code> 特性，測試將使用所有取值可能的組合各運行一次。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">combinations</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">parameter</span> <span class="n">b</span> <span class="o">=</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+    <span class="n">parameter</span> <span class="n">c</span> <span class="o">=</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span>
+
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="k">in</span> <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>將運行八次，對應 <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> 的所有組合。</p>
+<p>可混合使用分組參數與單變數參數。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">mixed</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">parameter</span> <span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">c</span><span class="p">)</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="p">]</span>
+
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">+</span> <span class="n">c</span> <span class="k">in</span> <span class="p">[</span><span class="mi">9</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">12</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>會運行四次，分別使用這些組合：</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">(3,</span> <span class="pre">5))</span></code>, <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">(4,</span> <span class="pre">6))</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">(3,</span> <span class="pre">5))</span></code>, <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">(4,</span> <span class="pre">6))</span></code></p>
+</div></blockquote>
+</section>
+<section id="using-parameters-in-expressions">
+<span id="id12"></span><h4>使用表達式中的參數<a class="headerlink" href="#using-parameters-in-expressions" title="Link to this heading"></a></h4>
+<p>創作者可以在任何接受表達式的測試特性中使用參數。</p>
+<p>例如，以下測試會運行三次，每次使用不同的 <code class="docutils literal notranslate"><span class="pre">x</span></code> 值。
+當 <code class="docutils literal notranslate"><span class="pre">x</span></code> 為0或1時測試通過，當 <code class="docutils literal notranslate"><span class="pre">x</span></code> 為2時預計失敗(<code class="docutils literal notranslate"><span class="pre">xfail</span></code>)：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">choice_test</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+    <span class="n">xfail</span> <span class="n">x</span> <span class="o">==</span> <span class="mi">2</span>
+
+    <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>也可使用參數名稱來選擇界面或按鈕。例如以下測試會根據 <code class="docutils literal notranslate"><span class="pre">choice_text</span></code> 的值點擊“first”或“second”選項：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">show_menu</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">screen_name</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"preferences"</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">]</span>
+
+    <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Showing screen '</span><span class="si">{</span><span class="n">screen_name</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+    <span class="n">run</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="n">screen_name</span><span class="p">)</span>
+    <span class="k">pause</span> <span class="n">until</span> <span class="k">screen</span> <span class="n">screen_name</span>
+    <span class="n">run</span> <span class="n">Return</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>參數可以跟在 <code class="docutils literal notranslate"><span class="pre">expression</span></code> 後面，用於根據參數名選擇一個按鈕。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">click_buttons</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">button_name</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Load"</span><span class="p">,</span> <span class="s2">"Save"</span><span class="p">]</span>
+
+    <span class="n">click</span> <span class="k">expression</span> <span class="n">button_name</span>
+</pre></div>
+</div>
+<p>參數也可在Python代碼塊中使用。例如，以下測試會列印當前 <code class="docutils literal notranslate"><span class="pre">x</span></code>、 <code class="docutils literal notranslate"><span class="pre">y</span></code> 的值，並以此作為坐標並點擊對應位置：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">param_test</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]</span>
+
+    <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Clicking at position (</span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">y</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="n">click</span> <span class="na">pos</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="parameterized-test-suites">
+<h3>參數化測試套件<a class="headerlink" href="#parameterized-test-suites" title="Link to this heading"></a></h3>
+<p>也可以將參數傳給整個測試套件。套件中的所有掛鉤與測試案例會對每組參數各執行一次。</p>
+<p>每次參數化執行都會呼叫 <code class="docutils literal notranslate"><span class="pre">setup</span></code>、<code class="docutils literal notranslate"><span class="pre">before/after</span> <span class="pre">testsuite</span></code> 和 <code class="docutils literal notranslate"><span class="pre">teardown</span></code> 掛鉤。</p>
+<p>範例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="n">math_tests</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span> <span class="p">]</span>
+
+    <span class="n">setup</span><span class="p">:</span>
+        <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Running math tests with x=</span><span class="s">{</span><span class="n">x</span><span class="s">}</span><span class="s2">, y=</span><span class="s">{</span><span class="n">y</span><span class="s">}</span><span class="s2">, z=</span><span class="s">{</span><span class="n">z</span><span class="s">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">testcase</span> <span class="n">addition</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">y</span> <span class="o">==</span> <span class="n">z</span><span class="p">)</span>
+
+    <span class="k">testcase</span> <span class="n">multiplication</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">x</span><span class="o">*</span><span class="n">y</span> <span class="o">==</span> <span class="n">z</span><span class="o">*</span><span class="n">y</span> <span class="o">-</span> <span class="n">y</span><span class="o">*</span><span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>參數可以巢狀配置，測試會遍歷所有組合。以下是範例。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testsuite</span> <span class="n">parameter_field</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">choice_text</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"first"</span><span class="p">,</span> <span class="s2">"second"</span><span class="p">]</span>
+
+    <span class="k">testcase</span> <span class="n">param_test2</span><span class="p">:</span>
+        <span class="n">parameter</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">=</span> <span class="p">[(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)]</span>
+
+        <span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+        <span class="n">click</span> <span class="n">choice_text</span>
+        <span class="n">click</span> <span class="na">pos</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>此測試會執行四次，對 <code class="docutils literal notranslate"><span class="pre">(choice_text,</span> <span class="pre">(x,</span> <span class="pre">y))</span></code> 的每種組合各執行一次。</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">("first",</span> <span class="pre">(0.0,</span> <span class="pre">0.0))</span></code>, <code class="docutils literal notranslate"><span class="pre">("first",</span> <span class="pre">(0.5,</span> <span class="pre">0.5))</span></code>,
+<code class="docutils literal notranslate"><span class="pre">("second",</span> <span class="pre">(0.0,</span> <span class="pre">0.0))</span></code>, <code class="docutils literal notranslate"><span class="pre">("second",</span> <span class="pre">(0.5,</span> <span class="pre">0.5))</span></code></p>
+</div></blockquote>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>參數以參照方式傳遞。如果修改串列、字典等可變參數，其他共用該物件的測試也會看到修改後的值。</p>
+</div>
+</section>
+</section>
+<section id="exceptions-and-failures">
+<span id="id14"></span><h3>異常和失敗處理<a class="headerlink" href="#exceptions-and-failures" title="Link to this heading"></a></h3>
+<p>若在運行測試用例期間發生錯誤：</p>
+<ol class="arabic simple">
+<li><p>該測試用例立即停止執行。</p></li>
+<li><p>包含該測試用例的測試套件的 <code class="docutils literal notranslate"><span class="pre">after</span> <span class="pre">testcase</span></code> hook 會執行。</p></li>
+<li><p>若還有其它測試用例，會繼續執行其他測試用例(包括 <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testcase</span></code> hook)。</p></li>
+<li><p>若沒有更多測試用例，則執行該測試套件的 <code class="docutils literal notranslate"><span class="pre">after</span></code> hook。</p></li>
+</ol>
+<p>若在hook執行期間發生錯誤(例如 <code class="docutils literal notranslate"><span class="pre">before</span> <span class="pre">testcase</span></code>)：</p>
+<ol class="arabic simple">
+<li><p>該測試套件立即停止執行。</p></li>
+<li><p>若該套件由另一套件調用，父套件會繼續執行。</p></li>
+<li><p>若不存在父套件，遊戲將結束測試。</p></li>
+</ol>
+</section>
+</section>
+<section id="test-reporting">
+<span id="id15"></span><h2>測試報告<a class="headerlink" href="#test-reporting" title="Link to this heading"></a></h2>
+<p>測試結束後，將結果輸出到控制台，列出所有測試用例及其結果。若啟用了 <code class="docutils literal notranslate"><span class="pre">--print_details</span></code> 選項，報告中會包含每項測試的詳細資訊。</p>
+<p>以下是成功測試“The Question”後的測試報告範例：</p>
+<img alt="Test report example" class="screenshot" src="_images/testcases_the_question.png">
+<section id="test-results">
+<span id="id16"></span><h3>測試結果<a class="headerlink" href="#test-results" title="Link to this heading"></a></h3>
+<p>一項測試可能得到的結果如下：</p>
+<ul class="simple">
+<li><p><strong>Passed</strong>：測試成功，沒有任何錯誤。</p></li>
+<li><p><strong>Failed</strong>：已執行測試，但某條語句失敗。</p></li>
+<li><p><strong>XFailed</strong>：測試按預期失敗(其 <code class="docutils literal notranslate"><span class="pre">xfail</span></code> 為 <code class="docutils literal notranslate"><span class="pre">True</span></code> 且確實失敗)。</p></li>
+<li><p><strong>XPassed</strong>：測試預期失敗(<code class="docutils literal notranslate"><span class="pre">xfail</span></code> 為 <code class="docutils literal notranslate"><span class="pre">True</span></code>)，卻通過測試。</p></li>
+<li><p><strong>Skipped</strong>：測試被跳過(<code class="docutils literal notranslate"><span class="pre">enabled</span></code> 為 <code class="docutils literal notranslate"><span class="pre">False</span></code> 或存在 <code class="docutils literal notranslate"><span class="pre">only</span> <span class="pre">True</span></code> 的其它測試)。</p></li>
+</ul>
+<p>通常，passed或xfailed視為成功，failed或xpassed視為不成功。</p>
+</section>
+</section>
+<section id="test-settings">
+<span id="id17"></span><h2>測試設置<a class="headerlink" href="#test-settings" title="Link to this heading"></a></h2>
+<p>以下配置項可用於修改測試行為：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.maximum_framerate">
+<span class="sig-name descname"><span class="pre">_test.maximum_framerate</span></span><a class="headerlink" href="#var-_test.maximum_framerate" title="Link to this definition"></a></dt>
+<dd><p>該項是一個布林值。用於指定是否在測試時使用最大幀率模式。解鎖後幀率可能會超過顯示器刷新率。
+預設值為 <code class="docutils literal notranslate"><span class="pre">True</span></code>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.timeout">
+<span class="sig-name descname"><span class="pre">_test.timeout</span></span><a class="headerlink" href="#var-_test.timeout" title="Link to this definition"></a></dt>
+<dd><p>該項是一個浮點數。用於指定單條測試語句等待條件滿足的最長時間(秒)。預設值為 <code class="docutils literal notranslate"><span class="pre">10.0</span></code>。</p>
+<p>可在支持 <code class="docutils literal notranslate"><span class="pre">timeout</span></code> 的語句(如 <code class="docutils literal notranslate"><span class="pre">assert</span></code>、<code class="docutils literal notranslate"><span class="pre">until</span></code>)上單獨指定超時時間並覆蓋該值。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.force">
+<span class="sig-name descname"><span class="pre">_test.force</span></span><a class="headerlink" href="#var-_test.force" title="Link to this definition"></a></dt>
+<dd><p>該項是一個布林值。用於指定是否在 <code class="docutils literal notranslate"><span class="pre">renpy.config.suppress_underlay</span></code> 為 <code class="docutils literal notranslate"><span class="pre">True</span></code> 時仍強制繼續測試。預設值為 <code class="docutils literal notranslate"><span class="pre">False</span></code>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.transition_timeout">
+<span class="sig-name descname"><span class="pre">_test.transition_timeout</span></span><a class="headerlink" href="#var-_test.transition_timeout" title="Link to this definition"></a></dt>
+<dd><p>該項是一個浮點數。用於指定等待轉場完成的最長時間，單位為秒。若超時則跳過轉場繼續測試。預設值為 <code class="docutils literal notranslate"><span class="pre">5.0</span></code>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.focus_trials">
+<span class="sig-name descname"><span class="pre">_test.focus_trials</span></span><a class="headerlink" href="#var-_test.focus_trials" title="Link to this definition"></a></dt>
+<dd><p>該項是一個整數。用於指定在使用未指定坐標的選擇器時，測試系統嘗試為 <a class="reference internal" href="#test-move-statement"><span class="std std-ref">移動滑鼠</span></a> 尋找有效坐標的次數。預設值為 <code class="docutils literal notranslate"><span class="pre">100</span></code>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.screenshot_directory">
+<span class="sig-name descname"><span class="pre">_test.screenshot_directory</span></span><a class="headerlink" href="#var-_test.screenshot_directory" title="Link to this definition"></a></dt>
+<dd><p>該項是一個字串。用於指定截圖保存目錄。預設值為 <code class="docutils literal notranslate"><span class="pre">tests/screenshots</span></code>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_test.vc_revision">
+<span class="sig-name descname"><span class="pre">_test.vc_revision</span></span><a class="headerlink" href="#var-_test.vc_revision" title="Link to this definition"></a></dt>
+<dd><p>該項是一個字串。用於指定當前原始碼樹的版本控制(多為git)修訂號。
+預設值為 <a class="reference internal" href="environment_variables.html"><span class="doc">環境變數</span></a> RENPY_TEST_VC_REVISION 的值，未設置則為空字串。</p>
+</dd></dl>
+
+</section>
+<section id="test-statements">
+<span id="id18"></span><h2>測試語句<a class="headerlink" href="#test-statements" title="Link to this heading"></a></h2>
+<p>測試語句是測試用例的基礎結構，大致分為三類：命令語句、條件/選擇器語句、控制語句。</p>
+<section id="basic-commands">
+<span id="id19"></span><h3>基本命令<a class="headerlink" href="#basic-commands" title="Link to this heading"></a></h3>
+<section id="advance">
+<span id="test-advance-statement"></span><h4>advance語句<a class="headerlink" href="#advance" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">advance</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>使遊戲推進到下一行對話。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">advance</span>
+<span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+</pre></div>
+</div>
+</section>
+<section id="exit">
+<span id="test-exit-statement"></span><h4>exit語句<a class="headerlink" href="#exit" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">exit</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>不彈出確認界面直接退出遊戲，退出前不存檔。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="nb">eval</span> <span class="n">need_to_confirm</span><span class="p">:</span>
+    <span class="c1"># 彈出確認界面，若 config.autosave_on_quit 為 True 則自動存檔。</span>
+    <span class="n">run</span> <span class="n">Quit</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="nb">eval</span> <span class="n">persistent</span><span class="o">.</span><span class="n">quit_test_using_action</span><span class="p">:</span>
+    <span class="c1"># 不彈出確認界面，若 config.autosave_on_quit 為 True 則自動存檔。</span>
+    <span class="n">run</span> <span class="n">Quit</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="n">exit</span> <span class="c1"># 不彈出確認界面，退出前不存檔。</span>
+</pre></div>
+</div>
+</section>
+<section id="pass">
+<span id="test-pass-statement"></span><h4>pass語句<a class="headerlink" href="#pass" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">pass</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>不執行任何操作。占位用，用於空測試用例。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">not_yet_implemented</span><span class="p">:</span>
+    <span class="k">pass</span>
+</pre></div>
+</div>
+</section>
+<section id="pause">
+<span id="test-pause-statement"></span><h4>pause語句<a class="headerlink" href="#pause" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">pause</span> <span class="pre">[time</span> <span class="pre">(float)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>根據指定的時間暫停測試。暫停持續時間單位為秒。與 <a class="reference internal" href="quickstart.html#pause-statement"><span class="std std-ref">pause語句</span></a> 類似，但必須給出時間。作為 <cite>until</cite> 子句時可以不寫時間。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">pause</span> <span class="mf">5.0</span>
+<span class="k">pause</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"inventory"</span>
+</pre></div>
+</div>
+</section>
+<section id="run">
+<span id="test-run-statement"></span><h4>run語句<a class="headerlink" href="#run" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">run</span> <span class="pre">&lt;action&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>執行指定的 <a class="reference internal" href="screen_actions.html"><span class="doc">界面行為</span></a> (或行為列表)。</p>
+<p>當包含該行為(或行為列表)的按鈕變為可點擊時繼續。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">chapter_3</span><span class="p">:</span>
+    <span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"chapter_3"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="skip">
+<span id="test-skip-statement"></span><h4>skip語句<a class="headerlink" href="#skip" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">skip</span> <span class="pre">[fast]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>使遊戲開始快進。若當前在菜單中則先返回遊戲，否則僅開啟快進。</p>
+<p>指定 <code class="docutils literal notranslate"><span class="pre">fast</span></code> 後，遊戲會直接跳到下一處選單選項。</p>
+<p>若啟用 <code class="docutils literal notranslate"><span class="pre">fast</span></code>，將直接快進到下一個選項。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">skip</span>
+<span class="n">skip</span> <span class="n">fast</span>
+<span class="n">skip</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="mouse-commands">
+<span id="id20"></span><h3>滑鼠命令<a class="headerlink" href="#mouse-commands" title="Link to this heading"></a></h3>
+<section id="click">
+<span id="test-click-statement"></span><h4>click語句<a class="headerlink" href="#click" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">click</span> <span class="pre">[button</span> <span class="pre">(int)]</span> <span class="pre">[selector]</span> <span class="pre">[expression</span> <span class="pre">(expr)]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>在螢幕上執行模擬點擊。可選特性如下：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">button</span></code> 指定模擬滑鼠的哪個按鍵。該項是一個整數，預設值為1。
+1為左鍵，2為右鍵，3為中鍵，4和5為部分滑鼠的額外按鍵。Ren’Py通常只響應 1 和 2。</p></li>
+<li><dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">expression</span></code> 指定一個測試表達式，用於標記點擊目標。</dt><dd><p>其遵守 <a class="reference internal" href="#test-text-selector"><span class="std std-ref">pattern</span></a>使用從句的規則。</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>若指定了 <code class="docutils literal notranslate"><span class="pre">selector</span></code> 和/或 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，會先按 <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move語句</span></a> 的規則移動虛擬測試滑鼠再發送點擊。</p>
+<p>使用 <a class="reference internal" href="#test-text-selector"><span class="std std-ref">通配符</span></a> 子句的點擊行為，若未指定 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，click語句會尋找“中性”位置，使點擊不會落在可獲得焦點的元素上。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 點擊滑鼠當前位置。</span>
+<span class="n">click</span>
+
+<span class="c1"># 點擊帶有指定文本的按鈕。</span>
+<span class="n">click</span> <span class="s2">"Start"</span>
+
+<span class="c1"># 滑鼠右鍵點擊指定目標。</span>
+<span class="n">click</span> <span class="na">id</span> <span class="s2">"inventory_button"</span> <span class="k">button</span> <span class="mi">2</span>
+
+<span class="c1"># 點擊指定目標中心。</span>
+<span class="n">click</span> <span class="na">id</span> <span class="s2">"inventory_button"</span> <span class="na">pos</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># 點擊使用表達式指定的目標。</span>
+<span class="k">$</span> <span class="n">button_name</span> <span class="o">=</span> <span class="s2">"Load"</span>
+<span class="n">click</span> <span class="k">expression</span> <span class="n">button_name</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>若要推進對話，請使用 <a class="reference internal" href="#test-advance-statement"><span class="std std-ref">advance語句</span></a> 或 <a class="reference internal" href="#test-skip-statement"><span class="std std-ref">skip語句</span></a>。
+使用click語句可能會因滑鼠位置和當前畫面無法確定最終結果。</p>
+</div>
+</section>
+<section id="drag">
+<span id="test-drag-statement"></span><h4>drag語句<a class="headerlink" href="#drag" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">drag</span> <span class="pre">&lt;[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]&gt;</span> <span class="pre">to</span> <span class="pre">&lt;[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]&gt;</span> <span class="pre">[button</span> <span class="pre">(int)]</span> <span class="pre">[steps</span> <span class="pre">(int)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>模擬螢幕上的滑鼠拖拽。可選特性如下：</p>
+<ul class="simple">
+<li><p>拖拽起點(<code class="docutils literal notranslate"><span class="pre">to</span></code> 之前)，可使用 <code class="docutils literal notranslate"><span class="pre">selector</span></code> 和/或 <code class="docutils literal notranslate"><span class="pre">pos</span></code> 特性，與 <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move語句</span></a> 的規則相同。</p></li>
+<li><p>拖拽終點(<code class="docutils literal notranslate"><span class="pre">to</span></code> 之後)，同樣可使用 <code class="docutils literal notranslate"><span class="pre">selector</span></code> 和/或 <code class="docutils literal notranslate"><span class="pre">pos</span></code> 特性，與 <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move語句</span></a> 的規則相同。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">button</span></code> 指定拖拽使用的滑鼠按鍵。該項是一個整數，預設值為1。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">steps</span></code> 指定拖拽中間步數。該項是一個整數，預設值為 <code class="docutils literal notranslate"><span class="pre">10</span></code>。步數越多越平滑但更耗時。</p></li>
+</ul>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">drag</span> <span class="na">id</span> <span class="s2">"item_icon"</span> <span class="n">to</span> <span class="na">id</span> <span class="s2">"inventory_slot_3"</span> <span class="k">button</span> <span class="mi">1</span> <span class="n">steps</span> <span class="mi">20</span>
+<span class="k">drag</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span> <span class="n">to</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span> <span class="k">button</span> <span class="mi">1</span>
+<span class="k">drag</span> <span class="na">id</span> <span class="s2">"item_icon"</span> <span class="na">pos</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span> <span class="n">to</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span> <span class="n">steps</span> <span class="mi">5</span>
+<span class="k">drag</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span> <span class="n">to</span> <span class="na">id</span> <span class="s2">"inventory_slot_1"</span>
+<span class="k">drag</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span> <span class="n">to</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="move">
+<span id="test-move-statement"></span><h4>move語句<a class="headerlink" href="#move" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">move</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>將虛擬測試滑鼠移動到螢幕上的指定位置。</p>
+<p>If a <code class="docutils literal notranslate"><span class="pre">selector</span></code> is given, and:</p>
+<p>若指定了 <code class="docutils literal notranslate"><span class="pre">selector</span></code>：</p>
+<ul class="simple">
+<li><p>若指定 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，該項是一個相對於選擇器的坐標，滑鼠移動對應坐標。</p></li>
+<li><p>若未指定 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，會嘗試找到點擊後可使該選擇器獲得焦點的像素。該項也會參考其他東西，比如 <a class="reference internal" href="style_properties.html#style-property-focus_mask"><code class="xref std std-propref docutils literal notranslate"><span class="pre">focus_mask</span></code></a> 等。</p></li>
+</ul>
+<p>If no <code class="docutils literal notranslate"><span class="pre">selector</span></code> is given, and:</p>
+<p>若未指定 <code class="docutils literal notranslate"><span class="pre">selector</span></code>：</p>
+<ul class="simple">
+<li><p>若指定 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，該項是一個相對於螢幕的坐標，滑鼠移動對應坐標。</p></li>
+<li><p>若未指定 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，會拋出錯誤。</p></li>
+</ul>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 移動到 `back_btn` 內的隨機可點擊點</span>
+<span class="n">move</span> <span class="na">id</span> <span class="s2">"back_btn"</span>
+
+<span class="c1"># 移動到 `back_btn` 的中心點</span>
+<span class="n">move</span> <span class="na">id</span> <span class="s2">"back_btn"</span> <span class="na">pos</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># 移動到距離 `back_btn` 的左上角右側20像素下方10像素的位置。</span>
+<span class="n">move</span> <span class="na">id</span> <span class="s2">"back_btn"</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+
+<span class="c1"># 移動到螢幕的右上角</span>
+<span class="n">move</span> <span class="na">pos</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+<span class="c1"># 移動到距離螢幕的左上角右側20像素下方10像素的位置。</span>
+<span class="n">move</span> <span class="na">pos</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="scroll">
+<span id="test-scroll-statement"></span><h4>scroll語句<a class="headerlink" href="#scroll" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">scroll</span> <span class="pre">[amount</span> <span class="pre">(int)]</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>模擬捲動事件。可指定以下選用屬性。</p>
+<p>模擬滾動事件。可選特性如下：</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">amount</span></code> 表示滾動“格數”。該項是一個整數，預設值為 <code class="docutils literal notranslate"><span class="pre">1</span></code>。正數向下滾動，負數向上滾動。</p></li>
+<li><p>若指定了 <code class="docutils literal notranslate"><span class="pre">selector</span></code> 和/或 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，會先執行 <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move語句</span></a> 移動滑鼠再發送滾動。</p>
+<blockquote>
+<div><p>scroll “bar”
+scroll id “inventory_scroll”
+scroll amount 10 id “inventory_scroll” pos (0.5, 0.5)
+scroll # 向下滾動到當前滑鼠位置</p>
+</div></blockquote>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>僅模擬滑鼠滾輪事件；也可考慮使用 <a class="reference internal" href="screen_actions.html"><span class="doc">界面行為(action)、值(value)和函數</span></a> 中的Scroll行為。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="n">Scroll</span><span class="p">(</span><span class="s2">"inventory_scroll"</span><span class="p">,</span> <span class="s2">"increase"</span><span class="p">,</span> <span class="n">amount</span><span class="o">=</span><span class="s2">"step"</span><span class="p">,</span> <span class="na">delay</span><span class="o">=</span><span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+<section id="keyboard-commands">
+<span id="id21"></span><h3>鍵盤命令<a class="headerlink" href="#keyboard-commands" title="Link to this heading"></a></h3>
+<section id="keysym">
+<span id="test-keysym-statement"></span><h4>keysym語句<a class="headerlink" href="#keysym" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">keysym</span> <span class="pre">&lt;keysym&gt;</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>模擬鍵盤按鍵事件，包括 <a class="reference internal" href="keymap.html"><span class="doc">config.keymap</span></a> 中的鍵位。</p>
+<p>若指定了 <code class="docutils literal notranslate"><span class="pre">selector</span></code> 和/或 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，會先執行 <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move 語句</span></a> 移動滑鼠再發送按鍵命令。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="na">keysym</span> <span class="s2">"skip"</span>
+<span class="na">keysym</span> <span class="s2">"help"</span>
+<span class="na">keysym</span> <span class="s2">"ctrl_K_a"</span>
+<span class="na">keysym</span> <span class="s2">"K_BACKSPACE"</span> <span class="k">repeat</span> <span class="mi">30</span>
+<span class="na">keysym</span> <span class="s2">"pad_a_press"</span>
+</pre></div>
+</div>
+</section>
+<section id="type">
+<span id="test-type-statement"></span><h4>type語句<a class="headerlink" href="#type" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">type</span> <span class="pre">&lt;string&gt;</span> <span class="pre">[selector]</span> <span class="pre">[pos</span> <span class="pre">(x,</span> <span class="pre">y)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>將給定字串模擬鍵盤方式輸入。</p>
+<p>若指定了 <code class="docutils literal notranslate"><span class="pre">selector</span></code> 和/或 <code class="docutils literal notranslate"><span class="pre">pos</span></code>，會先執行 <a class="reference internal" href="#test-move-statement"><span class="std std-ref">move 語句</span></a> 移動滑鼠再發送文本。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="nb">type</span> <span class="s2">"Hello, World!"</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="test-condition-statements">
+<span id="test-condition"></span><span id="id22"></span><h3>條件語句<a class="headerlink" href="#test-condition-statements" title="Link to this heading"></a></h3>
+<p>條件語句用於判斷某前提條件是否成立。用於接受條件的測試語句有 <code class="docutils literal notranslate"><span class="pre">if</span></code>、 <code class="docutils literal notranslate"><span class="pre">assert</span></code>、 <code class="docutils literal notranslate"><span class="pre">until</span></code>。</p>
+<section id="boolean-values">
+<span id="id23"></span><h4>布林值<a class="headerlink" href="#boolean-values" title="Link to this heading"></a></h4>
+<p>測試中可根據需要使用布林值 <code class="docutils literal notranslate"><span class="pre">True</span></code> 和 <code class="docutils literal notranslate"><span class="pre">False</span></code>。這兩個值可以直接使用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="kc">True</span><span class="p">:</span>
+    <span class="n">click</span> <span class="s2">"Start"</span>
+
+<span class="k">if</span> <span class="kc">False</span><span class="p">:</span>
+    <span class="n">click</span> <span class="s2">"Settings"</span> <span class="c1"># 不會執行這條，因為判斷條件始終為False。</span>
+</pre></div>
+</div>
+</section>
+<section id="boolean-operations">
+<span id="id24"></span><h4>布爾運算<a class="headerlink" href="#boolean-operations" title="Link to this heading"></a></h4>
+<p>條件語句支持 <code class="docutils literal notranslate"><span class="pre">not</span></code>、 <code class="docutils literal notranslate"><span class="pre">and</span></code>、 <code class="docutils literal notranslate"><span class="pre">or</span></code> 運算符。表達式外層可加括號也可不加。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">renpy</span><span class="o">.</span><span class="n">is_in_test</span><span class="p">()</span> <span class="k">and</span> <span class="k">screen</span> <span class="s2">"main_menu"</span><span class="p">)</span>
+<span class="n">advance</span> <span class="n">until</span> <span class="s2">"ask her right"</span> <span class="k">or</span> <span class="k">label</span> <span class="s2">"chapter_five"</span>
+<span class="n">click</span> <span class="s2">"Next"</span> <span class="n">until</span> <span class="k">not</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+</pre></div>
+</div>
+</section>
+<section id="eval">
+<span id="test-eval-statement"></span><h4>eval語句<a class="headerlink" href="#eval" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Condition</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">eval</span> <span class="pre">&lt;expression&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>根據給定的Python表達式計算結果。僅用於 <code class="docutils literal notranslate"><span class="pre">assert</span></code>、 <code class="docutils literal notranslate"><span class="pre">if</span></code>、 <code class="docutils literal notranslate"><span class="pre">until</span></code> 等接受條件的測試語句內部。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">renpy</span><span class="o">.</span><span class="n">is_in_test</span><span class="p">()</span> <span class="k">and</span> <span class="p">(</span><span class="s2">"Ren'Py"</span> <span class="k">in</span> <span class="n">renpy</span><span class="o">.</span><span class="n">version_string</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>帶$符號的單行Python語句與eval語句的區別：</p>
+<ul class="simple">
+<li><p>eval 不能單獨成行，必須放在 <code class="docutils literal notranslate"><span class="pre">if</span></code>、<code class="docutils literal notranslate"><span class="pre">until</span></code> 等語句內；帶$符號的單行Python語句是單獨一行。</p></li>
+<li><p>帶$符號的單行Python語句可執行任意Python語句(不必有返回值，如 <code class="docutils literal notranslate"><span class="pre">$</span> <span class="pre">import</span> <span class="pre">math</span></code>)；eval語句必須有返回值。</p></li>
+</ul>
+</div>
+</section>
+<section id="label">
+<span id="test-label-statement"></span><h4>label語句<a class="headerlink" href="#label" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Condition</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">label</span> <span class="pre">&lt;labelname&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>檢查上一條執行的測試語句是否已到達指定的Ren’Py腳本標籤。</p>
+<p>參考一下例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"chapter_1"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="k">label</span> <span class="n">chapter_1</span> <span class="c1"># 成功</span>
+<span class="k">assert</span> <span class="k">label</span> <span class="n">chapter_1</span> <span class="c1"># 失敗</span>
+</pre></div>
+</div>
+<p>第一條 <code class="docutils literal notranslate"><span class="pre">assert</span></code> 語句成功是因為上一條語句 <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">Jump("chapter_1")</span></code> 正好到達指定腳本標籤 <code class="docutils literal notranslate"><span class="pre">chapter_1</span></code>。
+第二條 <code class="docutils literal notranslate"><span class="pre">assert</span></code> 失敗是因為自第一條 <code class="docutils literal notranslate"><span class="pre">assert</span></code> 語句之後，未再次到達指定腳本標籤 <code class="docutils literal notranslate"><span class="pre">chapter_1</span></code>。</p>
+<p>因此下例不會得到成功的結果：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">run</span> <span class="n">Jump</span><span class="p">(</span><span class="s2">"chapter_1"</span><span class="p">)</span>
+<span class="n">advance</span> <span class="k">repeat</span> <span class="mi">3</span>
+<span class="k">assert</span> <span class="k">label</span> <span class="n">chapter_1</span> <span class="c1"># 失敗</span>
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>測試用label語句不應與Ren’Py原聲 <a class="reference internal" href="label.html#label-statement"><span class="std std-ref">label語句</span></a> 或界面中的 <a class="reference internal" href="screens.html#sl-label"><span class="std std-ref">label元素</span></a> 混淆。</p>
+</div>
+<p>(譯者註：測試label語句應該只在具有分支選項的測試後面使用，用於確認分支走向符合預設劇本。)</p>
+</section>
+</section>
+<section id="selector-statements">
+<span id="id25"></span><h3>選擇器語句<a class="headerlink" href="#selector-statements" title="Link to this heading"></a></h3>
+<p>選擇器語句用於判斷某元素是否顯示在當前螢幕上，並用於後續操作。</p>
+<p>選擇器是一類特殊的條件語句。</p>
+<section id="displayable-selector">
+<span id="id26"></span><h4>可視組件選擇器<a class="headerlink" href="#displayable-selector" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Condition, Selector</em></p>
+</div></blockquote>
+<p>檢查指定id的界面或元素是否當前已顯示。</p>
+<p>其可使用以下特性：</p>
+<blockquote>
+<div><dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">screen</span> <span class="pre">&lt;name&gt;</span></span></dt>
+<dd><p>要檢查的界面名稱。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">id</span></span></dt>
+<dd><p>要檢查的元素id。</p>
+</dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">layer</span></span></dt>
+<dd><p>界面所在圖層。未指定圖層時根據界面名稱自動確定。</p>
+</dd></dl>
+
+</div></blockquote>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="k">screen</span> <span class="s2">"main_menu"</span><span class="p">:</span>
+    <span class="n">click</span> <span class="s2">"Start"</span>
+
+<span class="n">advance</span> <span class="n">until</span> <span class="na">id</span> <span class="s2">"inventory_viewport"</span> <span class="na">layer</span> <span class="s2">"overlay"</span>
+
+<span class="n">click</span> <span class="s2">"Close"</span> <span class="n">until</span> <span class="k">not</span> <span class="na">id</span> <span class="s2">"close_button"</span>
+</pre></div>
+</div>
+</section>
+<section id="test-text-selector">
+<span id="id27"></span><h4>文本選擇器<a class="headerlink" href="#test-text-selector" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Condition, Selector</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">"&lt;text&gt;"</span> <span class="pre">[raw]</span></span></dt>
+<dd></dd></dl>
+
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">expression</span> <span class="pre">&lt;expression&gt;</span> <span class="pre">[raw]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">text</span></code> 選擇器接受一個字串，表示需要在螢幕上尋找的目標。
+尋找方式是遍歷所有可獲得焦點的元素(通常是按鈕和主對話文本框)，尋找它們自身的文本和 <a class="reference internal" href="style_properties.html#style-property-alt"><code class="xref std std-propref docutils literal notranslate"><span class="pre">alt</span></code></a> 特性文本。</p>
+<p>搜索時不區分大小寫且取最短匹配。
+例如，搜索 <code class="docutils literal notranslate"><span class="pre">"log"</span></code> 且螢幕裡有 <code class="docutils literal notranslate"><span class="pre">"CATALOG"</span></code> 和 <code class="docutils literal notranslate"><span class="pre">"illogical"</span></code> 時，會匹配到 <code class="docutils literal notranslate"><span class="pre">"CATALOG"</span></code>。</p>
+<p>若指定了 <code class="docutils literal notranslate"><span class="pre">raw</span></code>，在腳本原文內搜尋，在多語言處理與 <a class="reference internal" href="text.html#text-interpolation"><span class="std std-ref">插值</span></a> 之前。
+否則在螢幕上顯示的文字上搜尋，在多語言處理與 <a class="reference internal" href="text.html#text-interpolation"><span class="std std-ref">插值</span></a> 之後。</p>
+<p>若指定了 <code class="docutils literal notranslate"><span class="pre">expression</span></code>，則會根據表達式計算結果字串決定待搜索目標。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 這段文字可能會出現在按鈕上</span>
+<span class="n">skip</span> <span class="n">until</span> <span class="s2">"Start Game"</span>
+
+<span class="c1"># 這段文字可能會出現在主對話文本框中</span>
+<span class="n">advance</span> <span class="n">until</span> <span class="s2">"Hey, that's not fair!"</span>
+
+<span class="c1"># 不區分大小寫的搜索</span>
+<span class="k">assert</span> <span class="s2">"AsK HeR RighT AwaY"</span>
+
+<span class="c1"># 搜尋未插值的文本</span>
+<span class="k">assert</span> <span class="s2">"Welcome, Eileen!"</span>
+<span class="k">assert</span> <span class="s2">"Welcome, [player_name]!"</span> <span class="n">raw</span>
+
+<span class="c1"># 在修改語言後，搜尋未經多語言處理的文本</span>
+<span class="n">run</span> <span class="n">Language</span><span class="p">(</span><span class="s2">"japanese"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="s2">"スタート"</span>
+<span class="k">assert</span> <span class="s2">"Start"</span> <span class="n">raw</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="control-statements">
+<span id="id28"></span><h3>控制語句<a class="headerlink" href="#control-statements" title="Link to this heading"></a></h3>
+<p>控制語句用於控制測試執行流程。</p>
+<section id="assert">
+<span id="test-assert-statement"></span><h4>assert語句<a class="headerlink" href="#assert" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Control</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">assert</span> <span class="pre">&lt;condition&gt;</span> <span class="pre">[timeout</span> <span class="pre">(float)]</span> <span class="pre">[xfail</span> <span class="pre">(bool)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>該語句接受一個條件語句，執行時遇到前提條件不滿足則拋出 enpyTestAssertionError。</p>
+<p>若指定了 <code class="docutils literal notranslate"><span class="pre">timeout</span></code>，等待對應秒數就是前提條件；如果前提條件超時則該語句執行失敗。</p>
+<p>若 <code class="docutils literal notranslate"><span class="pre">xfail</span></code> 設置為 <code class="docutils literal notranslate"><span class="pre">True</span></code>，表示預期assert語句執行失敗。
+這樣該語句是否成功與條件是否滿足的結果相反。如果前提條件滿足，該語句執行失敗；反之則成功。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">assert</span> <span class="k">screen</span> <span class="s2">"main_menu"</span>
+<span class="k">assert</span> <span class="nb">eval</span> <span class="n">some_function</span><span class="p">(</span><span class="n">args</span><span class="p">)</span>
+<span class="k">assert</span> <span class="na">id</span> <span class="s2">"start_button"</span> <span class="n">timeout</span> <span class="mf">5.0</span>
+</pre></div>
+</div>
+<div class="admonition seealso">
+<p class="admonition-title">另請參閱</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/reference/simple_stmts.html#the-assert-statement">Python asserts</a></p></li>
+<li><p><a class="reference external" href="https://docs.python.org/library/stdtypes.html#truth-value-testing">Boolean evaluation</a></p></li>
+</ul>
+</div>
+</section>
+<section id="for">
+<h4>For<a class="headerlink" href="#for" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>類型為流程控制。</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">for</span> <span class="pre">&lt;variable&gt;</span> <span class="pre">in</span> <span class="pre">&lt;iterable&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>對指定可迭代物件的每個項目執行一組測試陳述式。<code class="docutils literal notranslate"><span class="pre">&lt;iterable&gt;</span></code> 依 Python 運算式求值。可以使用 break 和 continue 控制迴圈流程。</p>
+<p>範例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Click "Next" three times</span>
+<span class="k">for</span> <span class="n">_</span> <span class="k">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="n">click</span> <span class="s2">"Next"</span>
+
+<span class="c1"># Click each of the choices, skipping "Trade" if the shop is not unlocked</span>
+<span class="k">for</span> <span class="k">choice</span> <span class="k">in</span> <span class="p">[</span><span class="s2">"Talk"</span><span class="p">,</span> <span class="s2">"Trade"</span><span class="p">,</span> <span class="s2">"Leave"</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="nb">eval</span> <span class="p">(</span><span class="k">choice</span> <span class="o">==</span> <span class="s2">"Trade"</span> <span class="k">and</span> <span class="k">not</span> <span class="n">persistent</span><span class="o">.</span><span class="n">shop_unlocked</span><span class="p">):</span>
+        <span class="k">continue</span>
+    <span class="n">click</span> <span class="k">text</span> <span class="k">choice</span>
+    <span class="k">if</span> <span class="k">screen</span> <span class="s2">"shop"</span><span class="p">:</span>
+        <span class="k">break</span>
+
+<span class="c1"># Click each of the tabs in the stats screen, skipping "Quests" if quests are not enabled</span>
+<span class="k">for</span> <span class="n">stat_tab</span> <span class="k">in</span> <span class="p">[</span><span class="s2">"Stats"</span><span class="p">,</span> <span class="s2">"Skills"</span><span class="p">,</span> <span class="s2">"Quests"</span><span class="p">]:</span>
+    <span class="n">click</span> <span class="k">text</span> <span class="n">stat_tab</span>
+    <span class="k">if</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">stat_tab</span> <span class="o">==</span> <span class="s2">"Quests"</span> <span class="k">and</span> <span class="k">not</span> <span class="n">persistent</span><span class="o">.</span><span class="n">quests_enabled</span><span class="p">):</span>
+        <span class="k">continue</span>
+    <span class="k">assert</span> <span class="k">text</span> <span class="n">stat_tab</span> <span class="n">timeout</span> <span class="mf">2.0</span>
+</pre></div>
+</div>
+</section>
+<section id="if">
+<span id="test-if-statement"></span><h4>if語句<a class="headerlink" href="#if" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Control</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">if</span> <span class="pre">&lt;condition&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>當指定條件滿足時執行其內部的測試語句塊。</p>
+<p>樣例：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="k">label</span> <span class="s2">"chapter_five"</span><span class="p">:</span>
+    <span class="n">exit</span>
+
+<span class="k">if</span> <span class="nb">eval</span> <span class="p">(</span><span class="n">persistent</span><span class="o">.</span><span class="n">should_advance</span> <span class="k">and</span> <span class="n">i_should_advance</span><span class="p">[</span><span class="s2">"now"</span><span class="p">]):</span>
+    <span class="n">advance</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">elif</span></code> 和 <code class="docutils literal notranslate"><span class="pre">else</span></code> 語句可為 <code class="docutils literal notranslate"><span class="pre">if</span></code> 語句添加分支。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="nb">eval</span> <span class="n">persistent</span><span class="o">.</span><span class="n">should_advance</span><span class="p">:</span>
+    <span class="n">advance</span>
+<span class="k">elif</span> <span class="nb">eval</span> <span class="n">i_should_advance</span><span class="p">[</span><span class="s2">"now"</span><span class="p">]:</span>
+    <span class="n">advance</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="n">click</span> <span class="s2">"Start"</span>
+</pre></div>
+</div>
+</section>
+<section id="repeat">
+<span id="test-repeat-statement"></span><h4>repeat語句<a class="headerlink" href="#repeat" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Control</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;command&gt;</span> <span class="pre">repeat</span> <span class="pre">&lt;number&gt;</span> <span class="pre">[timeout</span> <span class="pre">(float)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>將某條語句重複執行指定次數。
+<code class="docutils literal notranslate"><span class="pre">repeat</span></code> 左側的內容是需要執行的語句，右側是重複次數。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">click</span> <span class="s2">"+"</span> <span class="k">repeat</span> <span class="mi">3</span>
+<span class="na">keysym</span> <span class="s2">"K_BACKSPACE"</span> <span class="k">repeat</span> <span class="mi">10</span>
+<span class="n">advance</span> <span class="k">repeat</span> <span class="mi">3</span>
+</pre></div>
+</div>
+</section>
+<section id="screenshot">
+<span id="test-screenshot-statement"></span><h4>screenshot語句<a class="headerlink" href="#screenshot" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Command</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">screenshot</span> <span class="pre">&lt;path&gt;</span> <span class="pre">[max_pixel_difference</span> <span class="pre">(int</span> <span class="pre">or</span> <span class="pre">float)]</span> <span class="pre">[crop</span> <span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>對當前畫面截圖並保存到指定路徑。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">path</span></code>：保存路徑(與 <code class="docutils literal notranslate"><span class="pre">_test.screenshot_directory</span></code> 的相對路徑)，可含副檔名，僅支持 <code class="docutils literal notranslate"><span class="pre">.png</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_pixel_difference</span></code>：與已有截圖允許的像素差異數(整數)或比例(浮點)，預設為 <code class="docutils literal notranslate"><span class="pre">0</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crop</span></code>：裁剪區域 <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height)</span></code>，坐標必須為整數。</p></li>
+</ul>
+<p>若項目在git倉庫中，當前提交的哈希會自動追加到檔案名(如 <code class="docutils literal notranslate"><span class="pre">@{hash}.png</span></code>)，便於開發者追蹤截圖變化。</p>
+<p>若文件已存在，會將當前截圖與已有文件比較。差異超過 <code class="docutils literal notranslate"><span class="pre">max_pixel_difference</span></code> 設置的像質數會拋出RenpyTestScreenshotError。</p>
+<p>若要覆蓋已有截圖，可刪除文件或在運行測試時使用 <code class="docutils literal notranslate"><span class="pre">--overwrite_screenshots</span></code> 命令行選項。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">screenshot</span> <span class="s2">"screens/main_menu.png"</span>
+<span class="n">screenshot</span> <span class="s2">"screens/inventory"</span> <span class="n">max_pixel_difference</span> <span class="mf">0.01</span>
+<span class="n">screenshot</span> <span class="s2">"button.png"</span> <span class="na">crop</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>參數化測試中可以使用多張截圖：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">testcase</span> <span class="n">screen_tester</span><span class="p">:</span>
+    <span class="n">parameter</span> <span class="n">screen_name</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"inventory"</span><span class="p">,</span> <span class="s2">"stats"</span><span class="p">,</span> <span class="s2">"map"</span><span class="p">]</span>
+
+    <span class="n">run</span> <span class="n">Show</span><span class="p">(</span><span class="n">screen_name</span><span class="p">)</span>
+    <span class="n">screenshot</span> <span class="sa">f</span><span class="s2">"screens/</span><span class="si">{</span><span class="n">screen_name</span><span class="si">}</span><span class="s2">.png"</span>
+</pre></div>
+</div>
+</section>
+<section id="until">
+<span id="test-until-statement"></span><h4>until語句<a class="headerlink" href="#until" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>Type: <em class="dfn">Control</em></p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">&lt;command&gt;</span> <span class="pre">until</span> <span class="pre">&lt;condition&gt;</span> <span class="pre">[timeout</span> <span class="pre">(float)]</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>重複執行某個語句直到滿足預設條件。由 <code class="docutils literal notranslate"><span class="pre">until</span></code> 連接左右兩側，左側是重複執行的語句，右側是條件。</p>
+<p>當右側條件滿足時進入下一條語句。否則不斷重複執行左側語句直到條件滿足。</p>
+<p>若指定了 <code class="docutils literal notranslate"><span class="pre">timeout</span></code>，會在對應時間內等待條件滿足，單位為秒。
+如果超時仍未滿足則拋出RenpyTestTimeoutError。</p>
+<p>該超時會暫時覆蓋全局 <code class="docutils literal notranslate"><span class="pre">_test.timeout</span></code>。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">advance</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"choice"</span>
+<span class="n">click</span> <span class="s2">"Next"</span>
+<span class="n">advance</span> <span class="n">until</span> <span class="k">label</span> <span class="s2">"chapter_5"</span>
+
+<span class="n">skip</span> <span class="n">until</span> <span class="k">screen</span> <span class="s2">"inventory"</span> <span class="n">timeout</span> <span class="mf">20.0</span>
+</pre></div>
+</div>
+</section>
+<section id="while">
+<h4>While<a class="headerlink" href="#while" title="Link to this heading"></a></h4>
+<blockquote>
+<div><p>類型為流程控制。</p>
+<dl class="describe">
+<dt class="sig sig-object">
+<span class="sig-name descname"><span class="pre">while</span> <span class="pre">&lt;condition&gt;</span></span></dt>
+<dd></dd></dl>
+
+</div></blockquote>
+<p>只要指定條件仍成立，就重複執行一組測試陳述式。可以使用 break 和 continue 控制迴圈流程。</p>
+<p>範例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">should_advance</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="k">while</span> <span class="nb">eval</span> <span class="n">should_advance</span><span class="p">:</span>
+    <span class="n">advance</span>
+    <span class="k">if</span> <span class="k">screen</span> <span class="s2">"main_menu"</span><span class="p">:</span>
+        <span class="k">break</span>
+
+    <span class="k">$</span> <span class="n">should_advance</span> <span class="o">=</span> <span class="n">some_evaluation_function</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="python">
+<span id="python-blocks-and-dollar-lines"></span><h3>Python語句塊和帶$符號的單行語句<a class="headerlink" href="#python" title="Link to this heading"></a></h3>
+<p>測試用例內可加入 <a class="reference internal" href="python.html#python-statement"><span class="std std-ref">python語句塊</span></a> 或 <a class="reference internal" href="python.html#dollar-line"><span class="std std-ref">帶$符號的單行語句</span></a>。
+與普通Ren’Py代碼不同，這裡的Python語句塊不接受 <code class="docutils literal notranslate"><span class="pre">in</span> <span class="pre">substore</span></code> 參數，但可使用 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 關鍵字。
+二者都可執行任意Python語句。</p>
+<p>init代碼會在測試運行前執行，因此 <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> 中定義的函數和類可在測試的Python語句塊和帶$符號的單行語句中調用。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span> <span class="k">in</span> <span class="n">test</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">afunction</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">renpy</span><span class="o">.</span><span class="n">is_in_test</span><span class="p">():</span>
+            <span class="k">return</span> <span class="s2">"test"</span>
+        <span class="k">return</span> <span class="s2">"not test"</span>
+
+<span class="k">testcase</span> <span class="k">default</span><span class="p">:</span>
+    <span class="k">$</span> <span class="nb">print</span><span class="p">(</span><span class="n">test</span><span class="o">.</span><span class="n">afunction</span><span class="p">())</span> <span class="c1"># 在控制台輸出結果</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="see-also">
+<h2>另請參閱<a class="headerlink" href="#see-also" title="Link to this heading"></a></h2>
+<p>可以在 Ren'Py 原始碼中找到實際的測試範例。</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/tutorial/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/tutorial/game/testcases.rpy</a></p></li>
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/gui/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/gui/game/testcases.rpy</a></p></li>
+<li><p><a class="reference external" href="https://github.com/renpy/renpy/blob/master/launcher/game/testcases.rpy">https://github.com/renpy/renpy/blob/master/launcher/game/testcases.rpy</a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="director.html" class="btn btn-neutral float-left" title="互動式編導器(interactive director)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nvl_mode.html" class="btn btn-neutral float-right" title="NVL模式教學" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

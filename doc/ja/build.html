@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>配布物のビルド — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../build.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="Android" href="android.html">
+    <link rel="prev" title="スクリーンショット" href="screenshot.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">配布物のビルド</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#basic-configuration">基本設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#special-files">特別なファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#classifying-and-ignoring-files">ファイルの分類と無視</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#documentation">ドキュメント</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#packages">パッケージ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#archives">アーカイブ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-old-game-directory">Old-game ディレクトリー</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#requirements">Requirements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#build-functions">ビルド関数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#build.archive"><code class="docutils literal notranslate"><span class="pre">build.archive()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.classify"><code class="docutils literal notranslate"><span class="pre">build.classify()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.clear"><code class="docutils literal notranslate"><span class="pre">build.clear()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.documentation"><code class="docutils literal notranslate"><span class="pre">build.documentation()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.executable"><code class="docutils literal notranslate"><span class="pre">build.executable()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#build.package"><code class="docutils literal notranslate"><span class="pre">build.package()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#build-info">ビルド情報</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-configuration">高度な設定</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../build.html">English</a> <a lang="zh-CN" href="../zh-CN/build.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/build.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">配布物のビルド</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/build.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../build.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="building-distributions">
+<h1>配布物のビルド<a class="headerlink" href="#building-distributions" title="Link to this heading"> link</a></h1>
+<p>Ren'Py は 配布物のビルドをサポートしています。ランチャーの「 Build Distributions 」を選択すると、 Ren'Py は自分自身とそのプロジェクトをスキャンし、配布物に含まれるファイルを決定し、必要なアーカイブを生成してパッケージとアップデートファイルのビルドをします。</p>
+<p>なにも設定しないと、 Ren'Py は以下の種類のパッケージをビルドします。</p>
+<dl class="simple">
+<dt>PC: Windows and Linux</dt><dd><p>Windows x86_64 と Linux x86_64 をターゲートとする zip ファイルです。</p>
+</dd>
+<dt>Linux</dt><dd><p>x86_64 Linux をターゲットとする tar.bz2 ファイルです。 これはあれば 32-bit と 64-bit ARM バージョンの Ren'Py も含みます(sdkarm Ren'Py パッケージで見付かります)。</p>
+</dd>
+<dt>Macintosh</dt><dd><p>インテルとアップルシリコンプロセッサ上の Mac OS X をターゲットとする、マックアプリケーションを含む zip ファイルです。ゲームデータはアプリケーションに含まれ、ユーザーに対してひとつのファイルとして提供されます。アップデーターはこのパッケージでは動作しません。</p>
+</dd>
+<dt>Windows</dt><dd><p>Windows x86_64 をターゲットとする zip ファイルです。</p>
+</dd>
+<dt>Windows, Mac, and Linux for Markets</dt><dd><p>itch.io や Steam のようなソフトウェアのストアで必要な情報を含む配布物です。これは直接実行されるわけではありません(おそらく Mac では動作しません)が、app ストアへのアップロードプロセスで必要です。</p>
+</dd>
+</dl>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>Ren'Py が生成する zip と tar.bz2 ファイルは Ren'Py がLinux や Macintosh で起動するために必要なパーミッション情報を含んでいます。</p>
+<p>Windows 上で zip ファイルを解凍して再圧縮すると、 Linux や Macintosh 上でのそのファイルの実行は未サポートになります。</p>
+</div>
+<section id="basic-configuration">
+<h2>基本設定<a class="headerlink" href="#basic-configuration" title="Link to this heading"> link</a></h2>
+<p>ビルド処理は build 名前空間にある変数の設定と関数の呼び出しによって設定出来ます。これは <code class="docutils literal notranslate"><span class="pre">init</span> <span class="pre">python</span></code> ブロック内から実行されなければなりません。標準ではこれらの設定は <code class="file docutils literal notranslate"><span class="pre">options.rpy</span></code> で設定されます。</p>
+<p>多くのゲームが使用するいくつかの基本的な変数と関数があります。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.name">
+<span class="sig-name descname"><span class="pre">build.name</span></span> <span class="pre">=</span> <span class="pre">"..."</span><a class="headerlink" href="#var-build.name" title="Link to this definition"> link</a></dt>
+<dd><p>これを使用して、設定されていなければ自動的に build.directory_name と build.executable_name を生成します。これにはスペースやコロン、セミコロンを含めてはいけません。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.directory_name">
+<span class="sig-name descname"><span class="pre">build.directory_name</span></span> <span class="pre">=</span> <span class="pre">"..."</span><a class="headerlink" href="#var-build.directory_name" title="Link to this definition"> link</a></dt>
+<dd><p>アーカイブファイル内のディレクトリー名を決定するためにこれは使われます。例えばこれが 「 mygame-1.0 」に設定されると、プロジェクトの Linux バージョンは「 mygame-1.0-linux 」に解凍されます。</p>
+<p>パッケージファイルが出力されるディレクトリー名を決定するためにもこれは使われます。例えば、 build.directory_name を mygame-1.0 に設定すると、ベースディレクトリーの親フォルダーに存在する mygame-1.0-dists にアーカイブファイルが出力されます。</p>
+<p>この変数にはスペースやコロン、セミコロンなど特殊な文字は含めてはいけません。設定されていなければデフォルトで <a class="reference internal" href="#var-build.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.name</span></code></a>-バージョンになります。バージョンは設定されていれば <a class="reference internal" href="#var-build.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.version</span></code></a> になり、そうでなければ <a class="reference internal" href="config.html#var-config.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.version</span></code></a> になります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.executable_name">
+<span class="sig-name descname"><span class="pre">build.executable_name</span></span> <span class="pre">=</span> <span class="pre">"..."</span><a class="headerlink" href="#var-build.executable_name" title="Link to this definition"> link</a></dt>
+<dd><p>この変数はユーザーがゲームを開始するためにクリックする実行ファイルの名前を制御します。</p>
+<p>この変数にはスペースやコロン、セミコロンなど特殊な文字を含めてはいけません。設定されないとデフォルトで <a class="reference internal" href="#var-build.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.name</span></code></a> です。</p>
+<p>例えば、これが 「 mygame 」に設定されると、ユーザーは Windows では mygame.exe, Linux では mygame.sh, Machintoshでは mygame.app を実行することになります。</p>
+</dd></dl>
+
+</section>
+<section id="special-files">
+<span id="id1"></span><h2>特別なファイル<a class="headerlink" href="#special-files" title="Link to this heading"> link</a></h2>
+<p>ビルドをカスタマイズするために、ゲームのベースディレクトリーに含められる2つのファイルがあります。</p>
+<dl class="simple">
+<dt><code class="file docutils literal notranslate"><span class="pre">icon.ico</span></code></dt><dd><p>Windows 上で使用されるアイコンです。</p>
+</dd>
+<dt><code class="file docutils literal notranslate"><span class="pre">icon.icns</span></code></dt><dd><p>Macintosh 上で使用されるアイコンです。</p>
+</dd>
+</dl>
+<p>これらのアイコンファイルは特別なフォーマットです。これらを変換するためにプログラムやウェブサービス ( <a class="reference external" href="https://anyconv.com/png-to-ico-converter/">https://anyconv.com/png-to-ico-converter/</a> や <a class="reference external" href="https://anyconv.com/png-to-icns-converter/">https://anyconv.com/png-to-icns-converter/</a> のような ) を使用する必要があるでしょう。</p>
+</section>
+<section id="classifying-and-ignoring-files">
+<h2>ファイルの分類と無視<a class="headerlink" href="#classifying-and-ignoring-files" title="Link to this heading"> link</a></h2>
+<p>ビルド処理は最初に Ren'Py 自身とゲームのファイルをファイルリストに分類します。これらのファイルリストは続いてパッケージファイルに追加されます。</p>
+<p>分類は buildclassify 関数で実行されます。これはファイル名のパターンと、スペースで区切られたファイルリストを受け取ります。パターンは最初から最後までマッチされますが、最初のマッチが優先されます ( より限定的なパターンが次に続いていた場合もです ) 。パターンには以下の特別な文字が含まれるでしょう。</p>
+<dl class="simple">
+<dt>/</dt><dd><p>ディレクトリーの区切り。</p>
+</dd>
+<dt>*</dt><dd><p>ディレクトリーの区切り以外のすべての文字にマッチします。</p>
+</dd>
+<dt>**</dt><dd><p>すべての文字にマッチします。</p>
+</dd>
+</dl>
+<p>例:</p>
+<dl class="simple">
+<dt>**.txt</dt><dd><p>すべてのテキストファイルにマッチします。</p>
+</dd>
+<dt>game/*.txt</dt><dd><p>ゲームディレクトリーのテキストファイルにマッチします。</p>
+</dd>
+</dl>
+<p>デフォルトではファイルが分類されるファイルリストが 7 つあります ( Ren'Py は本体のファイルをそれらのうち最初の 6 つに分類します )。</p>
+<dl class="simple">
+<dt>all</dt><dd><p>これらのファイルはすべてのパッケージと Android ビルドに含まれます。</p>
+</dd>
+<dt>linux</dt><dd><p>これらのファイルは Linux をターゲットとするパッケージに含まれます。</p>
+</dd>
+<dt>mac</dt><dd><p>これらのファイルは Macintosh をターゲットとするパッケージに含まれます。</p>
+</dd>
+<dt>windows</dt><dd><p>これらのファイルは Winddows をターゲットとするパッケージに含まれます。</p>
+</dd>
+<dt>renpy</dt><dd><p>これらのファイルは Ren'Py エンジンファイルを必要とするパッケージに含まれます(Linux, Macintosh, Windows)。</p>
+</dd>
+<dt>android</dt><dd><p>これらのファイルは Android ビルドに含まれます。</p>
+</dd>
+</dl>
+<p>この有効なファイルリストのセットは <a class="reference internal" href="#build.classify" title="build.classify"><code class="xref py py-func docutils literal notranslate"><span class="pre">build.classify()</span></code></a> にその <code class="docutils literal notranslate"><span class="pre">file_list</span></code> 引数として新しい名前を渡して拡張できます。</p>
+<p>ファイルはアーカイブにも分類できます。デフォルトでは "archive" アーカイブが宣言されています。</p>
+<dl class="simple">
+<dt>archive</dt><dd><p>これらのファイルは archive.rpa アーカイブに含まれます。</p>
+</dd>
+</dl>
+<p>このアーカイブのセットは <a class="reference internal" href="#build.archive" title="build.archive"><code class="xref py py-func docutils literal notranslate"><span class="pre">build.archive()</span></code></a> 関数を使用して拡張できます。</p>
+<p>他に分類されていないファイルは「 all 」ファイルリストに入れられます。</p>
+<p>配布物からファイルを除外するためには、それらをNoneまたは空の文字列に分類します。この場合、パターン末尾の * and ** が少なくとも1つの文字に当てはまるべきです。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Include README.txt</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"README.txt"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+
+<span class="c1"># But exclude all other txt files.</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"**.txt"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+<span class="c1"># Add png and jpg files in the game directory into an archive.</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.png"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.jpg"</span><span class="p">,</span> <span class="s2">"archive"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="documentation">
+<h2>ドキュメント<a class="headerlink" href="#documentation" title="Link to this heading"> link</a></h2>
+<p>パターンを引数に build.documentation 関教を呼び出すとドキュメントとしてそれらのパターンにマッチするファイルをマークします。ドキュメントファイルは Macintosh アプリではアプリケーション内部と外部の両方に含まれます。</p>
+<p>例えば、ベースディレクトリーにあるすべてのテキストと html ファイルをドキュメントとしてマークする方法は次の通りです</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">build</span><span class="o">.</span><span class="n">documentation</span><span class="p">(</span><span class="s2">"*.txt"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">documentation</span><span class="p">(</span><span class="s2">"*.html"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="packages">
+<span id="id2"></span><h2>パッケージ<a class="headerlink" href="#packages" title="Link to this heading"> link</a></h2>
+<p>Ren'Py のビルド処理に新しいパッケージの種類を追加もできます。これはパッケージの名前と含めるべきファイルリストの文字列を引数に build. package 関数を呼び出して行います。</p>
+<p>通常版のゲームとボーナス要素を追加したものをビルドしたいとすると、ボーナスファイルを「 bonus 」ファイルリストに分類して、次のように all-premium パッケージを宣言します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Declare a new archive belonging to a new "bonus" file list.</span>
+<span class="n">build</span><span class="o">.</span><span class="n">archive</span><span class="p">(</span><span class="s2">"bonus_archive"</span><span class="p">,</span> <span class="s2">"bonus"</span><span class="p">)</span>
+
+<span class="c1"># Put the bonus files into the new archive.</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/bonus/**"</span><span class="p">,</span> <span class="s2">"bonus_archive"</span><span class="p">)</span>
+
+<span class="c1"># Declare the package.</span>
+<span class="n">build</span><span class="o">.</span><span class="n">package</span><span class="p">(</span><span class="s2">"all-premium"</span><span class="p">,</span> <span class="s2">"zip"</span><span class="p">,</span> <span class="s2">"windows mac linux renpy all bonus"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>サポートされるタイプは対応するフォーマットで生成される "zip" と "tar.bz2" 、ファイルを含むディレクトリーを作成する "directory" です。</p>
+</section>
+<section id="archives">
+<h2>アーカイブ<a class="headerlink" href="#archives" title="Link to this heading"> link</a></h2>
+<p>Ren'Py は複数ファイルのひとつのアーカイブへの統合をサポートしています。それほど安全ではありませんが、これは単純なコピーからファイルを守ります。</p>
+<p>デフォルトでは「 archive 」ファイルリストに分類されたすべてのファイルは、 all ファイルリストに含まれる archive.rpa アーカイブに置かれます。</p>
+<p>build.archive を呼び出して新しいアーカイブと、それらが含まれるファイルリストを宣言できます( all ファイルリスト以外を使うことはめったにありませんが)。あるアーカイブを使って、ファイルをその名前のリストに分類します。</p>
+<p>例えば、以下のコードは画像を <code class="file docutils literal notranslate"><span class="pre">image.rpa</span></code> に、スクリプトを <code class="file docutils literal notranslate"><span class="pre">script.rpa</span></code> に保存します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Declare two archives.</span>
+<span class="n">build</span><span class="o">.</span><span class="n">archive</span><span class="p">(</span><span class="s2">"scripts"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">archive</span><span class="p">(</span><span class="s2">"images"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+
+<span class="c1"># Put script files into the scripts archive.</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.rpy"</span><span class="p">,</span> <span class="s2">"scripts"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.rpyc"</span><span class="p">,</span> <span class="s2">"scripts"</span><span class="p">)</span>
+
+<span class="c1"># Put images into the images archive.</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.jpg"</span><span class="p">,</span> <span class="s2">"images"</span><span class="p">)</span>
+<span class="n">build</span><span class="o">.</span><span class="n">classify</span><span class="p">(</span><span class="s2">"game/**.png"</span><span class="p">,</span> <span class="s2">"images"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>空のアーカイブはビルドされません。</p>
+<p>ただあなたのゲームをアーカイブすることについてちょっと考えてみてください。ファイルをオープンなままにしておけばあなたの頃にはなかった将来のプラットフォームで、誰かがゲームを実行する助けになるでしょう。</p>
+</section>
+<section id="the-old-game-directory">
+<span id="old-game"></span><h2>Old-game ディレクトリー<a class="headerlink" href="#the-old-game-directory" title="Link to this heading"> link</a></h2>
+<p>Ren'Py はコンパイルされたスクリプトファイル (<cite>.rpyc</cite> ファイルと呼ばれる) を使用してゲームを迅速に実行します。これらのファイルには、セーブ ファイルが依存するダイアログやシーンの各行の一意の ID など、重要な詳細も格納されます。ゲームが更新されて <cite>.rpy</cite> スクリプトが変更されると、Ren'Py はゲームの起動時に付随する <cite>.rpyc</cite> ファイルを更新または作成します。</p>
+<p>この <cite>.rpyc</cite> ファイルの更新は、ゲームが早期アクセスやPatreonなどのプラットフォームで配布される場合など、複数のリリースを行っている開発者や、大規模な複数開発者のゲームに取り組んでいる開発者にとって課題となる可能性があります。開発中に <cite>.rpy</cite> ファイルに一連の変更を加えると、結果の <cite>.rpyc</cite> ファイルが現在の安定版リリースで使用されているものとは異なる ID を持つことが容易に起こりえます。チームにとっては、複数の開発者が同じ <cite>.rpy</cite> を編集する可能性があるため、これはさらに大きな課題です。明確なソースとして単一の <cite>.rpyc</cite> ファイルがない場合、Ren'Py はどのようにしてその ID を保持できるのでしょうか?</p>
+<p>これらの変化がセーブしたゲームの互換性を破壊しないよう、開発者は <cite>old-game</cite> ディレクトリーを使用できます。この特別なフォルダーはあなたのプロジェクトフォルダーの <cite>game</cite> ディレクトリーの隣にあり、あなたの以前のリリースの <cite>.rpyc</cite> ファイルのコピーを保存できます。そのディレクトリ構造は <cite>game</cite> ディレクトリーと一致するべきです。例えば <cite>game/scripts/day1.rpyc</cite> は <cite>old-game/scripts/day1.rpyc</cite> に移動してください。 <cite>old-game</cite> の .rpyc ファイル以外のファイルは無視されます。</p>
+<p>前回のリリースの <cite>.rpyc</cite> ファイルを含む <cite>old-game</cite> ディレクトリーがある場合、Ren'Py はそれらを使用して、変更された <cite>.rpy</cite> スクリプト用の新しい <cite>.rpyc</cite> ファイルを作成します。変更されていない部分のスクリプトに対して同じ ID が保持されるため、古い保存ファイルも適切にロードできます。</p>
+<p><strong>ほとんどの `old-game` ディレクトリーの作り方</strong></p>
+<ul class="simple">
+<li><p>ゲームを起動するときに、 <cite>.rpy</cite> ファイルが変更されており、 <cite>old-game</cite> に一致する <cite>.rpyc</cite> ファイルがある場合、 Ren'Py はその <cite>.rpyc</cite> ファイルを使用して <cite>game</cite> のファイルを更新します。これにより、その ID は前回のリリースと一貫性が保たれ、セーブの互換性が最大限に保たれます。</p></li>
+<li><p>新しいリリースをビルドする前に、Ren'Py SDK のビルドページで "Force Recompile" を有効にし、"Update old-game" をクリックしてから "Build" を押してください。これにより、すべての <cite>.rpyc</cite> ファイルが <cite>old-game</cite> のファイルを使用して再コンパイルされ、次のリリースに向けて <cite>old-game</cite> をこれらの新しく、安定した <cite>.rpyc</cite> ファイルで更新します。</p></li>
+<li><p>すでにゲームをリリースしている場合でも、最後にリリースしたのゲームの game ディレクトリーからあなたのプロジェクトの <cite>old-game</cite> ディレクトリーに同じフォルダ構造なるように <cite>.rpyc</cite> ファイルをコピーして <cite>old-game</cite> の恩恵を受けられます。</p></li>
+</ul>
+<p>.rpyc ファイルが変更されたゲームのセーブをロードするのにどのように役立つかのさらなる情報は以下で見つかります :</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.patreon.com/posts/under-hood-rpyc-23035810">Under the hood: .rpyc files</a></p></li>
+<li><p><a class="reference external" href="https://www.patreon.com/posts/renpy-developer-48146908">Ren'Py developer update: February 2021</a></p></li>
+</ul>
+</section>
+<section id="requirements">
+<h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading"> link</a></h2>
+<p>ストアによっては Ren'Py アプリの必要環境を尋ねることがあります。これはゲームによりますが、こちらが一般的なビジュアルノベルの最低環境となります。</p>
+<p><strong>Windows</strong></p>
+<ul class="simple">
+<li><p>Version: Windows 10 以上</p></li>
+<li><p>CPU: 2.0 Ghz 64-bit Intel互換</p></li>
+<li><p>RAM: 2.0 GB</p></li>
+<li><p>Graphics: OpenGL 3.0 または DirectX 11</p></li>
+</ul>
+<p><strong>macOS</strong></p>
+<ul class="simple">
+<li><p>Version: 10.10+</p></li>
+<li><p>CPU: 2.0 Ghz 64-bit Intel または M1+互換</p></li>
+<li><p>RAM: 2.0 GB</p></li>
+<li><p>Graphics: OpenGL 3.0</p></li>
+</ul>
+<p><strong>Linux</strong></p>
+<ul class="simple">
+<li><p>Version: Ubuntu 20.04+</p></li>
+<li><p>CPU: 2.0 Ghz 64-bit Intel互換</p></li>
+<li><p>RAM: 2.0 GB</p></li>
+<li><p>Graphics: OpenGL 3.0</p></li>
+</ul>
+<p>ディスクスペースの要求量は完全にあなたのゲームの容量次第であり、CPU と RAM の要求もまたゲームにより変動します。 Ren'Py は特定の拡張が利用可能な OpenGL2 下でも起動します。</p>
+</section>
+<section id="build-functions">
+<h2>ビルド関数<a class="headerlink" href="#build-functions" title="Link to this heading"> link</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="build.archive">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">archive</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_list</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'all'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.archive" title="Link to this definition"> link</a></dt>
+<dd><p>アーカイブの存在を宣言し、その <cite>name</cite> が利用可能なアーカイブ名のリストに追加されます。これは <a class="reference internal" href="#build.classify" title="build.classify"><code class="xref py py-func docutils literal notranslate"><span class="pre">build.classify()</span></code></a> にも渡せます。</p>
+<p>一つ以上のファイルが <cite>name</cite> に分類されると、 <cite>name</cite>.rpa がアーカイブとしてビルドされ、次のように指定した <cite>file_list</cite> を含むパッケージに含まれます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">build</span><span class="o">.</span><span class="n">archive</span><span class="p">(</span><span class="s2">"secret"</span><span class="p">,</span> <span class="s2">"windows"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>何らかのファイルが <a class="reference internal" href="#build.classify" title="build.classify"><code class="xref py py-func docutils literal notranslate"><span class="pre">build.classify()</span></code></a> 関数を使って "secret" アーカイブに含まれると、そのファイルは Windows のビルドで secret.rpa アーカイブに含まれることになります。</p>
+<p><a class="reference internal" href="#build.classify" title="build.classify"><code class="xref py py-func docutils literal notranslate"><span class="pre">build.classify()</span></code></a> 関数と同様に、<cite>file_list</cite> として与えられた名前がファイルリスト名として存在しない場合には、その名前を作成して、有効なファイルリストのセットに追加します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.classify">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">classify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_list</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.classify" title="Link to this definition"> link</a></dt>
+<dd><p><cite>pattern</cite> にマッチするファイルを <cite>file_list</cite> に分類します。 <cite>file_list</cite> はアーカイブ名でもあります。</p>
+<p><cite>file_list</cite> として与えられた名前がアーカイブやファイルリストの名前として存在しなければ、それを作成して有効なファイルリストのセットに追加します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.clear">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#build.clear" title="Link to this definition"> link</a></dt>
+<dd><p>ファイルを分類するために使用したパターンのリストをクリアします。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.documentation">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">documentation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.documentation" title="Link to this definition"> link</a></dt>
+<dd><p>ドキュメントにマッチするパターンを宣言します。 mac アプリのビルドではこのパターンにマッチしたドキュメントは二度保存されます。 - 一度目は app パッケージ内に、二度目はその外部です。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.executable">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">executable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.executable" title="Link to this definition"> link</a></dt>
+<dd><p>サポートするプラットフォーム ( Linux や Mac ) で実行可能ファイルとしてマークするパターンを追加します。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="build.package">
+<span class="sig-prename descclassname"><span class="pre">build.</span></span><span class="sig-name descname"><span class="pre">package</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file_lists</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dlc</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_only</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#build.package" title="Link to this definition"> link</a></dt>
+<dd><p>パッケージツールにビルドされるパッケージを宣言します。</p>
+<dl>
+<dt><cite>name</cite></dt><dd><p>パッケージ名</p>
+</dd>
+<dt><cite>format</cite></dt><dd><p>パッケージのフォーマットで、スペースで区切られた以下のリストの文字列です。 :</p>
+<dl class="simple">
+<dt>zip</dt><dd><p>zip ファイル</p>
+</dd>
+<dt>tar.bz2</dt><dd><p>tar.bz2 ファイル</p>
+</dd>
+<dt>directory</dt><dd><p>ファイルを含むディレクトリー</p>
+</dd>
+<dt>dmg</dt><dd><p>ファイルを含む Macintosh DMG</p>
+</dd>
+<dt>app-zip</dt><dd><p>Macintosh 用のアプリケーションを含む zip ファイル。このフォーマットは Ren'Py アップデーターをサポートします。</p>
+</dd>
+<dt>app-directory</dt><dd><p>mac アプリを含むディレクトリー。このフォーマットはRen'Pyのアップデータをサポートしていません。</p>
+</dd>
+<dt>app-dmg</dt><dd><p>dmg を含む Machintosh ドライブ(Mac のみです)。このフォーマットは Ren'Py のアップデーターをサポートしません。</p>
+</dd>
+<dt>bare-zip</dt><dd><p><a class="reference internal" href="#var-build.directory_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.directory_name</span></code></a> が先頭に付かない zip ファイルです。</p>
+</dd>
+<dt>bare-tar.bz2</dt><dd><p><a class="reference internal" href="#var-build.directory_name"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.directory_name</span></code></a> が先頭に付かない zip ファイルです。</p>
+</dd>
+<dt>null</dt><dd><p>メインパッケージなしでアップデートのみを生成するのに使用されます。</p>
+</dd>
+</dl>
+<p>文字列が空だと何もビルドされません。</p>
+</dd>
+<dt><cite>file_lists</cite></dt><dd><p>そのパッケージに含まれるファイルリストのリストです。</p>
+</dd>
+<dt><cite>description</cite></dt><dd><p>ビルドするパッケージに対する任意の説明文です。</p>
+</dd>
+<dt><cite>update</cite></dt><dd><p>True  ならこのパッケージ向けのアップデータもビルドされます。</p>
+</dd>
+<dt><cite>dlc</cite></dt><dd><p>True の場合、 update ディレクトリーは無しとなり、 zip や tar.bz2 ファイルが単独の DLC モードでビルドされます。</p>
+</dd>
+<dt><cite>hidden</cite></dt><dd><p>True ならこれはランチャーのパッケージリストでは非表示になります。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="build-info">
+<h2>ビルド情報<a class="headerlink" href="#build-info" title="Link to this heading"> link</a></h2>
+<p>特定のビルドについての情報を提供するのに使用できる二つの変数があります。この情報を使用して game/cache/build_info.json ファイルを生成できます。これは Ren'Py の起動時にロードされます。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.time">
+<span class="sig-name descname"><span class="pre">build.time</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-build.time" title="Link to this definition"> link</a></dt>
+<dd><p>この変数はデフォルトでは None ですが、ゲームがビルドされると、そのゲームがビルドされた時の1970/1/1からの経過時間に秒単位で設定されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.info">
+<span class="sig-name descname"><span class="pre">build.info</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">}</span><a class="headerlink" href="#var-build.info" title="Link to this definition"> link</a></dt>
+<dd><p>この変数はビルドされたゲームの game/cache/build_info.json ファイルに格納される情報を指定できるようにします。ビルドされたゲームが開始するとき game/cache/build_info.json はロードされ、その内容はこの変数に格納されます。</p>
+<p>一般的には、setdefault を使用してフィールドがないことを確認しつつ設定します。</p>
+<p>例えば、これは build_info.json ファイルにゲームをビルドしたコンピューター名を格納します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="k">hide</span><span class="p">:</span>
+    <span class="kn">import</span> <span class="nn">socket</span>
+    <span class="n">build</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"build_host"</span><span class="p">,</span> <span class="n">socket</span><span class="o">.</span><span class="n">gethostname</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>この変数の情報は JSON ファイルに格納できる型( None, 真偽値, 文字列, 数値、リスト、辞書)である必要があります。</p>
+</dd></dl>
+
+</section>
+<section id="advanced-configuration">
+<h2>高度な設定<a class="headerlink" href="#advanced-configuration" title="Link to this heading"> link</a></h2>
+<p>以下の変数はビルドプロセスのさらなる機能を提供します。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.allow_integrated_gpu">
+<span class="sig-name descname"><span class="pre">build.allow_integrated_gpu</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.allow_integrated_gpu" title="Link to this definition"> link</a></dt>
+<dd><p>組み込みと外付けの GPU が両方あるプラットフォームでは、組み込みの GPU で起動するようにします。現在これは Mac OS X でのみサポートされます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.destination">
+<span class="sig-name descname"><span class="pre">build.destination</span></span> <span class="pre">=</span> <span class="pre">"{directory_name}-dists"</span><a class="headerlink" href="#var-build.destination" title="Link to this definition"> link</a></dt>
+<dd><p>アーカイブファイルが出力されるディレクトリーへのパスを与えます。これは絶対または相対パスです。相対パスはプロジェクトのディレクトリーから始まります。</p>
+<p>以下の値は  <code class="docutils literal notranslate"><span class="pre">str.format</span></code>  関数を使用して置換します。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">{directory_name}</span></code></dt><dd><p>build.directory_name の値です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{executable_name}</span></code></dt><dd><p>build.executable_name の値です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">{version}</span></code></dt><dd><p>build.version の値です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.change_icon_i686">
+<span class="sig-name descname"><span class="pre">build.change_icon_i686</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.change_icon_i686" title="Link to this definition"> link</a></dt>
+<dd><p>True かつ icon.ico が存在すれば 32-bit Windows 実行ファイルのアイコンが変更されます。 false なら、アイコンは変更されません。これを false にすると一部のアンチウイルスの後検出を防げかもしれません。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.exclude_empty_directories">
+<span class="sig-name descname"><span class="pre">build.exclude_empty_directories</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.exclude_empty_directories" title="Link to this definition"> link</a></dt>
+<dd><p>True の場合は空のディレクトリー (アーカイビングの時点で空になるディレクトリーを含む) が生成されたパッケージから除外され、 False の場合は空のディレクトリーも含まれます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.game_only_update">
+<span class="sig-name descname"><span class="pre">build.game_only_update</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-build.game_only_update" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、 <a class="reference internal" href="#var-build.include_update"><code class="xref std std-var docutils literal notranslate"><span class="pre">build.include_update</span></code></a> が有効に成り、 "Game-Only Update for Mobile" パッケージが利用可能になります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.include_i686">
+<span class="sig-name descname"><span class="pre">build.include_i686</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.include_i686" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、 32bit x86 プロセッサでの動作で必要とするファイルが Linux と Mac のビルドに含まれます。 false ならこれらのファイルは含まれません。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.include_old_themes">
+<span class="sig-name descname"><span class="pre">build.include_old_themes</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-build.include_old_themes" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、Ren'Py 6.99.9以前に存在していたテーマのサポートに必要なファイルがビルドに含まれます。False ならそのようなファイルは除外されます。</p>
+<p><a class="reference internal" href="gui_advanced.html#gui.init" title="gui.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.init()</span></code></a> が呼び出されるとこれは False に設定されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.include_update">
+<span class="sig-name descname"><span class="pre">build.include_update</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-build.include_update" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、 Ren'Py は <a class="reference internal" href="updater.html"><span class="doc">updater</span></a> が動作するのに必要なファイルを生成します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.itch_project">
+<span class="sig-name descname"><span class="pre">build.itch_project</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-build.itch_project" title="Link to this definition"> link</a></dt>
+<dd><p>これを設定すると Ren'Py ランチャーはあなたのプロジェクトを itch.io にアップロードできるようになります。これは itch で登録されたプロジェクトの名前に設定するべきです (例 "renpytom/the-question")。</p>
+<p>いったんこれが設定されると、配布物の生成後、 "Build distributions", "Upload to itch.io" をクリックしてアップロードできます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.wavedash_id">
+<span class="sig-name descname"><span class="pre">build.wavedash_id</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-build.wavedash_id" title="Link to this definition"></a></dt>
+<dd><p>空でない文字列を指定すると、Web 版のビルド時にランチャーが <code class="file docutils literal notranslate"><span class="pre">wavedash.toml</span></code> を生成します。このファイルには <a class="reference external" href="https://docs.wavedash.com/engines/renpy">Wavedash</a> へのアップロード用の設定が含まれます。</p>
+<p>この値は Wavedash のゲーム ID です。生成されるファイルには、実行中の Ren'Py のメジャー・マイナー・パッチバージョンが記録され、実行対象には <code class="file docutils literal notranslate"><span class="pre">game.zip</span></code>、アップロード先のソースディレクトリには Web 版の配布ディレクトリが指定されます。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">build</span><span class="o">.</span><span class="n">wavedash_id</span> <span class="o">=</span> <span class="s2">"YOUR_GAME_ID_HERE"</span>
+</pre></div>
+</div>
+<p>設定後、「Web」の「Upload to wavedash.com」をクリックしてアップロードします。Web 版が未ビルドの場合や、ビルド後にゲーム ID が変更された場合は、ランチャーがビルドまたは再ビルドを案内します。Wavedash CLI はランチャーが自動で取得・更新します。認証していない場合は、アップロード前にブラウザーでログイン画面を開きます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.itch_channels">
+<span class="sig-name descname"><span class="pre">build.itch_channels</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span><a class="headerlink" href="#var-build.itch_channels" title="Link to this definition"> link</a></dt>
+<dd><p>これは ( "*-win.zip" のような) ファイル名のパターンとそのファイルがアップロードされる itch チャンネルを対応させます。文字列デフォルトは次になります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">"*-all.zip"</span> <span class="p">:</span> <span class="s2">"win-osx-linux"</span><span class="p">,</span>
+    <span class="s2">"*-market.zip"</span> <span class="p">:</span> <span class="s2">"win-osx-linux"</span><span class="p">,</span>
+    <span class="s2">"*-pc.zip"</span> <span class="p">:</span> <span class="s2">"win-linux"</span><span class="p">,</span>
+    <span class="s2">"*-win.zip"</span> <span class="p">:</span> <span class="s2">"win"</span><span class="p">,</span>
+    <span class="s2">"*-mac.zip"</span> <span class="p">:</span> <span class="s2">"osx"</span><span class="p">,</span>
+    <span class="s2">"*-linux.tar.bz2"</span> <span class="p">:</span> <span class="s2">"linux"</span><span class="p">,</span>
+    <span class="s2">"*-release.apk"</span> <span class="p">:</span> <span class="s2">"android"</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.mac_info_plist">
+<span class="sig-name descname"><span class="pre">build.mac_info_plist</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">}</span><a class="headerlink" href="#var-build.mac_info_plist" title="Link to this definition"> link</a></dt>
+<dd><p>これは文字列を文字列に対応させる辞書であり、Macの info.plist ファイルのキーを追加、または置換するのに使用できます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.update_formats">
+<span class="sig-name descname"><span class="pre">build.update_formats</span></span> <span class="pre">=</span> <span class="pre">[</span> <span class="pre">"rpu"</span> <span class="pre">]</span><a class="headerlink" href="#var-build.update_formats" title="Link to this definition"> link</a></dt>
+<dd><p>これはアップデータがビルドするフォーマットのリストです。デフォルトは "rpu" が Ren'Py 7.7 と 8.2 からサポートされています。初期の zsync ベースのアップデータの使用をサポートする場合は "zsync' をリストに追加する必要があります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-build.version">
+<span class="sig-name descname"><span class="pre">build.version</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-build.version" title="Link to this definition"> link</a></dt>
+<dd><p>ビルドプロセスで使用されるビルドのバージョンを示します。 None の場合、デフォルトは config.version です。これの主な用途は、ファイル名やディレクトリ名には無効な文字を config.version に含められるようにすることです。</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="screenshot.html" class="btn btn-neutral float-left" title="スクリーンショット" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="android.html" class="btn btn-neutral float-right" title="Android" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

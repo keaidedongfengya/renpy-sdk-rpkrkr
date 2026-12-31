@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>モデルベースのレンダリング — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../model.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="その他の関数と変数" href="other.html">
+    <link rel="prev" title="Matrix" href="matrix.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">モデルベースのレンダリング</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#models-renders-and-drawing-operations">モデル、レンダリング、描画処理</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-models-are-created">どこでモデルが作成されるか</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shader-program-generation">シェーダープログラムの生成</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#creating-a-custom-shader">カスタムシェーダーの作成</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.register_shader"><code class="docutils literal notranslate"><span class="pre">renpy.register_shader()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#shader-part-local-variables">シェーダー パーツのローカル変数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transforms-and-model-based-rendering">Transform とモデルベースのレンダラリング</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#blend-functions">Blend 関数</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#float-sample-and-vector-uniforms">Float, Sample, Vector Uniform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#matrix-uniforms">Matrix Uniform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#attributes">Attribute</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gl-properties">GL プロパティー</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gltfmodel-displayable">GLTF モデル Displayable</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#GLTFModel"><code class="docutils literal notranslate"><span class="pre">GLTFModel</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limitations">制限</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#model-displayable">モデル Displayable</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Model"><code class="docutils literal notranslate"><span class="pre">Model</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Model.child"><code class="docutils literal notranslate"><span class="pre">Model.child()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.grid_mesh"><code class="docutils literal notranslate"><span class="pre">Model.grid_mesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.property"><code class="docutils literal notranslate"><span class="pre">Model.property()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.shader"><code class="docutils literal notranslate"><span class="pre">Model.shader()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.texture"><code class="docutils literal notranslate"><span class="pre">Model.texture()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Model.uniform"><code class="docutils literal notranslate"><span class="pre">Model.uniform()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#model-displayable-examples">モデル Displayable 例</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#animated-shaders">アニメーションシェーダー</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#shader-parts">シェーダー パーツ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../model.html">English</a> <a lang="zh-CN" href="../zh-CN/model.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/model.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">モデルベースのレンダリング</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/model.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../model.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="model-based-rendering">
+<span id="model"></span><h1>モデルベースのレンダリング<a class="headerlink" href="#model-based-rendering" title="Link to this heading"> link</a></h1>
+<p>多くのビジュアルノベルのように Rend'Py では 2 次元の矩形画像が主に使用されていますが、近代的な GPU に見られる機能を利用できるようにしたモデルベースのレンダラーが内部にはあります。これにより他では出来ない多くのビジュアルエフェクトを可能にします。</p>
+<p>警告すると、これは Ren'Py の最も高度な機能の1つです。多くの場合でモデルベースのレンダリングが背後でどのように動いているかを理解する必要はなく、 <a class="reference internal" href="transform_properties.html#transform-property-matrixcolor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">matrixcolor</span></code></a> や Live2D のような機能のサポートはモデルベースのレンダリングの動作を理解しなくても使用できます。しかし理解すればそのような機能を追加できるでしょう。このドキュメントはかなり高度な制作者または Ren'Py 本体に機能を追加したい開発者を対象とします。</p>
+<p>モデルベースのレンダリングは Ren'Py の最も高度な機能の1つであり、このドキュメントは先に OpenGL, OpenGL ES, GLSL ES のマニュアルを読んでおかなければ理解が難しいでしょう。さらに直接 GPU ドライバーに渡される部分があり、それらは間違った入力も受け付けてしまうので、複数種類のハードウェアでのチェックが重要となります。</p>
+<section id="models-renders-and-drawing-operations">
+<h2>モデル、レンダリング、描画処理<a class="headerlink" href="#models-renders-and-drawing-operations" title="Link to this heading"> link</a></h2>
+<p>Ren'Pyが画面に描画する基本的なものはモデルです。モデルは次の要素で構成されます :</p>
+<ul class="simple">
+<li><p>1つ以上の三角形のメッシュ。三角は3つの角となる頂点で構成され、それぞれ2次元、または三次元の位置を格納し、追加情報を持つ場合もあります。追加情報の多くはテクスチャの座標です。</p></li>
+<li><p>0枚以上のテクスチャー。ゲームで動作可能な正確な枚数は GPU によって制限されます。すべての GPU は 1 つのモデルにつき最低 3 つのテクスチャをサポートするはずです。テクスチャとは GPU に直接または render-to-texture 操作でロードされた 画像データを含む矩形のことです。</p></li>
+<li><p>シェーダーパーツ名の一覧。Ren'Py はこれらのシェーダーパーツを使って、モデルをレンダリングするために GPU 上で実行されるプログラムであるシェーダーを作成します。シェーダーパーツの名前の前に "-" をつけると、そのシェーダーパーツを使用しないようにできます。</p></li>
+<li><p>uniform 値。 uniform は、そのモデル全体で一定である追加データです。例えばそのモデルが solid カラーを表現するなら、その色が uniform です。</p></li>
+<li><p>GL プロパティー。GL プロパティーは minification/magnification モードやカラーマスクのようなレンダリング方法をさらに制御するためのフラグです。</p></li>
+</ul>
+<p>Ren'Py は通常複数のものを画面に描画するので、 <code class="xref py py-class docutils literal notranslate"><span class="pre">Render</span></code> オブジェクトのツリーを作成します。これらのレンダーオブジェクトは、モデルや他のレンダーを子として持てます ( 後述するように、レンダーオブジェクトをモデルにもできます)。レンダーは以下のものを含みます。 :</p>
+<ul class="simple">
+<li><p>各子に対して適用される2次元のオフセットを含む子のリスト</p></li>
+<li><p>3次元空間において、子がどのように transform されるかを記述した <a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a></p></li>
+<li><p>描画時にモデルに適用されるシェーダーパーツ名のリスト、uniform、GLプロパティー</p></li>
+<li><p>ポリゴンを切り取る描画可能空間が更新されるべきかどうかを決定するフラグ。</p></li>
+</ul>
+<p>Ren'Py は、レンダーのツリーを深度優先で探索し、モデルに出会うまで画面を描画します。この探索の間、Ren'Pyはモデルの位置を transform する matrix, ポリゴンの切り取り、シェーダーパーツのリスト、uniform、gl プロパティーを更新します。この探索の過程でモデルに遭遇すると、適切なシェーダプログラムが GPU 上で起動され、すべての情報が渡され、描画処理が実行されます。</p>
+</section>
+<section id="where-models-are-created">
+<h2>どこでモデルが作成されるか<a class="headerlink" href="#where-models-are-created" title="Link to this heading"> link</a></h2>
+<p>Ren'Py は通常の操作の一環として、自動的にモデルを作成します。モデルがどこで作られるかを理解する主な動機は、モデルが描画処理に対応し、それゆえシェーダーが適用される単位となるからです。</p>
+<dl>
+<dt>画像と画像マニピュレータ</dt><dd><p>これらはメッシュを持つモデルを作成し、そのメッシュには画像の矩形をカバーする2つの三角形を含みます。そのメッシュにはテクスチャ座標も含みます。このモデルは "renpy.texture" シェーダを使用します。</p>
+</dd>
+<dt><a class="reference internal" href="displayables.html#Solid" title="Solid"><code class="xref py py-func docutils literal notranslate"><span class="pre">Solid()</span></code></a></dt><dd><p>Solid Displayable は 2 つの三角形を含むメッシュを作成し、テクスチャ座標はありません。このモデルは "renpy.solid "シェーダーを使用し、その色は <code class="docutils literal notranslate"><span class="pre">u_renpy_solid_color</span></code> の uniform に配置されています。</p>
+</dd>
+<dt><a class="reference internal" href="transitions.html#Dissolve" title="Dissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">Dissolve()</span></code></a>, <a class="reference internal" href="transitions.html#ImageDissolve" title="ImageDissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">ImageDissolve()</span></code></a>, <a class="reference internal" href="transitions.html#AlphaDissolve" title="AlphaDissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">AlphaDissolve()</span></code></a>, <a class="reference internal" href="transitions.html#Pixellate" title="Pixellate"><code class="xref py py-func docutils literal notranslate"><span class="pre">Pixellate()</span></code></a>, <a class="reference internal" href="displayables.html#AlphaMask" title="AlphaMask"><code class="xref py py-func docutils literal notranslate"><span class="pre">AlphaMask()</span></code></a>, <a class="reference internal" href="displayables.html#Flatten" title="Flatten"><code class="xref py py-func docutils literal notranslate"><span class="pre">Flatten()</span></code></a></dt><dd><p>これらの transform と Displayable はそれぞれその目的に必要なメッシュ、シェーダー、 uniform を持つモデルを作成します。</p>
+</dd>
+<dt>Live2D</dt><dd><p>Live2D Displayable はレンダリング時に複数のモデルを作成し一般的にレイヤーごとに1つのモデルがあります。</p>
+</dd>
+<dt><a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> と ATL</dt><dd><p><a class="reference internal" href="#transform-property-mesh"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">mesh</span></code></a> が True または <a class="reference internal" href="transform_properties.html#transform-property-blur"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">blur</span></code></a> が使用されているなら、 Transform はモデルを作成します。この場合、Transform の子はテクスチャにレンダリングされ、そのモデルに関連するメッシュとして最初のテクスチャのメッシュが使用されます。</p>
+<p>すべての transform がモデルを作成するわけではありません。いくつかの transform は単に Render にシェーダーや uniform を追加するだけです ( <a class="reference internal" href="transform_properties.html#transform-property-blur"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">blur</span></code></a> や <a class="reference internal" href="transform_properties.html#transform-property-alpha"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">alpha</span></code></a> を使用する transform など ) 。その他の transform は単純に幾何学的な影響を与えるものです。</p>
+</dd>
+<dt><code class="xref py py-class docutils literal notranslate"><span class="pre">Render</span></code></dt><dd><p>transform は <code class="docutils literal notranslate"><span class="pre">mesh</span></code> attribute が True ならモデルを作成します。この場合、その Render の子はテクスチャにレンダリングされ、そのモデルに関連するメッシュとして最初のテクスチャのメッシュが使用されます。</p>
+</dd>
+</dl>
+<p>将来的にモデルを作成するさらに他の方法が Ren'Py に追加されると期待されます。</p>
+</section>
+<section id="shader-program-generation">
+<h2>シェーダープログラムの生成<a class="headerlink" href="#shader-program-generation" title="Link to this heading"> link</a></h2>
+<p>Ren'Py はまずシェーダーパーツ名のリストを組み立てて、シェーダープログラムを生成します。このリストは、 "renpy.geometry", レンダーから取得したシェーダーパーツのリスト、描画中のModelにあるシェーダーパーツのリストで構成されています。</p>
+<p>その後、シェーダーパーツは重複排除されます。 "-" で始まるシェーダーパーツはリストから削除され、先頭の "-" を除いたものと同じシェーダーパーツも削除されます ( つまり "-renpy.geometry" はそれ自身と "renpy.geometry" を削除します ) 。</p>
+<p>続いて Ren'Py は、シェーダーパーツのリストを受け取り、変数、関数、 vertex シェーダーパーツ、フラグメントシェーダーパーツのリストを取得します。これらは順番にシェーダーのソースコード生成に使われます。 vertex シェーダーとフラグメントシェーダーのパーツは、番号の小さいものから大きいものへと優先順位をつけて含まれます。</p>
+<p>つまり、あるシェーダで作成された変数は、そのシェーダパーツのリストにある他のシェーダから成るあらゆるパーツからアクセスできるようになります。 Python の関数のように、シェーダ間の干渉を防ぐためのスコープは存在しません。</p>
+<p>Ren'Py はこれまでに使用されたすべてのシェーダーパーツの組み合わせを game/cache/shaders.txt にキャッシュしておき、起動時にそれらを読み込みます。シェーダーの使用に大きな変更があった場合は、このファイルを編集または削除して、有効なデータで再作成できるようするべきです。</p>
+</section>
+<section id="creating-a-custom-shader">
+<span id="custom-shaders"></span><h2>カスタムシェーダーの作成<a class="headerlink" href="#creating-a-custom-shader" title="Link to this heading"> link</a></h2>
+<p>renpy.register_shader 関数を呼び出して GLSL シェーダーの部品を提供すると新しいシェーダーパーツが作成できます。</p>
+<p>一般的に、シェーダーパーツは "mygame.recolor" や "mylibrary.warp" のような "namespace.part" の形式であるべきです。 "renpy." や "live2d." で始まる名前は _ で始まる始まるもの同様に Ren'Py で予約されています。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.register_shader">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">register_shader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.register_shader" title="Link to this definition"> link</a></dt>
+<dd><p>これはシェーダーパーツの登録をします。 <cite>name</cite> とその後に続くキーワード引数を受け取ります。</p>
+<dl>
+<dt><cite>name</cite></dt><dd><p>登録するシェーダーパーツの名前の文字列です。アンダースコアや "renpy." で始まる名前は Ren'Py で予約されています。</p>
+</dd>
+<dt><cite>variables</cite></dt><dd><p>登録するシェーダーパーツで使用される変数です。これらは行ごとに (uniform や attribute, varying のような)ストレージに続いて、型、セミコロンとなるべきです。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">variables</span><span class="o">=</span><span class="s1">'''</span>
+<span class="s1">uniform sampler2D tex0;</span>
+<span class="s1">attribute vec2 a_tex_coord;</span>
+<span class="s1">varying vec2 v_tex_coord;</span>
+<span class="s1">'''</span>
+</pre></div>
+</div>
+</dd>
+<dt><cite>vertex_functions</cite></dt><dd><p>指定するなら vertex シェーダーに含まれる関数を含める文字列です。</p>
+</dd>
+<dt><cite>fragment_functions</cite></dt><dd><p>指定するなら fragment シェーダーに含まれる関数を含める文字列です。</p>
+</dd>
+</dl>
+<p>他のキーワード引数は "fragment_200" や "vertex_300" のように <code class="docutils literal notranslate"><span class="pre">vertex_</span></code> や <code class="docutils literal notranslate"><span class="pre">fragment_</span></code> から始まり、優先度を表す数値で終わるべきです。これらは優先度の数値順に適切なシェーダーに配置されるテキストを指定します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.glsl_version">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.glsl_version</span></span> <span class="pre">=</span> <span class="pre">300</span><a class="headerlink" href="#var-config.glsl_version" title="Link to this definition"></a></dt>
+<dd><p><a class="reference internal" href="#renpy.register_shader" title="renpy.register_shader"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.register_shader()</span></code></a> に glsl を渡していないシェーダーパーツが使用する GLSL のバージョンです。新しいゲームの既定値は 300、Ren'Py 8.5 以前との互換性を宣言したゲームでは 100 です。</p>
+</dd></dl>
+
+<p>Ren'Py では次の型の変数のみをサポートします。 :</p>
+<ul class="simple">
+<li><p>float (Python の浮動小数点)</p></li>
+<li><p>vec2 (2つの浮動小数のタプル)</p></li>
+<li><p>vec3 (3 つの浮動小数のタプル)</p></li>
+<li><p>vec4 ( 4 つの浮動小数のタプル)</p></li>
+<li><p>int (Python の整数)</p></li>
+<li><p>ivec2 (2 つの整数のタプル)</p></li>
+<li><p>ivec3 (3 つの整数のタプル)</p></li>
+<li><p>ivec4 (4 つの整数のタプル)</p></li>
+<li><p>bool (Python のブール値)</p></li>
+<li><p>bvec2 (2 つのブール値のタプル)</p></li>
+<li><p>bvec3 (3 つのブール値のタプル)</p></li>
+<li><p>bvec4 (4 つのブール値のタプル)</p></li>
+<li><p>type[n] ([type] 型(上記いずれかの型)の [n] 要素の配列 (例えば、 int[5] は 5 つの整数の配列))</p></li>
+<li><p>mat2 (<a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a>)</p></li>
+<li><p>mat3 (<a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a>)</p></li>
+<li><p>mat4 (<a class="reference internal" href="matrix.html#Matrix" title="Matrix"><code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix</span></code></a>)</p></li>
+<li><p>sampler2D (Displayabe または Displayables か Render を指定する文字列)</p></li>
+</ul>
+<p>Uniform 変数は u_ で、 attribute は a_, varying 変数 は v_ で始めるべきです。 u_renpy_ や a_renpy、v_renpy で始まる変数は後述する標準的な変数同様に予約されています。</p>
+<p>優先順位に対する基本的な考え方としては、優先度 100 でジオメトリを設定し、優先度 200 で初期のフラグメントカラー（gl_FragColor）を決定し、より高い番号の優先度ではその色を変更するエフェクトを適用できます。</p>
+<p>こちらはレンダリングに使用される各モデルにグラデーションを適用するカスタムシェーダーパーツの例です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_shader</span><span class="p">(</span><span class="s2">"example.gradient"</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        uniform vec4 u_gradient_left;</span>
+<span class="s2">        uniform vec4 u_gradient_right;</span>
+<span class="s2">        uniform vec2 u_model_size;</span>
+<span class="s2">        varying float v_gradient_done;</span>
+<span class="s2">        attribute vec4 a_position;</span>
+<span class="s2">    """</span><span class="p">,</span> <span class="n">vertex_300</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        v_gradient_done = a_position.x / u_model_size.x;</span>
+<span class="s2">    """</span><span class="p">,</span> <span class="n">fragment_300</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        float gradient_done = v_gradient_done;</span>
+<span class="s2">        gl_FragColor *= mix(u_gradient_left, u_gradient_right, gradient_done);</span>
+<span class="s2">    """</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これによりカスタムシェーダーが transform を使用して適用できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">gradient</span><span class="p">:</span>
+    <span class="na">shader</span> <span class="s2">"example.gradient"</span>
+    <span class="n">u_gradient_left</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+    <span class="n">u_gradient_right</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">gradient</span>
+</pre></div>
+</div>
+<p>前述したように、example.gradient シェーダの <code class="docutils literal notranslate"><span class="pre">gradient_done</span></code> 変数は、同じリストから適用される他のすべてのシェーダからアクセス可能になります。これは、あるシェーダシステムにオプションのパーツがある場合に便利ですが、独立した2つのシェーダを使用する場合に名前の衝突を引き起こす可能性もあります。</p>
+<p><strong>GLSL Version</strong> サポートされる GLSL のバージョンはプラットフォームに依存しますが、最も制限されるのはモバイルとウェブプラットフォームです。これらは GLSL ES 1.00 を使用します。 Ren'Py は高い精度を持つよう変数を宣言して、 2<sup>-62</sup> から 2<sup>62</sup> の範囲の浮動小数点数をサポートします。 0 でな浮動小数点数は 2<sup>-62</sup> と 2<sup>62</sup> の間の大きさであるべきで、整数は -2<sup>16</sup> から 2<sup>16</sup> までであるべきです。実際のハードウェアはしばしばより大きな範囲をサポートしますが、これは保証外です。</p>
+<p>カスタムシェーダーのデバッグに役立つ変数があります。 :</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.log_gl_shaders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.log_gl_shaders</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-config.log_gl_shaders" title="Link to this definition"> link</a></dt>
+<dd><p>True なら GLSL シェーダープログラム用のソースコードが起動時に log.txt に書き加えられます。</p>
+</dd></dl>
+
+</section>
+<section id="shader-part-local-variables">
+<span id="shader-local-variables"></span><h2>シェーダー パーツのローカル変数<a class="headerlink" href="#shader-part-local-variables" title="Link to this heading"> link</a></h2>
+<p>変数は、接頭辞として <code class="docutils literal notranslate"><span class="pre">u__</span></code>, <code class="docutils literal notranslate"><span class="pre">a__</span></code>, <code class="docutils literal notranslate"><span class="pre">v__</span></code> または <code class="docutils literal notranslate"><span class="pre">l__</span></code> のいずれかを使用してシェーダローカルに宣言できます。このときすべてのドットがアンダースコアに置き換えられたシェーダー名で二重アンダースコアが置き換えられます。たとえば、シェーダ名が <code class="docutils literal notranslate"><span class="pre">example.gradient</span></code> の場合、接頭辞 <code class="docutils literal notranslate"><span class="pre">u__</span></code> は <code class="docutils literal notranslate"><span class="pre">u_example_gradient_</span></code> に置き換えられます。</p>
+<p>これは主な用途は <a class="reference internal" href="textshaders.html"><span class="doc">テキストシェーダー</span></a> であり、そこではほとんどの uniform がシェーダーローカルです。また、シェーダー内のローカル変数は <code class="docutils literal notranslate"><span class="pre">l__</span></code> と宣言する必要があります。</p>
+</section>
+<section id="transforms-and-model-based-rendering">
+<h2>Transform とモデルベースのレンダラリング<a class="headerlink" href="#transforms-and-model-based-rendering" title="Link to this heading"> link</a></h2>
+<p>モデルベースのレンダリングは次のプロパティーを ATLと <a class="reference internal" href="transforms.html#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> に追加します :</p>
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-mesh">
+<span class="sig-name descname"><span class="pre">mesh</span></span><a class="headerlink" href="#transform-property-mesh" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None、True、またはタプル</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None でなければ、この Transform はモデルとしてレンダリングされます。 つまり :</p>
+<ul class="simple">
+<li><p>メッシュが作成されます。これが 2 要素のタプルなら、 x 方向と y 方向のメッシュ内のポイント数として取得されます(各次元で少なくとも 2 でなければいけません)。 True の場合、そのメッシュは子から取得されます。</p></li>
+<li><p>この transform の子はテクスチャにレンダリングされます。</p></li>
+<li><p>renpy.texture シェーダーが追加されます。</p></li>
+</ul>
+<p>デフォルトでは、メッシュで使用されるテクスチャはミップマップが作成されません。ミップマップが必要な場合は、 <code class="xref std std-tpref docutils literal notranslate"><span class="pre">gl_mipmap</span></code> を True に設定する必要があります。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-mesh_pad">
+<span class="sig-name descname"><span class="pre">mesh_pad</span></span><a class="headerlink" href="#transform-property-mesh_pad" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または tuple</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None でない場合、これは 2 成分または 4 成分のタプルにです。 mesh が True でこれが与えられた場合、これはメッシュで使用されるテクスチャに適用されるテクスチャのサイズにパディングを適用します。 2 成分ののタプルは右と下にパディングを適用し、4成分のタプルは左、上、右、下にパディングを適用します。</p>
+<p><code class="docutils literal notranslate"><span class="pre">gl_pixel_perfect</span></code> プロパティーと組み合わせるとメッシュにテキストをレンダリングできます。 Ren'Py においてテキストは画面の解像度で描画されるため、メッシュに適用されるテクスチャの境界を越える可能性があります。数ピクセルのパディングを追加すると、テクスチャはより大きくなり、すべてのピクセルが表示されるようになります。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">adjust_text</span><span class="p">:</span>
+    <span class="na">mesh</span> <span class="kc">True</span>
+    <span class="na">mesh_pad</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="na">gl_pixel_perfect</span> <span class="kc">True</span>
+    <span class="na">shader</span> <span class="s2">"shaders.adjust_text"</span>
+</pre></div>
+</div>
+<p>上記はそのシェーダーに渡されるテクスチャに、そのテキストのすべてのピクセルを含むことを保証します。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-shader">
+<span class="sig-name descname"><span class="pre">shader</span></span><a class="headerlink" href="#transform-property-shader" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None、str、または str のリスト</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None またはこのレンダーを通して到達するモデル、 ( モデルが作成されるなら ) このレンダーに適用されるシェーダーパーツ名、シェーダーパーツ名のリストです。</p>
+</dd></dl>
+
+<dl class="std transform-property">
+<dt class="sig sig-object std" id="transform-property-blend">
+<span class="sig-name descname"><span class="pre">blend</span></span><a class="headerlink" href="#transform-property-blend" title="Link to this definition"> link</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>None または str</p>
+</dd>
+<dt class="field-even">Default<span class="colon">:</span></dt>
+<dd class="field-even"><p>None</p>
+</dd>
+</dl>
+<p>None または文字列です。この文字列が <a class="reference internal" href="#var-config.gl_blend_func"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.gl_blend_func</span></code></a> で検索され、gl_blend_func プロパティーの値を取得します。ブレンドモードの変更に使用されます。</p>
+<p>サポートしているデフォルトのブレンドモードは "normal", "add", "multiply", "min", and "max" です(それぞれ通常、加算、乗算、比較(暗), 比較(明) の合成モードに相当します)。</p>
+</dd></dl>
+
+<p>加えて、 u_renpy でない u_ で始まる uniform は Transform プロパティーとして利用できます。 GL プロパティー は gl_ で始めると Transformプロパティとして利用できるようになります。例えば color_mask プロパティは gl_color_mask として利用可能です。</p>
+</section>
+<section id="blend-functions">
+<h2>Blend 関数<a class="headerlink" href="#blend-functions" title="Link to this heading"> link</a></h2>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.gl_blend_func">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.gl_blend_func</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span><a class="headerlink" href="#var-config.gl_blend_func" title="Link to this definition"> link</a></dt>
+<dd><p>ブレンドモード名をブレンド関数に対応付ける辞書です。ブレンドモードは、後述する <a class="reference internal" href="#gl-blend-func"><span class="std std-ref">gl_blend_func</span></a> プロパティーに提供されます。</p>
+</dd></dl>
+
+<p>デフォルトのブレンドモードです</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE_MINUS_SRC_ALPHA</span><span class="p">,</span> <span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE_MINUS_SRC_ALPHA</span><span class="p">)</span>
+<span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"add"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ZERO</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">)</span>
+<span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"multiply"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_DST_COLOR</span><span class="p">,</span> <span class="n">GL_ONE_MINUS_SRC_ALPHA</span><span class="p">,</span> <span class="n">GL_FUNC_ADD</span><span class="p">,</span> <span class="n">GL_ZERO</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">)</span>
+<span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"min"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_MIN</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_MIN</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">)</span>
+<span class="na">gl_blend_func</span><span class="p">[</span><span class="s2">"max"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GL_MAX</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_MAX</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Ren'Py は乗算済みアルファを使用しているため、ピクセルが不透明でない場合、これらの一部の結果は直感に反する可能性があります。GPU では、色 (r, g, b, a) は (r * a, g * a, b * a, a) として表され、ブレンド関数はこれらの事前に乗算された色を使用します。描画されるものが完全に不透明でない場合、ペイントソフトでのこれらのブレンドモードからものとこれは異なる結果になる場合があります。</p>
+</section>
+<section id="float-sample-and-vector-uniforms">
+<span id="model-uniforms"></span><h2>Float, Sample, Vector Uniform<a class="headerlink" href="#float-sample-and-vector-uniforms" title="Link to this heading"> link</a></h2>
+<p>次の uniform はすべてのモデルで利用可能です。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">u_model_size</span></code></dt><dd><p>Ren'Py に渡すモデルの幅と高さです。これはサイズのある 2D model に対してのみ有効であり、3d model では (0, 0) です。</p>
+</dd>
+</dl>
+<dl class="simple" id="u-lod-bias">
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_lod_bias</span></code></dt><dd><p>テクスチャ参照に適用される詳細バイアスのレベルです。これは Transform で設定されるかもしれません。デフォルト値は <a class="reference internal" href="config.html#var-config.gl_lod_bias"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.gl_lod_bias</span></code></a> から取得され、デフォルトでは -0.5 です。この値は Ren'Py が常に次の大きなレベルを選択して、それをスケールダウンするようにバイアスをかけます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">u_time</span></code></dt><dd><p>そのフレームの時間です。エポックは未定義なので秒ごとに増える数値として扱うとよいです。この時間は 86400 の剰余なので、一日ごとに 0.0 にリセットされます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec4</span> <span class="pre">u_random</span></code></dt><dd><p>フレームごとに (非常に高い確率で) 異なる 0.0 から 1.0 の間の 4 つの乱数です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec4</span> <span class="pre">u_viewport</span></code></dt><dd><p>これは現在内部に描画が行われている viewport を指定します。 u_viewport.xy は ウィンドウの左下隅を基準にした viewport の左下隅の座標です。 u_viewport.pq はその viewport の幅と高さを表します。</p>
+</dd>
+</dl>
+<p><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">u_virtual_size</span></code></p>
+<blockquote>
+<div><p>これはゲームの仮想サイズです (<a class="reference internal" href="config.html#var-config.screen_width"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.screen_width</span></code></a>, <a class="reference internal" href="config.html#var-config.screen_height"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.screen_height</span></code></a>) 。これを使用して、gl_Position 座標から仮想座標に変換使用できます。 :</p>
+<div class="highlight-glsl notranslate"><div class="highlight"><pre><span></span><span class="n">v_position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u_virtual_size</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="kt">vec2</span><span class="p">(</span><span class="nb">gl_Position</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">.5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">.5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="nb">gl_Position</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">.5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">u_drawable_size</span></code></dt><dd><p>ウィンドウの描画可能領域のサイズです。ゲーム実行時の解像度でのピクセル数になります。例えば 1280x720 のゲームが 1980x1080 にスケーリングされていれば、これは (1920, 1080) になります。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">sampler2D</span> <span class="pre">tex0</span></code>, <code class="docutils literal notranslate"><span class="pre">sampler2D</span> <span class="pre">tex1</span></code>, <code class="docutils literal notranslate"><span class="pre">sampler2D</span> <span class="pre">tex2</span></code></dt><dd><p>テクスチャが利用可能なら、対応するサンプラーがこの変数に格納されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">res0</span></code>, <code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">res1</span></code>, <code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">res2</span></code></dt><dd><p>テクスチャが利用可能なら、そのテクスチャのサイズがこれらの変数に格納されます。テクスチャがディスクから読み込まれたときはこれは画像ファイルのサイズで、テクスチャにレンダリングされた後はレンダリングされたテクスチャ上で描画されるピクセルの数です。</p>
+</dd>
+</dl>
+<p>加えて、 sampler uniform が利用可能なら、 <code class="docutils literal notranslate"><span class="pre">__res</span></code> を接尾辞に加えると、下層のテクスチャーサイズを含む vec2 が所得できます。例えば <code class="docutils literal notranslate"><span class="pre">u_markup__res</span></code> は <code class="docutils literal notranslate"><span class="pre">u_markup</span></code> テクスチャーのサイズを与えます。</p>
+<p>vec4 uniform が利用可能なら、 <code class="docutils literal notranslate"><span class="pre">__premul</span></code> を接尾辞に加えると、下層の乗算済みの色を含む vec4 が所得できます。例えば <code class="docutils literal notranslate"><span class="pre">u_color_premul</span></code> は RGB チャンネルのアルファチャンネルで乗算済みの色を与えます。</p>
+</section>
+<section id="matrix-uniforms">
+<h2>Matrix Uniform<a class="headerlink" href="#matrix-uniforms" title="Link to this heading"> link</a></h2>
+<p>以下の uniform はすべてのモデルに用意されています。これは、モデルのレンダリングに <a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a> プロパティーを指定された 1 つの transform のみが使用されることを前提としています。<a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a> を持つ複数の transform が使用されている場合、 perspective が設定されている最も内側の transform が world 空間と view 空間を定義します。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_projection</span></code></dt><dd><p>これは、 view 空間から OpenGL viewport に座標を変換するマトリックスです。これは Ren'Py によって送信され、 <a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a> プロパティーを指定された transform によってそのプロパティのー効果をカプセル化するために更新されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_view</span></code></dt><dd><p>これは、 world 空間から view 空間に頂点座標を変換するマトリックスです。これはデフォルトでは単位行列に設定されていますが、 <a class="reference internal" href="3dstage.html#transform-property-perspective"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">perspective</span></code></a> プロパティーを指定された transform によって設定でき、その場合は配置、回転、スケーリングの効果がこのマトリックスにカプセル化されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_model</span></code></dt><dd><p>これは、 model 空間から world 空間に頂点座標を変換するマトリックスです。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_projectionview</span></code></dt><dd><p>このマトリックスには <code class="docutils literal notranslate"><span class="pre">u_projection</span> <span class="pre">*</span> <span class="pre">u_view</span></code> が含まれています。これは、GPU に送信する必要がある uniform の数と、シェーダーで実行する必要がある作業の量を最小限に抑えるために存在します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">mat4</span> <span class="pre">u_transform</span></code></dt><dd><p>これは <code class="docutils literal notranslate"><span class="pre">u_projectionview</span> <span class="pre">*</span> <span class="pre">u_model</span></code> と同じです。これは、頂点座標を直接 OpenGL viewport に変換するマトリックスです。これは、GPU に送信する必要がある uniform の数とシェーダーで実行する必要がある作業の量を最小限に抑える、および古いバージョンの Ren'Py との互換性のために存在します。</p>
+</dd>
+</dl>
+<p>これらの方法に加えて、Ren'Py はマトリックスに接尾辞が追加されたときに特定の関数によりマトリックスを合成できます</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">__inverse</span></code></dt><dd><p>マトリックスに追加すると、その行列の逆行列が返されます。例えば、 <code class="docutils literal notranslate"><span class="pre">u_projection_inverse</span></code> は逆 projection 行列です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">__transpose</span></code></dt><dd><p>マトリックスに追加すると、その行列の転置行列が返されます。例えば、 <code class="docutils literal notranslate"><span class="pre">u_view_transpose</span></code> は view 行列の転置です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">__inverse_transpose</span></code></dt><dd><p>マトリックスに追加すると、その行列の転置の逆行列が返されます。たとえば、 <code class="docutils literal notranslate"><span class="pre">u_model_inversetranspose</span></code> はモデル行列の転置の逆行列です。これは法線を変換する場合に便利です。</p>
+</dd>
+</dl>
+</section>
+<section id="attributes">
+<h2>Attribute<a class="headerlink" href="#attributes" title="Link to this heading"> link</a></h2>
+<p>次の attribute は、すべてのモデルで使用できます。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec4</span> <span class="pre">a_position</span></code></dt><dd><p>レンダリングされる頂点の位置です。これは、テクスチャの左上隅を基準とした仮想ピクセル単位です。</p>
+</dd>
+</dl>
+<p>テクスチャが利用可能なら、次の attribute も使用可能です :</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec2</span> <span class="pre">a_tex_coord</span></code></dt><dd><p>この頂点を投影するテクスチャ内部の座標です。</p>
+</dd>
+</dl>
+<p>テクスチャが利用可能なら、次の attribute も使用可能です :</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec3</span> <span class="pre">a_normal</span></code></dt><dd><p>レンダリングされた頂点の位置</p>
+</dd>
+</dl>
+<p>テクスチャが利用可能なら、次の attribute も使用可能です :</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">vec3</span> <span class="pre">a_tangent</span></code></dt><dd><p>レンダリングされた頂点のタンジェント</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">vec3</span> <span class="pre">a_bitangent</span></code></dt><dd><p>レンダリングされたbitangent の位置</p>
+</dd>
+</dl>
+</section>
+<section id="gl-properties">
+<span id="id1"></span><h2>GL プロパティー<a class="headerlink" href="#gl-properties" title="Link to this heading"> link</a></h2>
+<p>GLプロパティーは、OpenGLやモデルベースのレンダラのグローバルな状態を変更します。これらのプロパティは Transform や <code class="xref py py-func docutils literal notranslate"><span class="pre">Render.add_property()</span></code> 関数で使用できます。</p>
+<dl id="gl-blend-func">
+<dt><code class="docutils literal notranslate"><span class="pre">gl_blend_func</span></code></dt><dd><p>あればこれは6要素のタプルが期待され、すでに描画されているピクセルと描画するピクセルを合成する方程式と、その方程式のパラメータを設定するために使用されます。</p>
+<p>具体的にはこれは (<cite>rgb_equation</cite>, <cite>src_rgb</cite>, <cite>dst_rgb</cite>, <cite>alpha_equation</cite>, <cite>src_alpha</cite>, <cite>dst_alpha</cite>) です。これらは次の呼び出しで使用されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">glBlendEquationSeparate</span><span class="p">(</span><span class="n">rgb_equation</span><span class="p">,</span> <span class="n">alpha_equation</span><span class="p">)</span>
+<span class="n">glBlendFuncSeparate</span><span class="p">(</span><span class="n">src_rgb</span><span class="p">,</span> <span class="n">dst_rgb</span><span class="p">,</span> <span class="n">src_alpha</span><span class="p">,</span> <span class="n">dst_alpha</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これらの関数が何をしているかは OpenGLのドキュメントを参照してください。OpenGL 定数は renpy.uguu からインポートできます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">renpy.uguu</span> <span class="kn">import</span> <span class="n">GL_ONE</span><span class="p">,</span> <span class="n">GL_ONE_MINUS_SRC_ALPHA</span>
+</pre></div>
+</div>
+<p>一般的に <a class="reference internal" href="#transform-property-blend"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">blend</span></code></a> transform プロパティーがこれを使用する簡単な方法です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_color_mask</span></code></dt><dd><p>これには、ピクセルの4つのチャンネル（赤、緑、青、アルファ）に対応する真偽値の4タプルが期待されます。あるチャンネルが True であれば、描画処理でそのピクセルに書き込みます。そうでなければ、描画は行われません。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_cull_face</span></code></dt><dd><p>None でなければ、カメラから遠ざかっている三角形を削除するプロセスである face culling が有効になります。これを行うには、どちらの面が表面で、どちらが裏面であるかを知る必要があります。表面は、頂点の windling order (巻き上げ順)で決定され、これは "cw" (時計回り) または "ccw" (反時計回り) のいずれかです。値は Ren'Py の座標系 (+Y が下) で使用され、OpenGL 座標系とは逆です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_depth</span></code></dt><dd><p>True の場合、 深度バッファをクリアし、この Displayable とこの Displayable の子に対して z バッファ法でのレンダリングを有効にします。</p>
+<p>透明なピクセルであっても、任意のピクセルを描画すると、深度バッファが更新されることに注意してください。そのため透明度のある画像に使用すると、予期せぬ問題が発生する可能性があります( 別の方法として <code class="docutils literal notranslate"><span class="pre">show</span></code> ステートメントの <code class="docutils literal notranslate"><span class="pre">zorder</span></code> や <code class="docutils literal notranslate"><span class="pre">behind</span></code> 節を検討してください)。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_pixel_perfect</span></code></dt><dd><p>True のとき、Ren'Py はメッシュの最初の頂点が画面上のピクセルと一致するように移動します。これは主にテキストと組み合わせて、テキストがシャープに保たれるようにするために使用されます。</p>
+</dd>
+</dl>
+<p>次のプロパティーは、 <a class="reference internal" href="#transform-property-mesh"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">mesh</span></code></a> が設定された Transform または <a class="reference internal" href="#Model" title="Model"><code class="xref py py-func docutils literal notranslate"><span class="pre">Model()</span></code></a> によってテクスチャが作成されるときのみ、プロパティメソッドに渡され効果を持ちます。</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_drawable_resolution</span></code></dt><dd><p>True または設定されていない場合、テクスチャーはウィンドウがゲームを表示しているのと同じ解像度でレンダリングされます。 False ならその Displayable の仮想解像度でレンダリングされます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_anisotropic</span></code></dt><dd><p>与えられた場合、これはメッシュに渡されるテクスチャが異方性で作成されてるかどうかを判断します。異方性とは、テクスチャーが X と Y で異なる量だけズームされたときに、複数のテクセル（テクスチャピクセル）がサンプリングされる機能です。</p>
+<p>これはデフォルトでは True です。 Ren'Py は Pixellate のような特定のエフェクトのためにこれを False に設定します。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_mipmap</span></code></dt><dd><p>与えられた場合、これはメッシュに渡されるテクスチャがミップマップで作成されるかどうかを決定します。デフォルトは True です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">gl_texture_wrap</span></code></dt><dd><p>与えられた場合、これはメッシュに適用されるテクスチャがどのようにラップされるかを決定します。これには2要素のタプルが期待され、最初の要素は GL_TEXTURE_WRAP_S を、 2番目の要素は GL_TEXTURE_WRAP_T を設定するために用いられます。これらは通常、作成されたテクスチャの X 軸と Y 軸を表します。</p>
+<p>値は OpenGL に含まれ、 renpy.uguu からインポートされます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="kn">from</span> <span class="nn">renpy.uguu</span> <span class="kn">import</span> <span class="n">GL_CLAMP_TO_EDGE</span><span class="p">,</span> <span class="n">GL_MIRRORED_REPEAT</span><span class="p">,</span> <span class="n">GL_REPEAT</span>
+</pre></div>
+</div>
+<p>これは、特定のテクスチャ用にカスタマイズすることもできます。 <cite>gl_texture_wrap_tex0</cite> は最初のテクスチャをコントロールし、 <cite>gl_texture_wrap_tex1</cite> は2番目のテクスチャを、 <cite>gl_texture_wrap_tex2</cite> は3番目、 <cite>gl_texture_wrap_tex3</cite> は4番目のテクスチャを制御します。Transforms ではこの4つのみが利用可能ですが Render.add_property には "texture_wrap_tex4" や "texture_wrap_myuniform" も渡せます。</p>
+</dd>
+</dl>
+</section>
+<section id="gltfmodel-displayable">
+<h2>GLTF モデル Displayable<a class="headerlink" href="#gltfmodel-displayable" title="Link to this heading"> link</a></h2>
+<p>GLTFModel displayble により、 GLTF ファイル形式の 3D モデルをロードできます。これは、他のプログラムで作成した 3D モデルがあり、Ren'Py で表示したい場合に使用すべきものです。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="GLTFModel">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">GLTFModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">tuple[str]'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tangents</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoom</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'float'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">report</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'bool'</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#GLTFModel" title="Link to this definition"> link</a></dt>
+<dd><p>GLTF 形式で 3D モデルを 読み込む displayable です。この形式は多くの 3D ツールでサポートされています。Ren'Py は <a class="reference external" href="https://github.com/assimp/assimp">Open Asset Importer (assimp) ライブラリ</a> を使用して GLTF モデルを読み込みます。</p>
+<p>Ren'Py の 2D レイアウトシステムの目的上、GLTFModel の幅と高さはゼロです。デフォルトでは、モデルはそれを含むファイルにあるサイズでロードされます。必要に応じて、　<cite>zoom</cite> を使用して拡大縮小できます。</p>
+<p>複数のモデルを使用している場合は、深度テストを有効にするために、カメラに <code class="docutils literal notranslate"><span class="pre">gl_depth</span> <span class="pre">True</span></code> プロパティーを指定する必要があります。Ren'Py は現在、モデルの間引きを実行していないため、完全にレンダリングできるほど単純なモデルの使用が重要です。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>表示するモデルのファイル名</p>
+</dd>
+<dt><cite>shader</cite></dt><dd><p>使用するシェーダーの名前の文字列または文字列のタプルです。</p>
+</dd>
+<dt><cite>tangents</cite></dt><dd><p>True なら tangent がメッシュに含まれます。</p>
+</dd>
+<dt><cite>zoom</cite></dt><dd><p>モデルに適用される倍率係数です。多くのモデルは素直に -1 から 1 の範囲を使用するため、モデルを表示するためにこれを非常に大きくする必要がある場合があります。</p>
+</dd>
+<dt><cite>report</cite></dt><dd><p>True の場合、モデルのレポートがログに出力されます。これには、モデルが使用する uniform が含まれます。</p>
+</dd>
+</dl>
+<p>GLTF 形式で 3D モデルを 読み込む displayable です。この形式は多くの 3D ツールでサポートされています。Ren'Py は <a class="reference external" href="https://github.com/assimp/assimp">Open Asset Importer (assimp) ライブラリ</a> を使用して GLTF モデルを読み込みます。</p>
+<p>Ren'Py の 2D レイアウトシステムの目的上、GLTFModel の幅と高さはゼロです。デフォルトでは、モデルはそれを含むファイルにあるサイズでロードされます。必要に応じて、　<cite>zoom</cite> を使用して拡大縮小できます。</p>
+<p>複数のモデルを使用している場合は、深度テストを有効にするために、カメラに <code class="docutils literal notranslate"><span class="pre">gl_depth</span> <span class="pre">True</span></code> プロパティーを指定する必要があります。Ren'Py は現在、モデルの間引きを実行していないため、完全にレンダリングできるほど単純なモデルの使用が重要です。</p>
+<dl class="simple">
+<dt><cite>filename</cite></dt><dd><p>表示するモデルのファイル名</p>
+</dd>
+<dt><cite>shader</cite></dt><dd><p>使用するシェーダーの名前の文字列または文字列のタプルです。</p>
+</dd>
+<dt><cite>tangents</cite></dt><dd><p>True なら tangent がメッシュに含まれます。</p>
+</dd>
+<dt><cite>zoom</cite></dt><dd><p>モデルに適用される倍率係数です。多くのモデルは素直に -1 から 1 の範囲を使用するため、モデルを表示するためにこれを非常に大きくする必要がある場合があります。</p>
+</dd>
+<dt><cite>report</cite></dt><dd><p>True の場合、モデルのレポートがログに出力されます。これには、モデルが使用する uniform が含まれます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p>注意点がいくつかあります :</p>
+<ul class="simple">
+<li><p>一部のモデルは非常に小さく、100倍または1000倍にズームする必要があります。</p></li>
+<li><p>各モデルによって生成される uniform が異なる可能性があります。</p></li>
+</ul>
+<p>report=True で GLTF モデルを作成し、log.txt を見てサイズと何が利用可能かの確認をお勧めします。その後、モデルをスケーリングし、適切なシェーダーを作成できます。</p>
+<section id="limitations">
+<h3>制限<a class="headerlink" href="#limitations" title="Link to this heading"> link</a></h3>
+<p>GLTFModel には現在デフォルトのシェーダーが含まれていないため、シェーダーを定義して含める必要があります。以下は、GLTFModel で使用できるシェーダーの 1 つです</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="n">renpy</span><span class="o">.</span><span class="n">register_shader</span><span class="p">(</span><span class="s2">"example.lighting"</span><span class="p">,</span> <span class="n">variables</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        uniform mat4 u_model__inverse_transpose;</span>
+<span class="s2">        uniform vec4 u_color_diffuse;</span>
+<span class="s2">        uniform vec4 u_color_specular;</span>
+<span class="s2">        uniform sampler2D u_tex_diffuse;</span>
+
+<span class="s2">        varying vec3 v_normal;</span>
+<span class="s2">        varying vec2 v_tex_coord;</span>
+
+<span class="s2">        attribute vec3 a_normal;</span>
+<span class="s2">        attribute vec2 a_tex_coord;</span>
+<span class="s2">"""</span><span class="p">,</span> <span class="n">vertex_201</span><span class="o">=</span><span class="s2">"""</span>
+<span class="s2">        v_normal = (u_model__inverse_transpose * vec4(a_normal, 1.0)).xyz;</span>
+<span class="s2">        v_tex_coord = a_tex_coord;</span>
+<span class="s2">"""</span><span class="p">,</span> <span class="n">fragment_201</span><span class="o">=</span><span class="s2">"""</span>
+
+<span class="s2">        // The direction of the light.</span>
+<span class="s2">        vec3 lightDir = normalize(vec3(0.0, -1000.0, 1000.0));</span>
+
+<span class="s2">        vec3 normal = normalize(v_normal);</span>
+
+<span class="s2">        float lambertian = max(dot(normal, lightDir), 0.0);</span>
+<span class="s2">        vec4 diffuse_color = texture2D(u_tex_diffuse, v_tex_coord.xy);</span>
+<span class="s2">        diffuse_color *= vec4(lambertian * u_color_diffuse.rgb * u_color_diffuse.a, u_color_diffuse.a);</span>
+
+<span class="s2">        vec3 viewDir = normalize(vec3(0.0, 0.0, -1.0));</span>
+<span class="s2">        vec3 halfDir = normalize(lightDir + viewDir);</span>
+<span class="s2">        float specular = pow(max(dot(normal, halfDir), 0.0), 4.0);</span>
+
+<span class="s2">        vec4 specular_color = vec4(u_color_specular.rgb * u_color_specular.a * specular, u_color_specular.a * specular);</span>
+
+<span class="s2">        gl_FragColor = diffuse_color + specular_color;</span>
+
+<span class="s2">        if (gl_FragColor.a &lt; 0.9) {</span>
+<span class="s2">            discard;</span>
+<span class="s2">        }</span>
+<span class="s2">"""</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>これは、単一の光源に基づいてモデルに拡散照明と反射光を適用する非常に単純なシェーダーであり、より優れたシェーダーが作成されるまでの実験を目的としています。</p>
+<p>GLTFModel は透明なサーフェスをうまくサポートしていません。上記の discard コマンドは透過性をエミュレートしますが、順序が少し間違っており、誤りが発生する可能性があります。</p>
+</section>
+</section>
+<section id="model-displayable">
+<h2>モデル Displayable<a class="headerlink" href="#model-displayable" title="Link to this heading"> link</a></h2>
+<p>モデル Displayable はモデルベースのレンダラーで使用するためのモデルを作成するのに役立ちます。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Model">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model" title="Link to this definition"> link</a></dt>
+<dd><p>これは Ren'Py にモデルベースのレンダラーで使用する 2D や 3D のモデルを作成させる Displayable であり、ここで指定したシェーダーを使用して単一の処理により、または囲んでいるTransform や Displayable によって選択されて描画されます。</p>
+<dl class="simple">
+<dt><cite>size</cite></dt><dd><p>None でなければ幅と高さのタプルで、そのモデルのサイズを指定するのに使用されます。指定されないと、そのモデルは与えられた領域のサイズになります。テクスチャへの fit パラメータがより優先されます。</p>
+</dd>
+</dl>
+<p>mesh メソッドが呼び出されない場合、少なくとも1つのテクスチャを与えられれば Ren'Py がテクスチャをロードする方法に合わせて a_position と a_tex_coord を設定するメッシュが作成され、そうでなければ a_position のみを設定するメッシュが使用されます。</p>
+<p>このクラスのすべてのメソッドはそのメソッドが呼び出された Displayable を返すのでチェーン呼び出しが出来ます。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.child">
+<span class="sig-name descname"><span class="pre">child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">displayable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.child" title="Link to this definition"> link</a></dt>
+<dd><p>これは <cite>focus</cite> と <cite>main</cite> パラメーターが True に設定される他は texture メソッドと同じです。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.grid_mesh">
+<span class="sig-name descname"><span class="pre">grid_mesh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.grid_mesh" title="Link to this definition"> link</a></dt>
+<dd><p>width x height の等間隔のポイントを持つグリッドで構成されるメッシュを作成し、各ポイントを垂直および水平方向の最も近いポイントに接続し、作成されたグリッド内の各長方形を三角形に分割します。</p>
+<dl class="simple">
+<dt><cite>width</cite>, <cite>height</cite></dt><dd><p>水平、垂直方法のポイント数で、少なくとも2以上の整数です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.property">
+<span class="sig-name descname"><span class="pre">property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.property" title="Link to this definition"> link</a></dt>
+<dd><p>gl プロパティーの値を設定します。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>GL プロパティーの名前を指定する文字列で、 "gl_" 接頭辞を含みます。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>gl プロパティーの値</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.shader">
+<span class="sig-name descname"><span class="pre">shader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shader</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.shader" title="Link to this definition"> link</a></dt>
+<dd><p>このモデルにシェーダーを追加します。</p>
+<dl class="simple">
+<dt><cite>shader</cite></dt><dd><p>このモデルで使用するシェーダーの名前の文字列です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.texture">
+<span class="sig-name descname"><span class="pre">texture</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">displayable</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">focus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">texture_wrap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.texture" title="Link to this definition"> link</a></dt>
+<dd><p>指定の Displayable をレンダリングしてこのモデルにテクスチャを追加します。追加される最初のテクスチャは <code class="docutils literal notranslate"><span class="pre">tex0</span></code> で、 2つ目は <code class="docutils literal notranslate"><span class="pre">tex1</span></code> と続きます。</p>
+<dl class="simple">
+<dt><cite>focus</cite></dt><dd><p>True なら、フォーカスイベントがその Displayable に渡されます。ここではそのモデルに対する相対座標がその Displayable に帯する相対座標と 1:1 で対応すると想定しています。</p>
+</dd>
+<dt><cite>main</cite></dt><dd><p>True なら、これは Displayable インスペクターに検知されるこの Displayable のメインの子としてマークされます。</p>
+</dd>
+<dt><cite>fit</cite></dt><dd><p>True なら、モデルにはその Displayable のサイズが指定されます。これは1つのテクスチャに対してのみ True でしょう。</p>
+</dd>
+<dt><cite>texture_wrap</cite></dt><dd><p>None またはこのテクスチャに適用される <a class="reference internal" href="#gl-properties"><span class="std std-ref">gl_texture wrap GL プロパティー</span></a> です。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.uniform">
+<span class="sig-name descname"><span class="pre">uniform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.uniform" title="Link to this definition"> link</a></dt>
+<dd><p>シェーダーに渡される uniform の値を設定します。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>uniform の名前の文字列で、 "u_" を接頭辞に持ちます。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>uniform の値です。浮動小数、浮動小数の2, 3, 4要素のタプルまたはマトリックスです。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<section id="model-displayable-examples">
+<h3>モデル Displayable 例<a class="headerlink" href="#model-displayable-examples" title="Link to this heading"> link</a></h3>
+<p>このモデル Displayable は、ATL transform と組み込みのシェーダを組み合わせてディゾルブ transform 作成に使用できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">dt</span><span class="p">(</span><span class="na">delay</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">old_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="na">delay</span> <span class="na">delay</span>
+    <span class="n">Model</span><span class="p">()</span><span class="o">.</span><span class="n">texture</span><span class="p">(</span><span class="n">old_widget</span><span class="p">)</span><span class="o">.</span><span class="na">child</span><span class="p">(</span><span class="n">new_widget</span><span class="p">)</span>
+    <span class="na">shader</span> <span class="p">[</span> <span class="s1">'renpy.dissolve'</span> <span class="p">]</span>
+
+    <span class="n">u_renpy_dissolve</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="na">delay</span> <span class="n">u_renpy_dissolve</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>モデル Displayable を Displayable の子に使用すると 2つ共が Ren'Py 内にモデルを作成するので、 <a class="reference internal" href="#transform-property-mesh"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">mesh</span></code></a> と互換性がなくなります。</p>
+</section>
+</section>
+<section id="animated-shaders">
+<h2>アニメーションシェーダー<a class="headerlink" href="#animated-shaders" title="Link to this heading"> link</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">u_time</span></code> に依存してアニメーションするシェーダーを使用するとき、画面のすべてのシェーダーが表示されるすべてのフレームで実行されてさえ、 Ren'Py が一定の FPS では動作せず、再描画する displayable がなければ、5 FPS の最小フレームレートに落ち込むことに気をつけてください。</p>
+<p>ATL transform でアニメーションシェーダーを使用するとき、このことがシェーダーにカクツキを起こさせたり、使用している transform が他に再描画を起こさせない場合、画面の他のオブジェクトがアニメーションする間だけ正常にアニメーションさせたりするかもしれません。この場合は空の ATL ループを加えて再描画の実行を強制できます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">fancy_shader</span><span class="p">:</span>
+    <span class="na">shader</span> <span class="s1">'my_fancy_shader'</span>
+    <span class="k">pause</span> <span class="mi">0</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pause</span> <span class="pre">0</span></code> はそのフレームを可能な限り早く繰り返します。 <code class="docutils literal notranslate"><span class="pre">pause</span></code> に <code class="docutils literal notranslate"><span class="pre">pause</span> <span class="pre">1.0/30</span></code> のような異なる値を設定して、最終フレームレートの指定もできます。</p>
+</section>
+<section id="shader-parts">
+<h2>シェーダー パーツ<a class="headerlink" href="#shader-parts" title="Link to this heading"> link</a></h2>
+<p>Ren'Py が使うシェーダーパーツの一覧は <a class="reference internal" href="shader_parts.html"><span class="doc">デフォルトのシェーダーパーツ</span></a> を参照してください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="matrix.html" class="btn btn-neutral float-left" title="Matrix" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="other.html" class="btn btn-neutral float-right" title="その他の関数と変数" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

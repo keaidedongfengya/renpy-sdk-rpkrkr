@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>氣泡式台詞 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/bubble.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="文本輸入" href="input.html">
+    <link rel="prev" title="NVL模式教學" href="nvl_mode.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">氣泡式台詞</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#retained-bubbles">保留氣泡</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#tips">小建議</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bubble-configuration-variables">配置項</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#bubble">bubble界面</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#adding-bubble-support-to-a-game">在遊戲中添加氣泡式對話</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../bubble.html">English</a> <a lang="zh-CN" href="../zh-CN/bubble.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/bubble.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">氣泡式台詞</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/bubble.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../bubble.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="speech-bubbles">
+<span id="id1"></span><h1>氣泡式台詞<a class="headerlink" href="#speech-bubbles" title="Link to this heading"></a></h1>
+<p>Ren’Py支持將對話以氣泡式台詞形式顯示。氣泡式台詞可以使用互動式設計，指定在界面上顯示的位置。
+該功能可以是ADV模式遊戲下文本框或NVL模式下全螢幕對話框之外，一種新的對話表現形式。</p>
+<p>To use speech bubbles your game, you’ll have to define Characters with
+an image tag, a kind of <code class="docutils literal notranslate"><span class="pre">bubble</span></code>. For example,
+如果要在遊戲中使用氣泡式台詞，需要在定義角色對象是將類似改為 <code class="docutils literal notranslate"><span class="pre">bubble</span></code>。比如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">bubble</span><span class="p">)</span> <span class="c1"># 艾琳</span>
+<span class="k">define</span> <span class="n">l</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"lucy"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">bubble</span><span class="p">)</span>   <span class="c1"># 露西</span>
+</pre></div>
+</div>
+<p>可以把說話角色的名字顯示出來。不過一般說話角色會用氣泡的小尾巴來指示，所以就省略角色名了。</p>
+<p>定義角色後可以按照正常流程編寫角色對話內容。</p>
+<p>如果要修改氣泡位置，可以按shift+B，顯示氣泡式對話編輯器。
+每個啟用對話框的角色，都會在編輯器中有兩個按鈕。</p>
+<p>點擊area按鈕進入氣泡區域編輯模式。此時在螢幕內點擊滑鼠並拖拽後可以指定一個區域，鬆開滑鼠後氣泡就會顯示在該區域內。</p>
+<p>點擊properties按鈕可以選擇氣泡式對話樣式。預設的樣式主要控制氣泡尾部的位置和朝向。</p>
+<p>一旦修改了絕對某個角色(或具有相同圖像標籤的一組角色)的氣泡區域或特性後，對應特性將一直生效，除非再次修改或遇到下一個scene語句。</p>
+<p>當前對話那行台詞的氣泡設置區域或特性時，對應的台詞會高亮顯示。如果台詞文本的樣式繼承自dialogue或默認樣式，按鈕顏色會被調暗。
+滑鼠右鍵點擊按鈕會阻止當前那行台詞應用區域或特性的值。</p>
+<section id="retained-bubbles">
+<span id="id2"></span><h2>保留氣泡<a class="headerlink" href="#retained-bubbles" title="Link to this heading"></a></h2>
+<p>Ren’Py支持一種模式，可以讓氣泡在某些對話進行中保持存在。保留氣泡會挨個彈出，並在清理整個界面前始終顯示。
+若要啟用該模式，只需要將角色的 <cite>retain</cite> 特性設置為True：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">bubble</span><span class="p">,</span> <span class="n">retain</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>這樣設置後，氣泡會一直彈出。每個氣泡需要分別設置位置，讓氣泡間不會遮擋。
+在氣泡編輯器中，點擊“(clear retained bubbles)”按鈕可以將界面氣泡清空，只保留最後一個彈出的氣泡。</p>
+</section>
+<section id="tips">
+<span id="id3"></span><h2>小建議<a class="headerlink" href="#tips" title="Link to this heading"></a></h2>
+<p>氣泡式對話使用多語言系統相同的標識符，詳見 <a class="reference internal" href="translation.html#translation-tips"><span class="std std-ref">多語言支持貼士</span></a>。
+在下列情況下，對應的標識符會發生改變：</p>
+<ul class="simple">
+<li><p>該行台詞的文本修改。</p></li>
+<li><p>同一腳本標籤(label)下新增或刪除了同樣內容的一行台詞。</p></li>
+<li><p>該行台詞前新增或刪除了一個腳本標籤(label)，但新增或刪除帶有 <code class="docutils literal notranslate"><span class="pre">hide</span></code> 從句的腳本標籤並不會更改多語言標識符。</p></li>
+</ul>
+<p>如果創作者修改過某個場景的腳本，建議回看檢查以確保不會影響氣泡式對話的效果。</p>
+<p>修改 <a class="reference internal" href="#bubble-screen"><span class="std std-ref">bubble界面</span></a> 界面可以在對話時氣泡上應用各種變換效果。</p>
+<p id="bubble-ctc">指定Character對象中 <cite>ctc_position</cite> 參數的值，可以在bubble界面中添加CTC提示。
+同時還需要在bubble界面的結尾添加：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">showif</span> <span class="n">ctc</span><span class="p">:</span>
+    <span class="k">add</span> <span class="n">ctc</span>
+</pre></div>
+</div>
+<p>Character對象的定義樣例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span>
+    <span class="kc">None</span><span class="p">,</span>
+    <span class="k">image</span><span class="o">=</span><span class="s2">"eileen"</span><span class="p">,</span>
+    <span class="n">kind</span><span class="o">=</span><span class="n">bubble</span><span class="p">,</span>
+    <span class="n">ctc_position</span><span class="o">=</span><span class="s2">"screen-variable"</span><span class="p">,</span>
+    <span class="n">ctc</span><span class="o">=</span><span class="n">Transform</span><span class="p">(</span><span class="s2">"ctc_image.png"</span><span class="p">,</span> <span class="na">align</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>
+</pre></div>
+</div>
+</section>
+<section id="bubble-configuration-variables">
+<span id="id4"></span><h2>配置項<a class="headerlink" href="#bubble-configuration-variables" title="Link to this heading"></a></h2>
+<p>氣泡式對話系統的控制參數分布在 <code class="docutils literal notranslate"><span class="pre">bubble</span></code> 命名空間、<code class="docutils literal notranslate"><span class="pre">bubble</span></code> 界面定義和相關的樣式中。</p>
+<p><code class="docutils literal notranslate"><span class="pre">bubble</span></code> 命名空間包含下列配置項：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.area_property">
+<span class="sig-name descname"><span class="pre">bubble.area_property</span></span> <span class="pre">=</span> <span class="pre">"window_area"</span><a class="headerlink" href="#var-bubble.area_property" title="Link to this definition"></a></dt>
+<dd><p>該特性名指定的一塊區域，包含對話氣泡。該項可以使用相同的前綴應用於 <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 對象。默認情況下，該項的值是 <code class="docutils literal notranslate"><span class="pre">"window_area"</span></code>，表示區域由window可視組件的同名特性指定。
+該項的另一個可能的值是 <code class="docutils literal notranslate"><span class="pre">"show_area"</span></code>，表示由bubble界面的 <cite>area</cite> 參數指定氣泡區域。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.db_filename">
+<span class="sig-name descname"><span class="pre">bubble.db_filename</span></span> <span class="pre">=</span> <span class="pre">"bubble.json"</span><a class="headerlink" href="#var-bubble.db_filename" title="Link to this definition"></a></dt>
+<dd><p>資料庫文件，儲存在game目錄下，包含氣泡式對話配置資訊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.clear_retain_statements">
+<span class="sig-name descname"><span class="pre">bubble.clear_retain_statements</span></span> <span class="pre">=</span> <span class="pre">[</span> <span class="pre">"call</span> <span class="pre">screen",</span> <span class="pre">"menu",</span>  <span class="pre">"say",</span> <span class="pre">"say-centered",</span> <span class="pre">"say-nvl",</span> <span class="pre">"scene",</span> <span class="pre">]</span><a class="headerlink" href="#var-bubble.clear_retain_statements" title="Link to this definition"></a></dt>
+<dd><p>這是一個語句列表，列表中的語句會自動清除殘留的氣泡。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.cols">
+<span class="sig-name descname"><span class="pre">bubble.cols</span></span> <span class="pre">=</span> <span class="pre">24</span><a class="headerlink" href="#var-bubble.cols" title="Link to this definition"></a></dt>
+<dd><p>更改氣泡位置時，用於定位的位置和大小的橫向分割數，即列數。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.rows">
+<span class="sig-name descname"><span class="pre">bubble.rows</span></span> <span class="pre">=</span> <span class="pre">24</span><a class="headerlink" href="#var-bubble.rows" title="Link to this definition"></a></dt>
+<dd><p>更改氣泡位置時，用於定位的位置和大小的縱向分割數，即行數。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.default_area">
+<span class="sig-name descname"><span class="pre">bubble.default_area</span></span> <span class="pre">=</span> <span class="pre">(15,</span> <span class="pre">1,</span> <span class="pre">8,</span> <span class="pre">5)</span><a class="headerlink" href="#var-bubble.default_area" title="Link to this definition"></a></dt>
+<dd><p>台詞氣泡的默認區域。該值是一個(x, y, w, h)形式的元組，每個元素的單位都是坐標分割後的小方塊(cell)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.expand_area">
+<span class="sig-name descname"><span class="pre">bubble.expand_area</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span><a class="headerlink" href="#var-bubble.expand_area" title="Link to this definition"></a></dt>
+<dd><p>該項是一個(left, top, right, bottom)特性組合而成的字典。
+如果在對應集合中找到同名集合，則台詞氣泡會根據指定的數值向外擴展對應的像質數。</p>
+<p>這項設置會讓氣泡比拖拽選定的區域會更大一些。這樣設計的主要原因是，拖拽選擇的區域可以不用考慮台詞氣泡的尾部需要占據空間，
+以及台詞文本更不容易跑出氣泡範圍，尤其是樣式集合發生變化和氣泡尾部位置變動的情況。</p>
+<p>預設的擴展值配置為：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="n">expand_area</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"bottom_left"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>
+    <span class="s2">"bottom_right"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>
+    <span class="s2">"top_left"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="s2">"top_right"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.layer">
+<span class="sig-name descname"><span class="pre">bubble.layer</span></span> <span class="pre">=</span> <span class="pre">"screens"</span><a class="headerlink" href="#var-bubble.layer" title="Link to this definition"></a></dt>
+<dd><p>非長期保留的氣泡框顯示的圖層。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.properties">
+<span class="sig-name descname"><span class="pre">bubble.properties</span></span> <span class="pre">=</span> <span class="pre">{</span> <span class="pre">...</span> <span class="pre">}</span><a class="headerlink" href="#var-bubble.properties" title="Link to this definition"></a></dt>
+<dd><p>這些特性(property)與氣泡區域無關，可用於訂製台詞氣泡的樣式。
+該配置項可以將一個特性名稱的集合映射到一個樣式和值的字典。
+字典中的特性值會覆蓋角色對象中原本的值，並最終應用和展現在 <code class="docutils literal notranslate"><span class="pre">bubble</span></code> 界面中。</p>
+<p>該配置項中關於前綴的用法與 <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> 相同。
+以 <code class="docutils literal notranslate"><span class="pre">window_</span></code> 作為前綴的樣式將去掉這個前綴後傳入bubble界面中id為“window”的可視組件，即氣泡的本體。
+以 <code class="docutils literal notranslate"><span class="pre">what_</span></code> 作為前綴的樣式將去掉這個前綴後傳入bubble界面中id為“what”的可視組件，即氣泡上的文字。
+以 <code class="docutils literal notranslate"><span class="pre">who_</span></code> 作為前綴的樣式也類似，會傳給角色名稱。
+以 <code class="docutils literal notranslate"><span class="pre">show_</span></code> 作為前綴的樣式會作為bubble界面的入參。</p>
+<p>創建新遊戲後，screens.rpy文件中會包含以下內容：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="k">frame</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"gui/bubble.png"</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">95</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="na">properties</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"bottom_left"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_bottom_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"bottom_right"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_bottom_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"top_left"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_top_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"top_right"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_top_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>變數bubble.frame只是為了使bubble.properties的定義更簡單一些。
+對應的4種氣泡樣式，值需要對圖片進行不同軸向的翻轉就能改變氣泡尾部的位置和朝向。
+padding留白空間也是為了留給氣泡尾部。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.properties_order">
+<span class="sig-name descname"><span class="pre">bubble.properties_order</span></span> <span class="pre">=</span> <span class="pre">[</span> <span class="pre">]</span><a class="headerlink" href="#var-bubble.properties_order" title="Link to this definition"></a></dt>
+<dd><p>一個特性集合的名稱的列表，會被氣泡式台詞編輯器順序循環遍歷。
+如果沒有指定某個樣式集合的名稱，其內部將會按拉丁字母順序遍歷以匹配對應特性。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.properties_callback">
+<span class="sig-name descname"><span class="pre">bubble.properties_callback</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-bubble.properties_callback" title="Link to this definition"></a></dt>
+<dd><p>若不是None，該項應是一個函數，入參為一個圖像標籤(image tag)，返回值是一個特性名稱列表或元組，
+以列表或元組中的順序，最終應用到對應圖像標籤上。
+該項的優先度高於 bubble.properties_order ，可以訂製角色台詞氣泡的各種樣式。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-bubble.retain_layer">
+<span class="sig-name descname"><span class="pre">bubble.retain_layer</span></span> <span class="pre">=</span> <span class="pre">"screens"</span><a class="headerlink" href="#var-bubble.retain_layer" title="Link to this definition"></a></dt>
+<dd><p>長期保留的氣泡框顯示的圖層。</p>
+</dd></dl>
+
+</section>
+<section id="bubble">
+<span id="bubble-screen"></span><h2>bubble界面<a class="headerlink" href="#bubble" title="Link to this heading"></a></h2>
+<p>默認的 <code class="docutils literal notranslate"><span class="pre">bubble</span></code> 界面可以在 <code class="docutils literal notranslate"><span class="pre">screens.rpy</span></code> 文件中找到。類似於默認的 <code class="docutils literal notranslate"><span class="pre">say</span></code> 界面：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">bubble</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+    <span class="na">style_prefix</span> <span class="s2">"bubble"</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="na">id</span> <span class="s2">"window"</span>
+
+        <span class="k">if</span> <span class="n">who</span> <span class="k">is</span> <span class="k">not</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="k">window</span><span class="p">:</span>
+                <span class="na">id</span> <span class="s2">"namebox"</span>
+                <span class="k">style</span> <span class="s2">"bubble_namebox"</span>
+
+                <span class="k">text</span> <span class="n">who</span><span class="p">:</span>
+                    <span class="na">id</span> <span class="s2">"who"</span>
+
+        <span class="k">text</span> <span class="n">what</span><span class="p">:</span>
+            <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+<p>從say界面分離出來後，bubble界面可以使用自己的樣式集，包括``bubble_window``、<code class="docutils literal notranslate"><span class="pre">bubble_what</span></code>、<code class="docutils literal notranslate"><span class="pre">bubble_namebox</span></code> 和 <code class="docutils literal notranslate"><span class="pre">bubble_who</span></code>。
+這些樣式都可以直接在 <a class="reference internal" href="#var-bubble.properties"><code class="xref std std-var docutils literal notranslate"><span class="pre">bubble.properties</span></code></a> 中訂製。</p>
+<p>If you’d like to apply effects to the speech bubble, you can do so by
+adding a transform to the bubble screen that accepts the show and hide
+transform events, like
+如果創作者想要在對話氣泡上添加點效果，可以bubble界面中添加變化，比如響應show和hide事件：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">bubble</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+    <span class="na">style_prefix</span> <span class="s2">"bubble"</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="na">id</span> <span class="s2">"window"</span>
+
+        <span class="k">at</span> <span class="k">transform</span><span class="p">:</span>
+            <span class="k">on</span> <span class="k">show</span><span class="p">:</span>
+                <span class="na">alpha</span> <span class="mf">0.0</span>
+                <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+
+            <span class="k">on</span> <span class="k">hide</span><span class="p">:</span>
+                <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+
+        <span class="k">if</span> <span class="n">who</span> <span class="k">is</span> <span class="k">not</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="k">window</span><span class="p">:</span>
+                <span class="na">id</span> <span class="s2">"namebox"</span>
+                <span class="k">style</span> <span class="s2">"bubble_namebox"</span>
+
+                <span class="k">text</span> <span class="n">who</span><span class="p">:</span>
+                    <span class="na">id</span> <span class="s2">"who"</span>
+
+        <span class="k">text</span> <span class="n">what</span><span class="p">:</span>
+            <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+</section>
+<section id="adding-bubble-support-to-a-game">
+<span id="id5"></span><h2>在遊戲中添加氣泡式對話<a class="headerlink" href="#adding-bubble-support-to-a-game" title="Link to this heading"></a></h2>
+<p>使用8.1版之前的Ren’Py創建的遊戲，預設的界面設置並不能使用台詞氣泡系統。
+需要做兩步工作才能使用台詞氣泡系統。</p>
+<p>第一步，下載下面兩個文件：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://raw.githubusercontent.com/renpy/renpy/master/gui/game/gui/bubble.png">https://raw.githubusercontent.com/renpy/renpy/master/gui/game/gui/bubble.png</a></p></li>
+<li><p><a class="reference external" href="https://raw.githubusercontent.com/renpy/renpy/master/gui/game/gui/thoughtbubble.png">https://raw.githubusercontent.com/renpy/renpy/master/gui/game/gui/thoughtbubble.png</a></p></li>
+</ul>
+<p>(譯者註：國內網路正常無法訪問以上兩個地址，請保存下面兩個圖片即可。)</p>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="_images/bubble.png"><img alt="_images/bubble.png" src="_images/bubble.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">bubble.png</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="_images/thoughtbubble.png"><img alt="_images/thoughtbubble.png" src="_images/thoughtbubble.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">thoughtbubble.png</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>將以上兩張圖片放置在 <code class="docutils literal notranslate"><span class="pre">game/gui</span></code> 目錄下。</p>
+<p>第二步，在screens.rpy文件結尾添加以下內容：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1">## 氣泡式對話界面 ######################################################################</span>
+<span class="c1">##</span>
+<span class="c1">## 氣泡式對話界面用於以對話氣泡的形式向玩家顯示對話。</span>
+<span class="c1">## 氣泡式對話界面的參數與 say 界面相同，必須創建一個 id 為 what 的可視組件，</span>
+<span class="c1">## 並且可以創建 id 為 namebox、who 和 window 的可視組件。</span>
+<span class="c1">##</span>
+<span class="c1">## https://www.renpy.cn/doc/bubble.html#bubble-screen</span>
+
+<span class="k">screen</span> <span class="n">bubble</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+    <span class="na">style_prefix</span> <span class="s2">"bubble"</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="na">id</span> <span class="s2">"window"</span>
+
+        <span class="k">if</span> <span class="n">who</span> <span class="k">is</span> <span class="k">not</span> <span class="kc">None</span><span class="p">:</span>
+
+            <span class="k">window</span><span class="p">:</span>
+                <span class="na">id</span> <span class="s2">"namebox"</span>
+                <span class="k">style</span> <span class="s2">"bubble_namebox"</span>
+
+                <span class="k">text</span> <span class="n">who</span><span class="p">:</span>
+                    <span class="na">id</span> <span class="s2">"who"</span>
+
+        <span class="k">text</span> <span class="n">what</span><span class="p">:</span>
+            <span class="na">id</span> <span class="s2">"what"</span>
+
+<span class="k">style</span> <span class="n">bubble_window</span> <span class="k">is</span> <span class="n">empty</span>
+<span class="k">style</span> <span class="n">bubble_namebox</span> <span class="k">is</span> <span class="n">empty</span>
+<span class="k">style</span> <span class="n">bubble_who</span> <span class="k">is</span> <span class="k">default</span>
+<span class="k">style</span> <span class="n">bubble_what</span> <span class="k">is</span> <span class="k">default</span>
+
+<span class="k">style</span> <span class="n">bubble_window</span><span class="p">:</span>
+    <span class="na">xpadding</span> <span class="mi">30</span>
+    <span class="na">top_padding</span> <span class="mi">5</span>
+    <span class="na">bottom_padding</span> <span class="mi">5</span>
+
+<span class="k">style</span> <span class="n">bubble_namebox</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.5</span>
+
+<span class="k">style</span> <span class="n">bubble_who</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.5</span>
+    <span class="na">textalign</span> <span class="mf">0.5</span>
+    <span class="na">color</span> <span class="s2">"#000"</span>
+
+<span class="k">style</span> <span class="n">bubble_what</span><span class="p">:</span>
+    <span class="na">align</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="na">text_align</span> <span class="mf">0.5</span>
+    <span class="na">layout</span> <span class="s2">"subtitle"</span>
+    <span class="na">color</span> <span class="s2">"#000"</span>
+
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="k">frame</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"gui/bubble.png"</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">95</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="n">thoughtframe</span> <span class="o">=</span> <span class="n">Frame</span><span class="p">(</span><span class="s2">"gui/thoughtbubble.png"</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">,</span> <span class="mi">55</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="na">properties</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"bottom_left"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_bottom_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"bottom_right"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_bottom_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"top_left"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_top_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"top_right"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">Transform</span><span class="p">(</span><span class="n">bubble</span><span class="o">.</span><span class="k">frame</span><span class="p">,</span> <span class="na">xzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="na">yzoom</span><span class="o">=-</span><span class="mi">1</span><span class="p">),</span>
+        <span class="s2">"window_top_padding"</span> <span class="p">:</span> <span class="mi">27</span><span class="p">,</span>
+    <span class="p">},</span>
+
+    <span class="s2">"thought"</span> <span class="p">:</span> <span class="p">{</span>
+        <span class="s2">"window_background"</span> <span class="p">:</span> <span class="n">bubble</span><span class="o">.</span><span class="n">thoughtframe</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">define</span> <span class="n">bubble</span><span class="o">.</span><span class="n">expand_area</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"bottom_left"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>
+    <span class="s2">"bottom_right"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">),</span>
+    <span class="s2">"top_left"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="s2">"top_right"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="s2">"thought"</span> <span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nvl_mode.html" class="btn btn-neutral float-left" title="NVL模式教學" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="input.html" class="btn btn-neutral float-right" title="文本輸入" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

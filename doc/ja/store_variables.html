@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store 変数 — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../store_variables.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="カスタムマウスカーソル" href="mouse.html">
+    <link rel="prev" title="Preference 変数" href="preferences.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../store_variables.html">English</a> <a lang="zh-CN" href="../zh-CN/store_variables.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/store_variables.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Store 変数</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/store_variables.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../store_variables.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="store-variables">
+<h1>Store 変数<a class="headerlink" href="#store-variables" title="Link to this heading"> link</a></h1>
+<p>Ren'Py はその機能を制御するいくつかの store 変数を持ちます。 store 変数はたぶん何度も変更されるでしょう。 store 変数はゲームが開始されてから変更されると、セーブシステムによりセーブロードされ、ロールバック時にもロールバックされます。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-adv">
+<span class="sig-name descname"><span class="pre">adv</span></span> <span class="pre">=</span> <span class="pre">Character(...)</span><a class="headerlink" href="#var-adv" title="Link to this definition"> link</a></dt>
+<dd><p>これは ADV モードのテンプレートキャラクターで、 <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> が呼び出されるとデフォルトで kind に使用されるキャラクターです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_autosave">
+<span class="sig-name descname"><span class="pre">_autosave</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-_autosave" title="Link to this definition"> link</a></dt>
+<dd><p>この変数を False に設定して自動保存を無効化します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_confirm_quit">
+<span class="sig-name descname"><span class="pre">_confirm_quit</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-_confirm_quit" title="Link to this definition"> link</a></dt>
+<dd><p>これはゲーム終了時に確認するかを決定します。スプラッシュスクリーン中は False に設定され、またメインメニューでは無視されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_constant">
+<span class="sig-name descname"><span class="pre">_constant</span></span><a class="headerlink" href="#var-_constant" title="Link to this definition"> link</a></dt>
+<dd><p>ある store で true に設定して、その store が定数であると示せます。 <a class="reference internal" href="python.html#constant-stores"><span class="std std-ref">定数 store</span></a> を参照してください。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-default_mouse">
+<span class="sig-name descname"><span class="pre">default_mouse</span></span><a class="headerlink" href="#var-default_mouse" title="Link to this definition"> link</a></dt>
+<dd><p>これはデフォルトでは未定義です。ゲーム開始時にこれと <a class="reference internal" href="config.html#var-config.mouse"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mouse</span></code></a> が設定されると、現在のカーソルがないまたはデフォルトであるときマウスカーソルを探すために使用されるキーとなります。これは <a class="reference internal" href="config.html#var-config.mouse"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.mouse</span></code></a> と <a class="reference internal" href="mouse.html#MouseDisplayable" title="MouseDisplayable"><code class="xref py py-func docutils literal notranslate"><span class="pre">MouseDisplayable()</span></code></a> に使用されます。</p>
+<p>詳細は <a class="reference internal" href="mouse.html"><span class="doc">カスタムマウスカーソル</span></a> を参照してください。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_dismiss_pause">
+<span class="sig-name descname"><span class="pre">_dismiss_pause</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-_dismiss_pause" title="Link to this definition"> link</a></dt>
+<dd><p>True ならパーズとトランジションを跳ばせます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_game_menu_screen">
+<span class="sig-name descname"><span class="pre">_game_menu_screen</span></span> <span class="pre">=</span> <span class="pre">"save"</span><a class="headerlink" href="#var-_game_menu_screen" title="Link to this definition"> link</a></dt>
+<dd><p>これは特定のスクリーンを選択せずにゲームメニューに入ったときに表示されるスクリーンです ( 例えば右クリック、エスケープ、 <a class="reference internal" href="screen_actions.html#ShowMenu" title="ShowMenu"><code class="xref py py-func docutils literal notranslate"><span class="pre">ShowMenu()</span></code></a> で引数が与えられなかった場合 )。 None を指定するとゲームメニューを開けなくなります。</p>
+<p>これはスプラッシュスクリーンの開始で None に設定され、スプラッシュスクリーンの終了で元の値に戻ります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_greedy_rollback">
+<span class="sig-name descname"><span class="pre">_greedy_rollback</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-_greedy_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>ゲームがロード後に greedy rollback を実行するかどうかを決定します。 greedy ロールバックは、ゲームのロードにおいてセーブ時のゲームのステートメントの直前ではなく、インタラクションをもつ最後のステートメントの直後にロールバックします。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_history">
+<span class="sig-name descname"><span class="pre">_history</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-_history" title="Link to this definition"> link</a></dt>
+<dd><p>True なら、 Ren'Py は行が表示されたときにダイアログの履歴を録ります (<a class="reference internal" href="config.html#var-config.history_length"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.history_length</span></code></a> も同様に設定すべきことに注意してください)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_history_list">
+<span class="sig-name descname"><span class="pre">_history_list</span></span> <span class="pre">=</span> <span class="pre">[</span> <span class="pre">]</span><a class="headerlink" href="#var-_history_list" title="Link to this definition"> link</a></dt>
+<dd><p>これは履歴のリストで、古いもの順に履歴の各行に対応しています。詳細は <a class="reference internal" href="history.html"><span class="doc">History</span></a> を参照してください。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_ignore_action">
+<span class="sig-name descname"><span class="pre">_ignore_action</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-_ignore_action" title="Link to this definition"> link</a></dt>
+<dd><p>None でなければ、エラーハンドルスクリーンで無視をクリック後に実行されるアクションです。このアクションは通常エラーから回復できる場所へジャンプする <a class="reference internal" href="screen_actions.html#Jump" title="Jump"><code class="xref py py-func docutils literal notranslate"><span class="pre">Jump()</span></code></a> アクションです。 None なら、次の Ren'Py ステートメントに制御は続きます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-main_menu">
+<span class="sig-name descname"><span class="pre">main_menu</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-main_menu" title="Link to this definition"> link</a></dt>
+<dd><p>Ren'Py はメインメニューにいる間この変数を True に設定します。これはメインメニューでは違うスクリーンを表示するために使用出来ます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_menu">
+<span class="sig-name descname"><span class="pre">_menu</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-_menu" title="Link to this definition"> link</a></dt>
+<dd><p>Ren'Py はメインメニューやゲームメニューコンテキストにいる間この変数を True に設定します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-menu">
+<span class="sig-name descname"><span class="pre">menu</span></span> <span class="pre">=</span> <span class="pre">renpy.display_menu</span><a class="headerlink" href="#var-menu" title="Link to this definition"> link</a></dt>
+<dd><p>選択肢の表示に呼び出される関数です。 <a class="reference internal" href="statement_equivalents.html#renpy.display_menu" title="renpy.display_menu"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.display_menu()</span></code></a> と同じ引数をとり、未知のキーワード引数は変更せずに渡すべきです。 <a class="reference internal" href="nvl_mode.html#nvl_menu" title="nvl_menu"><code class="xref py py-func docutils literal notranslate"><span class="pre">nvl_menu()</span></code></a> をこれに代入すれば NVL モードで選択肢を表示します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-mouse_visible">
+<span class="sig-name descname"><span class="pre">mouse_visible</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-mouse_visible" title="Link to this definition"> link</a></dt>
+<dd><p>マウスの表示を制御します。これは標準的なゲームメニューに入ると自動的に True に設定されます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-name_only">
+<span class="sig-name descname"><span class="pre">name_only</span></span> <span class="pre">=</span> <span class="pre">Character(...)</span><a class="headerlink" href="#var-name_only" title="Link to this definition"> link</a></dt>
+<dd><p>say ステートメントで文字列でキャラクター名が指定された時に使用されるテンプレートキャラクターです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Eileen"</span> <span class="s2">"Hello, world."</span>
+</pre></div>
+</div>
+<p>これは <code class="docutils literal notranslate"><span class="pre">temp_char</span></code> 変数が使用されない点を除いて次と等しいです:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">$</span> <span class="n">temp_char</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="n">name_only</span><span class="p">)</span>
+<span class="n">temp_char</span> <span class="s2">"Hello, world."</span>
+</pre></div>
+</div>
+<p>ただし <code class="docutils literal notranslate"><span class="pre">temp_char</span></code> 変数は使いません。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-narrator">
+<span class="sig-name descname"><span class="pre">narrator</span></span> <span class="pre">=</span> <span class="pre">Character(...)</span><a class="headerlink" href="#var-narrator" title="Link to this definition"> link</a></dt>
+<dd><p>ナレーション ( キャラクターやキャラクター名を指定しない say ステートメント ) を話すキャラクターです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="s2">"Hello, world."</span>
+</pre></div>
+</div>
+<p>これは <code class="docutils literal notranslate"><span class="pre">temp_char</span></code> 変数が使用されない点を除いて次と等しいです:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">narrator</span> <span class="s2">"Hello, world."</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_quit_slot">
+<span class="sig-name descname"><span class="pre">_quit_slot</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-_quit_slot" title="Link to this definition"> link</a></dt>
+<dd><p>None またはファイルスロットの文字列です。Ren'Py 終了時、ゲームはこのスロットにセーブされます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_rollback">
+<span class="sig-name descname"><span class="pre">_rollback</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-_rollback" title="Link to this definition"> link</a></dt>
+<dd><p>ロールバックの許可を制御します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-say">
+<span class="sig-name descname"><span class="pre">say</span></span> <span class="pre">:</span> <span class="pre">Callable</span><a class="headerlink" href="#var-say" title="Link to this definition"> link</a></dt>
+<dd><p>話しているキャラクター名に文字列を使用するとき、台詞の表示のために Ren'Py に呼び出される関数です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#0f0"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="s2">"Eileen"</span> <span class="s2">"My name is Eileen."</span> <span class="c1"># will call the say function</span>
+    <span class="n">e</span> <span class="s2">"I like trains !"</span> <span class="c1"># will not call the say function</span>
+</pre></div>
+</div>
+<p>この関数は <a class="reference internal" href="statement_equivalents.html#renpy.say" title="renpy.say"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.say()</span></code></a> と同じ構成になっているべきです。 <a class="reference internal" href="statement_equivalents.html#renpy.say" title="renpy.say"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.say()</span></code></a> を呼び出さず、 他の <a class="reference internal" href="statement_equivalents.html"><span class="doc">say ステートメントに相当するもの</span></a> を使用するべきです。</p>
+<p>台詞で簡単にキャラクターを呼び出せるので、この関数を直接呼び出すことは滅多にありません。この変数はほとんど say ステートメントにフックを掛けて、再定義するために存在します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-save_name">
+<span class="sig-name descname"><span class="pre">save_name</span></span> <span class="pre">=</span> <span class="pre">""</span><a class="headerlink" href="#var-save_name" title="Link to this definition"> link</a></dt>
+<dd><p>セーブに含まれるセーブの名前です。これは、 <a class="reference internal" href="achievement.html#var-config.automatic_steam_timeline"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.automatic_steam_timeline</span></code></a> が True の場合、 Steam タイムラインでも使用され、チャプター名と見なすのが最善です。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_scene_show_hide_transition">
+<span class="sig-name descname"><span class="pre">_scene_show_hide_transition</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-_scene_show_hide_transition" title="Link to this definition"> link</a></dt>
+<dd><p>None または with ステートメントや window トランジションが続かない一連の scene, show, hide ステートメントの後に with ステートメントを使用して処理されるトランジションです。</p>
+<div class="admonition seealso">
+<p class="admonition-title">参考</p>
+<p><a class="reference internal" href="transitions.html#scene-show-hide-transition"><span class="std std-ref">Scene, Show, Hide 後の自動トランジション</span></a></p>
+</div>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_screenshot_pattern">
+<span class="sig-name descname"><span class="pre">_screenshot_pattern</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-_screenshot_pattern" title="Link to this definition"> link</a></dt>
+<dd><p>None でなければ、この文字列は <a class="reference internal" href="config.html#var-config.screenshot_pattern"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.screenshot_pattern</span></code></a> より優先で使用され、スクリーンショットのファイル名を決定します。文字列のフォーマット用の変数についてのドキュメントを参照してください。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_skipping">
+<span class="sig-name descname"><span class="pre">_skipping</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-_skipping" title="Link to this definition"> link</a></dt>
+<dd><p>スキップの許可を制御します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_version">
+<span class="sig-name descname"><span class="pre">_version</span></span> <span class="pre">=</span> <span class="pre">...</span><a class="headerlink" href="#var-_version" title="Link to this definition"> link</a></dt>
+<dd><p>新しいゲーム開始時に <a class="reference internal" href="config.html#var-config.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.version</span></code></a> の値に設定されます。 <code class="docutils literal notranslate"><span class="pre">after_load</span></code> ラベルや <a class="reference internal" href="config.html#var-config.after_load_callbacks"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.after_load_callbacks</span></code></a> ラベルから使用して、必要なアップグレードに利用できます。</p>
+<p>これは初期化時に一度だけ設定され、必要に応じてバージョン更新に対応します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_window">
+<span class="sig-name descname"><span class="pre">_window</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-_window" title="Link to this definition"> link</a></dt>
+<dd><p>これは <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code> と <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code> ステートメントにより、また <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span></code> ステートメントにより間接的に設定され、 True なら台詞のないステートメントの間もウィンドウを表示します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_window_auto">
+<span class="sig-name descname"><span class="pre">_window_auto</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-_window_auto" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span></code> ステートメントにより True に設定され、 <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">show</span></code> と <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">hide</span></code> ステートメントにより False に設定されます。 True なら window auto モードで動作します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_window_subtitle">
+<span class="sig-name descname"><span class="pre">_window_subtitle</span></span> <span class="pre">=</span> <span class="pre">''</span><a class="headerlink" href="#var-_window_subtitle" title="Link to this definition"> link</a></dt>
+<dd><p>これは <a class="reference internal" href="config.html#var-config.window_title"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.window_title</span></code></a> の末尾に付け足され、ゲームウィンドウのキャプションになります。これはゲームメニューでは自動的に <a class="reference internal" href="config.html#var-config.menu_window_subtitle"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.menu_window_subtitle</span></code></a> に設定されます。</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="preferences.html" class="btn btn-neutral float-left" title="Preference 変数" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mouse.html" class="btn btn-neutral float-right" title="カスタムマウスカーソル" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

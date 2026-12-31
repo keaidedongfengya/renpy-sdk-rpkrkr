@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>特別な名前のスクリーン — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../screen_special.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="スクリーン言語の最適化" href="screen_optimization.html">
+    <link rel="prev" title="Screen Actions, Values および Functions" href="screen_actions.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">特別な名前のスクリーン</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#in-game-screens">ゲーム内のスクリーン</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#say">Say</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choice">Choice</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#caption"><code class="docutils literal notranslate"><span class="pre">caption</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#action"><code class="docutils literal notranslate"><span class="pre">action</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#chosen"><code class="docutils literal notranslate"><span class="pre">chosen</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#args"><code class="docutils literal notranslate"><span class="pre">args</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#kwargs"><code class="docutils literal notranslate"><span class="pre">kwargs</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#input">Input</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl">NVL</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#current"><code class="docutils literal notranslate"><span class="pre">current</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#who"><code class="docutils literal notranslate"><span class="pre">who</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#what"><code class="docutils literal notranslate"><span class="pre">what</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#multiple"><code class="docutils literal notranslate"><span class="pre">multiple</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#notify">Notify</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#skip-indicator">Skip Indicator</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ctc-click-to-continue">CTC (Click-To-Continue)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#out-of-game-menu-screens">ゲーム外のMenu Screen</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#main-menu">Main Menu</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#navigation">Navigation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#save">Save</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#load">Load</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#preferences">Preferences</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#confirm">Confirm</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../screen_special.html">English</a> <a lang="zh-CN" href="../zh-CN/screen_special.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/screen_special.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">特別な名前のスクリーン</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/screen_special.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../screen_special.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="special-screen-names">
+<h1>特別な名前のスクリーン<a class="headerlink" href="#special-screen-names" title="Link to this heading"> link</a></h1>
+<p>Ren'Py には2種類の特別な名前のスクリーンがあります。1つ目は Ren'Py のスクリプト言語のコマンド ( またはプログラム的に相当するもの ) が実行されると自動的に表示されるスクリーンです。もう一つは menu スクリーンで、これらは一般的な機能に対応する一般的な名前を持ちますが、必要に応じて、スクリーンを省略したり変更したり出来ます。</p>
+<p>このページではスクリーンの例を示します。いくつかのスクリーンには必要最低限の機能を持たせなければならない一方で、スクリーンシステムは追加の機能をスクリーンに加えられると理解することが重要です。例えば、基本的な say スクリーンはテキストを表示するだけですが、スクリーンシステムは簡単にスキップや自動進行、ミュートのような機能を追加出来るようにします。</p>
+<p>いくつかの特別なスクリーンはパラメーターを受け取ります。これらのパラメーターはそのスクリーンのスコープで変数としてアクセス可能です。</p>
+<p>スクリーンのいくつかはそれらに関連づけられた特別な ID も持っています。特別な ID は特定の種類の displayable に代入されるはずです。それによりプロパティーがその displayable に代入されたり、その displayable をそのスクリーンを表示する Ren'Py の部分にアクセスできるようにしたりします。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>このページで例示されたスクリーンには、新しく作成されたゲームに含まれないスクリーンもあります。</p>
+</div>
+<section id="in-game-screens">
+<h2>ゲーム内のスクリーン<a class="headerlink" href="#in-game-screens" title="Link to this heading"> link</a></h2>
+<p>これらのスクリーンは特定の Ren'Py ステートメントを実行すると自動的に表示されます。</p>
+<section id="say">
+<span id="say-screen"></span><h3>Say<a class="headerlink" href="#say" title="Link to this heading"> link</a></h3>
+<p>ADV モードの台詞を表示するときに <code class="docutils literal notranslate"><span class="pre">say</span></code> スクリーンは say ステートメントによって以下のパラメーターを伴って呼び出されます。 :</p>
+<dl class="simple">
+<dt><cite>who</cite></dt><dd><p>話しているキャラクターの名前</p>
+</dd>
+<dt><cite>what</cite></dt><dd><p>話し手による台詞</p>
+</dd>
+</dl>
+<p>以下の ID を伴う displayable の宣言が期待されます。 :</p>
+<dl class="simple">
+<dt>"who"</dt><dd><p>テキスト displayable で、話し手の名前を表示します。 character オブジェクトにはこの displayable の体裁を整える引数を与えられます。</p>
+</dd>
+<dt>"what"</dt><dd><p>テキスト displayable で、話し手に話されている台詞を表示します。 character オブジェクトにはこの displayable の体裁を整える引数を与えられます。Ren'Py が自動進行の時間やクリック待ちマーク等を計算するために使用するので、 <strong>この ID を持つ displayable は定義される必要があります</strong></p>
+</dd>
+<dt>"window"</dt><dd><p>ウィンドウまたはフレームです。これは慣例として、 who と what のテキストを含みます。 character オブジェクトにはこの displayable の体裁を整える引数を与えられます。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">say</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+
+    <span class="k">window</span> <span class="na">id</span> <span class="s2">"window"</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="k">if</span> <span class="n">who</span><span class="p">:</span>
+            <span class="k">text</span> <span class="n">who</span> <span class="na">id</span> <span class="s2">"who"</span>
+
+        <span class="k">text</span> <span class="n">what</span> <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+</section>
+<section id="choice">
+<span id="choice-screen"></span><h3>Choice<a class="headerlink" href="#choice" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">choice</span></code> スクリーンは menu ステートメントによって作成されるゲーム内選択肢を表示するために使用され、以下のパラメーターを受け取ります。 :</p>
+<dl>
+<dt><cite>items</cite></dt><dd><p>これはメニューに入力するオブジェクトのリストで、選択画面の各選択肢を表します。各オブジェクトは以下のフィールドをもちます。 :</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="caption">
+<span class="sig-name descname"><span class="pre">caption</span></span><a class="headerlink" href="#caption" title="Link to this definition"> link</a></dt>
+<dd><p>選択肢の見出しとなる文字列です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="action">
+<span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="#action" title="Link to this definition"> link</a></dt>
+<dd><p>その選択肢が選択されると実行されるアクションです。このオブジェクトが menu のキャプションであり、かつ <a class="reference internal" href="config.html#var-config.narrator_menu"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.narrator_menu</span></code></a> が False ならこれは None です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="chosen">
+<span class="sig-name descname"><span class="pre">chosen</span></span><a class="headerlink" href="#chosen" title="Link to this definition"> link</a></dt>
+<dd><p>そのゲームのプレイ中に少なくとも一度選択された選択肢ならば True です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="args">
+<span class="sig-name descname"><span class="pre">args</span></span><a class="headerlink" href="#args" title="Link to this definition"> link</a></dt>
+<dd><p>これは menu choice へ渡される引数を含むタプルです。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="kwargs">
+<span class="sig-name descname"><span class="pre">kwargs</span></span><a class="headerlink" href="#kwargs" title="Link to this definition"> link</a></dt>
+<dd><p>menu choice へ渡されるキーワード引数を含む辞書です。</p>
+</dd></dl>
+
+<p>これらの要素と内部のアクションは menu ステートメント終了で無効になります。</p>
+</dd>
+</dl>
+<p>加えて menu ステートメントへ渡される引数はスクリーンへの呼び出し中に渡されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="k">choice</span><span class="p">(</span><span class="n">items</span><span class="p">):</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="k">style</span> <span class="s2">"menu_window"</span>
+
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="k">style</span> <span class="s2">"menu"</span>
+
+            <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="n">items</span><span class="p">:</span>
+
+                <span class="k">if</span> <span class="n">i</span><span class="o">.</span><span class="na">action</span><span class="p">:</span>
+
+                    <span class="k">button</span><span class="p">:</span>
+                        <span class="na">action</span> <span class="n">i</span><span class="o">.</span><span class="na">action</span>
+                        <span class="k">style</span> <span class="s2">"menu_choice_button"</span>
+
+                        <span class="k">text</span> <span class="n">i</span><span class="o">.</span><span class="na">caption</span> <span class="k">style</span> <span class="s2">"menu_choice"</span>
+
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="k">text</span> <span class="n">i</span><span class="o">.</span><span class="na">caption</span> <span class="k">style</span> <span class="s2">"menu_caption"</span>
+</pre></div>
+</div>
+</section>
+<section id="input">
+<span id="input-screen"></span><h3>Input<a class="headerlink" href="#input" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">input</span></code> スクリーンは <a class="reference internal" href="input.html#renpy.input" title="renpy.input"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.input()</span></code></a> を表示するために使用され、パラメーターを一つ受け取ります。 :</p>
+<dl class="simple">
+<dt><cite>prompt</cite></dt><dd><p>renpy.input に提供されるプロンプトテキストです。</p>
+</dd>
+</dl>
+<p>以下の ID を伴う displayable の宣言が期待されます。 :</p>
+<dl class="simple">
+<dt>"input"</dt><dd><p>input displayable で、存在する必要があります。これには renpy.input に提供されるすべてのパラメーターが与えられるので存在する必要があります。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="nb">input</span><span class="p">(</span><span class="n">prompt</span><span class="p">):</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="k">text</span> <span class="n">prompt</span>
+        <span class="nb">input</span> <span class="na">id</span> <span class="s2">"input"</span>
+</pre></div>
+</div>
+</section>
+<section id="nvl">
+<span id="nvl-screen"></span><h3>NVL<a class="headerlink" href="#nvl" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">nvl</span></code> スクリーンは NVL モード で使用され、以下のパラメーターを受け取ります。 :</p>
+<dl>
+<dt><cite>dialogue</cite></dt><dd><p>NVL スクリーンで入力するオブジェクトのリストで、表示される台詞の一行一行にそれぞれ対応します。各要素は以下のフィールドを持ちます :</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="current">
+<span class="sig-name descname"><span class="pre">current</span></span><a class="headerlink" href="#current" title="Link to this definition"> link</a></dt>
+<dd><p>これが台詞の現在の行なら True です。台詞の現在の行には "what" の id を持つ表示されるテキストがなければなりません。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="who">
+<span class="sig-name descname"><span class="pre">who</span></span><a class="headerlink" href="#who" title="Link to this definition"> link</a></dt>
+<dd><p>話しているキャラクターの名前かそのような名前がなければ None です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="what">
+<span class="sig-name descname"><span class="pre">what</span></span><a class="headerlink" href="#what" title="Link to this definition"> link</a></dt>
+<dd><p>話されるテキストです．</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">who_id,</span> <span class="pre">what_id,</span> <span class="pre">window_id</span></span></dt>
+<dd><p>入力に対する話者、台詞、ウィンドウに対する優先される id です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">who_args,</span> <span class="pre">what_args,</span> <span class="pre">window_args</span></span></dt>
+<dd><p>話者、台詞、ウィンドウに関するプロパティーです。その id が上述のように設定されていれば、これらに自動的に適用されますが、独立的にも利用可能です。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="multiple">
+<span class="sig-name descname"><span class="pre">multiple</span></span><a class="headerlink" href="#multiple" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="multiple.html"><span class="doc">複数キャラクターダイアログ</span></a> なら、これは2つの要素のタプルとなります。１つ目は台詞ブロック番号に基づくもので、2つ目は複数ステートメント合計の台詞ブロック数です。</p>
+</dd></dl>
+
+</dd>
+<dt><cite>items</cite></dt><dd><p>これは <a class="reference internal" href="#choice-screen"><span class="std std-ref">choice screen</span></a> に渡されるものと同じ item のリストです。これが空なら、選択肢は表示されません。</p>
+</dd>
+</dl>
+<p><cite>items</cite> が存在しないと、 NVL スクリーンは "what" id のテキストウィジェットを常に渡すでしょう。Ren'Py はそれを使用してオートモードの時間や click-to-continue, その他を計算します(デフォルトの what_id が使用されていれば、これは十分自動的です)。</p>
+<p>Ren'Py は <code class="docutils literal notranslate"><span class="pre">nvl</span></code> と同じパラメーターを受け取る <code class="docutils literal notranslate"><span class="pre">nvl_choice</span></code> スクリーンもサポートしており、もし存在するとゲーム内選択肢がユーザーに表示されるときは <code class="docutils literal notranslate"><span class="pre">nvl</span></code> に優先して使用されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="k">nvl</span><span class="p">(</span><span class="n">dialogue</span><span class="p">,</span> <span class="n">items</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="k">style</span> <span class="s2">"nvl_window"</span>
+
+        <span class="k">has</span> <span class="k">vbox</span><span class="p">:</span>
+            <span class="k">style</span> <span class="s2">"nvl_vbox"</span>
+
+        <span class="c1"># Display dialogue.</span>
+        <span class="k">for</span> <span class="n">d</span> <span class="k">in</span> <span class="n">dialogue</span><span class="p">:</span>
+            <span class="k">window</span><span class="p">:</span>
+                <span class="na">id</span> <span class="n">d</span><span class="o">.</span><span class="n">window_id</span>
+
+                <span class="k">has</span> <span class="k">hbox</span><span class="p">:</span>
+                    <span class="na">spacing</span> <span class="mi">10</span>
+
+                <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">who</span> <span class="k">is</span> <span class="k">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">text</span> <span class="n">d</span><span class="o">.</span><span class="n">who</span> <span class="na">id</span> <span class="n">d</span><span class="o">.</span><span class="n">who_id</span>
+
+                <span class="k">text</span> <span class="n">d</span><span class="o">.</span><span class="n">what</span> <span class="na">id</span> <span class="n">d</span><span class="o">.</span><span class="n">what_id</span>
+
+        <span class="c1"># Display a menu, if given.</span>
+        <span class="k">if</span> <span class="n">items</span><span class="p">:</span>
+
+            <span class="k">vbox</span><span class="p">:</span>
+                <span class="na">id</span> <span class="s2">"menu"</span>
+
+                <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="n">items</span><span class="p">:</span>
+
+                    <span class="k">if</span> <span class="na">action</span><span class="p">:</span>
+
+                        <span class="k">button</span><span class="p">:</span>
+                            <span class="k">style</span> <span class="s2">"nvl_menu_choice_button"</span>
+                            <span class="na">action</span> <span class="n">i</span><span class="o">.</span><span class="na">action</span>
+
+                            <span class="k">text</span> <span class="n">i</span><span class="o">.</span><span class="na">caption</span> <span class="k">style</span> <span class="s2">"nvl_menu_choice"</span>
+
+                    <span class="k">else</span><span class="p">:</span>
+
+                        <span class="k">text</span> <span class="n">i</span><span class="o">.</span><span class="na">caption</span> <span class="k">style</span> <span class="s2">"nvl_dialogue"</span>
+</pre></div>
+</div>
+</section>
+<section id="notify">
+<span id="notify-screen"></span><h3>Notify<a class="headerlink" href="#notify" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">notify</span></code> スクリーンは <a class="reference internal" href="other.html#renpy.notify" title="renpy.notify"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.notify()</span></code></a> によってユーザーに通知する displayable を表示するために使用されます。通常は通知のタスクのすべてを処理するために transform と連携して使用されます。パラメーターを一つ与えられます。</p>
+<dl class="simple">
+<dt><cite>message</cite></dt><dd><p>表示されるメッセージ</p>
+</dd>
+</dl>
+<p>通知スクリーンの例は次のとおりです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">notify</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+    <span class="k">zorder</span> <span class="mi">100</span>
+
+    <span class="k">text</span> <span class="s2">"[message!tq]"</span> <span class="k">at</span> <span class="n">_notify_transform</span>
+
+    <span class="c1"># This controls how long it takes between when the screen is</span>
+    <span class="c1"># first shown, and when it begins hiding.</span>
+    <span class="k">timer</span> <span class="mf">3.25</span> <span class="na">action</span> <span class="n">Hide</span><span class="p">(</span><span class="s1">'notify'</span><span class="p">)</span>
+
+<span class="k">transform</span> <span class="n">_notify_transform</span><span class="p">:</span>
+    <span class="c1"># These control the position.</span>
+    <span class="na">xalign</span> <span class="mf">.02</span> <span class="na">yalign</span> <span class="mf">.015</span>
+
+    <span class="c1"># These control the actions on show and hide.</span>
+    <span class="k">on</span> <span class="k">show</span><span class="p">:</span>
+        <span class="na">alpha</span> <span class="mi">0</span>
+        <span class="n">linear</span> <span class="mf">.25</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+    <span class="k">on</span> <span class="k">hide</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+</pre></div>
+</div>
+</section>
+<section id="skip-indicator">
+<span id="id1"></span><h3>スキップ表示<a class="headerlink" href="#skip-indicator" title="Link to this heading"> link</a></h3>
+<p>存在すれば、スキップ処理中に <code class="docutils literal notranslate"><span class="pre">skip_indicator</span></code> スクリーンが表示され、スキップ停止で非表示されます。引数は受け取りません。</p>
+<p>とても単純なスキップインディケーターです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">skip_indicator</span><span class="p">():</span>
+
+    <span class="k">zorder</span> <span class="mi">100</span>
+
+    <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Skipping"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="ctc-click-to-continue">
+<span id="ctc-screen"></span><h3>CTC (Click-To-Continue)<a class="headerlink" href="#ctc-click-to-continue" title="Link to this heading"> link</a></h3>
+<p>存在すれば、台詞の表示が完了すると <code class="docutils literal notranslate"><span class="pre">ctc</span></code> スクリーンが表示され、プレイヤーにクリックして次のテキストを表示するよう促します。一つのパラメーターまたは複数のキーワード引数が指定されるでしょう。</p>
+<dl class="simple">
+<dt><cite>arg</cite></dt><dd><p>ctc displayable は <a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> により選択されます。これは Character への <cite>ctc</cite>, <cite>ctc_pause</cite>, <cite>ctc_timepause</cite> 引数のいずれかから適切なものが選ばれます。 CTC が Character に指定されなければこの引数は全く渡されません。</p>
+</dd>
+</dl>
+<p>加えて screen が要求したときのみ渡されるパラメーターがあります。</p>
+<dl class="simple">
+<dt><cite>ctc_kind</cite></dt><dd><p>表示する CTC の種類です。 "last" ( 行端の CTC ) または "pause", "timedpause" の1つです。</p>
+</dd>
+<dt><cite>ctc_last</cite></dt><dd><p><a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> への <cite>ctc</cite>  引数です。</p>
+</dd>
+<dt><cite>ctc_pause</cite></dt><dd><p><a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a> への <cite>ctc_pause</cite>  引数です。</p>
+</dd>
+<dt><cite>ctc_timedpause</cite></dt><dd><p><a class="reference internal" href="dialogue.html#Character" title="Character"><code class="xref py py-func docutils literal notranslate"><span class="pre">Character()</span></code></a>  <cite>ctc_timedpause</cite>  引数です。</p>
+</dd>
+</dl>
+<p>とても単純な ctc スクリーンです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">ctc</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+    <span class="k">zorder</span> <span class="mi">100</span>
+
+    <span class="k">hbox</span><span class="p">:</span>
+        <span class="na">xalign</span> <span class="mf">0.98</span>
+        <span class="na">yalign</span> <span class="mf">0.98</span>
+
+        <span class="k">add</span> <span class="n">arg</span>
+
+        <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Click to Continue"</span><span class="p">):</span>
+            <span class="na">size</span> <span class="mi">12</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="out-of-game-menu-screens">
+<h2>ゲーム外のMenu Screen<a class="headerlink" href="#out-of-game-menu-screens" title="Link to this heading"> link</a></h2>
+<p>これらは menu スクリーンです。 <code class="docutils literal notranslate"><span class="pre">main_menu</span></code> と <code class="docutils literal notranslate"><span class="pre">yesno_prompt</span></code> は無条件に使用されます。ユーザーが game menu を使用すると、  <code class="xref py py-data docutils literal notranslate"><span class="pre">_game_menu_screen</span></code> で名付けられたスクリーンが表示されます ( デフォルトでは <code class="docutils literal notranslate"><span class="pre">save</span></code> です )。</p>
+<p>menu スクリーンは、かなり自由に統合・修正できることを覚えておいてください。</p>
+<section id="main-menu">
+<span id="main-menu-screen"></span><h3>メインメニュー<a class="headerlink" href="#main-menu" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">main_menu</span></code> スクリーンはゲーム開始時に最初に表示されるスクリーンです。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">main_menu</span><span class="p">():</span>
+
+    <span class="c1"># This ensures that any other menu screen is replaced.</span>
+    <span class="k">tag</span> <span class="k">menu</span>
+
+    <span class="c1"># The background of the main menu.</span>
+    <span class="k">window</span><span class="p">:</span>
+        <span class="k">style</span> <span class="s2">"mm_root"</span>
+
+    <span class="c1"># The main menu buttons.</span>
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="na">style_prefix</span> <span class="s2">"mm"</span>
+        <span class="na">xalign</span> <span class="mf">.98</span>
+        <span class="na">yalign</span> <span class="mf">.98</span>
+
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Start Game"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Start</span><span class="p">()</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Load Game"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"load"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Preferences"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"preferences"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Help"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Help</span><span class="p">()</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Quit"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Quit</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="k">style</span> <span class="n">mm_button</span><span class="p">:</span>
+    <span class="na">size_group</span> <span class="s2">"mm"</span>
+</pre></div>
+</div>
+</section>
+<section id="navigation">
+<span id="navigation-screen"></span><h3>Navigation<a class="headerlink" href="#navigation" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">navigation</span></code> スクリーンは Ren'Py にとって特別ではありませんが、慣例として <code class="docutils literal notranslate"><span class="pre">navigation</span></code> と名付けられたスクリーンを game menu に設置し、   save, load, preferences スクリーンからそのスクリーンを使用します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">navigation</span><span class="p">():</span>
+
+    <span class="c1"># The background of the game menu.</span>
+    <span class="k">window</span><span class="p">:</span>
+        <span class="k">style</span> <span class="s2">"gm_root"</span>
+
+    <span class="c1"># The various buttons.</span>
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="na">style_prefix</span> <span class="s2">"gm_nav"</span>
+        <span class="na">xalign</span> <span class="mf">.98</span>
+        <span class="na">yalign</span> <span class="mf">.98</span>
+
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Return"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Return</span><span class="p">()</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Preferences"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"preferences"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Save Game"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"save"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Load Game"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"load"</span><span class="p">)</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Main Menu"</span><span class="p">)</span> <span class="na">action</span> <span class="n">MainMenu</span><span class="p">()</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Help"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Help</span><span class="p">()</span>
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Quit"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Quit</span><span class="p">()</span>
+
+<span class="k">style</span> <span class="n">gm_nav_button</span><span class="p">:</span>
+    <span class="na">size_group</span> <span class="s2">"gm_nav"</span>
+</pre></div>
+</div>
+</section>
+<section id="save">
+<span id="save-screen"></span><h3>Save<a class="headerlink" href="#save" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">save</span></code> スクリーンはゲームをセーブするファイルを選択するために使用されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">save</span><span class="p">():</span>
+
+    <span class="c1"># This ensures that any other menu screen is replaced.</span>
+    <span class="k">tag</span> <span class="k">menu</span>
+
+    <span class="k">use</span> <span class="n">navigation</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="c1"># The buttons at the top allow the user to pick a</span>
+        <span class="c1"># page of files.</span>
+        <span class="k">hbox</span><span class="p">:</span>
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Previous"</span><span class="p">)</span> <span class="na">action</span> <span class="n">FilePagePrevious</span><span class="p">()</span>
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Auto"</span><span class="p">)</span> <span class="na">action</span> <span class="n">FilePage</span><span class="p">(</span><span class="s2">"auto"</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="na">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">):</span>
+                <span class="k">textbutton</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="na">action</span> <span class="n">FilePage</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Next"</span><span class="p">)</span> <span class="na">action</span> <span class="n">FilePageNext</span><span class="p">()</span>
+
+        <span class="c1"># Display a grid of file slots.</span>
+        <span class="k">grid</span> <span class="mi">2</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="na">transpose</span> <span class="kc">True</span>
+            <span class="na">xfill</span> <span class="kc">True</span>
+
+            <span class="c1"># Display ten file slots, numbered 1 - 10.</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="na">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+
+                <span class="c1"># Each file slot is a button.</span>
+                <span class="k">button</span><span class="p">:</span>
+                    <span class="na">action</span> <span class="n">FileAction</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                    <span class="na">xfill</span> <span class="kc">True</span>
+                    <span class="k">style</span> <span class="s2">"large_button"</span>
+
+                    <span class="k">has</span> <span class="k">hbox</span>
+
+                    <span class="c1"># Add the screenshot and the description to the</span>
+                    <span class="c1"># button.</span>
+                    <span class="k">add</span> <span class="n">FileScreenshot</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                    <span class="k">text</span> <span class="p">(</span> <span class="s2">" </span><span class="si">%2d</span><span class="s2">. "</span> <span class="o">%</span> <span class="n">i</span>
+                           <span class="o">+</span> <span class="n">FileTime</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">empty</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Empty Slot."</span><span class="p">))</span>
+                           <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+                           <span class="o">+</span> <span class="n">FileSaveName</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="k">style</span> <span class="s2">"large_button_text"</span>
+</pre></div>
+</div>
+</section>
+<section id="load">
+<span id="load-screen"></span><h3>Load<a class="headerlink" href="#load" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">load</span></code> スクリーンはゲームをロードするファイルを選択するために使用されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">load</span><span class="p">():</span>
+
+    <span class="c1"># This ensures that any other menu screen is replaced.</span>
+    <span class="k">tag</span> <span class="k">menu</span>
+
+    <span class="k">use</span> <span class="n">navigation</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="k">has</span> <span class="k">vbox</span>
+
+        <span class="c1"># The buttons at the top allow the user to pick a</span>
+        <span class="c1"># page of files.</span>
+        <span class="k">hbox</span><span class="p">:</span>
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Previous"</span><span class="p">)</span> <span class="na">action</span> <span class="n">FilePagePrevious</span><span class="p">()</span>
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Auto"</span><span class="p">)</span> <span class="na">action</span> <span class="n">FilePage</span><span class="p">(</span><span class="s2">"auto"</span><span class="p">)</span>
+
+            <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="na">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">):</span>
+                <span class="k">textbutton</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="na">action</span> <span class="n">FilePage</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Next"</span><span class="p">)</span> <span class="na">action</span> <span class="n">FilePageNext</span><span class="p">()</span>
+
+        <span class="c1"># Display a grid of file slots.</span>
+        <span class="k">grid</span> <span class="mi">2</span> <span class="mi">5</span><span class="p">:</span>
+            <span class="na">transpose</span> <span class="kc">True</span>
+            <span class="na">xfill</span> <span class="kc">True</span>
+
+            <span class="c1"># Display ten file slots, numbered 1 - 10.</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="k">in</span> <span class="na">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">):</span>
+
+                <span class="c1"># Each file slot is a button.</span>
+                <span class="k">button</span><span class="p">:</span>
+                    <span class="na">action</span> <span class="n">FileAction</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                    <span class="na">xfill</span> <span class="kc">True</span>
+                    <span class="k">style</span> <span class="s2">"large_button"</span>
+
+                    <span class="k">has</span> <span class="k">hbox</span>
+
+                    <span class="c1"># Add the screenshot and the description to the</span>
+                    <span class="c1"># button.</span>
+                    <span class="k">add</span> <span class="n">FileScreenshot</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+                    <span class="k">text</span> <span class="p">(</span> <span class="s2">" </span><span class="si">%2d</span><span class="s2">. "</span> <span class="o">%</span> <span class="n">i</span>
+                           <span class="o">+</span> <span class="n">FileTime</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">empty</span><span class="o">=</span><span class="n">_</span><span class="p">(</span><span class="s2">"Empty Slot."</span><span class="p">))</span>
+                           <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+                           <span class="o">+</span> <span class="n">FileSaveName</span><span class="p">(</span><span class="n">i</span><span class="p">))</span> <span class="k">style</span> <span class="s2">"large_button_text"</span>
+</pre></div>
+</div>
+</section>
+<section id="preferences">
+<span id="preferences-screen"></span><h3>Preferences<a class="headerlink" href="#preferences" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">preferences</span></code> スクリーンはゲームの表示を制御するオプションを選択するために使用されます。</p>
+<p>一般的に、設定は <a class="reference internal" href="screen_actions.html#Preference" title="Preference"><code class="xref py py-func docutils literal notranslate"><span class="pre">Preference()</span></code></a> から返されるアクションか bar value です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">preferences</span><span class="p">():</span>
+
+    <span class="k">tag</span> <span class="k">menu</span>
+
+    <span class="c1"># Include the navigation.</span>
+    <span class="k">use</span> <span class="n">navigation</span>
+
+    <span class="c1"># Put the navigation columns in a three-wide grid.</span>
+    <span class="k">grid</span> <span class="mi">3</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="na">style_prefix</span> <span class="s2">"prefs"</span>
+        <span class="na">xfill</span> <span class="kc">True</span>
+
+        <span class="c1"># The left column.</span>
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Display"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Window"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"window"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Fullscreen"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"display"</span><span class="p">,</span> <span class="s2">"fullscreen"</span><span class="p">)</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Transitions"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"All"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"transitions"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"None"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"transitions"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">)</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Text Speed"</span><span class="p">)</span>
+                <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"text speed"</span><span class="p">)</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Joystick..."</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"joystick_preferences"</span><span class="p">)</span>
+
+        <span class="k">vbox</span><span class="p">:</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Skip"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Seen Messages"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"skip"</span><span class="p">,</span> <span class="s2">"seen"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"All Messages"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"skip"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">)</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Begin Skipping"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Skip</span><span class="p">()</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"After Choices"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Stop Skipping"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"after choices"</span><span class="p">,</span> <span class="s2">"stop"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Keep Skipping"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"after choices"</span><span class="p">,</span> <span class="s2">"skip"</span><span class="p">)</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Auto-Forward Time"</span><span class="p">)</span>
+                <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"auto-forward time"</span><span class="p">)</span>
+
+        <span class="k">vbox</span><span class="p">:</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Music Volume"</span><span class="p">)</span>
+                <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"music volume"</span><span class="p">)</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Sound Volume"</span><span class="p">)</span>
+                <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"sound volume"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="s2">"Test"</span> <span class="na">action</span> <span class="n">Play</span><span class="p">(</span><span class="s2">"sound"</span><span class="p">,</span> <span class="s2">"sound_test.ogg"</span><span class="p">)</span> <span class="k">style</span> <span class="s2">"soundtest_button"</span>
+
+            <span class="k">frame</span><span class="p">:</span>
+                <span class="na">style_prefix</span> <span class="s2">"pref"</span>
+                <span class="k">has</span> <span class="k">vbox</span>
+
+                <span class="k">label</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Voice Volume"</span><span class="p">)</span>
+                <span class="k">bar</span> <span class="na">value</span> <span class="n">Preference</span><span class="p">(</span><span class="s2">"voice volume"</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="s2">"Test"</span> <span class="na">action</span> <span class="n">Play</span><span class="p">(</span><span class="s2">"voice"</span><span class="p">,</span> <span class="s2">"voice_test.ogg"</span><span class="p">)</span> <span class="k">style</span> <span class="s2">"soundtest_button"</span>
+
+<span class="k">style</span> <span class="n">pref_frame</span><span class="p">:</span>
+    <span class="na">xfill</span> <span class="kc">True</span>
+    <span class="na">xmargin</span> <span class="mi">5</span>
+    <span class="na">top_margin</span> <span class="mi">5</span>
+
+<span class="k">style</span> <span class="n">pref_vbox</span><span class="p">:</span>
+    <span class="na">xfill</span> <span class="kc">True</span>
+
+<span class="k">style</span> <span class="n">pref_button</span><span class="p">:</span>
+    <span class="na">size_group</span> <span class="s2">"pref"</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span>
+
+<span class="k">style</span> <span class="n">pref_slider</span><span class="p">:</span>
+    <span class="na">xmaximum</span> <span class="mi">192</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span>
+
+<span class="k">style</span> <span class="n">soundtest_button</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</section>
+<section id="confirm">
+<span id="confirm-screen"></span><span id="yesno-prompt-screen"></span><h3>Confirm<a class="headerlink" href="#confirm" title="Link to this heading"> link</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">confirm</span></code> は yes/no の選択肢をユーザーに尋ねるため使用され、以下のパラメーターを受け取ります。 :</p>
+<dl>
+<dt><cite>message</cite></dt><dd><p>ユーザーに表示するメッセージです。少なくとも次のメッセージが Ren'Py で使用されます :</p>
+<ul class="simple">
+<li><p>gui.ARE_YOU_SURE - "Are you sure?" これはメッセージが未知のときのデフォルトです。</p></li>
+<li><p>gui.DELETE_SAVE —「このセーブデータを削除しますか？」</p></li>
+<li><p>gui.OVERWRITE_SAVE —「セーブデータを上書きしますか？」</p></li>
+<li><p>gui.LOADING —「ロードすると、セーブしていない進行状況が失われます。\nよろしいですか？」</p></li>
+<li><p>gui.QUIT —「終了しますか？」</p></li>
+<li><p>gui.MAIN_MENU —「メインメニューに戻りますか？\nセーブしていない進行状況が失われます。」</p></li>
+<li><p>gui.CONTINUE —「前回の続きから再開しますか？」</p></li>
+<li><p>gui.END_REPLAY —「リプレイを終了しますか？」</p></li>
+<li><p>gui.SLOW_SKIP = "Are you sure you want to begin skipping?"</p></li>
+<li><p>gui.FAST_SKIP_SEEN = "Are you sure you want to skip to the next choice?"</p></li>
+<li><p>gui.FAST_SKIP_UNSEEN = "Are you sure you want to skip to unseen dialogue to the next choice?"</p></li>
+<li><p>UNKNOWN_TOKEN — このセーブは別の端末で作成されました。悪意を持って作成されたセーブファイルはコンピューターに害を与える場合があります。このセーブの作成者と、ファイルを変更できたすべての人を信頼しますか？</p></li>
+<li><p>TRUST_TOKEN — このセーブを作成した端末を信頼しますか？ その端末を使う人が自分だけの場合に限り「はい」を選んでください。</p></li>
+</ul>
+<p>変数の値は文字列で、テキスト displayable を使用して表示出来ます。</p>
+</dd>
+<dt><cite>yes_action</cite></dt><dd><p>ユーザーが「 Yes 」を選択すると実行されるアクション</p>
+</dd>
+<dt><cite>no_action</cite></dt><dd><p>ユーザーが「 No 」を選択すると実行されるアクション</p>
+</dd>
+</dl>
+<p>Ren'Py 6.99.10 までこのスクリーンは <code class="docutils literal notranslate"><span class="pre">yesno_prompt</span></code> スクリーンと呼ばれていました。 <code class="docutils literal notranslate"><span class="pre">confirm</span></code> スクリーンがなければ、 <code class="docutils literal notranslate"><span class="pre">yesno_prompt</span></code> が代わりに使用されます。</p>
+<p>このスクリーンは <a class="reference internal" href="other.html#renpy.confirm" title="renpy.confirm"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.confirm()</span></code></a> と <a class="reference internal" href="screen_actions.html#Confirm" title="Confirm"><code class="xref py py-func docutils literal notranslate"><span class="pre">Confirm()</span></code></a> アクションからも呼び出されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">confirm</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">yes_action</span><span class="p">,</span> <span class="n">no_action</span><span class="p">):</span>
+
+    <span class="na">modal</span> <span class="kc">True</span>
+
+    <span class="k">window</span><span class="p">:</span>
+        <span class="k">style</span> <span class="s2">"gm_root"</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="na">style_prefix</span> <span class="s2">"confirm"</span>
+
+        <span class="na">xfill</span> <span class="kc">True</span>
+        <span class="na">xmargin</span> <span class="mi">50</span>
+        <span class="na">ypadding</span> <span class="mi">25</span>
+        <span class="na">yalign</span> <span class="mf">.25</span>
+
+        <span class="k">vbox</span><span class="p">:</span>
+            <span class="na">xfill</span> <span class="kc">True</span>
+            <span class="na">spacing</span> <span class="mi">25</span>
+
+            <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="n">message</span><span class="p">):</span>
+                <span class="na">textalign</span> <span class="mf">0.5</span>
+                <span class="na">xalign</span> <span class="mf">0.5</span>
+
+            <span class="k">hbox</span><span class="p">:</span>
+                <span class="na">spacing</span> <span class="mi">100</span>
+                <span class="na">xalign</span> <span class="mf">.5</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Yes"</span><span class="p">)</span> <span class="na">action</span> <span class="n">yes_action</span>
+                <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"No"</span><span class="p">)</span> <span class="na">action</span> <span class="n">no_action</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="screen_actions.html" class="btn btn-neutral float-left" title="Screen Actions, Values および Functions" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="screen_optimization.html" class="btn btn-neutral float-right" title="スクリーン言語の最適化" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>トランジション — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../transitions.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="Matrixcolor" href="matrixcolor.html">
+    <link rel="prev" title="Transform プロパティー" href="transform_properties.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transform</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">トランジション</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#pre-defined-transitions">定義済みのトランジション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transition-classes">トランジションクラス</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#AlphaDissolve"><code class="docutils literal notranslate"><span class="pre">AlphaDissolve()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ComposeTransition"><code class="docutils literal notranslate"><span class="pre">ComposeTransition()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#CropMove"><code class="docutils literal notranslate"><span class="pre">CropMove()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Dissolve"><code class="docutils literal notranslate"><span class="pre">Dissolve()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Fade"><code class="docutils literal notranslate"><span class="pre">Fade()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ImageDissolve"><code class="docutils literal notranslate"><span class="pre">ImageDissolve()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#MoveTransition"><code class="docutils literal notranslate"><span class="pre">MoveTransition()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#MultipleTransition"><code class="docutils literal notranslate"><span class="pre">MultipleTransition()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Pause"><code class="docutils literal notranslate"><span class="pre">Pause()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Pixellate"><code class="docutils literal notranslate"><span class="pre">Pixellate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#PushMove"><code class="docutils literal notranslate"><span class="pre">PushMove()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#Swing"><code class="docutils literal notranslate"><span class="pre">Swing()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#transition-families">トランジション族</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#define.move_transitions"><code class="docutils literal notranslate"><span class="pre">define.move_transitions()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#dict-transitions">辞書トランジション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#atl-transitions">ATL トランジション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#python-transitions">Python トランジション</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#automatic-transitions-after-scene-show-and-hide">Scene, Show, Hide 後の自動トランジション</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../transitions.html">English</a> <a lang="zh-CN" href="../zh-CN/transitions.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/transitions.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">トランジション</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/transitions.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../transitions.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="transitions">
+<span id="id1"></span><h1>トランジション<a class="headerlink" href="#transitions" title="Link to this heading"> link</a></h1>
+<p>トランジションは <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with ステートメント</span></a> やその他のシーンで使え、シーンの変化(または Displayable を変化させるなにか)に効果を適用します。Ren'Py には定義済みのトランジションがあり、with ステートメントに直接指定できます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">bg</span> <span class="n">washington</span>
+<span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<section id="pre-defined-transitions">
+<h2>定義済みのトランジション<a class="headerlink" href="#pre-defined-transitions" title="Link to this heading"> link</a></h2>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-dissolve">
+<span class="sig-name descname"><span class="pre">dissolve</span></span><a class="headerlink" href="#var-dissolve" title="Link to this definition"> link</a></dt>
+<dd><p>0.5 秒かけて元の画面から新しい画面にディゾルブします。 <a class="reference internal" href="#Dissolve" title="Dissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">Dissolve()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-fade">
+<span class="sig-name descname"><span class="pre">fade</span></span><a class="headerlink" href="#var-fade" title="Link to this definition"> link</a></dt>
+<dd><p>0.5 秒かけてフェードで暗転し、さらに 0.5 秒かけて新しい画面にフェードします。 <a class="reference internal" href="#Fade" title="Fade"><code class="xref py py-func docutils literal notranslate"><span class="pre">Fade()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-pixellate">
+<span class="sig-name descname"><span class="pre">pixellate</span></span><a class="headerlink" href="#var-pixellate" title="Link to this definition"> link</a></dt>
+<dd><p>0.5 秒かけて元の画面をピクセレートアウトし、さらに 0.5 秒かけて新しい画面をピクセレートインします。<a class="reference internal" href="#Pixellate" title="Pixellate"><code class="xref py py-func docutils literal notranslate"><span class="pre">Pixellate()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-move">
+<span class="sig-name descname"><span class="pre">move</span></span><a class="headerlink" href="#var-move" title="Link to this definition"> link</a></dt>
+<dd><p>0.5 秒かけて画像を新しい場所に移動します。 <a class="reference internal" href="#MoveTransition" title="MoveTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">MoveTransition()</span></code></a> トランジションクラスのインスタンスです(訳注 タグが同じ画像の移動に使用します)。</p>
+<p>Move トランジションや ease のような類似のトランジションは、 <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with ステートメント</span></a> を使用して、1つのレイヤーまたはすべてのレイヤーに一度にのみ適用できます。このトランジションは <a class="reference internal" href="transforms.html#displayable-atl-statement"><span class="std std-ref">ATL</span></a> や <a class="reference internal" href="#ComposeTransition" title="ComposeTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">ComposeTransition()</span></code></a> などの異なるトランジションの適用方法をするコンテキストでは動作しません。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-moveinright">
+<span class="sig-name descname"><span class="pre">moveinright</span></span><a class="headerlink" href="#var-moveinright" title="Link to this definition"> link</a></dt>
+<dd><p>Also: <strong>moveinleft, moveintop, moveinbottom</strong></p>
+<p>0.5 秒かけて画像を画面の対応する方向から進入させます(訳注 タグが同じ画像がすでにあるとトランジションしません)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-moveoutright">
+<span class="sig-name descname"><span class="pre">moveoutright</span></span><a class="headerlink" href="#var-moveoutright" title="Link to this definition"> link</a></dt>
+<dd><p>Also: <strong>moveoutleft, moveouttop, moveoutbottom</strong></p>
+<p>0.5 秒かけて画像を画面の対応する方向へ退出させます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-ease">
+<span class="sig-name descname"><span class="pre">ease</span></span><a class="headerlink" href="#var-ease" title="Link to this definition"> link</a></dt>
+<dd><p>Also: <strong>easeinright, easeinleft, easeintop, easeinbottom, easeoutright, easeoutleft, easeouttop, easeoutbottom</strong></p>
+<p>move- 類と同じですが、トランジションのはじめと終わりがコサインベースで遅くなります。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-zoomin">
+<span class="sig-name descname"><span class="pre">zoomin</span></span><a class="headerlink" href="#var-zoomin" title="Link to this definition"> link</a></dt>
+<dd><p>0.5 秒かけて画像をズームインで進入させます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-zoomout">
+<span class="sig-name descname"><span class="pre">zoomout</span></span><a class="headerlink" href="#var-zoomout" title="Link to this definition"> link</a></dt>
+<dd><p>0.5 秒かけて画像をズームアウトで退出させます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-zoominout">
+<span class="sig-name descname"><span class="pre">zoominout</span></span><a class="headerlink" href="#var-zoominout" title="Link to this definition"> link</a></dt>
+<dd><p>0.5 秒かけて画像のズームアウトによる退出と別の画像のズームインによる進入を同時に行います。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-vpunch">
+<span class="sig-name descname"><span class="pre">vpunch</span></span><a class="headerlink" href="#var-vpunch" title="Link to this definition"> link</a></dt>
+<dd><p>呼び出されたとき、画面を 4 分の 1 秒間垂直に揺らすトランジションです。このトランジションと <a class="reference internal" href="#var-hpunch"><code class="xref std std-var docutils literal notranslate"><span class="pre">hpunch</span></code></a> を模倣してカスタマイズするには <a class="reference internal" href="#atl-transitions"><span class="std std-ref">ATL トランジション</span></a> の使用がベストです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-hpunch">
+<span class="sig-name descname"><span class="pre">hpunch</span></span><a class="headerlink" href="#var-hpunch" title="Link to this definition"> link</a></dt>
+<dd><p>呼び出されたとき、画面を 4 分の 1 秒間水平に揺らすトランジションです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-blinds">
+<span class="sig-name descname"><span class="pre">blinds</span></span><a class="headerlink" href="#var-blinds" title="Link to this definition"> link</a></dt>
+<dd><p>画面に1秒間続く垂直ブラインド効果を与えるトランジションです。 <a class="reference internal" href="#ImageDissolve" title="ImageDissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">ImageDissolve()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-squares">
+<span class="sig-name descname"><span class="pre">squares</span></span><a class="headerlink" href="#var-squares" title="Link to this definition"> link</a></dt>
+<dd><p>画面に1秒間続くスクエア効果を与えるトランジションです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-wipeleft">
+<span class="sig-name descname"><span class="pre">wipeleft</span></span><a class="headerlink" href="#var-wipeleft" title="Link to this definition"> link</a></dt>
+<dd><p>Also: <strong>wiperight, wipeup, wipedown</strong></p>
+<p>画面を指定の方向へワイプして更新します。 <a class="reference internal" href="#CropMove" title="CropMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">CropMove()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-slideleft">
+<span class="sig-name descname"><span class="pre">slideleft</span></span><a class="headerlink" href="#var-slideleft" title="Link to this definition"> link</a></dt>
+<dd><p>Also: <strong>slideright, slideup, slidedown</strong></p>
+<p>新しい画面を指定の方向からスライドインします。 <a class="reference internal" href="#CropMove" title="CropMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">CropMove()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-slideawayleft">
+<span class="sig-name descname"><span class="pre">slideawayleft</span></span><a class="headerlink" href="#var-slideawayleft" title="Link to this definition"> link</a></dt>
+<dd><p>Also: <strong>slideawayright, slideawayup, slideawaydown</strong></p>
+<p>古い画面を指定の方向へスライドアウトします。 <a class="reference internal" href="#CropMove" title="CropMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">CropMove()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-pushright">
+<span class="sig-name descname"><span class="pre">pushright</span></span><a class="headerlink" href="#var-pushright" title="Link to this definition"> link</a></dt>
+<dd><p>Also: <strong>pushleft, pushup, pushdown</strong></p>
+<p>指定の方向に新しい画面で以前の画面を押し出します。 <a class="reference internal" href="#PushMove" title="PushMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">PushMove()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-irisin">
+<span class="sig-name descname"><span class="pre">irisin</span></span><a class="headerlink" href="#var-irisin" title="Link to this definition"> link</a></dt>
+<dd><p>Also: <strong>irisout</strong></p>
+<p>新しい画面の表示や元の画面の非表示に矩形の絞りを使います。 <a class="reference internal" href="#CropMove" title="CropMove"><code class="xref py py-func docutils literal notranslate"><span class="pre">CropMove()</span></code></a> トランジションクラスのインスタンスです。</p>
+</dd></dl>
+
+</section>
+<section id="transition-classes">
+<h2>トランジションクラス<a class="headerlink" href="#transition-classes" title="Link to this heading"> link</a></h2>
+<p>トランジションクラスは、新しいトランジションを作成するために呼び出される関数です。これらの関数にパラメーターを渡して全てのトランジション群を作成できます。その単語から連想されるものとは異なり、それらは通常の python の意味でのクラスではなくそのようにあつかうべきではありません。</p>
+<p>トランジションクラスの呼び出しは、with ステートメントの一部としてなされます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># A very long dissolve.</span>
+<span class="k">with</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">10.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>同じトランジションクラスを何度も呼び出さなくて済むように、 <a class="reference internal" href="python.html#define-statement"><span class="std std-ref">define ステートメント</span></a> を使って変数にトランジションを代入できます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">dissolve1</span> <span class="o">=</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">bg</span> <span class="n">washington</span>
+    <span class="k">with</span> <span class="n">dissolve1</span>
+</pre></div>
+</div>
+<p><cite>time_warp</cite> 引数は多くのトランジションクラスで受け取られ、 <code class="docutils literal notranslate"><span class="pre">_warper</span></code> モジュールにある組み込みのワーパーを指定できます。 <a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">warpers</span></a> を参照してください。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="AlphaDissolve">
+<span class="sig-name descname"><span class="pre">AlphaDissolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">control</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mipmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#AlphaDissolve" title="Link to this definition"> link</a></dt>
+<dd><p>制御用の displayable (たいていはATL transform をならべたもの) を使ってあるスクリーンから別のスクリーンへトランジションするトランジションを返します。 transform は評価され、 transform が不透明な領域は新しい 画面が使われ、 transform が透明な領域は元の画面が使われます。</p>
+<dl class="simple">
+<dt><cite>control</cite></dt><dd><p>制御用の displayable です。</p>
+</dd>
+<dt><cite>delay</cite></dt><dd><p>トランジションが終了までにかける時間です。</p>
+</dd>
+<dt><cite>reverse</cite></dt><dd><p>True なら、アルファチャンネルが反転されます。不透明な領域は元の画像が使われ、透明な領域は新しい画像が使われます。</p>
+</dd>
+<dt><cite>mipmap</cite></dt><dd><p>ディゾルブが元のサイズの半分未満に縮小されると、これは True に設定されます。これにより mipmap が生成され、ディゾルブはより多くの GPU リソースを消費するようになりますが歪みは減少します。詳細は <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> を参照ください。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ComposeTransition">
+<span class="sig-name descname"><span class="pre">ComposeTransition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">before</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">after</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ComposeTransition" title="Link to this definition"> link</a></dt>
+<dd><p>3 つ以内のトランジションから構成される新しいトランジションを返します。 <cite>before</cite> と <cite>after</cite> トランジションは、None でなければ、元のシーンと新しいシーンにそれぞれ適用されます。更新されたこれらの元のシーンと新しいシーンが <cite>trans</cite> トランジションに提供されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Move the images in and out while dissolving. (This is a fairly expensive transition.)</span>
+<span class="k">define</span> <span class="n">moveinoutdissolve</span> <span class="o">=</span> <span class="n">ComposeTransition</span><span class="p">(</span><span class="n">dissolve</span><span class="p">,</span> <span class="n">before</span><span class="o">=</span><span class="n">moveoutleft</span><span class="p">,</span> <span class="n">after</span><span class="o">=</span><span class="n">moveinright</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="CropMove">
+<span class="sig-name descname"><span class="pre">CropMove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'slideright'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startcrop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">startpos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endcrop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">endpos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topnew</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#CropMove" title="Link to this definition"> link</a></dt>
+<dd><p>シーンを切り抜いてスクリーンに配置するトランジションを返します。これは、シーンの矩形のスライスに関わる様々なエフェクトを実装するのに使えます。</p>
+<dl>
+<dt><cite>time</cite></dt><dd><p>トランジションにかける時間です。</p>
+</dd>
+<dt><cite>mode</cite></dt><dd><p>トランジションのモードの名前です。モードには三種類あります。ワイプ、スライド、その他です。カスタムモードを定義するために 「 custom 」 にもできます。</p>
+<p>ワイプでは、画像は固定されたままで、トランジションが進むにつれて見える領域が増えていきます。例えば、左から右へのワイプである 「 wiperight 」 では、まず画像の左端がスクリーンの左端に現れ、画像の中央が現れ、最後には画像の右端がスクリーンの右端に現れます。ワイプには、その他 「 wipeleft 」,「 wipedown 」, そして 「 wipeup 」 があります。</p>
+<p>スライドでは、画像が動きます。ですから 「slideright」では、画像は右端がスクリーンの左端から現れ出し、トランジションが進むにつれて右に進みます。スライドには、その他 「slideleft」、「slidedown」, そして 「slideup」 があります。</p>
+<p>スライドアウェイは、元の画像が新しい画像の上を動きます。スライドアウェイには、「slideawayright」, 「slideawayleft」, 「slideawayup」, そして 「slideawaydown」 があります。</p>
+<p>矩形の絞りを開く 「irisin」 と矩形の絞りを閉じる 「irisout」 もサポートしています。</p>
+</dd>
+</dl>
+<p>次のパラメーターは、モードが 「custom」 であるときのみ考慮されます。ポジションはスクリーンのサイズに対する割合で、クロップは画像のサイズに対する割合です。ですから、(0.25, 0.0, 0.5, 1.0) のクロップは画像の中半分を切り抜きます。</p>
+<dl class="simple">
+<dt><cite>startcrop</cite></dt><dd><p>手前の画像から最初に切り抜かれる矩形です。x, y, width, そして height からなる 4 要素のタプルです。</p>
+</dd>
+<dt><cite>startpos</cite></dt><dd><p>手前の画像が最初に描画されるスクリーン上の場所です。x, y からなる 2 要素のタプルです。</p>
+</dd>
+<dt><cite>endcrop</cite></dt><dd><p>手前の画像から最後に切り抜かれる矩形です。x, y, width, そして height からなる 4 要素のタプルです。</p>
+</dd>
+<dt><cite>endpos</cite></dt><dd><p>手前の画像が最後に描画されるスクリーン上の場所です。x, y からなる 2 要素のタプルです。</p>
+</dd>
+<dt><cite>topnew</cite></dt><dd><p>True なら、切り取られてたり動いたりするシーン (1番手前にシーンです) は新しいシーンです。 False なら、元のシーンです。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">wiperight</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"wiperight"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">wipeleft</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"wipeleft"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">wipeup</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"wipeup"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">wipedown</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"wipedown"</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">slideright</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideright"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideleft</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideleft"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideup</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideup"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slidedown</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slidedown"</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">slideawayright</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideawayright"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideawayleft</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideawayleft"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideawayup</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideawayup"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">slideawaydown</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"slideawaydown"</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">irisout</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"irisout"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">irisin</span> <span class="o">=</span> <span class="n">CropMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"irisin"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Dissolve">
+<span class="sig-name descname"><span class="pre">Dissolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mipmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Dissolve" title="Link to this definition"> link</a></dt>
+<dd><p>元のシーンから新しいシーンにディゾルブするトランジションを返します。</p>
+<dl class="simple">
+<dt><cite>time</cite></dt><dd><p>ディゾルブにかける時間です。</p>
+</dd>
+<dt><cite>time_warp</cite></dt><dd><p><a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">タイムラインを調節する関数</span></a> です。 None または、0.0 から 1.0 の間の小数の時間を引数に受け取り、同じ範囲の数を返す関数を指定します。</p>
+</dd>
+<dt><cite>mipmap</cite></dt><dd><p>ディゾルブが元のサイズの半分未満に縮小されると、これは True に設定されます。これにより mipmap が生成され、ディゾルブはより多くの GPU リソースを消費するようになりますが歪みは減少します。詳細は <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> を参照ください。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Fade">
+<span class="sig-name descname"><span class="pre">Fade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">out_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hold_time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_time</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'#000'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Fade" title="Link to this definition"> link</a></dt>
+<dd><p><cite>out_time</cite> 秒かけて <cite>color</cite> で満たされたスクリーンにフェードし、そのスクリーンを <cite>hold_time</cite> 秒保ち、それから <cite>in_time</cite> 秒かけて新しいスクリーンにフェードするトランジションを返します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># Fade to black and back.</span>
+<span class="k">define</span> <span class="n">fade</span> <span class="o">=</span> <span class="n">Fade</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># Hold at black for a bit.</span>
+<span class="k">define</span> <span class="n">fadehold</span> <span class="o">=</span> <span class="n">Fade</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+<span class="c1"># Camera flash - quickly fades to white, then back to the scene.</span>
+<span class="k">define</span> <span class="n">flash</span> <span class="o">=</span> <span class="n">Fade</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#fff"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="ImageDissolve">
+<span class="sig-name descname"><span class="pre">ImageDissolve</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">image</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ramplen</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mipmap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#ImageDissolve" title="Link to this definition"> link</a></dt>
+<dd><p>ディゾルブの過程を制御する画像を使い、元のシーンから新しいシーンにディゾルブするトランジションを返します。この画像の白いビクセルに対応する部分が最初にディゾルブし、黒いピクセルに対応する部分が最後にディゾルブします。</p>
+<dl class="simple">
+<dt><cite>image</cite></dt><dd><p>制御画像です。これはどのような Displayable でもよいですが、ディゾルブされるシーンのサイズであるべきです。 <cite>reverse=True</cite> なら、完全に不透明でもあるべきです。</p>
+</dd>
+<dt><cite>time</cite></dt><dd><p>ディゾルブにかける時間です。</p>
+</dd>
+<dt><cite>ramplen</cite></dt><dd><p>使用する ramp の長さです。これは 2 の整数乗でなければなりません。これがデフォルト値の 8 であるとき、白いピクセルが完全にディゾルブすると、一段階ごとに 8 シェード暗いピクセルのディゾルブインが進みます。</p>
+</dd>
+<dt><cite>reverse</cite></dt><dd><p>True なら、黒いピクセルの方が白いビクセルより先にディゾルブインします。</p>
+</dd>
+<dt><cite>time_warp</cite></dt><dd><p><a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">タイムラインを調節する関数</span></a> です。 None または、0.0 から 1.0 の間の小数の時間を引数に受け取り、同じ範囲の数を返す関数を指定します。</p>
+</dd>
+<dt><cite>mipmap</cite></dt><dd><p>ディゾルブが元のサイズの半分未満に縮小されると、これは True に設定されます。これにより mipmap が生成され、ディゾルブはより多くの GPU リソースを消費するようになりますが歪みは減少します。詳細は <a class="reference internal" href="style_properties.html#style-property-mipmap"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mipmap</span></code></a> を参照ください。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">circirisout</span> <span class="o">=</span> <span class="n">ImageDissolve</span><span class="p">(</span><span class="s2">"circiris.png"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">time_warp</span><span class="o">=</span><span class="n">_warper</span><span class="o">.</span><span class="n">easeout</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">circirisin</span> <span class="o">=</span> <span class="n">ImageDissolve</span><span class="p">(</span><span class="s2">"circiris.png"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">reverse</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">time_warp</span><span class="o">=</span><span class="n">_warper</span><span class="o">.</span><span class="n">easein</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">circiristbigramp</span> <span class="o">=</span> <span class="n">ImageDissolve</span><span class="p">(</span><span class="s2">"circiris.png"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">ramplen</span><span class="o">=</span><span class="mi">256</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="MoveTransition">
+<span class="sig-name descname"><span class="pre">MoveTransition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leave</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['master']</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_warper.linear</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">enter_time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_warper.linear</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">leave_time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">_warper.linear</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MoveTransition" title="Link to this definition"> link</a></dt>
+<dd><p>これらのトランジションでは、古いシーンと新しいシーンの間で位置が変化する画像が補間されて、動きを瞬間的ではなくスムーズなものにします。</p>
+<p>タグを持つのはレイヤーのみなので、MoveTransitions は <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with ステートメント</span></a> を使って一つのレイヤーまたはすべてのレイヤーに一度にしか適用できません。 <a class="reference internal" href="transforms.html#displayable-atl-statement"><span class="std std-ref">ATL</span></a> や <a class="reference internal" href="#ComposeTransition" title="ComposeTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">ComposeTransition()</span></code></a> のように、異なる方法でトランジションを適用するコンテキストでは動作しません。</p>
+<dl class="simple">
+<dt><cite>delay</cite></dt><dd><p>補間が終わるまでの時間です。</p>
+</dd>
+<dt><cite>old</cite></dt><dd><p>True ならタグの画像がトランジション中に変更されたとき、新しい画像よりも古い画像が優先して使われます。そうでない場合は、新しい画像が使われます。</p>
+</dd>
+<dt><cite>layers</cite></dt><dd><p>トランジションが適用されるレイヤーのリストです。</p>
+</dd>
+</dl>
+<p>次の 2 つのパラメータは transform を取りますが、これは時間の経過とともにアニメーションはされません。</p>
+<dl class="simple">
+<dt><cite>enter</cite></dt><dd><p>None でなければ、そのシーンに新しく挿入される画像も移動されます。 transform はその画像を開始位置に置くために適用されます。</p>
+</dd>
+<dt><cite>leave</cite></dt><dd><p>None でなければ、そのシーンから消される画像も移動されます。 transform はその画像を終了位置に置くために適用されます。</p>
+</dd>
+</dl>
+<p>次の3つのパラメーターが <a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">time warp 関数</span></a> を受け取ります。これは 0.0 から 1.0 までの数字を受け取り、同じ範囲の数字を返すべきです。</p>
+<dl class="simple">
+<dt><cite>time_warp</cite></dt><dd><p>以前のシーンから新しいシーン間の移動に適用されるタイムワープ関数です。</p>
+</dd>
+<dt><cite>enter_time_warp</cite></dt><dd><p>新しく挿入される画像に適用されるタイムワープ関数です。</p>
+</dd>
+<dt><cite>leave_time_warp</cite></dt><dd><p>消える画像に適用されるタイムワープ関数です。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">longer_easein</span> <span class="o">=</span> <span class="n">MoveTransition</span><span class="p">(</span><span class="mf">3.0</span><span class="p">,</span> <span class="n">enter</span><span class="o">=</span><span class="n">offscreenright</span><span class="p">,</span> <span class="n">enter_time_warp</span><span class="o">=</span><span class="n">_warper</span><span class="o">.</span><span class="n">easein</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>次のコードでは、"a" はシーンを離れ (<cite>leave</cite> と <cite>leave_time_warp</cite> を使用)、"b" は位置を変更し (<cite>time_warp</cite> を使用)、"c" は (<cite>enter</cite> と <cite>enter_time_warp</cite> を使用して) 挿入されます。前後で同じタグが適用されるため、「d」は入退出ではなく、位置の変化として考慮されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">some_move_trans</span> <span class="o">=</span> <span class="n">MoveTransition</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">a</span>
+    <span class="k">show</span> <span class="n">b</span> <span class="k">at</span> <span class="n">left</span>
+    <span class="k">show</span> <span class="n">ugly_eileen</span> <span class="k">as</span> <span class="n">d</span> <span class="k">at</span> <span class="n">right</span>
+    <span class="n">e</span> <span class="s2">"This is a dialogue !"</span>
+
+    <span class="k">hide</span> <span class="n">a</span>
+    <span class="k">show</span> <span class="n">b</span> <span class="k">at</span> <span class="n">right</span>
+    <span class="k">show</span> <span class="n">c</span>
+    <span class="k">show</span> <span class="n">pretty_eileen</span> <span class="k">as</span> <span class="n">d</span> <span class="k">at</span> <span class="n">left</span>
+    <span class="k">with</span> <span class="n">some_move_trans</span>
+</pre></div>
+</div>
+<p>"d" の位置が変わる間、 ugly eileen と pretty eileen のどちらが表示されるかは <cite>old</cite> の値しだいです: <cite>old</cite> が False であるのがデフォルトの場合で、 ugly_eileen は即座に pretty_eileen に変わり、次に移動します。 <cite>old</cite> が True の場合、 ugly_eileen は移動してから即座に pretty_eileen に変わります。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="MultipleTransition">
+<span class="sig-name descname"><span class="pre">MultipleTransition</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#MultipleTransition" title="Link to this definition"> link</a></dt>
+<dd><p>次々に複数のトランジションを実行できるトランジションを返します。</p>
+<dl>
+<dt><cite>args</cite></dt><dd><p>奇数個のアイテムが格納された <em>リスト</em> です。1番目、3番目、その他の奇数番目のアイテムにはシーンを、偶数番目のアイテムにはトランジションを指定します。シーンとして指定できるものは次の1つです。 :</p>
+<ul class="simple">
+<li><p>displayable</p></li>
+<li><p>False, トランジション前のシーンを表す</p></li>
+<li><p>True, トランジション後のシーンを表す</p></li>
+</ul>
+<p>ほぼ必ず最初の引数は False で最後の引数は True となります。</p>
+<p>これはリストを取る単一のパラメーターであり、 <code class="docutils literal notranslate"><span class="pre">*args</span></code> ではないことに注意してください。</p>
+</dd>
+</dl>
+<p><cite>args</cite> 内のトランジションが順に適用されます。各トランジションは、その前に置かれたスクリーンから後に置かれたスクリーンにトランジションします。たとえば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">logodissolve</span> <span class="o">=</span> <span class="n">MultipleTransition</span><span class="p">([</span>
+    <span class="kc">False</span><span class="p">,</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">0.5</span><span class="p">),</span>
+    <span class="s2">"logo.jpg"</span><span class="p">,</span> <span class="n">Pause</span><span class="p">(</span><span class="mf">1.0</span><span class="p">),</span>
+    <span class="s2">"logo.jpg"</span><span class="p">,</span> <span class="n">dissolve</span><span class="p">,</span>
+    <span class="kc">True</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>この例は、logo.jpg にディゾルブし、1 秒待ち、それから新しいシーンにディゾルブします。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Pause">
+<span class="sig-name descname"><span class="pre">Pause</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Pause" title="Link to this definition"> link</a></dt>
+<dd><p>新しいスクリーンを <cite>delay</cite> 秒間表示するだけのトランジションを返します。MultipleTransition の一部にするのに便利です。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Pixellate">
+<span class="sig-name descname"><span class="pre">Pixellate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">steps</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Pixellate" title="Link to this definition"> link</a></dt>
+<dd><p>元のスクリーンをピクセレートアウトし、それから新しいスクリーンをピクセレートインするトランジションを返します。</p>
+<dl class="simple">
+<dt><cite>time</cite></dt><dd><p>トランジションにかける合計時間の秒数です。</p>
+</dd>
+<dt><cite>steps</cite></dt><dd><p>それぞれの方向に行われる段階の数です。各段階ごとに、一つ前の段階の 2 倍のピクセルができます。よって、ピクセレートの 5 段階目では 32x32 のピクセルができます。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="PushMove">
+<span class="sig-name descname"><span class="pre">PushMove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'pushright'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#PushMove" title="Link to this definition"> link</a></dt>
+<dd><p>新しいシーンで元のシーンを "plush" するトランジションを返します。</p>
+<dl class="simple">
+<dt><cite>time</cite></dt><dd><p>トランジションにかける時間です。</p>
+</dd>
+<dt><cite>mode</cite></dt><dd><p>これらには 4 つのモード "pushright", "pushleft", "pushup", "pushdown" があり、指定された方向に以前のスクリーン押し出します。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">pushright</span> <span class="o">=</span> <span class="n">PushMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"pushright"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">pushleft</span> <span class="o">=</span> <span class="n">PushMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"pushleft"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">pushup</span> <span class="o">=</span> <span class="n">PushMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"pushup"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">pushdown</span> <span class="o">=</span> <span class="n">PushMove</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="s2">"pushdown"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="Swing">
+<span class="sig-name descname"><span class="pre">Swing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vertical</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reverse</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'#000'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flatten</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Swing" title="Link to this definition"> link</a></dt>
+<dd><p>以前のシーンを画面端の軸中心に90度回転してフェードアウトし、さらにもう90度回転して新しいシーンをフェードインします。</p>
+<dl class="simple">
+<dt><cite>delay</cite></dt><dd><p>トランジションにかける時間です。</p>
+</dd>
+<dt><cite>vertical</cite></dt><dd><p>True なら、シーンは x 軸中心に回転してピクセルは縦に動き、False なら、 y 軸中心に回転してピクセルは水平に動きます。</p>
+</dd>
+<dt><cite>reverse</cite></dt><dd><p>True なら回転は逆方向になります。</p>
+</dd>
+<dt><cite>background</cite></dt><dd><p>シーンが回転している間背景となる displayable です。</p>
+</dd>
+<dt><cite>flatten</cite></dt><dd><p>True なら、回転前にシーンは画面のサイズの画像に変換されます。画面に満たない画像が望ましくない作用をするならこれを使用してください。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="transition-families">
+<h2>トランジション族<a class="headerlink" href="#transition-families" title="Link to this heading"> link</a></h2>
+<p>トランジション族は、大量の関連するトランジション族を定義する関数群です。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="define.move_transitions">
+<span class="sig-prename descclassname"><span class="pre">define.</span></span><span class="sig-name descname"><span class="pre">move_transitions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">prefix</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">in_time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">out_time_warp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">['master']</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#define.move_transitions" title="Link to this definition"> link</a></dt>
+<dd><p><a class="reference internal" href="#var-move"><code class="xref std std-var docutils literal notranslate"><span class="pre">move</span></code></a> や <a class="reference internal" href="#var-ease"><code class="xref std std-var docutils literal notranslate"><span class="pre">ease</span></code></a> トランジションのような、 <a class="reference internal" href="#MoveTransition" title="MoveTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">move</span> <span class="pre">トランジション族</span></code></a> を定義します。指定の <cite>prefix</cite> に対して、次のトランジションを定義します :</p>
+<ul class="simple">
+<li><p><em>prefix</em> <cite>delay</cite> 秒かけて画像を新しい位置に動かすトランジションです。</p></li>
+<li><p><em>prefix</em>inleft, <em>prefix</em>inright, <em>prefix</em>intop, <em>prefix</em>inbottom - <cite>delay</cite> 時間かけて画像を新しい位置に動かすトランジションです。新しく表示される画像は適切な側から現れます。</p></li>
+<li><p><em>prefix</em>outleft, <em>prefix</em>outright, <em>prefix</em>outtop, <em>prefix</em>outbottom - <cite>delay</cite> 時間かけて画像を新しい位置に動かすトランジションです。新しく隠蔽される画像は適切な側へ消えます。</p></li>
+</ul>
+<p>他のパラメーターは <a class="reference internal" href="#MoveTransition" title="MoveTransition"><code class="xref py py-class docutils literal notranslate"><span class="pre">MoveTransition</span></code></a> が受け取るものと同様です。 :</p>
+<dl>
+<dt><cite>time_warp</cite>, <cite>in_time_warp</cite>, <cite>out_time_warp</cite></dt><dd><p><a class="reference internal" href="transforms.html#warpers"><span class="std std-ref">タイムワープ関数</span></a> です。これらには移動が完了するまでの時間に対する割合を表す 0.0 から 1.0 の小数を与えられ、線形移動が完了するまでの距離に対する割合を表す同じ範囲の小数値を返します。</p>
+<p>これは、一定の速度では動かない画像を動かす関数を定義するのに使えます。</p>
+<p>これら3つの引数は、スクリーンにある画像、新しく現れる画像、新しく消える画像に、それぞれ使われます。</p>
+</dd>
+<dt><cite>old</cite></dt><dd><p>True ならタグの画像がトランジション中に変更されたとき、新しい画像よりも古い画像が優先して使われます。そうでない場合は、新しい画像が使われます。</p>
+</dd>
+<dt><cite>layers</cite></dt><dd><p>トランジションが適用されるレイヤーです。</p>
+</dd>
+</dl>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># This defines all of the pre-defined transitions beginning</span>
+<span class="c1"># with "move".</span>
+<span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">define</span><span class="o">.</span><span class="n">move_transitions</span><span class="p">(</span><span class="s2">"move"</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="dict-transitions">
+<span id="id2"></span><h2>辞書トランジション<a class="headerlink" href="#dict-transitions" title="Link to this heading"> link</a></h2>
+<p>Ren'Py がトランジションを受け取る様々な場所で、レイヤー名をこのトランジションに対応付ける辞書を代わりに指定できます。この場合、 Ren'Py は対応するレイヤーにそれぞれのトランジションを適用します。</p>
+<p>辞書が使用されると、通常行われるトランジション時のポーズは起きません。代わりに辞書を受け取ったステートメントは即座に制御を返し、次のインタラクションの開始時時に実行するようスケジュールされます。</p>
+<p>これを使用して,台詞をスクリーンに表示したまま、マスターレイヤーにトランジションを実行できます。例えば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">dis</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"master"</span> <span class="p">:</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span> <span class="p">}</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+    <span class="k">with</span> <span class="n">dis</span>
+
+    <span class="n">e</span> <span class="s2">"Hello, world."</span>
+</pre></div>
+</div>
+<p>ディゾルブ実行中テキストが表示され続けます。</p>
+<p>辞書トランジションはすべてのトランジションを指定できる場所で使用できるわけではなく、レイヤーへのトランジションが可能なシーンでのみ使用できます。 <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with ステートメント</span></a> や <a class="reference internal" href="displaying_images.html#scene-statement"><span class="std std-ref">scene</span></a>, <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a>, <a class="reference internal" href="displaying_images.html#hide-statement"><span class="std std-ref">hide</span></a> ステートメントの <code class="docutils literal notranslate"><span class="pre">with</span></code> 節でも使用できます。 <a class="reference internal" href="statement_equivalents.html#renpy.with_statement" title="renpy.with_statement"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.with_statement()</span></code></a> と <a class="reference internal" href="other.html#renpy.transition" title="renpy.transition"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.transition()</span></code></a> の関数や <a class="reference internal" href="screen_actions.html#Show" title="Show"><code class="xref py py-func docutils literal notranslate"><span class="pre">Show()</span></code></a> , <a class="reference internal" href="screen_actions.html#Hide" title="Hide"><code class="xref py py-func docutils literal notranslate"><span class="pre">Hide()</span></code></a> アクション、トランジションを受ける様々な設定変数でも使用できます。辞書トランジションは <a class="reference internal" href="transforms.html#atl"><span class="std std-ref">ATL - アニメーションと transform 言語</span></a> や <a class="reference internal" href="#ComposeTransition" title="ComposeTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">ComposeTransition()</span></code></a> と <a class="reference internal" href="#MultipleTransition" title="MultipleTransition"><code class="xref py py-func docutils literal notranslate"><span class="pre">MultipleTransition()</span></code></a> のようなレイヤーに対して動作しないものの内部では動作しないでしょう。</p>
+<p>これは <code class="docutils literal notranslate"><span class="pre">window</span> <span class="pre">auto</span></code> で起きるトランジションのような、自身でトランジションを起こす with ステートメントに良くない作用をするかもしれません。それには異なるレイヤーには2つ目の辞書トランジションを適用して対処できます。例えば、もし台詞ウィンドウの表示非表示時で唐突な点滅を目にするなら <code class="file docutils literal notranslate"><span class="pre">options.rpy</span></code> を次のように変更することを考えてください。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">window_show_transition</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"screens"</span> <span class="p">:</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">.25</span><span class="p">)</span> <span class="p">}</span>
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">window_hide_transition</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"screens"</span> <span class="p">:</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">.25</span><span class="p">)</span> <span class="p">}</span>
+</pre></div>
+</div>
+<p>これは台詞ウィンドウがスクリーンレイヤーにあるために動作します。</p>
+</section>
+<section id="atl-transitions">
+<span id="id3"></span><h2>ATL トランジション<a class="headerlink" href="#atl-transitions" title="Link to this heading"> link</a></h2>
+<p><em>関連項目:</em> <a class="reference internal" href="transforms.html#atl"><span class="std std-ref">ATL - アニメーションと transform 言語</span></a></p>
+<p>ATL transform を使用してトランジションを定義できます。これらのトランジションは、 <cite>old_widget</cite> 引数と <cite>new_widget</cite> 引数を受け取る必要があり、それぞれトランジション元とトランジション先の画面を表す displayable を受け取ります。</p>
+<p>ATL トランジションは、自身の <a class="reference internal" href="transform_properties.html#transform-property-delay"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">delay</span></code></a> プロパティーをトランジションの継続時間 (秒数) に設定する必要があります。古い displayable がイベントを受け取らないようにするために、 <a class="reference internal" href="transform_properties.html#transform-property-events"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">events</span></code></a> プロパティーを使用することがあります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">spin</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">old_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+    <span class="c1"># Set how long this transform will take to complete.</span>
+    <span class="na">delay</span> <span class="n">duration</span>
+
+    <span class="c1"># Center it.</span>
+    <span class="na">xcenter</span> <span class="mf">.5</span>
+    <span class="na">ycenter</span> <span class="mf">.5</span>
+
+    <span class="c1"># Spin the old displayable.</span>
+    <span class="n">old_widget</span>
+    <span class="na">events</span> <span class="kc">False</span>
+    <span class="na">rotate</span> <span class="mf">0.</span>
+    <span class="n">easeout</span> <span class="p">(</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="na">rotate</span> <span class="mf">360.0</span>
+
+    <span class="c1"># Spin the new displayable.</span>
+    <span class="n">new_widget</span>
+    <span class="na">events</span> <span class="kc">True</span>
+    <span class="n">easein</span> <span class="p">(</span><span class="n">duration</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="na">rotate</span> <span class="mf">720.0</span>
+</pre></div>
+</div>
+</section>
+<section id="python-transitions">
+<span id="transitions-python"></span><h2>Python トランジション<a class="headerlink" href="#python-transitions" title="Link to this heading"> link</a></h2>
+<p>Python の callable はトランジションとして使用できます。そのためには、以下で説明する 2 つのキーワード引数を取り、トランジション効果を実行する displayable を返す必要があります (通常はそれを別のトランジションに委任します)。キーワード引数は、古い画面を表す <cite>old_widget</cite> と新しい画面を表す <cite>new_widget</cite> の 2 つです。</p>
+<p>呼び出し可能オブジェクトによって返される displayable は、トランジションを実行する秒数に設定された <code class="docutils literal notranslate"><span class="pre">delay</span></code> 属性を持つ必要があります。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">dissolve_or_pixellate</span><span class="p">(</span><span class="n">old_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">persistent</span><span class="o">.</span><span class="n">want_pixellate</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pixellate</span><span class="p">(</span><span class="n">old_widget</span><span class="o">=</span><span class="n">old_widget</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="n">new_widget</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dissolve</span><span class="p">(</span><span class="n">old_widget</span><span class="o">=</span><span class="n">old_widget</span><span class="p">,</span> <span class="n">new_widget</span><span class="o">=</span><span class="n">new_widget</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>したがって、あらゆる種類のトランジションはこれら 2 つのキーワード引数を渡して呼び出されると、渡された 2 つの displayable 間のトランジションをアニメーション化する displayable を返します。</p>
+</section>
+<section id="automatic-transitions-after-scene-show-and-hide">
+<span id="scene-show-hide-transition"></span><h2>Scene, Show, Hide 後の自動トランジション<a class="headerlink" href="#automatic-transitions-after-scene-show-and-hide" title="Link to this heading"> link</a></h2>
+<p>Ren'Py は一連の scene, show, hide ステートメントの後に自動的にトランジションを表示できます。このトランジションは使用するトランジションを <a class="reference internal" href="store_variables.html#var-_scene_show_hide_transition"><code class="xref std std-var docutils literal notranslate"><span class="pre">_scene_show_hide_transition</span></code></a> 変数に設定して有効化できます。</p>
+<p>このトランジションは <a class="reference internal" href="displaying_images.html#with-statement"><span class="std std-ref">with</span></a> や <code class="docutils literal notranslate"><span class="pre">window</span></code> ステートメントのような <a class="reference internal" href="dialogue.html#dialogue-window-management"><span class="std std-ref">テキストウィンドウの管理</span></a> により発生するトランジションが続かない一つ以上の <a class="reference internal" href="displaying_images.html#scene-statement"><span class="std std-ref">scene</span></a>, <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a>, <a class="reference internal" href="displaying_images.html#hide-statement"><span class="std std-ref">hide</span></a> ステートメント後に起こります。メニューコンテキストでは無効になります。</p>
+<p>例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">_scene_show_hide_transition</span> <span class="o">=</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">washington</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span>
+
+    <span class="s2">"The transition won't show here, because the dialogue window transitioned in."</span>
+
+    <span class="k">show</span> <span class="n">lucy</span> <span class="n">mad</span> <span class="k">at</span> <span class="n">right</span>
+
+    <span class="s2">"The transition will happen here."</span>
+
+    <span class="k">hide</span> <span class="n">lucy</span> <span class="n">mad</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">vhappy</span>
+
+    <span class="s2">"And it will happen here, as well."</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="transform_properties.html" class="btn btn-neutral float-left" title="Transform プロパティー" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="matrixcolor.html" class="btn btn-neutral float-right" title="Matrixcolor" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

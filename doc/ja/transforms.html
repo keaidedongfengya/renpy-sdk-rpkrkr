@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transform — Ren'Py Documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=a7a157b0">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="../transforms.html">
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=90f7eb73"></script>
+        <script src="_static/doctools.js?v=888ff710"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/translations.js?v=4dbe4bdc"></script>
+        <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+        <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html">
+    <link rel="search" title="検索" href="search.html">
+    <link rel="next" title="Transform プロパティー" href="transform_properties.html">
+    <link rel="prev" title="Displayable" href="displayables.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 ドキュメント</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr プラグイン開発</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr プラグイン クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr プラグイン開発ガイド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr プラグイン API リファレンス</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">始めよう</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">クイックスタート</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI カスタマイズガイド</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py 言語</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">言語の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">ラベルと制御フロー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">台詞とナレーション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">画像の表示</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">選択肢</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">条件分岐用ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">オーディオ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">オーディオフィルター</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">ムービー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">ボイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">テキスト、Displayable、 transform、トランジション</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">テキスト</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">翻訳</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayable</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Transform</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#quickstart">クイックスタート</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#built-in-transforms">組み込み transform</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#atl-animation-and-transformation-language">ATL - アニメーションと transform 言語</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#ren-py-script-statements">Ren'Py スクリプトのステートメント</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#transform-statement">transform ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#image-statement-with-atl-block">image ステートメントの ATL ブロック</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#scene-and-show-statements-with-atl-block">scene ステートメントおよび show ステートメントの ATL ブロック</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#atl-syntax-and-statements">ATL の構文とステートメント</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#properties-statement">プロパティーステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#number-statement">Number ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#interpolation-statement">補間ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pass-statement">pass ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#repeat-statement">Repeat ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#block-statement">Block ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#parallel-statement">Parallel  ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#choice-statement">choice ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#animation-statement">Animation ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#on-statement">On ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#displayable-statement">Displayable ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#transform-expression-statement">Transform 式 ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#contains-inline-statement">Contain インラインステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#contains-block-statement">Contains ブロック ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#function-statement">Function ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#time-statement">time ステートメント</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#event-statement">Event ステートメント</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#external-events">外部イベント</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#atl-curry-and-partial-parameter-passing">ATL curry と部分的なパラメーターの受け渡し</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#special-child-parameter">特別な子パラメーター</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#warpers">ワーパー</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#replacing-transforms">transofrm の置き換え</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#timebases">時間軸</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transform-class">Transform クラス</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Transform"><code class="docutils literal notranslate"><span class="pre">Transform</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.function"><code class="docutils literal notranslate"><span class="pre">Transform.function()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.hide_request"><code class="docutils literal notranslate"><span class="pre">Transform.hide_request</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.hide_response"><code class="docutils literal notranslate"><span class="pre">Transform.hide_response</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.original_child"><code class="docutils literal notranslate"><span class="pre">Transform.original_child</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.set_child"><code class="docutils literal notranslate"><span class="pre">Transform.set_child()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Transform.update"><code class="docutils literal notranslate"><span class="pre">Transform.update()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#applying-transforms-to-displayables-in-python">Python による displayable への transform の適用</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#At"><code class="docutils literal notranslate"><span class="pre">At()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#callables-as-transforms">Transform としての Callable</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform プロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">トランジション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">レイヤー画像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D ステージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py のカスタマイズ</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">スタイル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">スタイルのプロパティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">スクリーンとスクリーン言語</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values および Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特別な名前のスクリーン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">スクリーン言語の最適化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Config 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store 変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">カスタムマウスカーソル</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">テキストシェーダー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ツール</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">ランチャー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開発ツール</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動テスト</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">その他の機能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL モード</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">吹き出し</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">テキスト入力</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">サイドイメージ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">イメージギャラリー、ミュージックルーム、リプレイアクション</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">ドラッグ＆ドロップ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprite</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">キーマップのカスタマイズ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">実績</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">テキスト履歴</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">複数キャラクターダイアログ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">スプラッシュスクリーンとプレスプラッシュ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">実行中の Ren'Py ゲームのライフサイクル</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python と Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">ステートメントに相当するもの</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">セーブ、ロード、ロールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">永続データ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高度な GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">スクリーンと Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">ユーザー定義 Displayable</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">ユーザー定義ステートメント</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">カスタムテキストタグ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">キャラクターコールバック</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">ファイルアクセス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color クラス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">モデルベースのレンダリング</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">その他の関数と変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py ファイル - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">スクリーンショット</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ビルド、更新、他のプラットフォーム</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">配布物のビルド</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">アプリ内課金</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">モバイル上の巨大なゲームのためのダウンローダー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">ジェスチャー</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンドユーザー向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">セキュリティー</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">問題への対処</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境変数</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">セルフボイシング機能</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">ライブラリおよびツール開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">テンプレートプログラム</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">コマンドラインインターフェイス</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">エンジン開発者向けドキュメント</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">エディターとの統合</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">スキン</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren'Py の翻訳</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">変更点、ライセンス、クレジット</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">変更履歴 (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">非互換の変更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">ライセンス</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">クレジット</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py 開発のスポンサー</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="ドキュメントの言語"><a lang="en" href="../transforms.html">English</a> <a lang="zh-CN" href="../zh-CN/transforms.html">简体中文</a> <a lang="zh-TW" href="../zh-TW/transforms.html">繁體中文</a> <span lang="ja" aria-current="true">日本語</span></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Transform</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/renpy/renpy/blob/master/sphinx/source/transforms.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">既存の翻訳を収録し、一部を SDK 付属の Ren’Py 8.6.2 に合わせて更新しています。 <a href="../transforms.html" lang="ja">このページの完全な 8.6.2 英語版</a></p><section id="transforms">
+<span id="id1"></span><h1>Transform<a class="headerlink" href="#transforms" title="Link to this heading"> link</a></h1>
+<p>transform を使用して <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> を別の displayable にします。数種類の transform とそれらを作成する様々な方法があります。組み込みの transform を使うと画面上のオブジェクトの位置座標を制御出来ます。ユーザー定義の transform では移動、ズーム、回転、複雑な色効果などより複雑な効果を起こせます。</p>
+<section id="quickstart">
+<h2>クイックスタート<a class="headerlink" href="#quickstart" title="Link to this heading"> link</a></h2>
+<p>transform は <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a> ステートメントや scene ステートメントに <code class="docutils literal notranslate"><span class="pre">at</span></code> 節を与えて適用できます。次のコードは、 <code class="docutils literal notranslate"><span class="pre">eileen</span> <span class="pre">happy</span></code> 画像に <code class="docutils literal notranslate"><span class="pre">right</span></code> transform を適用します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">right</span>
+</pre></div>
+</div>
+<p>複数の transform をコンマで区切って適用できます。それら transform は左から右へ順に適用されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">halfsize</span><span class="p">,</span> <span class="n">right</span>
+</pre></div>
+</div>
+<p>単順なATLによるTransform</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">slide_right</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">slide_right</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>Python による Transform の表示</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"eileen happy"</span><span class="p">,</span> <span class="n">at_list</span><span class="o">=</span><span class="n">right</span><span class="p">)</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">At()</span></code> を使用した単純な Python transform</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">show_eileen_rotated</span><span class="p">():</span>
+        <span class="n">rotated</span> <span class="o">=</span> <span class="n">Transform</span><span class="p">(</span><span class="na">rotate</span><span class="o">=</span><span class="mi">45</span><span class="p">)</span>
+        <span class="n">show_stmt</span> <span class="o">=</span> <span class="n">At</span><span class="p">(</span><span class="s2">"eileen happy"</span><span class="p">,</span> <span class="n">rotated</span><span class="p">)</span>
+        <span class="n">renpy</span><span class="o">.</span><span class="k">show</span><span class="p">(</span><span class="s2">"eileen"</span><span class="p">,</span> <span class="n">what</span><span class="o">=</span><span class="n">show_stmt</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">$</span> <span class="n">show_eileen_rotated</span><span class="p">()</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+</section>
+<section id="built-in-transforms">
+<h2>組み込み transform<a class="headerlink" href="#built-in-transforms" title="Link to this heading"> link</a></h2>
+<p>Ren'Py では、組み込みの transform をいくつか定義しています。これらの transform は、画像を画面上に配置します。組み込みの各 transform がどこに画像を配置するかをここに示します。</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>              +-----------------------------------------------------------+
+              | topleft, reset               top                 topright |
+              |                                                           |
+              |                                                           |
+              |                                                           |
+              |                                                           |
+              |                          truecenter                       |
+              |                                                           |
+              |                                                           |
+              |                                                           |
+              |                                                           |
+offscreenleft | left                   center, default              right | offscreenright
+              +-----------------------------------------------------------+
+</pre></div>
+</div>
+<p><a class="reference internal" href="#var-offscreenleft"><code class="xref std std-var docutils literal notranslate"><span class="pre">offscreenleft</span></code></a> および <a class="reference internal" href="#var-offscreenright"><code class="xref std std-var docutils literal notranslate"><span class="pre">offscreenright</span></code></a> transform は、画面外に画像を配置します。これらの transform は、画面外に画像を動かすのに使えます (リソースを浪費しないために、後で必ず hide してください)。</p>
+<p>transform は次のとおりです:</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-center">
+<span class="sig-name descname"><span class="pre">center</span></span><a class="headerlink" href="#var-center" title="Link to this definition"> link</a></dt>
+<dd><p>画面の中央下に配置します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-default">
+<span class="sig-name descname"><span class="pre">default</span></span><a class="headerlink" href="#var-default" title="Link to this definition"> link</a></dt>
+<dd><p>画面の中央下に配置します。 <a class="reference internal" href="config.html#var-config.default_transform"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.default_transform</span></code></a> を再定義して show ステートメントや scene ステートメントによって表示される画像の位置のデフォルトを変更できます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-left">
+<span class="sig-name descname"><span class="pre">left</span></span><a class="headerlink" href="#var-left" title="Link to this definition"> link</a></dt>
+<dd><p>画面の左下に配置します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-offscreenleft">
+<span class="sig-name descname"><span class="pre">offscreenleft</span></span><a class="headerlink" href="#var-offscreenleft" title="Link to this definition"> link</a></dt>
+<dd><p>画面よりも左に配置し、画面下部に合わせます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-offscreenright">
+<span class="sig-name descname"><span class="pre">offscreenright</span></span><a class="headerlink" href="#var-offscreenright" title="Link to this definition"> link</a></dt>
+<dd><p>画面よりも右に配置し、画面下部に合わせます。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><a class="headerlink" href="#var-reset" title="Link to this definition"> link</a></dt>
+<dd><p>transform を各プロパティーのデフォルト値にリセットし、それ以前に設定されたプロパティーをすべて削除します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-right">
+<span class="sig-name descname"><span class="pre">right</span></span><a class="headerlink" href="#var-right" title="Link to this definition"> link</a></dt>
+<dd><p>画面の右下に配置します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-top">
+<span class="sig-name descname"><span class="pre">top</span></span><a class="headerlink" href="#var-top" title="Link to this definition"> link</a></dt>
+<dd><p>画面の中央上に配置します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-topleft">
+<span class="sig-name descname"><span class="pre">topleft</span></span><a class="headerlink" href="#var-topleft" title="Link to this definition"> link</a></dt>
+<dd><p>画面の左上に配置します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-topright">
+<span class="sig-name descname"><span class="pre">topright</span></span><a class="headerlink" href="#var-topright" title="Link to this definition"> link</a></dt>
+<dd><p>画面の右上に配置します。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-truecenter">
+<span class="sig-name descname"><span class="pre">truecenter</span></span><a class="headerlink" href="#var-truecenter" title="Link to this definition"> link</a></dt>
+<dd><p>水平にも垂直にも中央に配置します。</p>
+</dd></dl>
+
+</section>
+<section id="atl-animation-and-transformation-language">
+<span id="atl"></span><h2>ATL - アニメーションと transform 言語<a class="headerlink" href="#atl-animation-and-transformation-language" title="Link to this heading"> link</a></h2>
+<p>Animation and Transformation Language (ATL) は、アニメーションの作成、画面上での Displayable の移動、位置の設定、 transform の適用などを行える高級言語です。これらは、時間の経過とともに、またイベントに応じて変更できます。</p>
+<p>以下の <a class="reference internal" href="#transform-statement"><span class="std std-ref">transform ステートメント</span></a> を使用して作成される ATL transform オブジェクトは displayable であり、そのように使用できます (ただし 子 displayable が設定されていない場合は透明になります): screen の <a class="reference internal" href="screens.html#sl-add"><span class="std std-ref">Add</span></a> ステートメント、 <a class="reference internal" href="displaying_images.html#show-expression-statement"><span class="std std-ref">Show expression</span></a> ステートメント、または <a class="reference internal" href="statement_equivalents.html#renpy.show" title="renpy.show"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.show()</span></code></a> 関数に渡せられます。</p>
+<section id="ren-py-script-statements">
+<h3>Ren'Py スクリプトのステートメント<a class="headerlink" href="#ren-py-script-statements" title="Link to this heading"> link</a></h3>
+<p>ATL コードを含められる Ren'Py スクリプトステートメントが 3 つあります。</p>
+<section id="transform-statement">
+<span id="id2"></span><h4>transform ステートメント<a class="headerlink" href="#transform-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">transform</span></code> ステートメントは、ゲーム内の displayable をアニメーションさせたり配置したりするために使用できる新しい transform を作成します。この transform は再利用可能で、 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a> ステートメントや scene ステートメントの <code class="docutils literal notranslate"><span class="pre">at</span></code> 節を使って、ゲーム全体の画像や他の displayable に適用できます。</p>
+<p>transform は <a class="reference internal" href="displayables.html"><span class="doc">Displayable</span></a> としても振る舞え、直接表示できます。ただし、グローバル画像名前空間に存在する他の displayable（<a class="reference internal" href="displaying_images.html#defining-images"><span class="std std-ref">画像の定義</span></a> を参照）とは異なり、transform は適切な <a class="reference internal" href="python.html#named-stores"><span class="std std-ref">named store</span></a> （またはデフォルトのストア）内の変数として作成されます。</p>
+<p>transform は、 <a class="reference internal" href="lifecycle.html#init-phase"><span class="std std-ref">初期化時</span></a> （ゲームの起動時）に作成されます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><p>基本形式</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="o">&lt;</span><span class="n">transform_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>パラメーターつき</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="o">&lt;</span><span class="n">transform_name</span><span class="o">&gt;</span><span class="p">(</span> <span class="o">&lt;</span><span class="n">parameters</span><span class="o">&gt;</span> <span class="p">):</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transform_name</p></td>
+<td><p>word</p></td>
+<td><p>transform 名</p>
+<p>有効なドットで区切られた Python 識別子でなくてはなりません。</p>
+<p>(例 <code class="docutils literal notranslate"><span class="pre">my_transform</span></code> や <code class="docutils literal notranslate"><span class="pre">sprites.bounce</span></code>)</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>parameters</p></td>
+<td><p>--</p></td>
+<td><p>Transform の(任意の)パラメーター</p></td>
+</tr>
+<tr class="row-even"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>Transform を定義する ATL コードブロック</p></td>
+</tr>
+</tbody>
+</table>
+<p>パラメータを追加して、transform を柔軟かつ再利用可能にできます。パラメータは、Python の関数パラメータと同様に機能します。</p>
+<p>現在以下はサポートされません :</p>
+<ul class="simple">
+<li><p>(<code class="docutils literal notranslate"><span class="pre">/</span></code> を使用する)位置専用パラメーター</p></li>
+<li><p>(デフォルト値なしで <code class="docutils literal notranslate"><span class="pre">*</span></code> の後に続く) キーワード専用パラメーター</p></li>
+<li><p>可変長位置パラメーター (<code class="docutils literal notranslate"><span class="pre">*args</span></code>)</p></li>
+<li><p>可変長キーワードパラメーター (<code class="docutils literal notranslate"><span class="pre">**kwargs</span></code>)</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<ul class="simple">
+<li><p>transform にデフォルト値を持たないパラメータがあれば、 transform として使用する前に、それらすべてに値を指定する必要があります。</p></li>
+<li><p><a class="reference internal" href="#atl-partial"><span class="std std-ref">ATL curry と部分的なパラメーターの受け渡し</span></a> も参照ください。</p></li>
+</ul>
+</div>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">left_to_right</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.</span>
+    <span class="n">linear</span> <span class="mi">2</span> <span class="na">xalign</span> <span class="mf">1.</span>
+    <span class="k">repeat</span>
+
+<span class="k">transform</span> <span class="n">ariana</span><span class="o">.</span><span class="n">left</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">.3</span>
+
+<span class="k">transform</span> <span class="n">animated_ariana_disp</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mf">1.0</span><span class="p">):</span>
+    <span class="s2">"ariana"</span>
+    <span class="k">pause</span> <span class="n">duration</span>
+    <span class="s2">"ariana_reverse"</span>
+    <span class="k">pause</span> <span class="n">duration</span>
+    <span class="k">repeat</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">left_to_right</span>
+    <span class="k">pause</span>
+    <span class="k">show</span> <span class="n">animated_ariana_disp</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="image-statement-with-atl-block">
+<span id="atl-image-statement"></span><h4>image ステートメントの ATL ブロック<a class="headerlink" href="#image-statement-with-atl-block" title="Link to this heading"> link</a></h4>
+<p>スクリプトに ATL コードを含める 2 つ目の方法は、 <a class="reference internal" href="displaying_images.html#image-statement"><span class="std std-ref">image ステートメント</span></a> の一部として含めることです。インライン版と同様に、画像名 (スペースが含まれる場合があります) を指定された transform に紐付けします。パラメーターを指定する方法がないため、 transform がアニメーションを定義する場合にのみ役立ちます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="o">&lt;</span><span class="n">image_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>image_name</p></td>
+<td><p>word(s)</p></td>
+<td><p>画像の名前</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>Transform を定義する ATL コードブロック</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">animated_ariana_img</span><span class="p">:</span>
+    <span class="s2">"ariana"</span>
+    <span class="k">pause</span> <span class="mf">1.</span>
+    <span class="s2">"ariana_reverse"</span>
+    <span class="k">pause</span> <span class="mf">1.</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="scene-and-show-statements-with-atl-block">
+<h4>scene ステートメントおよび show ステートメントの ATL ブロック<a class="headerlink" href="#scene-and-show-statements-with-atl-block" title="Link to this heading"> link</a></h4>
+<p>ATL を使用する最後の方法は、 <a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a> または scene ステートメントの一部としての使用です。これにより画像に適用される ATL transform がその場で作成され、その内に表示される画像がラップされます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="o">&lt;</span><span class="n">image_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+
+<span class="k">scene</span> <span class="o">&lt;</span><span class="n">image_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>image_name</p></td>
+<td><p>word(s)</p></td>
+<td><p>画像の名前</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>Transform を定義する ATL コードブロック</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">1.</span>
+
+<span class="k">scene</span> <span class="n">bg</span> <span class="n">washington</span><span class="p">:</span>
+    <span class="na">zoom</span> <span class="mf">2.</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="atl-syntax-and-statements">
+<h3>ATL の構文とステートメント<a class="headerlink" href="#atl-syntax-and-statements" title="Link to this heading"> link</a></h3>
+<p>ATL ステートメントは記述している ATL ブロック内でインラインにすることもブロックを構成することもできます。関連するステートメントで説明されている一部の例外を除き、 ATL ブロック内のステートメントは上から下に順番に実行されます。</p>
+<p>ATL ステートメントで式の評価が必要な場合、その評価は、その特定の ATL ステートメントが実行されるときではなく、その transform が最初に実行されるとき (つまり、 <code class="docutils literal notranslate"><span class="pre">show</span></code> ステートメントを使用するとき、または画面の一部としてその transform を表示するとき) に行われます。</p>
+<p>以下が ATL ステートメントです。</p>
+<section id="properties-statement">
+<span id="atl-properties-statement"></span><h4>プロパティーステートメント<a class="headerlink" href="#properties-statement" title="Link to this heading"> link</a></h4>
+<p>このステートメントは transformプロパティーを設定します。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">property_name</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">property_value</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>property_name</p></td>
+<td><p>word</p></td>
+<td><p>Transform プロパティー名 (例 <a class="reference internal" href="transform_properties.html#transform-property-xalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xalign</span></code></a>, <a class="reference internal" href="transform_properties.html#transform-property-alpha"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">alpha</span></code></a>, ...)</p></td>
+</tr>
+<tr class="row-odd"><td><p>property_value</p></td>
+<td><p>Varies</p></td>
+<td><p>プロパティーの値</p></td>
+</tr>
+</tbody>
+</table>
+<p>このステートメントには、最初に (少なくとも 1 つの) 一連のプロパティー名を指定し、それぞれの後に設定するための新しい値を続けます。 transform プロパティーとその意味、およびそれらが取れる値のリストについては、<a class="reference internal" href="transform_properties.html#id1"><span class="std std-ref">transform プロパティーの一覧</span></a> を参照してください。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">rightoid</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">.9</span>
+
+<span class="k">transform</span> <span class="n">ariana</span><span class="o">.</span><span class="n">left</span><span class="p">:</span>
+    <span class="na">xanchor</span> <span class="mf">.3</span> <span class="na">xpos</span> <span class="mi">100</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="number-statement">
+<h4>Number ステートメント<a class="headerlink" href="#number-statement" title="Link to this heading"> link</a></h4>
+<p>このステートメントは、指定された時間だけ ATL ブロックの実行を一時停止します。 "pause" キーワードは省略可能です。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">pause</span> <span class="o">&lt;</span><span class="n">duration</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>"pause"</p></td>
+<td><p>keyword</p></td>
+<td><p>（任意）一時停止を示すキーワード</p></td>
+</tr>
+<tr class="row-odd"><td><p>duration</p></td>
+<td><p>float, int (expr)</p></td>
+<td><p>一時停止する秒数</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>例</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">pause_example</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Pause for 2.0 seconds.</span>
+    <span class="k">pause</span> <span class="mf">2.0</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span>
+
+    <span class="c1"># Pause for `duration` seconds.</span>
+    <span class="k">pause</span> <span class="n">duration</span>
+    <span class="na">xalign</span> <span class="mf">0.5</span>
+
+    <span class="c1"># Pause for 3.0 seconds.</span>
+    <span class="mf">3.0</span>
+
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="interpolation-statement">
+<h4>補間ステートメント<a class="headerlink" href="#interpolation-statement" title="Link to this heading"> link</a></h4>
+<p>補間ステートメントは、スムーズにアニメーションする transform を得る主な方法です。値は開始値から指定値まで時間経過により変化します。</p>
+<p><a class="reference internal" href="#warpers"><span class="std std-ref">ワープ関数</span></a> を使用して時間経過にともなう補間の進行を制御できます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><p>基本形式</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">warper_name</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">duration</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="p">[</span><span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>ワープ関数の使用</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">warp</span> <span class="o">&lt;</span><span class="n">warper_function</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">duration</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="p">[</span><span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>ブロック形式</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">warper_name</span><span class="o">&gt;</span> <span class="o">&lt;</span><span class="n">duration</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span>
+    <span class="o">...</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>warper_name</p></td>
+<td><p>word</p></td>
+<td><p><a class="reference internal" href="#warpers"><span class="std std-ref">組み込みのワーパー名</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>warper_function</p></td>
+<td><p>str, function (expr)</p></td>
+<td><p>引数が <code class="docutils literal notranslate"><span class="pre">(t:</span> <span class="pre">float)</span></code> であり、 <code class="docutils literal notranslate"><span class="pre">-&gt;</span> <span class="pre">float</span></code> を返すワープ関数</p></td>
+</tr>
+<tr class="row-even"><td><p>duration</p></td>
+<td><p>float, int (expr)</p></td>
+<td><p>補間の秒数</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_property</p></td>
+<td><p><a class="reference internal" href="#atl-properties-statement"><span class="std std-ref">プロパティーステートメント</span></a></p></td>
+<td><p>補間するプロパティー</p></td>
+</tr>
+</tbody>
+</table>
+<p>補間は、指定された時間または少なくとも 1 フレームの間持続します。</p>
+<p><a class="reference internal" href="transform_properties.html"><span class="doc">Transform プロパティー</span></a> が指定されていると、それぞれに指定された値は、補間ステートメントの終了時に設定される値になります。</p>
+<p>また、 <a class="reference internal" href="#transform-expression-atl-statement"><span class="std std-ref">Transform 式 ステートメント</span></a> も補間でき、この場合は 1 つのプロパティーステートメントのみを含む ATL transform である必要があります。その transform のプロパティーは、この補間に直接書き込まれたかのように処理されます。</p>
+</div></blockquote>
+<p><strong>例</strong></p>
+<blockquote>
+<div><p>基本的な使用</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Take 2.0 seconds to move things to the bottom-left corner.</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">yalign</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>ワーカー関数の使用</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">(</span><span class="n">warper_expr</span><span class="o">=</span><span class="s2">"easein"</span><span class="p">):</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Use the warper in the parameter to move to the right side of the screen.</span>
+    <span class="k">warp</span> <span class="n">warper_expr</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>複数のプロパティー</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Changes xalign and yalign at the same time.</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">xalign</span> <span class="mf">0.5</span> <span class="na">yalign</span> <span class="mf">0.5</span>
+
+    <span class="c1"># The same thing, using a block.</span>
+    <span class="n">linear</span> <span class="mf">2.0</span><span class="p">:</span>
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+        <span class="na">yalign</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>ユーザー定義のワーパー</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">my_warper</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">t</span><span class="o">**</span><span class="mf">4.4</span>
+
+    <span class="n">my_warpers</span> <span class="o">=</span> <span class="p">[</span><span class="n">my_warper</span><span class="p">]</span>
+
+<span class="k">transform</span> <span class="n">custom_warper_example</span><span class="p">:</span>
+    <span class="na">xpos</span> <span class="mi">0</span>
+    <span class="k">warp</span> <span class="n">my_warper</span> <span class="mi">3</span> <span class="na">xpos</span> <span class="mi">100</span>
+    <span class="k">warp</span> <span class="n">my_warpers</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="mi">5</span> <span class="na">xpos</span> <span class="mi">520</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>プロパティーの補間</strong></p>
+<p>(カーブする経路の) スプラインモーション:</p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="k">knot</span> <span class="o">&lt;</span><span class="n">knot_value</span><span class="o">&gt;</span> <span class="p">[</span><span class="k">knot</span> <span class="o">&lt;</span><span class="n">knot_value</span><span class="o">&gt;</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>knot_value</p></td>
+<td><p>Varies (expr)</p></td>
+<td><p>プロパティー制御点の値</p></td>
+</tr>
+</tbody>
+</table>
+<p>開始点は補間開始時点におけるプロパティーの値で、終了点は <code class="docutils literal notranslate"><span class="pre">&lt;atl_property&gt;</span></code> に指定された値です。ノットはスプラインを制御するために使用されます。</p>
+<p>ノットが 1 つの場合は二次の <a class="reference external" href="https://en.wikipedia.org/wiki/B%C3%A9zier_curve">ベジェ曲線</a> が使用され、2 つの場合は三次のベジェ曲線が使用されます。3 つ以上の場合は Catmull-Rom が使用されます。前者 2 つの場合、ノットは単に制御点です。Catmull-Rom の場合、最初と最後のノットは制御点（多くの場合、表示される経路の外側）となり、それ以外のノットは経路が実際に通過する点になります。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">spline_motion_single_property</span><span class="p">:</span>
+    <span class="c1"># Start at the bottom right, zoomed out a bit.</span>
+    <span class="na">zoom</span> <span class="mf">0.5</span> <span class="na">xalign</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">1.0</span>
+
+    <span class="c1"># Move from to the bottom center, overshooting a bit. Quadratic Bezier curve.</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">xalign</span> <span class="mf">0.5</span> <span class="k">knot</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Move to the top, slowing down at the center. Cubic Bezier curve.</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">yalign</span> <span class="mf">0.0</span> <span class="k">knot</span> <span class="mf">0.2</span> <span class="k">knot</span> <span class="mf">0.8</span>
+
+    <span class="c1"># Move to the left, oscillating first. Catmull-Rom spline.</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">xalign</span> <span class="mf">0.0</span> <span class="k">knot</span> <span class="mf">1.0</span> <span class="k">knot</span> <span class="mf">0.5</span> <span class="k">knot</span> <span class="mf">0.0</span>
+
+<span class="k">transform</span> <span class="n">spline_motion_multi_property</span><span class="p">:</span>
+    <span class="c1"># Start at the bottom right, zoomed out a bit.</span>
+    <span class="na">zoom</span> <span class="mf">0.5</span> <span class="na">align</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+
+    <span class="c1"># Use a spline motion to move (x, y) simultaneously in a slight S shape.</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">align</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span> <span class="k">knot</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">.33</span><span class="p">)</span> <span class="k">knot</span> <span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">.66</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>円運動</p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="k">clockwise</span>
+<span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="k">counterclockwise</span>
+<span class="o">&lt;</span><span class="n">atl_property</span><span class="o">&gt;</span> <span class="k">circles</span> <span class="o">&lt;</span><span class="n">number_of_circles</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>number_of_circles</p></td>
+<td><p>int (expr)</p></td>
+<td><p>円運動における完全な回転の回数</p></td>
+</tr>
+</tbody>
+</table>
+<p>Ren'Py は (<a class="reference internal" href="transform_properties.html#transform-property-pos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">pos</span></code></a>, <a class="reference internal" href="transform_properties.html#transform-property-align"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">align</span></code></a>, <a class="reference internal" href="transform_properties.html#transform-property-angle"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">angle</span></code></a>, <a class="reference internal" href="transform_properties.html#transform-property-radius"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">radius</span></code></a> などで設定される) 開始と終了の位置を比較し、極座標の中心 (<a class="reference internal" href="transform_properties.html#transform-property-around"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">around</span></code></a>) を算出します。そして開始角度から終了角度まで、指定された方向の回転で進む角度を計算します。circles 節を指定すると、Ren'Py は適切な数の円が作られることを保証します。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Set the location to circle around.</span>
+    <span class="na">anchor</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
+
+    <span class="c1"># Use circular motion to bring us to spiral out to the top of</span>
+    <span class="c1"># the screen. Take 2 seconds to do so.</span>
+    <span class="n">linear</span> <span class="mf">2.0</span> <span class="na">yalign</span> <span class="mf">0.0</span> <span class="k">clockwise</span> <span class="k">circles</span> <span class="mi">3</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p>Transform 式 ステートメント</p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">transform_expression</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transform_expression</p></td>
+<td><p><a class="reference internal" href="#transform-statement"><span class="std std-ref">Transform</span></a>
+(expr)</p></td>
+<td><p>補間する transform</p></td>
+</tr>
+</tbody>
+</table>
+<p>この場合は 1 つのプロパティーステートメントのみを含む ATL transform である必要があります。その transform のプロパティーは、この補間に直接書き込まれたかのように処理されます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+
+    <span class="c1"># Move to the location specified in the truecenter transform in 1.0 seconds</span>
+    <span class="n">ease</span> <span class="mf">1.0</span> <span class="n">truecenter</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="pass-statement">
+<h4>pass ステートメント<a class="headerlink" href="#pass-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">pass</span></code> ステートメントは、何も行いません。つまり、ノンオペレーションです。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">pass</span>
+</pre></div>
+</div>
+<p>これは、2 つの choice ステートメント群 (下記参照) が連続して行われる場合など、ステートメントを分離したい場合に使用できます。また、構文ではブロックを作成する必要があるが、空にする必要がある場合 (たとえば、 choice ブロックの 1 つを何もしないようにする場合など) にも役立ちます。</p>
+</div></blockquote>
+</section>
+<section id="repeat-statement">
+<h4>Repeat ステートメント<a class="headerlink" href="#repeat-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">repeat</span></code> ステートメントは、それを含むブロックの実行を再び最初から始めるステートメントです。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><p>基本形式</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">repeat</span>
+</pre></div>
+</div>
+<p>count パラメーターあり</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">repeat</span> <span class="o">&lt;</span><span class="n">count</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>count</p></td>
+<td><p>int (expr)</p></td>
+<td><p>(任意) のブロック実行回数</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">repeat</span> <span class="pre">2</span></code> で終わるステートメントは最高で 2 回実行され、 <code class="docutils literal notranslate"><span class="pre">repeat</span> <span class="pre">1</span></code> はリピートしません。</p>
+<p>repeat ステートメントは、必ずブロックの最後になければなりません。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="block-statement">
+<h4>Block ステートメント<a class="headerlink" href="#block-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">block</span></code> ステートメントは、単に ATL ステートメントのブロックを含むステートメントです。これを使用してリピートするステートメントのグループを作成できます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">block</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="na">alpha</span> <span class="mf">0.0</span> <span class="na">xalign</span> <span class="mf">0.0</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+
+    <span class="k">block</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="parallel-statement">
+<h4>Parallel  ステートメント<a class="headerlink" href="#parallel-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">parallel</span></code> ステートメントは並行して実行される ATL ブロック群を定義出来ます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">parallel</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>"parallel"</p></td>
+<td><p>keyword</p></td>
+<td><p>一つ以上の parallel ブロック</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>一つ以上の ATL ブロックの支流</p></td>
+</tr>
+</tbody>
+</table>
+<p>複数の parallel ブロックを使用すると、それらはすべて同時に実行されます。parallel ステートメントは、最後のブロックが終了した時点で完了します。</p>
+<p>各 parallel ブロックは独立しており、異なる <a class="reference internal" href="transform_properties.html"><span class="doc">Transform プロパティー</span></a> を変更するようにしてください。例えば、あるブロックは水平方向の移動（<a class="reference internal" href="transform_properties.html#transform-property-xalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xalign</span></code></a>）を制御し、別のブロックは垂直方向の移動（<a class="reference internal" href="transform_properties.html#transform-property-yalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">yalign</span></code></a>）を制御するといった形です。2 つのブロックが同時に同じプロパティーを変更しようとすると、挙動は予測不能になるため避けるべきです。</p>
+<p>ブロック内の連続する1つ以上 parallel ステートメントは貪欲に平行群にグループ化されます。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="k">parallel</span><span class="p">:</span>
+        <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="n">linear</span> <span class="mf">1.3</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="mf">1.3</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="k">repeat</span>
+    <span class="k">parallel</span><span class="p">:</span>
+        <span class="na">yalign</span> <span class="mf">0.0</span>
+        <span class="n">linear</span> <span class="mf">1.6</span> <span class="na">yalign</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="mf">1.6</span> <span class="na">yalign</span> <span class="mf">0.0</span>
+        <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="choice-statement">
+<h4>choice ステートメント<a class="headerlink" href="#choice-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">choice</span></code> ステートメントは、ランダムな選択肢群の 1 つを定義するステートメントです。 Ren'Py はその選択肢群から 1 つ選び、対応する ATL ブロックを実行します。その後、最後の選択肢群の後から実行を続けます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><p>基本形式</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">choice</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>weightつき</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">choice</span> <span class="o">&lt;</span><span class="n">weight</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>"choice"</p></td>
+<td><p>keyword</p></td>
+<td><p>一つ以上の選択肢</p></td>
+</tr>
+<tr class="row-odd"><td><p>weight</p></td>
+<td><p>float (expr)</p></td>
+<td><p>(任意) この選択肢のウェイト、デフォルトでは 1.0</p></td>
+</tr>
+<tr class="row-even"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>この選択肢の ATL ブロック</p></td>
+</tr>
+</tbody>
+</table>
+<p>ブロック内の連続する choice ステートメントは積極的にグループ化されます。<cite>simple_expression</cite> が指定されていれば、それがそのブロックに浮動小数点数で指定するウェイトになり、なければ 1.0 になります。</p>
+<p><code class="docutils literal notranslate"><span class="pre">pass</span></code> ステートメントは、いくつかの choice ブロックの群をいくつかの choice ステートメントに分割したり、空の choice ブロックを作成したりする場合に便利です。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">random</span><span class="p">:</span>
+    <span class="k">choice</span><span class="p">:</span>
+        <span class="s2">"eileen happy"</span>
+    <span class="k">choice</span><span class="p">:</span>
+        <span class="s2">"eileen vhappy"</span>
+    <span class="k">choice</span> <span class="mf">2.0</span><span class="p">:</span>
+        <span class="c1"># More likely to be chosen.</span>
+        <span class="s2">"eileen concerned"</span>
+
+    <span class="k">pause</span> <span class="mf">1.0</span>
+    <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="animation-statement">
+<span id="animation-atl-statement"></span><h4>Animation ステートメント<a class="headerlink" href="#animation-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">animation</span></code> ステートメントは ATL ブロックの最初のステートメントでなくてはならず、そのブロックが通常の出現時間軸 (<code class="docutils literal notranslate"><span class="pre">st</span></code>) ではなくアニメーション時間軸 (<code class="docutils literal notranslate"><span class="pre">at</span></code>) を使用すると Ren'Py に通知します。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">animation</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><p>アニメーション時間軸は同じタグの画像やスクリーンが表示されたときに開始します。これは通常おなじ時間軸で別の物で置き換えられる画像があるときに使用します。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="n">moving</span><span class="p">:</span>
+    <span class="k">animation</span>
+    <span class="s2">"eileen happy"</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">5.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+    <span class="k">repeat</span>
+
+<span class="k">image</span> <span class="n">eileen</span> <span class="n">vhappy</span> <span class="n">moving</span><span class="p">:</span>
+    <span class="k">animation</span>
+    <span class="s2">"eileen vhappy"</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">5.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+    <span class="k">repeat</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="n">moving</span>
+    <span class="k">pause</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">vhappy</span> <span class="n">moving</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>この例では Eileen は最初の pause 終了時に表示を変えますが、その位置は両方のアニメーションで共有のアニメーション時間軸を持ち、同じ場所にスプライトを配置するため変わりません。 animation ステートメントがないと、その位置はプレイヤークリック時にリセットされます。</p>
+</div></blockquote>
+</section>
+<section id="on-statement">
+<h4>On ステートメント<a class="headerlink" href="#on-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">on</span></code> ステートメントは、イベントハンドラを定義します。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><p>イベントが一つの場合</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">on</span> <span class="o">&lt;</span><span class="n">event_name</span><span class="o">&gt;</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>複数イベントの場合</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">on</span> <span class="o">&lt;</span><span class="n">event_name</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">&lt;</span><span class="n">event_name</span><span class="o">&gt;</span><span class="p">,</span> <span class="o">...</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>event_name</p></td>
+<td><p>word</p></td>
+<td><p>処理する一つ以上の <a class="reference internal" href="#external-atl-events"><span class="std std-ref">イベント</span></a> の名前</p></td>
+</tr>
+<tr class="row-odd"><td><p>atl_block</p></td>
+<td><p>block</p></td>
+<td><p>イベント発生時に実行する ATL ブロック</p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">on</span></code> ブロックは、貪欲に 1 つのステートメントにグループ化されます。on ステートメントは、1 つのイベント名、またはカンマ区切りのイベント名のリストを処理できます。</p>
+<p>このステートメントは、イベントを処理するのに使います。あるイベントが処理されるとき、他のイベントの処理は終了し、新しいイベントの処理が即座に始まります。他のイベントが起こることなくイベントハンドラが終了したとき(すでに default イベントを処理していたのでなければ)、 <code class="docutils literal notranslate"><span class="pre">default</span></code> イベントが引き起こされます。</p>
+<p>on ステートメントの実行は自然には終わりません(しかし、time ステートメントや外側のイベントハンドラによって終了され得ます)。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+    <span class="k">on</span> <span class="k">show</span><span class="p">:</span>
+        <span class="na">alpha</span> <span class="mf">0.0</span>
+        <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+    <span class="k">on</span> <span class="k">hide</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mf">.5</span> <span class="na">alpha</span> <span class="mf">0.0</span>
+
+<span class="k">transform</span> <span class="n">pulse_button</span><span class="p">:</span>
+    <span class="k">on</span> <span class="na">hover</span><span class="p">,</span> <span class="na">idle</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mf">.25</span> <span class="na">zoom</span> <span class="mf">1.25</span>
+        <span class="n">linear</span> <span class="mf">.25</span> <span class="na">zoom</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="displayable-statement">
+<span id="displayable-atl-statement"></span><h4>Displayable ステートメント<a class="headerlink" href="#displayable-statement" title="Link to this heading"> link</a></h4>
+<p>displayable ステートメントは、ステートメントの実行時に transform の子 <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> を設定または置き換えます。また、ある displayable から別の displayable に切り替える際に、任意でトランジション効果を追加できます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><p>基本形式</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">displayable</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>トランジションつき</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">displayable</span><span class="o">&gt;</span> <span class="k">with</span> <span class="o">&lt;</span><span class="n">transition</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>displayable</p></td>
+<td><p><a class="reference internal" href="displayables.html"><span class="doc">Displayable</span></a> (expr)</p></td>
+<td><p>表示する新しい子画像またはビジュアル要素</p></td>
+</tr>
+<tr class="row-odd"><td><p>transition</p></td>
+<td><p><a class="reference internal" href="transitions.html"><span class="doc">Transition</span></a> (expr)</p></td>
+<td><p>（任意）displayable を切り替える際のトランジション</p>
+<p>(例 <code class="docutils literal notranslate"><span class="pre">dissolve</span></code>, <code class="docutils literal notranslate"><span class="pre">fade</span></code>)</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>このコンテキストでは、すべてのトランジションが動作するわけではありません。特に <a class="reference internal" href="transitions.html#dict-transitions"><span class="std std-ref">辞書トランジション</span></a> および <a class="reference internal" href="transitions.html#var-move"><code class="xref std std-var docutils literal notranslate"><span class="pre">move-</span></code></a>, <a class="reference internal" href="transitions.html#var-ease"><code class="xref std std-var docutils literal notranslate"><span class="pre">ease-</span></code></a> トランジションはここでは使用できません。</p>
+</div>
+<p><strong>displayable として transform を使用する場合:</strong> すでに子 displayable を持つ別の ATL transform を渡すと、現在の ATL ブロックは一時停止し、含まれた transform のアニメーションが終了するのを待ってから処理を続行します。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>子を持たない transform を渡すと、 transform を透明にして何も表示しません。子を持たない ATL transform は <a class="reference internal" href="#transform-expression-atl-statement"><span class="std std-ref">Transform 式 ステートメント</span></a> と解釈され、異なる結果をもたらします。</p>
+<p><strong>初心者向け:</strong> displayable は、必ず <code class="docutils literal notranslate"><span class="pre">"logo.png"</span></code> のような画像ファイル名や、内容を持つ displayable など、実際に表示されるものにしてください。</p>
+</div>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">atl</span> <span class="n">example</span><span class="p">:</span>
+    <span class="s2">"logo_base.png"</span>
+
+    <span class="k">pause</span> <span class="mf">1.0</span>
+
+    <span class="s2">"logo_bw.png"</span> <span class="k">with</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="na">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="transform-expression-statement">
+<span id="transform-expression-atl-statement"></span><h4>Transform 式 ステートメント<a class="headerlink" href="#transform-expression-statement" title="Link to this heading"> link</a></h4>
+<p>このステートメントは、現在の ATL ブロックの一部として別の ATL transform を含みます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">transform_expression</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transform_expression</p></td>
+<td><p><a class="reference internal" href="#transform-statement"><span class="std std-ref">Transform</span></a>
+(expr)</p></td>
+<td><p>補間する transform</p></td>
+</tr>
+</tbody>
+</table>
+<p>これは、その ATL transform に子が提供されていない場合 (その方法についてはページの上部を参照) にのみ適用され、それ以外の場合は <a class="reference internal" href="#displayable-atl-statement"><span class="std std-ref">Displayable ステートメント</span></a> として解釈されます。指定された ATL transform の内容がこのステートメントの場所に埋め込まれます。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">move_right</span><span class="p">:</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+
+<span class="k">image</span> <span class="n">atl</span> <span class="n">example</span><span class="p">:</span>
+    <span class="c1"># Display logo_base.png</span>
+    <span class="s2">"logo_base.png"</span>
+
+    <span class="c1"># Run the move_right transform.</span>
+    <span class="n">move_right</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="contains-inline-statement">
+<span id="inline-contains-atl-statement"></span><h4>Contain インラインステートメント<a class="headerlink" href="#contains-inline-statement" title="Link to this heading"> link</a></h4>
+<p>このステートメントは現在の ATL transform の子をその式の値に設定 (または置換) でき、アニメーションに役立てます。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">contains</span> <span class="o">&lt;</span><span class="n">displayable</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>displayable</p></td>
+<td><p><a class="reference internal" href="displayables.html"><span class="doc">Displayable</span></a>,
+<a class="reference internal" href="#transform-statement"><span class="std std-ref">Transform</span></a> (expr)</p></td>
+<td><p>子 Displayable または Transform</p></td>
+</tr>
+</tbody>
+</table>
+<p><a class="reference internal" href="#displayable-atl-statement"><span class="std std-ref">Displayable ステートメント</span></a> は transform 式ステートメントとそれほど明確な違いがなく曖昧さがありますが、その子の置き換えに <a class="reference internal" href="transitions.html"><span class="doc">transition</span></a> を使用できます。こちらのステートメントはある ATL transform に 別の ATL transform の中身を埋め込むのではなく、その ATL transform を内包したい場合に特に便利です。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>このステートメントは、ATL transform の子として別の ATL transform を含めたい場合に使用します。これは、子を単にコードとして直接含めるのではなく、独立した transform オブジェクトとして扱う必要がある場合に特に有用です。</p>
+<p>そうでない場合、単に <a class="reference internal" href="#displayable-atl-statement"><span class="std std-ref">Displayable ステートメント</span></a> が 以前の子から新しい子への <a class="reference internal" href="transitions.html"><span class="doc">transition</span></a> を指定出来る点で子の displayable を指定するのに便利です。</p>
+</div>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">an_animation</span><span class="p">:</span>
+    <span class="s2">"1.png"</span>
+    <span class="k">pause</span> <span class="mi">2</span>
+    <span class="s2">"2.png"</span>
+    <span class="k">pause</span> <span class="mi">2</span>
+    <span class="k">repeat</span>
+
+<span class="k">image</span> <span class="n">move_an_animation</span><span class="p">:</span>
+    <span class="k">contains</span> <span class="n">an_animation</span>
+
+    <span class="c1"># If we didn't use contains, we'd still be looping</span>
+    <span class="c1"># and would never reach here.</span>
+    <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">yalign</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="contains-block-statement">
+<h4>Contains ブロック ステートメント<a class="headerlink" href="#contains-block-statement" title="Link to this heading"> link</a></h4>
+<p>contains ブロックは、その <a class="reference internal" href="#inline-contains-atl-statement"><span class="std std-ref">インライン版</span></a> と同様に、 transform の子を設定しますが、方法は異なります。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">contains</span><span class="p">:</span>
+    <span class="o">&lt;</span><span class="n">atl_block</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><p>1つ以上のcontainsブロックは、単一の contains ステートメント内に貪欲にグループ化され、 <a class="reference internal" href="displayables.html#Fixed" title="Fixed"><code class="xref py py-func docutils literal notranslate"><span class="pre">Fixed()</span></code></a> 内にラップされ、 transform の子として設定されます。</p>
+<p>各ブロックは使用する displayable を定義する必要があり、そうしないとエラーが発生します。 contains ステートメントは、子の完了を待たずに即実行されます。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">test</span> <span class="n">double</span><span class="p">:</span>
+    <span class="k">contains</span><span class="p">:</span>
+        <span class="s2">"logo.png"</span>
+        <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="k">repeat</span>
+
+    <span class="k">contains</span><span class="p">:</span>
+        <span class="s2">"logo.png"</span>
+        <span class="na">xalign</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="mf">1.0</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+        <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="function-statement">
+<h4>Function ステートメント<a class="headerlink" href="#function-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">function</span></code> ステートメントは、ATL での Python コード使用を許可します。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">function</span> <span class="o">&lt;</span><span class="n">func</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>func</p></td>
+<td><p>function (expr)</p></td>
+<td><p>引数 <code class="docutils literal notranslate"><span class="pre">(trans:</span> <span class="pre">Transform,</span> <span class="pre">st:</span> <span class="pre">float,</span> <span class="pre">at:</span> <span class="pre">float)</span></code> を持ち、 <code class="docutils literal notranslate"><span class="pre">float</span> <span class="pre">|</span> <span class="pre">None</span></code> を返す呼び出す関数です。</p></td>
+</tr>
+</tbody>
+</table>
+<p>この関数の定義は <a class="reference internal" href="#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> で使われるのと同じです :</p>
+<ul class="simple">
+<li><p>第一引数は transform オブジェクトです。 <a class="reference internal" href="transform_properties.html"><span class="doc">Transform プロパティー</span></a> はこのオブジェクトの属性として設定できます。</p></li>
+<li><p>第二引数は <a class="reference internal" href="#atl-timebases"><span class="std std-ref">出現時間軸</span></a> であり関数が実行され始めてからの秒数です。</p></li>
+<li><p>第三引数はアニメーション時間軸で、同じタグのものがスクリーン上にある秒数です。</p></li>
+<li><p>この関数の結果が数の場合、その秒数が経過するとまた呼び出されます(0 秒なら、関数はできるだけ早く呼び出されます)。 関数が None を返したら、制御は次の ATL ステートメントに渡されます。</p></li>
+</ul>
+<p>この関数は第一引数の Transform オブジェクトの変更の他には副作用を持つべきではなく、予測のためにいつどの数値で呼び出されるか分かりません。</p>
+<p><code class="docutils literal notranslate"><span class="pre">function</span></code> は transform プロパティーではないので、 <a class="reference internal" href="#Transform" title="Transform"><code class="xref py py-func docutils literal notranslate"><span class="pre">Transform()</span></code></a> の <cite>function</cite> パラメータと完全に同じ動作ではないことに注意してください。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">slide_vibrate</span><span class="p">(</span><span class="n">trans</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="k">at</span><span class="p">,</span> <span class="o">/</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">st</span> <span class="o">&gt;</span> <span class="mf">1.0</span><span class="p">:</span>
+            <span class="n">trans</span><span class="o">.</span><span class="na">xalign</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="n">trans</span><span class="o">.</span><span class="na">yoffset</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">trans</span><span class="o">.</span><span class="na">xalign</span> <span class="o">=</span> <span class="n">st</span>
+            <span class="n">trans</span><span class="o">.</span><span class="na">yoffset</span> <span class="o">=</span> <span class="n">random</span><span class="o">.</span><span class="n">randrange</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+            <span class="k">return</span> <span class="mi">0</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">logo</span> <span class="n">base</span><span class="p">:</span>
+        <span class="k">function</span> <span class="n">slide_vibrate</span>
+        <span class="k">pause</span> <span class="mf">1.0</span>
+        <span class="k">repeat</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="time-statement">
+<h4>time ステートメント<a class="headerlink" href="#time-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">time</span></code> ステートメントは制御ステートメントです。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">time</span> <span class="o">&lt;</span><span class="na">value</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>value</p></td>
+<td><p>float/int (expr)</p></td>
+<td><p>ブロックの実行開始からの秒数</p></td>
+</tr>
+</tbody>
+</table>
+<p>ステートメントで指定された時間に到達すると、次のステートメントが実行開始します。この制御の変異は以前のステートメントがまだ実行中であってもおこり、そのような以前のステートメントは直ちに停止します。</p>
+<p>time ステートメントに到達した時点で指定された値より前である場合、transform は一時停止し、その time ステートメントが制御を所得する時刻まで待機します。</p>
+<p>一つのブロックに複数の time ステートメントがある場合、それらは厳密に時間の経過順でなくてはなりません。</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">backgrounds</span><span class="p">:</span>
+    <span class="s2">"bg band"</span>
+    <span class="na">xoffset</span> <span class="mi">0</span>
+    <span class="k">block</span><span class="p">:</span>
+        <span class="n">linear</span> <span class="mi">1</span> <span class="na">xoffset</span> <span class="mi">10</span>
+        <span class="n">linear</span> <span class="mi">1</span> <span class="na">xoffset</span> <span class="mi">0</span>
+        <span class="k">repeat</span> <span class="c1"># control would never exit this block</span>
+
+    <span class="k">time</span> <span class="mf">2.0</span>
+    <span class="na">xoffset</span> <span class="mi">0</span>
+    <span class="s2">"bg whitehouse"</span>
+
+    <span class="k">time</span> <span class="mf">4.0</span>
+    <span class="s2">"bg washington"</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="event-statement">
+<h4>Event ステートメント<a class="headerlink" href="#event-statement" title="Link to this heading"> link</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">event</span></code> ステートメントは指定した名前のイベントを引き起こします。</p>
+<p><strong>構文</strong></p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">event</span> <span class="o">&lt;</span><span class="n">event_name</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>使用法</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>名前</p></th>
+<th class="head"><p>タイプ</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>event_name</p></td>
+<td><p>word</p></td>
+<td><p>生成されるイベントの名前</p></td>
+</tr>
+</tbody>
+</table>
+<p>あるブロック内でイベントが引き起こされたとき、指定した名前に対するイベントハンドラがそのブロックに存在しないかチェックされます。存在すれば、制御はイベントハンドラに移ります。存在しなければ、イベントは外側のイベントハンドラに伝播します。</p>
+</div></blockquote>
+</section>
+</section>
+<section id="external-events">
+<span id="external-atl-events"></span><h3>外部イベント<a class="headerlink" href="#external-events" title="Link to this heading"> link</a></h3>
+<p>次のイベントは、ATL transform 内で自動的にトリガーされます。</p>
+<dl>
+<dt><code class="docutils literal notranslate"><span class="pre">start</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">on</span></code> ステートメントに進入したときに、これより高い優先度のイベントが起こらなかった場合に実行される擬似イベントです。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">show</span></code></dt><dd><p>transform が show ステートメントや scene ステートメントによって表示され、与えられたタグの画像がまだ存在しない場合に実行されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">replace</span></code></dt><dd><p>transform が <code class="docutils literal notranslate"><span class="pre">show</span></code> ステートメントによって表示されて指定したタグの画像を置き換えると実行されます。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hide</span></code></dt><dd><p>transform が <code class="docutils literal notranslate"><span class="pre">hide</span></code> ステートメントやそれと等価な Python を使って非表示されると実行されます。</p>
+<p>なお、これが実行されないときがあります。 transform が <a class="reference internal" href="displaying_images.html#scene-statement"><span class="std std-ref">scene ステートメント</span></a> を通して除去されたときや、ゲームメニューの終了などによって所属する <a class="reference internal" href="label.html#context"><span class="std std-ref">コンテキスト</span></a> が終了したときです。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">replaced</span></code></dt><dd><p>transform が他のに置き換えられるときに引き起こされます。画像は、 ATL ブロックが完了するまで実際には非表示にはなりません。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">hover</span></code>, <code class="docutils literal notranslate"><span class="pre">idle</span></code>, <code class="docutils literal notranslate"><span class="pre">selected_hover</span></code>, <code class="docutils literal notranslate"><span class="pre">selected_idle</span></code>, <code class="docutils literal notranslate"><span class="pre">insensitive</span></code>, <code class="docutils literal notranslate"><span class="pre">selected_insensitive</span></code></dt><dd><p>この transform を含むボタンやこの transform に含まれるボタンが名前通りの状態になったときに引き起こされます。</p>
+</dd>
+</dl>
+</section>
+<section id="atl-curry-and-partial-parameter-passing">
+<span id="atl-partial"></span><h3>ATL curry と部分的なパラメーターの受け渡し<a class="headerlink" href="#atl-curry-and-partial-parameter-passing" title="Link to this heading"> link</a></h3>
+<p><a class="reference internal" href="#transform-statement"><span class="std std-ref">transform ステートメント</span></a> を使用して定義された ATL transform は、様々なタイミングでパラメータを設定できます。ATL transform を関数のように呼び出すと、その結果の値は transform のままであり、値を渡されたパラメーターは、その値がパラメーターの新しいデフォルト値であるかのように扱われます。</p>
+<p>例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">screamer</span><span class="p">(</span><span class="na">child</span><span class="p">,</span> <span class="n">screamee</span><span class="p">,</span> <span class="n">wait_time</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">flash_time</span><span class="o">=</span><span class="mf">.1</span><span class="p">):</span>
+    <span class="na">child</span>
+    <span class="k">pause</span> <span class="n">wait_time</span>
+    <span class="n">screamee</span>
+    <span class="k">pause</span> <span class="n">flash_time</span>
+    <span class="na">child</span>
+
+<span class="c1"># doing this doesn't raise an error (it would if it were a Python function)</span>
+<span class="k">define</span> <span class="n">shorter_screamer</span> <span class="o">=</span> <span class="n">screamer</span><span class="p">(</span><span class="n">wait_time</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">eileen_excited_screamer</span> <span class="o">=</span> <span class="n">screamer</span><span class="p">(</span><span class="n">screamee</span><span class="o">=</span><span class="s2">"eileen excited"</span><span class="p">,</span> <span class="n">flash_time</span><span class="o">=</span><span class="mf">.2</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">hhannahh</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">screamer</span><span class="p">(</span><span class="n">screamee</span><span class="o">=</span><span class="s2">"hhannahh surprised"</span><span class="p">,</span> <span class="n">wait_time</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+    <span class="s2">"Here is one way"</span>
+
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">vhappy</span> <span class="k">at</span> <span class="n">eileen_excited_screamer</span>
+    <span class="s2">"Here is another"</span>
+
+    <span class="k">show</span> <span class="n">patricia</span> <span class="n">sad</span> <span class="k">at</span> <span class="n">eileen_excited_screamer</span><span class="p">(</span><span class="n">screamee</span><span class="o">=</span><span class="s2">"patricia wow"</span><span class="p">)</span>
+    <span class="s2">"And you can also do this"</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">shorter_screamer</span></code> transform は、 <code class="docutils literal notranslate"><span class="pre">screamer</span></code> transform と同様に、 <code class="docutils literal notranslate"><span class="pre">screamee</span></code> パラメーターが値を持たないため、 <code class="docutils literal notranslate"><span class="pre">show</span> <span class="pre">eileen</span> <span class="pre">at</span> <span class="pre">screamer</span></code> のように直接使用できません。</p>
+<p>また、ラベルやスクリーンと同様に、 <a class="reference internal" href="#transform-statement"><span class="std std-ref">transform ステートメント</span></a> によって直接作成された transform のパラメーターのデフォルト値は、その transform が <em>定義された</em> 時点ではなく、 <em>呼び出された</em> 時点で評価されることにも注意してください。</p>
+<p>ただし、別の transform (上記の例の <code class="docutils literal notranslate"><span class="pre">shorter_screamer</span></code> や patricia に適用された transform など) を呼び出した結果の transform では、元の transform のデフォルト値の評価から来たもの (<code class="docutils literal notranslate"><span class="pre">shorter_screamer</span></code> の <cite>flash_time</cite> パラメーターや patricia の transform の <cite>wait_time</cite> パラメーターなど) か、その行の前の呼び出しで渡された値から来たもの (<code class="docutils literal notranslate"><span class="pre">shorter_screamer</span></code> の <cite>wait_time</cite> パラメーターや Patricia の Transform の <cite>screamee</cite> パラメーターや <cite>flash_time</cite> パラメーターなど) かに関係なく、そのパラメーターのすべてのデフォルト値は評価済みになります。</p>
+</section>
+<section id="special-child-parameter">
+<span id="atl-child-param"></span><h3>特別な子パラメーター<a class="headerlink" href="#special-child-parameter" title="Link to this heading"> link</a></h3>
+<p>ATL transform に "child" という名前のパラメーターがあり、そのパラメーターが値を受け取ると、<strong>パラメーターの種類や値を受け取る方法に関係なく</strong> (位置引数でもキーワード引数でも、位置指定専用またはキーワード専用でも、デフォルト値があってもなくても)、同時に transform の子がそのパラメーターの値に設定されます。</p>
+<p>パラメーターのデフォルト値は考慮されず、そのパラメーターは外部から値を受け取らなければならないので注意してください。</p>
+<p>逆に、その ATL transform が transform として使用される場合、 <code class="docutils literal notranslate"><span class="pre">child=</span></code> キーワード引数が渡された上で子を設定し、 (キーワードによって跳ばされるため、位置専用パラメーターを除いた) それを受け取るパラメータがある場合は transform の実行時にその子を値に持つことになります。</p>
+<p>例えば、これにより、指定された子と別の displayable とを入れ替えられます</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">lucy_jump_scare</span><span class="p">(</span><span class="na">child</span><span class="p">):</span>
+    <span class="c1"># the child is implicitly set as the child of the transform</span>
+    <span class="k">pause</span> <span class="mi">5</span>
+
+    <span class="c1"># Jump scare</span>
+    <span class="s2">"lucy mad"</span>
+    <span class="k">pause</span> <span class="mf">.2</span>
+
+    <span class="c1"># Go back to the original child</span>
+    <span class="na">child</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">contains</span></code> ブロック 内にもとの child を配置するのにも使用出来ます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">marquee</span><span class="p">(</span><span class="na">width</span><span class="p">,</span> <span class="na">height</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">2.0</span><span class="p">,</span> <span class="na">child</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="na">xcenter</span> <span class="mf">0.5</span>
+    <span class="na">ycenter</span> <span class="mf">0.5</span>
+
+    <span class="na">crop</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">500</span><span class="p">)</span>
+
+    <span class="k">contains</span><span class="p">:</span>
+        <span class="na">child</span>
+        <span class="na">xanchor</span> <span class="mf">0.0</span> <span class="na">xpos</span> <span class="mf">1.0</span>
+        <span class="n">linear</span> <span class="n">duration</span> <span class="na">xanchor</span> <span class="mf">1.0</span> <span class="na">xpos</span> <span class="mf">0.0</span>
+</pre></div>
+</div>
+<p><cite>old_widget</cite> と <cite>new_widget</cite> の (位置専用にすべきではない) キーワードにも出来るパラメーター は、 <a class="reference internal" href="transitions.html#atl-transitions"><span class="std std-ref">ATL トランジション</span></a> の一部として特別な用途があります。</p>
+</section>
+</section>
+<section id="warpers">
+<span id="id3"></span><h2>ワーパー<a class="headerlink" href="#warpers" title="Link to this heading"> link</a></h2>
+<p>ワーパーは、補間ステートメントが経過したとみなす時間を変更する関数です。これらは t から t' への関数として定義されています。ここで t および t' は 0.0 から 1.0 の浮動小数点数です(ステートメントの持続時間が 0 なら、t は実行時に 1.0 になります)。 t' は0.0 から始まり、 1.0 で終るべきですが、それ以上でもそれ以下でも可能です。デフォルトで以下のワーパーが定義されています。</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">pause</span></code></dt><dd><p>一時停止し、新しい値に飛びます。 <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">==</span> <span class="pre">1.0</span></code> なら <code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">1.0</span></code>, そうでなければ <code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">0.0</span></code> です。</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">linear</span></code></dt><dd><p>線形補間です。 <code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">t</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">ease</span></code></dt><dd><p>最初は遅く、徐々に加速し、それから徐々減速します。 <code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">.5</span> <span class="pre">-</span> <span class="pre">math.cos(math.pi</span> <span class="pre">*</span> <span class="pre">t)</span> <span class="pre">/</span> <span class="pre">2.0</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">easein</span></code></dt><dd><p>最初は速く、徐々に減速します。 <code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">math.cos((1.0</span> <span class="pre">-</span> <span class="pre">t)</span> <span class="pre">*</span> <span class="pre">math.pi</span> <span class="pre">/</span> <span class="pre">2.0)</span></code></p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">easeout</span></code></dt><dd><p>最初は遅く、徐々に加速します。 <code class="docutils literal notranslate"><span class="pre">t'</span> <span class="pre">=</span> <span class="pre">1.0</span> <span class="pre">-</span> <span class="pre">math.cos(t</span> <span class="pre">*</span> <span class="pre">math.pi</span> <span class="pre">/</span> <span class="pre">2.0)</span></code></p>
+</dd>
+</dl>
+<p>さらに Robert Penner の easing 関数の殆どがサポートされます。上記と名前を合せるため、関数はリネームされました。これらの基本関数のグラフはこちらで閲覧出来ます。 <a class="reference external" href="https://easings.net/">https://easings.net/</a>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Ren'Py での名前</p></th>
+<th class="head"><p>easings.net での名前</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ease_back</p></td>
+<td><p>easeInOut_back</p></td>
+</tr>
+<tr class="row-odd"><td><p>ease_bounce</p></td>
+<td><p>easeInOut_bounce</p></td>
+</tr>
+<tr class="row-even"><td><p>ease_circ</p></td>
+<td><p>easeInOut_circ</p></td>
+</tr>
+<tr class="row-odd"><td><p>ease_cubic</p></td>
+<td><p>easeInOut_cubic</p></td>
+</tr>
+<tr class="row-even"><td><p>ease_elastic</p></td>
+<td><p>easeInOut_elastic</p></td>
+</tr>
+<tr class="row-odd"><td><p>ease_expo</p></td>
+<td><p>easeInOut_expo</p></td>
+</tr>
+<tr class="row-even"><td><p>ease_quad</p></td>
+<td><p>easeInOut_quad</p></td>
+</tr>
+<tr class="row-odd"><td><p>ease_quart</p></td>
+<td><p>easeInOut_quart</p></td>
+</tr>
+<tr class="row-even"><td><p>ease_quint</p></td>
+<td><p>easeInOut_quint</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_back</p></td>
+<td><p>easeOut_back</p></td>
+</tr>
+<tr class="row-even"><td><p>easein_bounce</p></td>
+<td><p>easeOut_bounce</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_circ</p></td>
+<td><p>easeOut_circ</p></td>
+</tr>
+<tr class="row-even"><td><p>easein_cubic</p></td>
+<td><p>easeOut_cubic</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_elastic</p></td>
+<td><p>easeOut_elastic</p></td>
+</tr>
+<tr class="row-even"><td><p>easein_expo</p></td>
+<td><p>easeOut_expo</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_quad</p></td>
+<td><p>easeOut_quad</p></td>
+</tr>
+<tr class="row-even"><td><p>easein_quart</p></td>
+<td><p>easeOut_quart</p></td>
+</tr>
+<tr class="row-odd"><td><p>easein_quint</p></td>
+<td><p>easeOut_quint</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_back</p></td>
+<td><p>easeIn_back</p></td>
+</tr>
+<tr class="row-odd"><td><p>easeout_bounce</p></td>
+<td><p>easeIn_bounce</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_circ</p></td>
+<td><p>easeIn_circ</p></td>
+</tr>
+<tr class="row-odd"><td><p>easeout_cubic</p></td>
+<td><p>easeIn_cubic</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_elastic</p></td>
+<td><p>easeIn_elastic</p></td>
+</tr>
+<tr class="row-odd"><td><p>easeout_expo</p></td>
+<td><p>easeIn_expo</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_quad</p></td>
+<td><p>easeIn_quad</p></td>
+</tr>
+<tr class="row-odd"><td><p>easeout_quart</p></td>
+<td><p>easeIn_quart</p></td>
+</tr>
+<tr class="row-even"><td><p>easeout_quint</p></td>
+<td><p>easeIn_quint</p></td>
+</tr>
+</tbody>
+</table>
+<p>これらのワーパーは上記のリストの関数を含む読み込み専用モジュールの <code class="docutils literal notranslate"><span class="pre">_warper</span></code> からアクセス可能です。 <a class="reference internal" href="transitions.html#Dissolve" title="Dissolve"><code class="xref py py-func docutils literal notranslate"><span class="pre">Dissolve()</span></code></a> のようなタイムワープ関数を受け取るものに対して有用であり次のように使えます。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">Dissolve</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">time_warp</span><span class="o">=</span><span class="n">_warper</span><span class="o">.</span><span class="n">easein_quad</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>python early ブロック内で <code class="docutils literal notranslate"><span class="pre">renpy.atl_warper</span></code> デコレーターを使って新しいワーパーが定義できます。これはワーパーを使うファイルの前に読み込まれるファイル内に書きこまれていなければなりません。コードは次のようになります</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">python</span> <span class="n">early</span> <span class="k">hide</span><span class="p">:</span>
+
+    <span class="nd">@renpy</span><span class="o">.</span><span class="n">atl_warper</span>
+    <span class="k">def</span> <span class="nf">linear</span><span class="p">(</span><span class="n">t</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">t</span>
+</pre></div>
+</div>
+</section>
+<section id="replacing-transforms">
+<span id="id4"></span><h2>transofrm の置き換え<a class="headerlink" href="#replacing-transforms" title="Link to this heading"> link</a></h2>
+<p>ATL transform、組み込み transform または <a class="reference internal" href="#Transform" title="Transform"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transform</span></code></a> クラスを使用して定義された transform がこれらのカテゴリの別の transform に置き換えられると、置き換え元 transform のプロパティーは置き換え先 transform に継承されます。この継承は、他の種類の transform には適用されません。</p>
+<p><a class="reference internal" href="displaying_images.html#show-statement"><span class="std std-ref">show</span></a> ステートメントの <code class="docutils literal notranslate"><span class="pre">at</span></code> リストに複数の transform がある場合、 transform は最後から最初に、1 つのリストがなくなるまで対応します。例えば</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">c</span>
+<span class="s2">"Dialogue !"</span>
+<span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">d</span><span class="p">,</span> <span class="n">e</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">c</span></code> transform は <code class="docutils literal notranslate"><span class="pre">e</span></code> で、 <code class="docutils literal notranslate"><span class="pre">b</span></code> transform は <code class="docutils literal notranslate"><span class="pre">d</span></code> で置き換えられ、 <code class="docutils literal notranslate"><span class="pre">a</span></code> transform は置き換えられません。</p>
+<p>置換時に両方の transform が適切な種類である場合、古い transform のプロパティーの値が新しい transform にコピーされます。古い transform がアニメーションされていた場合は、現在の中間値が継承されます。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">bounce</span><span class="p">:</span>
+    <span class="n">linear</span> <span class="mf">3.0</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+    <span class="n">linear</span> <span class="mf">3.0</span> <span class="na">xalign</span> <span class="mf">0.0</span>
+    <span class="k">repeat</span>
+
+<span class="k">transform</span> <span class="n">headright</span><span class="p">:</span>
+    <span class="n">linear</span> <span class="mi">15</span> <span class="na">xalign</span> <span class="mf">1.0</span>
+
+<span class="k">label</span> <span class="n">example</span><span class="p">:</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">bounce</span>
+    <span class="k">pause</span>
+    <span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">headright</span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>この例では、プレーヤーがクリックするまで、画像は左から右に跳ね返って戻ります。その場合、 <code class="docutils literal notranslate"><span class="pre">bounce</span></code> transform の <code class="docutils literal notranslate"><span class="pre">xalign</span></code> プロパティーを使用して <code class="docutils literal notranslate"><span class="pre">headright</span></code> transform の <code class="docutils literal notranslate"><span class="pre">xalign</span></code> プロパティーを初期化するので、画像はプレイヤーが最初にクリックしたときの位置から移動します。</p>
+<p>位置プロパティー (<a class="reference internal" href="transform_properties.html#transform-property-xpos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xpos</span></code></a>, <a class="reference internal" href="transform_properties.html#transform-property-ypos"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">ypos</span></code></a>, <a class="reference internal" href="transform_properties.html#transform-property-xanchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xanchor</span></code></a>, <a class="reference internal" href="transform_properties.html#transform-property-yanchor"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">yanchor</span></code></a>) と、それらを設定するためのプロパティ (例えば <a class="reference internal" href="transform_properties.html#transform-property-xalign"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">xalign</span></code></a> や <a class="reference internal" href="transform_properties.html#transform-property-radius"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">radius</span></code></a>/ <a class="reference internal" href="transform_properties.html#transform-property-angle"><code class="xref std std-tpref docutils literal notranslate"><span class="pre">angle</span></code></a>) には、継承のための特別なルールがあります: 子に設定された値は親に設定された値を上書きします。これは、displayable が 1 つの位置しか持たず、意図的に設定された位置が優先されるためです。</p>
+<p>最後に <code class="docutils literal notranslate"><span class="pre">show</span></code> ステートメントが <code class="docutils literal notranslate"><span class="pre">at</span></code> 節を含まなければ同じ transform が使用されるので継承はありません。 Displayable を一旦非表示して再度表示すればすべての transform プロパティーをリセットします。 Displayable に適用されたアニメーションを(位置はそのままに)停止しするには次を使用します</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="k">at</span> <span class="n">some_animation</span>
+<span class="s2">"Wow, so this is what antigravity feels like !"</span>
+
+<span class="k">show</span> <span class="n">eileen</span><span class="p">:</span>
+    <span class="k">pass</span>
+<span class="s2">"But I'm happy when it settles down."</span>
+</pre></div>
+</div>
+</section>
+<section id="timebases">
+<span id="atl-timebases"></span><h2>時間軸<a class="headerlink" href="#timebases" title="Link to this heading"> link</a></h2>
+<p>2 つの時間軸が存在し、よく混同されます。 :</p>
+<ul class="simple">
+<li><p><a href="#id1"><span class="problematic">``</span></a>st``（出現時間軸）：この displayable が最初に画面に表示された時点から始まります。</p></li>
+<li><p><a href="#id1"><span class="problematic">``</span></a>at``（アニメーション時間軸）：同じタグを持つ画像が非表示にされることなく表示された時点から始まります。</p></li>
+</ul>
+<p>displayable がタグなしで表示される場合、　<code class="docutils literal notranslate"><span class="pre">st</span></code> と <code class="docutils literal notranslate"><span class="pre">at</span></code> は同一になります。</p>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>デフォルトでは、transform は <code class="docutils literal notranslate"><span class="pre">st</span></code> を使用します。 <a class="reference internal" href="#animation-atl-statement"><span class="std std-ref">animation</span></a> を使用して <code class="docutils literal notranslate"><span class="pre">at</span></code> に切り替えます。</p>
+</div>
+</section>
+<section id="transform-class">
+<h2>Transform クラス<a class="headerlink" href="#transform-class" title="Link to this heading"> link</a></h2>
+<p>最も単純な ATL transform に相当するものの 1 つは、Transform クラスです。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Transform">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">Transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Transform" title="Link to this definition"> link</a></dt>
+<dd><p>cropping や rotation, scaling, alpha-blending のような処理をその子に適用する transform を作成します。 transform オブジェクトはその子に適用する <a class="reference internal" href="transform_properties.html#id1"><span class="std std-ref">transform プロパティー</span></a> に対応するフィールドを持ちます。</p>
+<dl class="simple">
+<dt><cite>child</cite></dt><dd><p>transform が適用される子</p>
+</dd>
+<dt><cite>reset</cite></dt><dd><p>True の場合、 transform はそれが置き換える transform からプロパティーを継承せず、表示時にプロパティーを既定値にリセットします。</p>
+</dd>
+</dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="Transform.function">
+<span class="sig-name descname"><span class="pre">function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">trans</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#Transform" title="Transform"><span class="pre">Transform</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">st</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">/</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">→</span> <span class="sig-return-typehint"><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#Transform.function" title="Link to this definition"> link</a></dt>
+<dd><p>None または transform がレンダリングされるときに呼び出される関数を設定します。関数は3つの引数で呼び出されます。 :</p>
+<ul class="simple">
+<li><p>transform オブジェクト</p></li>
+<li><p>秒数での出現時間軸</p></li>
+<li><p>秒数でのアニメーション時間軸</p></li>
+</ul>
+<p>関数が秒数を返すなら、その秒数後再度呼び出され、 None なら次のインタラクション開始時に再度呼び出されます。</p>
+<p>この関数は第一引数の Transform オブジェクトの変更の他には副作用を持つべきではなく、予測のためにいつどの数値で呼び出されるか分かりません。</p>
+</dd></dl>
+
+<p>追加のキーワード引数はその transform プロパティーに設定される値となります。その transform が描画されるたびにそれらの transform プロパティーは設定されるため、 Transform オブジェクトが作成された後はそれらのプロパティーは変更されることはないでしょう。しかし、他の transform プロパティーに対応するフィールドは、 <cite>function</cite> パラメーターとして渡された関数内や <a class="reference internal" href="#Transform.update" title="Transform.update"><code class="xref py py-meth docutils literal notranslate"><span class="pre">update()</span></code></a> メソッドを呼び出す直前に設定して、変更できます。</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Transform.hide_request">
+<span class="sig-name descname"><span class="pre">hide_request</span></span><a class="headerlink" href="#Transform.hide_request" title="Link to this definition"> link</a></dt>
+<dd><p>この属性は関数が呼び出されると True に設定され、その transform が非表示されていることを示します。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Transform.hide_response">
+<span class="sig-name descname"><span class="pre">hide_response</span></span><a class="headerlink" href="#Transform.hide_response" title="Link to this definition"> link</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">hide_request</span></code> が True なら、これを False に設定して transform が非表示されないようにできます。</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="Transform.original_child">
+<span class="sig-name descname"><span class="pre">original_child</span></span><a class="headerlink" href="#Transform.original_child" title="Link to this definition"> link</a></dt>
+<dd><p>これは transform が作成された後、 set_child の呼び出し前に設定される子 Displayable です。これは作成中に子がいなかった場合は None になります。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Transform.set_child">
+<span class="sig-name descname"><span class="pre">set_child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Transform.set_child" title="Link to this definition"> link</a></dt>
+<dd><p>新しい <cite>child</cite> でこのメソッドを呼び出すと、この transform の子を変更します。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Transform.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Transform.update" title="Link to this definition"> link</a></dt>
+<dd><p><cite>function</cite> 引数として渡された関数以外から transform プロパティーフィールドが更新されるときには、これを呼び出して変更を確実に反映する必要があります。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="applying-transforms-to-displayables-in-python">
+<h2>Python による displayable への transform の適用<a class="headerlink" href="#applying-transforms-to-displayables-in-python" title="Link to this heading"> link</a></h2>
+<p>Python により transform <code class="docutils literal notranslate"><span class="pre">t</span></code> を displayable <code class="docutils literal notranslate"><span class="pre">d</span></code> に適用する方法はいくつ複数あります :</p>
+<ol class="arabic simple">
+<li><p>最も普遍的かつ推奨される方法は <code class="docutils literal notranslate"><span class="pre">At(d,</span> <span class="pre">t)</span></code> です（下記参照）。これはすべての transform に対して動作します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">d(child=t)</span></code> はすべての <a class="reference internal" href="#atl"><span class="std std-ref">ATL transform</span></a> に対して動作します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">t(d)</span></code> はすべての <a class="reference internal" href="#transforms-python"><span class="std std-ref">Python transform</span></a> と位置パラメーターを持たない ATL transform に対して動作します。</p></li>
+</ol>
+<dl class="py function">
+<dt class="sig sig-object py" id="At">
+<span class="sig-name descname"><span class="pre">At</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#At" title="Link to this definition"> link</a></dt>
+<dd><p>指定の displayable <cite>d</cite> に <cite>args</cite> のそれぞれの transform を適用します。 transform は左から右へ順に適用され、最後に適用される transform は最も右側の引数です。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">transform</span> <span class="n">birds_transform</span><span class="p">:</span>
+    <span class="na">xpos</span> <span class="o">-</span><span class="mi">200</span>
+    <span class="n">linear</span> <span class="mi">10</span> <span class="na">xpos</span> <span class="mi">800</span>
+    <span class="k">pause</span> <span class="mi">20</span>
+    <span class="k">repeat</span>
+
+<span class="k">image</span> <span class="n">birds</span> <span class="o">=</span> <span class="n">At</span><span class="p">(</span><span class="s2">"birds.png"</span><span class="p">,</span> <span class="n">birds_transform</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p><a class="reference internal" href="#transform-statement"><span class="std std-ref">transform ステートメント</span></a> を使用して定義された transform のように、値が指定されていない transform のパラメーターが残っている場合、結果の値は表示できないことがあります。</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">注釈</p>
+<p>結果の値は、さらに別の displayable に適用できる (前の子をオーバーライドする) transform であることがあります。それは ATL transform の場合であり、子が設定されていてさえ transform として使用できます。</p>
+</div>
+</section>
+<section id="callables-as-transforms">
+<span id="transforms-python"></span><h2>Transform としての Callable<a class="headerlink" href="#callables-as-transforms" title="Link to this heading"> link</a></h2>
+<p>最後に、単純な Python の callable を transform として使用できます。これらの callable は、引数として 1 つの <a class="reference internal" href="displayables.html"><span class="doc">displayable</span></a> を取り、新しい Displayable を返す必要があります。例</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="c1"># this transform uses the right and left transforms</span>
+    <span class="k">def</span> <span class="nf">right_or_left</span><span class="p">(</span><span class="n">d</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">switch</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">At</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">At</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">left</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>つまり、<a class="reference internal" href="displayables.html#Flatten" title="Flatten"><code class="xref py py-func docutils literal notranslate"><span class="pre">Flatten()</span></code></a> のような特定の組み込み関数も transform であり、そのように使用できます。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="displayables.html" class="btn btn-neutral float-left" title="Displayable" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="transform_properties.html" class="btn btn-neutral float-right" title="Transform プロパティー" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

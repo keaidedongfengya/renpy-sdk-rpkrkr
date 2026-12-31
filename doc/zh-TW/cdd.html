@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>創作者定義的可視組件 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/cdd.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="創作者定義的語句" href="cds.html">
+    <link rel="prev" title="界面與Python" href="screen_python.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">創作者定義的可視組件</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#cdd-example">樣例</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#renpy-displayable">renpy.Displayable</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.Displayable"><code class="docutils literal notranslate"><span class="pre">renpy.Displayable</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Displayable.render"><code class="docutils literal notranslate"><span class="pre">renpy.Displayable.render()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Displayable.event"><code class="docutils literal notranslate"><span class="pre">renpy.Displayable.event()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Displayable.per_interact"><code class="docutils literal notranslate"><span class="pre">renpy.Displayable.per_interact()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Displayable.visit"><code class="docutils literal notranslate"><span class="pre">renpy.Displayable.visit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Displayable.place"><code class="docutils literal notranslate"><span class="pre">renpy.Displayable.place()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#renpy-render">renpy.Render</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.Render"><code class="docutils literal notranslate"><span class="pre">renpy.Render</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.blit"><code class="docutils literal notranslate"><span class="pre">renpy.Render.blit()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.place"><code class="docutils literal notranslate"><span class="pre">renpy.Render.place()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.canvas"><code class="docutils literal notranslate"><span class="pre">renpy.Render.canvas()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.get_size"><code class="docutils literal notranslate"><span class="pre">renpy.Render.get_size()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.subsurface"><code class="docutils literal notranslate"><span class="pre">renpy.Render.subsurface()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.zoom"><code class="docutils literal notranslate"><span class="pre">renpy.Render.zoom()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.mesh"><code class="docutils literal notranslate"><span class="pre">renpy.Render.mesh</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.add_shader"><code class="docutils literal notranslate"><span class="pre">renpy.Render.add_shader()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.add_uniform"><code class="docutils literal notranslate"><span class="pre">renpy.Render.add_uniform()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#renpy.Render.add_property"><code class="docutils literal notranslate"><span class="pre">renpy.Render.add_property()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#utility-functions-and-classes">功能函數和類</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.displayable"><code class="docutils literal notranslate"><span class="pre">renpy.displayable()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.end_interaction"><code class="docutils literal notranslate"><span class="pre">renpy.end_interaction()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.is_pixel_opaque"><code class="docutils literal notranslate"><span class="pre">renpy.is_pixel_opaque()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.load_image"><code class="docutils literal notranslate"><span class="pre">renpy.load_image()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.load_rgba"><code class="docutils literal notranslate"><span class="pre">renpy.load_rgba()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.load_surface"><code class="docutils literal notranslate"><span class="pre">renpy.load_surface()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.map_event"><code class="docutils literal notranslate"><span class="pre">renpy.map_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.render"><code class="docutils literal notranslate"><span class="pre">renpy.render()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.timeout"><code class="docutils literal notranslate"><span class="pre">renpy.timeout()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.redraw"><code class="docutils literal notranslate"><span class="pre">renpy.redraw()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.IgnoreEvent"><code class="docutils literal notranslate"><span class="pre">renpy.IgnoreEvent</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../cdd.html">English</a> <a lang="zh-CN" href="../zh-CN/cdd.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/cdd.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">創作者定義的可視組件</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/cdd.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../cdd.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="creator-defined-displayables">
+<span id="cdd"></span><span id="udd"></span><span id="id1"></span><h1>創作者定義的可視組件<a class="headerlink" href="#creator-defined-displayables" title="Link to this heading"></a></h1>
+<p>最複雜也最強大，能夠訂製Ren’Py表現效果的方式，就是使用創作者定義的可視組件。
+一個創作者定義的可視組件允許使用任何pygame事件消息。
+其可以渲染其他可視組件，並將其他可視組件放置在界面的任何位置。
+這可是突破Ren’Py提供的工具限制，適合創建一些2D的迷你遊戲。
+(但請參考 <a class="reference internal" href="sprites.html#sprites"><span class="std std-ref">sprites</span></a> 章節內容，描述了生成同樣物體的高階方法。)</p>
+<p>創作者定義的可視組件完全使用Python代碼編寫，
+我們鼓勵創作者在創建自己的可視組件之前具有一定程度的Python面向對象編程技能。</p>
+<section id="cdd-example">
+<span id="id2"></span><h2>樣例<a class="headerlink" href="#cdd-example" title="Link to this heading"></a></h2>
+<p>這是一個創作者定義可視組件的樣例。
+這個可視組件能根據子組件中心與滑鼠指針的距離修改子組件的alpha值。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="kn">import</span> <span class="nn">math</span>
+
+    <span class="k">class</span> <span class="nc">Appearing</span><span class="p">(</span><span class="n">renpy</span><span class="o">.</span><span class="n">Displayable</span><span class="p">):</span>
+
+        <span class="k">def</span> <span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="na">child</span><span class="p">,</span> <span class="n">opaque_distance</span><span class="p">,</span> <span class="n">transparent_distance</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+            <span class="c1"># 向renpy.Displayable構造器傳入額外的特性(property)。</span>
+            <span class="nb">super</span><span class="p">(</span><span class="n">Appearing</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+            <span class="c1"># 子組件。</span>
+            <span class="bp">self</span><span class="o">.</span><span class="na">child</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">displayable</span><span class="p">(</span><span class="na">child</span><span class="p">)</span>
+
+            <span class="c1"># 子組件完全不透明和完全透明的距離。</span>
+            <span class="c1"># 前者必須小於後者。</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">opaque_distance</span> <span class="o">=</span> <span class="n">opaque_distance</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">transparent_distance</span> <span class="o">=</span> <span class="n">transparent_distance</span>
+
+            <span class="c1"># 子組件的alpha通道值。</span>
+            <span class="bp">self</span><span class="o">.</span><span class="na">alpha</span> <span class="o">=</span> <span class="mf">0.0</span>
+
+            <span class="c1"># 子組件的寬度和高度。</span>
+            <span class="bp">self</span><span class="o">.</span><span class="na">width</span> <span class="o">=</span> <span class="mi">0</span>
+            <span class="bp">self</span><span class="o">.</span><span class="na">height</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">def</span> <span class="nf">render</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="na">width</span><span class="p">,</span> <span class="na">height</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="k">at</span><span class="p">):</span>
+
+            <span class="c1"># 創建一個變換(transform)，調整子組件的alpha通道值。</span>
+            <span class="n">t</span> <span class="o">=</span> <span class="n">Transform</span><span class="p">(</span><span class="na">child</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="na">child</span><span class="p">,</span> <span class="na">alpha</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="na">alpha</span><span class="p">)</span>
+
+            <span class="c1"># 創建一個子組件的渲染器。</span>
+            <span class="n">child_render</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="na">width</span><span class="p">,</span> <span class="na">height</span><span class="p">,</span> <span class="n">st</span><span class="p">,</span> <span class="k">at</span><span class="p">)</span>
+
+            <span class="c1"># 或者子組件尺寸。</span>
+            <span class="bp">self</span><span class="o">.</span><span class="na">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="na">height</span> <span class="o">=</span> <span class="n">child_render</span><span class="o">.</span><span class="n">get_size</span><span class="p">()</span>
+
+            <span class="c1"># 創建返回的渲染器。</span>
+            <span class="n">render</span> <span class="o">=</span> <span class="n">renpy</span><span class="o">.</span><span class="n">Render</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="na">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="na">height</span><span class="p">)</span>
+
+            <span class="c1"># 以blit方式將子組件的渲染器資訊複製我們的渲染器。</span>
+            <span class="n">render</span><span class="o">.</span><span class="n">blit</span><span class="p">(</span><span class="n">child_render</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+
+            <span class="c1"># 返回渲染器。</span>
+            <span class="k">return</span> <span class="n">render</span>
+
+        <span class="k">def</span> <span class="nf">event</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ev</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">st</span><span class="p">):</span>
+
+            <span class="c1"># 繼續按從可視組件中心到滑鼠指針的距離。</span>
+            <span class="c1"># 滑鼠指針位置為x和y，表示指針圖案左上角為原點的坐標。</span>
+            <span class="n">distance</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="na">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">y</span> <span class="o">-</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="na">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+
+            <span class="c1"># 根據距離，計算alpha值。</span>
+            <span class="k">if</span> <span class="n">distance</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">opaque_distance</span><span class="p">:</span>
+                <span class="na">alpha</span> <span class="o">=</span> <span class="mf">1.0</span>
+            <span class="k">elif</span> <span class="n">distance</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">transparent_distance</span><span class="p">:</span>
+                <span class="na">alpha</span> <span class="o">=</span> <span class="mf">0.0</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="na">alpha</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">-</span> <span class="mf">1.0</span> <span class="o">*</span> <span class="p">(</span><span class="n">distance</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">opaque_distance</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">transparent_distance</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">opaque_distance</span><span class="p">)</span>
+
+            <span class="c1"># 如果alpha值發生變化，觸發redraw事件。</span>
+            <span class="k">if</span> <span class="na">alpha</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="na">alpha</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="na">alpha</span> <span class="o">=</span> <span class="na">alpha</span>
+                <span class="n">renpy</span><span class="o">.</span><span class="n">redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+            <span class="c1"># 將事件傳給各子組件。</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="na">child</span><span class="o">.</span><span class="k">event</span><span class="p">(</span><span class="n">ev</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">st</span><span class="p">)</span>
+
+        <span class="k">def</span> <span class="nf">visit</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="k">return</span> <span class="p">[</span> <span class="bp">self</span><span class="o">.</span><span class="na">child</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>使用創作者定義的可視組件時，我們可以創建對應的實例，並將實例添加至界面。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">alpha_magic</span><span class="p">:</span>
+    <span class="k">add</span> <span class="n">Appearing</span><span class="p">(</span><span class="s2">"logo.png"</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">):</span>
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+        <span class="na">yalign</span> <span class="mf">0.5</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+    <span class="k">show</span> <span class="k">screen</span> <span class="n">alpha_magic</span>
+
+    <span class="s2">"你能找到logo嗎？"</span>
+
+    <span class="k">return</span>
+</pre></div>
+</div>
+</section>
+<section id="renpy-displayable">
+<span id="id3"></span><h2>renpy.Displayable<a class="headerlink" href="#renpy-displayable" title="Link to this heading"></a></h2>
+<p>創作者定義的可視組件是通過renpy.Displayable類的子類創建的。創作者定義的可視組件必須重寫render方法，也可以重寫其他方法。</p>
+<p>一個可視組件對象必須是可以被pickle的，這意味著其不含有不能被pickle的對象特性(reference)。特別需要注意的是，Render對象不能儲存在創作者定義的可視組件中。</p>
+<p>由於需要重寫Displayable類的很多方法，我們將這些方法都放在 <cite>self</cite> 參數中。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.Displayable">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">Displayable</span></span><a class="headerlink" href="#renpy.Displayable" title="Link to this definition"></a></dt>
+<dd><p>創作者定義可視組件的基類。</p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__(**properties):</span></span></dt>
+<dd><p>子類可能重寫這個構造器，並添加新的參數。如果的確出現了新參數，需要把所有未知的關鍵字入參都傳入到renpy.Displayable構造器，這樣調用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="nb">super</span><span class="p">(</span><span class="n">MyDisplayable</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="na">properties</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Displayable.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Displayable.__init__" title="Link to this definition"></a></dt>
+<dd><p>子類可以覆蓋構造函式并添加參數。這時應像下面這樣，將無法識別的所有關鍵字參數傳給 renpy.Displayable 的構造函式。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="nb">super</span><span class="p">(</span><span class="n">MyDisplayable</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="na">properties</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Displayable.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">st</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Displayable.render" title="Link to this definition"></a></dt>
+<dd><p>子類必須重新這個方法，並返回一個 <a class="reference internal" href="#renpy.Render" title="renpy.Render"><code class="xref py py-class docutils literal notranslate"><span class="pre">renpy.Render</span></code></a>
+對象。渲染器對象決定了在界面的所有顯示效果。</p>
+<dl class="simple">
+<dt><cite>width</cite>, <cite>height</cite></dt><dd><p>這個可視組件的有效區域範圍，單位為像素。</p>
+</dd>
+<dt><cite>st</cite></dt><dd><p>一個浮點數，表示顯示時間軸，單位為秒。可視組件在界面上首次顯示的時間點，是顯示時間軸的起始點。</p>
+</dd>
+<dt><cite>at</cite></dt><dd><p>一個浮點數，動畫時間軸，單位為秒。帶有同樣標籤(tag)的圖像顯示而不是隱藏的時間點，是動畫時間軸的起始點。(當可視組件不使用標籤顯示，就與顯示顯示時間軸相同。)</p>
+</dd>
+</dl>
+<p>可視組件首次顯示時會調用render方法。在 <a class="reference internal" href="#renpy.redraw" title="renpy.redraw"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.redraw()</span></code></a>
+函數調用這個對象時，對象會再次調用render方法。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Displayable.event">
+<span class="sig-name descname"><span class="pre">event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">st</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Displayable.event" title="Link to this definition"></a></dt>
+<dd><p>將一個pygame事件消息傳入創作者定義可視組件就會調用event方法。如果event方法返回一個非None的值，這個也會作為交互動作的結果並返回。</p>
+<p>若要忽略沒有返回None的事件，則可以raise <a class="reference internal" href="#renpy.IgnoreEvent" title="renpy.IgnoreEvent"><code class="xref py py-exc docutils literal notranslate"><span class="pre">renpy.IgnoreEvent</span></code></a>。</p>
+<p>event方法也存在於其他可視組件，允許創作者定義可視組件將事件消息傳給其他可視組件。</p>
+<dl class="simple">
+<dt><cite>ev</cite></dt><dd><p>一個 <a class="reference external" href="http://www.pygame.org/docs/ref/event.html">event 對象</a></p>
+</dd>
+<dt><cite>x</cite>, <cite>y</cite></dt><dd><p>事件的x和y坐標值，以可視組件左上角為原點。這些資訊會用在特性(preference)中定位pygame事件對象中的資訊。</p>
+</dd>
+<dt><cite>st</cite></dt><dd><p>一個浮點數，顯示時間軸，單位為秒。</p>
+</dd>
+</dl>
+<p>每次交互動作的開頭都會生成一個事件消息，
+<a class="reference internal" href="#renpy.timeout" title="renpy.timeout"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.timeout()</span></code></a> 函數可以用於觸發另一個事件消息。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Displayable.per_interact">
+<span class="sig-name descname"><span class="pre">per_interact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Displayable.per_interact" title="Link to this definition"></a></dt>
+<dd><p>每次交互動作的開頭都會調用這個方法。這個函數可以用於觸發一次重新繪製，以及回滾過程中對象需要部分重新繪製的情況。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Displayable._get_mouse">
+<span class="sig-name descname"><span class="pre">_get_mouse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Displayable._get_mouse" title="Link to this definition"></a></dt>
+<dd><p>傳回此可顯示物件獲得焦點時使用的滑鼠指針名稱。傳回 None 表示使用下一個可用指針。預設實現傳回該物件的 <a class="reference internal" href="style_properties.html#style-property-mouse"><code class="xref std std-propref docutils literal notranslate"><span class="pre">mouse</span></code></a> 樣式屬性。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Displayable.visit">
+<span class="sig-name descname"><span class="pre">visit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Displayable.visit" title="Link to this definition"></a></dt>
+<dd><p>如果可視組件有子可視組件，就需要重寫這個方法返回一個子可視組件的列表。這個方法確保那些可視組件的per_interact方法都被調用，並能預載入使用的圖像。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Displayable.place">
+<span class="sig-name descname"><span class="pre">place</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">self</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dest</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">surf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Displayable.place" title="Link to this definition"></a></dt>
+<dd><p>在某個矩形區域中放置一個render對象(必須是該可視組件的render對象)。返回一個(x, y)元組，表示可視組件的坐標。</p>
+<dl class="simple">
+<dt><cite>dest</cite></dt><dd><p>若不是None，計算出坐標後會將 <cite>surf</cite> 傳輸(blit)到 <cite>dest</cite> 上。</p>
+</dd>
+<dt><cite>x</cite>, <cite>y</cite>, <cite>width</cite>, <cite>height</cite></dt><dd><p>矩形區域。</p>
+</dd>
+<dt><cite>surf</cite></dt><dd><p>對應的render對象。</p>
+</dd>
+<dt><cite>main</cite></dt><dd><p>該參數直接傳給Render.blit()的同名入參。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="renpy-render">
+<h2>renpy.Render<a class="headerlink" href="#renpy-render" title="Link to this heading"></a></h2>
+<p>創作者定義的可視組件與renpy.Render對象一起運行。
+調用某個可視組件的 <a class="reference internal" href="#renpy.render" title="renpy.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">renpy.render()</span></code></a> 函數，可以返回一個Render對象。
+一個創作者定義的可視組件應該調用 <a class="reference internal" href="#renpy.Render" title="renpy.Render"><code class="xref py py-class docutils literal notranslate"><span class="pre">renpy.Render</span></code></a> 的render方法創建一個Render對象。</p>
+<p>由於Render對象不能派生子類，我們省略了顯式 <cite>self</cite> 參數。</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="renpy.Render">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">Render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render" title="Link to this definition"></a></dt>
+<dd><p>創建一個新的Render對象。</p>
+<dl class="simple">
+<dt><cite>width</cite>, <cite>height</cite></dt><dd><p>Render對象的寬度和高度，單位為像素。</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.blit">
+<span class="sig-name descname"><span class="pre">blit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.blit" title="Link to this definition"></a></dt>
+<dd><p>在這個Render對象中繪製另一個Render對象。</p>
+<dl class="simple">
+<dt><cite>source</cite></dt><dd><p>待繪製的Render對象。</p>
+</dd>
+<dt><cite>pos</cite></dt><dd><p>繪製的位置。是一個(x, y)元組，表示從目標Render對象左上角為原點的坐標。</p>
+</dd>
+<dt><cite>main</cite></dt><dd><p>唯一的關鍵字參數。若為True， <cite>source</cite> will 會在樣式檢查器中顯示。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.place">
+<span class="sig-name descname"><span class="pre">place</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">st</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">render</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">main</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.place" title="Link to this definition"></a></dt>
+<dd><p>將 <cite>d</cite> 以可視組件形式渲染，使用Ren’Py標準位置算法將其放入由 <cite>x</cite>、 <cite>y</cite>、<cite>width</cite> 和 <cite>height</cite> 定義的矩形中。
+返回的(x, y)元組表示可視組件坐標位置。坐標的計算透過調用 Displayable.place() 方法實現。</p>
+<dl class="simple">
+<dt><cite>x</cite>, <cite>y</cite>, <cite>width</cite>, <cite>height</cite></dt><dd><p>放入的矩形區域。如果 <cite>width</cite> 或 <cite>height</cite> 為None，就分別使用Render對象的寬或者高。</p>
+</dd>
+<dt><cite>st</cite>, <cite>at</cite></dt><dd><p>傳入Render對象的兩個時間。若為None，預設使用render方法調用這個方法時傳入的時間。</p>
+</dd>
+<dt><cite>render</cite></dt><dd><p>若不是None，這項代替 <cite>d</cite> 成為渲染對象。</p>
+</dd>
+<dt><cite>main</cite></dt><dd><p>同 .blit()。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.canvas">
+<span class="sig-name descname"><span class="pre">canvas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.canvas" title="Link to this definition"></a></dt>
+<dd><p>返回一個canvas對象。canvas對象有對應
+<a class="reference external" href="http://www.pygame.org/docs/ref/draw.html">pygame.draw</a>
+函數的方法，第一個參數(surface)省略。</p>
+<blockquote>
+<div><p>Ren’Py中沒有實現圓弧和橢圓的函數。</p>
+</div></blockquote>
+<p>canvas對象也有一個get_surface()方法，能返回使用canvas的paygame Surface對象。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.get_size">
+<span class="sig-name descname"><span class="pre">get_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.get_size" title="Link to this definition"></a></dt>
+<dd><p>R返回一個(width, height)元組，表示Render對象的尺寸。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.subsurface">
+<span class="sig-name descname"><span class="pre">subsurface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rect</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.subsurface" title="Link to this definition"></a></dt>
+<dd><p>返回一個Render對象，原Render對象的剪裁。</p>
+<dl class="simple">
+<dt><cite>rect</cite></dt><dd><p>一個 (x, y, width, height) 元組。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.zoom">
+<span class="sig-name descname"><span class="pre">zoom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xzoom</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">yzoom</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.zoom" title="Link to this definition"></a></dt>
+<dd><p>設置該可視組件子組件在水平和垂直方向上的縮放(zoom)等級。只有子組件會被縮放——寬度、高度和blit坐標都不會縮放。</p>
+</dd></dl>
+
+<p>下列屬性和方法只在啟用基於模型的渲染器後才能使用：</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="renpy.Render.mesh">
+<span class="sig-name descname"><span class="pre">mesh</span></span><a class="headerlink" href="#renpy.Render.mesh" title="Link to this definition"></a></dt>
+<dd><p>This field enables model-based rendering for this Render. If true:
+該欄位對此Render對象啟用基於模型的渲染器。</p>
+<p>若為True：</p>
+<ul class="simple">
+<li><p>此可視組件的所有子組件都會渲染為紋理(texture)。</p></li>
+<li><p>此可視組件關聯的第一個子組件的尺寸作為網格(mesh)的尺寸。</p></li>
+<li><p>使用此Render對象創建網格、著色器、uniform變數和GL屬性。</p></li>
+</ul>
+<p>創建的網格模型將在單次繪製操作中完成。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.add_shader">
+<span class="sig-name descname"><span class="pre">add_shader</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">shader</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.add_shader" title="Link to this definition"></a></dt>
+<dd><p>該方法使此Render對象或其子對象使用名為 <cite>shader</cite> 的著色器進行繪製。
+著色器名應是一個字串。如果著色器名以“-”開頭，表示不使用此著色器。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.add_uniform">
+<span class="sig-name descname"><span class="pre">add_uniform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.add_uniform" title="Link to this definition"></a></dt>
+<dd><p>此Render對象或其子對象繪製時，將名為 <cite>name</cite> 的uniform變數賦值為 <cite>value</cite> 。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="renpy.Render.add_property">
+<span class="sig-name descname"><span class="pre">add_property</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.Render.add_property" title="Link to this definition"></a></dt>
+<dd><p>此Render對象或其子對象繪製時，將名為 <cite>name</cite> 的GL屬性變數賦值為 <cite>value</cite> 。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="utility-functions-and-classes">
+<span id="id4"></span><h2>功能函數和類<a class="headerlink" href="#utility-functions-and-classes" title="Link to this heading"></a></h2>
+<p>這些函數管理渲染過程。</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.displayable">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">displayable</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.displayable" title="Link to this definition"></a></dt>
+<dd><p>這個函數使用入參 <em>d</em> ，<em>d</em> 可能是一個可視組件對象或字串。如果是一個字串，使用常用的規則將其轉換為一個可視組件。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.end_interaction">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">end_interaction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.end_interaction" title="Link to this definition"></a></dt>
+<dd><p>若 <em>value</em> 不是None，立刻結束當前交互動作，並讓交互動作返回 <em>value</em> 。若 <em>value</em> 是None，不做任何事。</p>
+<p>在創作者定義的可視組件內部的渲染器和事件消息處理方法中可以調用這個函數。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.is_pixel_opaque">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">is_pixel_opaque</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">st</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.is_pixel_opaque" title="Link to this definition"></a></dt>
+<dd><p>判斷使用 <code class="docutils literal notranslate"><span class="pre">renpy.render(d,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">st,</span> <span class="pre">at)</span></code> 渲染出的可視組件在(x, y)位置的像素是否不透明。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.load_image">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">load_image</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.load_image" title="Link to this definition"></a></dt>
+<dd><p>使用圖像快取載入圖像操作器(manipulator) <cite>im</cite> ，返回一個紋理(texture)。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.load_rgba">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">load_rgba</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.load_rgba" title="Link to this definition"></a></dt>
+<dd><p>以 <cite>bytes</cite> 形式載入，以 <cite>size</cite> 作為尺寸載入圖像數據，然後以紋理對象形式返回。</p>
+<dl class="simple">
+<dt><cite>data</cite></dt><dd><p>該入參應該是一個bytes對象，按照RGBA8888的格式順序保存圖像數據。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.load_surface">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">load_surface</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">im</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.load_surface" title="Link to this definition"></a></dt>
+<dd><p>使用圖像快取載入圖像控制器(manipulator) <cite>m</cite> ，返回一個pygame Surface對象。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.map_event">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">map_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ev</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">keysym</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.map_event" title="Link to this definition"></a></dt>
+<dd><p>如果pygame事件 <cite>ev</cite> 匹配 <cite>keysym</cite> 就返回True。</p>
+<dl class="simple">
+<dt><cite>keysym</cite></dt><dd><p>下列情況之一：</p>
+<ul class="simple">
+<li><p>在 <code class="xref py py-func docutils literal notranslate"><span class="pre">config.keymap()</span></code> 中配置的按鍵綁定名稱。</p></li>
+<li><p>在 <a class="reference internal" href="keymap.html#keymap"><span class="std std-ref">訂製化快捷鍵</span></a> 章節中描述的keysym對象。</p></li>
+<li><p>包含一個或多個keysym的列表。</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.render">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">st</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">at</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.render" title="Link to this definition"></a></dt>
+<dd><p>渲染一個可視組件，並返回一個renpy.Render對象。</p>
+<dl class="simple">
+<dt><cite>d</cite></dt><dd><p>待渲染的可視組件。</p>
+</dd>
+<dt><cite>width, height</cite></dt><dd><p>可視組件渲染區域的寬度和高度。</p>
+</dd>
+<dt><cite>st, at</cite></dt><dd><p>顯示和動畫時間軸。</p>
+</dd>
+</dl>
+<p>這個對象返回的渲染器可以快取，一旦恢復一次後就不該再修改渲染器。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.timeout">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">timeout</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seconds</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.timeout" title="Link to this definition"></a></dt>
+<dd><p>經過 <cite>seconds</cite> 秒後生成一個事件消息。這個函數確保了創作者定義可視組件的事件處理方法被調用到。</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.redraw">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">redraw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">when</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#renpy.redraw" title="Link to this definition"></a></dt>
+<dd><p>經過 <cite>when</cite> 秒之後重新繪製可視組件 <cite>d</cite> 。
+有時候可視組件的重繪間隔可能比設置的短(比如子組件重繪後)，那時將省略重繪。</p>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="renpy.IgnoreEvent">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">IgnoreEvent</span></span><a class="headerlink" href="#renpy.IgnoreEvent" title="Link to this definition"></a></dt>
+<dd><p>異常處理，可以讓Ren’Py忽略異常事件。在事件方法中的使用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">raise</span> <span class="n">renpy</span><span class="o">.</span><span class="n">IgnoreEvent</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="screen_python.html" class="btn btn-neutral float-left" title="界面與Python" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="cds.html" class="btn btn-neutral float-right" title="創作者定義的語句" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

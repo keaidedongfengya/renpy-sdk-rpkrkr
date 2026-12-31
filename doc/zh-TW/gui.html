@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUI(圖形用戶介面)訂製化指導 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/gui.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="程式語言基礎" href="language_basics.html">
+    <link rel="prev" title="快速入門" href="quickstart.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">GUI(圖形用戶介面)訂製化指導</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#simple-gui-customization">簡單GUI訂製化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#change-size-and-colors">更改尺寸和顏色</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#options-rpy">Options.rpy文件</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#game-and-main-menu-background-images">遊戲和主選單背景圖像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#window-icon">窗口圖示</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#intermediate-gui-customization">中級GUI訂製化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#dialogue">對話(dialogue)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#choice-menu">選項菜單(choice menu)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#overlay-image">疊加圖片(overlay image)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#colors-fonts-and-font-sizes">顏色，字體和字號</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#borders">Borders(邊界)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#button">按鈕(button)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#save-slot-buttons">存檔槽位按鈕</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#slider">滑塊(slider)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#scrollbar">scrollbar(滾動條)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#bar">條(bar)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#skip-notify">跳過(skip)和通知(notify)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dialogue-continued">對話(dialogue)-續</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#textbox">文本框(textbox)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#name-namebox">名字(name)和名字框(namebox)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#dialogue-2">對話(dialogue)</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#gui-examples">樣例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#history">歷史(history)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#nvl">NVL</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#text">文本(Text)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#translation-gui">多語言支持(translation)和GUI配置項</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#advanced-customization">高級訂製化</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#style">樣式(style)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#screens-navigation">界面——引導(Screens - Navigation)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#screens-game-menu">界面——遊戲菜單(Screens - Game Menu)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#screens-click-to-continue">界面——單擊繼續</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#total-gui-replacement">GUI整體替換</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#gui-see-also">更多</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gui-changes">不相容的GUI變更</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id24">6.99.12.3</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../gui.html">English</a> <a lang="zh-CN" href="../zh-CN/gui.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/gui.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">GUI(圖形用戶介面)訂製化指導</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/gui.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../gui.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="gui-customization-guide">
+<span id="gui"></span><span id="id1"></span><h1>GUI(圖形用戶介面)訂製化指導<a class="headerlink" href="#gui-customization-guide" title="Link to this heading"></a></h1>
+<p>Ren’Py的一個特色是，看起來挺萌的GUI系統。有需要的話還可以根據喜好完全替換成訂製的GUI。本頁內容闡述了如何製作出簡單和中級的訂製化GUI。</p>
+<p>如果需要做更深度的訂製化，請參閱 <a class="reference internal" href="style.html"><span class="doc">樣式</span></a> (包括 <a class="reference internal" href="style_properties.html"><span class="doc">樣式特性</span></a>)
+和 <a class="reference internal" href="screens.html"><span class="doc">界面</span></a> (包括 <a class="reference internal" href="screen_actions.html"><span class="doc">界面行為</span></a>
+和 <a class="reference internal" href="screen_special.html"><span class="doc">特殊界面</span></a> )。</p>
+<p>以上是默認創作者正在使用新樣式的Ren’Py GUI(訂製化配置包含在 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件中)。使用老版本的GUI(使用 <code class="file docutils literal notranslate"><span class="pre">screens.rpy</span></code> 文件進行訂製化配置)的創作者，應該把本頁內容當作是深度訂製化指導。</p>
+<section id="simple-gui-customization">
+<span id="id2"></span><h2>簡單GUI訂製化<a class="headerlink" href="#simple-gui-customization" title="Link to this heading"></a></h2>
+<p>GUI訂製化工作包含幾個簡單部分，對所有項目都適用而不僅僅針對最簡單的視覺小說。這些訂製化工作的共同點是，都不需要編輯 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件。這些訂製化會給GUI帶來一些微妙的變化，而不是讓GUI徹底改頭換面。</p>
+<section id="change-size-and-colors">
+<span id="id3"></span><h3>更改尺寸和顏色<a class="headerlink" href="#change-size-and-colors" title="Link to this heading"></a></h3>
+<p>改變GUI的尺寸和顏色是最簡單的事情。當你第一次創建項目時，Ren’Py會提示你選擇尺寸和顏色，在啟動器的“更改/更新 GUI”選項中，你可以更改之前的選擇。</p>
+<p>當你通過啟動器更改了GUI的選項後，Ren’Py會進一步提示，你是隻修改啟動器中選項還是需要更新 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件。無論選擇何種方式，大部分的圖片文件都會重新生成並覆蓋。覆蓋 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件會應用之前對 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 做的修改。</p>
+<p>因此，在實行其他的訂製化之前，你很可能需要先完成這步工作。</p>
+<p>Ren’Py會提示選擇項目的默認解析度和配色主題。選擇後GUI就會生效。</p>
+</section>
+<section id="options-rpy">
+<span id="id4"></span><h3>Options.rpy文件<a class="headerlink" href="#options-rpy" title="Link to this heading"></a></h3>
+<p><code class="file docutils literal notranslate"><span class="pre">options.rpy</span></code> 文件中有一堆配置項會被GUI使用。</p>
+<dl class="simple">
+<dt><a class="reference internal" href="config.html#var-config.name"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.name</span></code></a></dt><dd><p>一個字串，表示該遊戲一個“人類可讀的”標題名稱。這個字串同時用在窗口標題和GUI需要顯示遊戲標題的地方。</p>
+</dd>
+<dt><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.show_name</span></code></dt><dd><p>這個配置項應該被設置為False，用於在畫面主選單中隱藏標題名字和版本號。(因為，標題應是被“鑲嵌”在主選單的圖片中)</p>
+</dd>
+<dt><a class="reference internal" href="config.html#var-config.version"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.version</span></code></a></dt><dd><p>一個字串，表示遊戲版本號。默認GUI中，很多地方都會向用戶顯示。
+此外，也可以用於顯示錯誤資訊或問題追蹤。</p>
+</dd>
+<dt><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.about</span></code></dt><dd><p>在關於(about)界面上的附加文本內容。如果你想要展示多行的credits(製作人員資訊)，可以使用 \n\n 換行。</p>
+</dd>
+</dl>
+<p>這是一個包含以上配置項的樣例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s1">'Old School High School'</span><span class="p">)</span>
+
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">show_name</span> <span class="o">=</span> <span class="kc">True</span>
+
+<span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">version</span> <span class="o">=</span> <span class="s2">"1.0"</span>
+
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">about</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Created by PyTom.</span><span class="se">\n\n</span><span class="s2">High school backgrounds by Mugenjohncel."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>為了省事，gui.about的定義使用3個雙引號，中間可以包含換行。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">about</span> <span class="o">=</span> <span class="n">_</span><span class="p">(</span><span class="s2">"""</span><span class="se">\</span>
+<span class="s2">Created by PyTom.</span>
+
+<span class="s2">High school backgrounds by Mugenjohncel."""</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="game-and-main-menu-background-images">
+<span id="id5"></span><h3>遊戲和主選單背景圖像<a class="headerlink" href="#game-and-main-menu-background-images" title="Link to this heading"></a></h3>
+<p>GUI使用的圖像文件在game/gui目錄下，也可以通過啟動器的“打開目錄：gui”選項打開對應的目錄。比較重要的幾個圖片文件為：</p>
+<dl class="simple">
+<dt>gui/main_menu.png</dt><dd><p>用於主選單的所有界面背景的圖片文件。</p>
+</dd>
+<dt>gui/game_menu.png</dt><dd><p>用於遊戲菜單所有界面背景的圖片文件。</p>
+</dd>
+</dl>
+<figure class="align-default" id="id25">
+<a class="reference internal image-reference" href="_images/easy_main_menu.jpg"><img alt="_images/easy_main_menu.jpg" src="_images/easy_main_menu.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">只有 <code class="file docutils literal notranslate"><span class="pre">gui/main_menu.png</span></code> 被替換後的主選單。</span><a class="headerlink" href="#id25" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id26">
+<a class="reference internal image-reference" href="_images/easy_game_menu.jpg"><img alt="_images/easy_game_menu.jpg" src="_images/easy_game_menu.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">“關於(about)”界面可以是遊戲菜單(使用 <code class="file docutils literal notranslate"><span class="pre">gui/main_menu.png</span></code> 文件作為背景)或者主選單(使用 <code class="file docutils literal notranslate"><span class="pre">gui/main_menu.png</span></code> 作為背景)。兩種菜單可以被設置為同一張圖片。</span><a class="headerlink" href="#id26" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="window-icon">
+<span id="id6"></span><h3>窗口圖示<a class="headerlink" href="#window-icon" title="Link to this heading"></a></h3>
+<p>正在運行程序都有一個對應的圖示顯示在某個地方(例如Windows平台的任務欄和mac電腦的dock)。</p>
+<p>我們可以通過更換 <code class="file docutils literal notranslate"><span class="pre">gui/window_icon.png</span></code> 改變窗口圖示。</p>
+<p>注意，改變gui/window_icon.png後，只對遊戲正在運行時的圖示有效。想要改變Windows平台的“.exe”文件和mac平台的應用程式圖示，我們需要看看
+<a class="reference internal" href="build.html#special-files"><span class="std std-ref">生成文件</span></a>.</p>
+</section>
+</section>
+<section id="intermediate-gui-customization">
+<span id="id7"></span><h2>中級GUI訂製化<a class="headerlink" href="#intermediate-gui-customization" title="Link to this heading"></a></h2>
+<p>接下來，我們會示範中級GUI訂製化。定位於中等級別，就有可能改變遊戲中的配色、字體和圖片。大體上，中級訂製化基本保留了界面的原樣，比如按鈕和條(bar)，不過會修改界面並添加一些新功能。</p>
+<p>很多修改都可以通過在 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件中編輯配置項實現。例如，需要增大字號，可以找到這樣一行:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">22</span>
+</pre></div>
+</div>
+<p>增大或者減小字號的話，修改為:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">20</span>
+</pre></div>
+</div>
+<p>注意，一些預設值通常跟這份文件樣例中並不一致。在創建遊戲項目之初，就可以透過選擇尺寸和顏色來修改這些預設值，而 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件中的預設值可以看作可擴展GUI訂製化的樣例。可以搜索“The Question”項目中 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件內各種配置項的定義，例如搜索 <code class="docutils literal notranslate"><span class="pre">define</span> <span class="pre">gui.text_size</span></code>。</p>
+<p>接下去說的某些調整，會對部分或者全部對圖片文件產生影響。例如在啟動器選擇“修改/更新 GUI”並要求引擎重新生成圖片文件，導致圖片文件本身被更新和改變。(但是注意，這種操作會導致你之前修改過的任何圖片文件也被重新覆蓋。)</p>
+<p>你可能會等到遊戲接近完成的情況下才考慮對 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 進行訂製化修改。老版本的 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件可以在新版本的Re’Py中運行，新版本的 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件可能會有老版本缺少的功能特性或者缺陷修復。在項目製作前期就訂製化GUI可能會導致，很難利用這些改善和提升。</p>
+<section id="dialogue">
+<span id="id8"></span><h3>對話(dialogue)<a class="headerlink" href="#dialogue" title="Link to this heading"></a></h3>
+<p>與“向用戶呈現對話相關的訂製化”有關的內容有好幾項。第一項是文本框(textbox)。</p>
+<dl class="simple">
+<dt>gui/textbox.png</dt><dd><p>該文件包含了文本窗口的背景，為say(說話)界面中的一部分。雖然圖片大小應該跟遊戲解析度吻合，但是文本內容應該只在中心左右60%的寬度範圍內顯示，兩邊各預留20%的邊界。</p>
+</dd>
+</dl>
+<p>另外，還有另外一些配置項可以訂製化，用來改變對話的外觀。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.text_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.text_color</span></span> <span class="pre">=</span> <span class="pre">"#402000"</span><a class="headerlink" href="#var-gui.text_color" title="Link to this definition"></a></dt>
+<dd><p>該項設置對話文本顏色。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.text_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.text_font</span></span> <span class="pre">=</span> <span class="pre">"ArchitectsDaughter.ttf"</span><a class="headerlink" href="#var-gui.text_font" title="Link to this definition"></a></dt>
+<dd><p>該項設置對話文本、菜單、輸入和其他遊戲內文字的字體。字體檔案需要存在於game目錄中。</p>
+<p>(譯者註：“ArchitectsDaughter”字體不支持中文。後續截圖中使用的是類似效果的“方正咆哮體”。)</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.text_size</span></span> <span class="pre">=</span> <span class="pre">33</span><a class="headerlink" href="#var-gui.text_size" title="Link to this definition"></a></dt>
+<dd><p>設置對話文本字號。無論增大或縮小字號都需要注意符合文本顯示區域的空間限制。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.name_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.name_text_size</span></span> <span class="pre">=</span> <span class="pre">45</span><a class="headerlink" href="#var-gui.name_text_size" title="Link to this definition"></a></dt>
+<dd><p>設置角色名字的文字字號。</p>
+</dd></dl>
+
+<p>角色名字標籤(label)預設會使用強調色。定義角色時可以很簡單地修改為需要的顏色:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">who_color</span><span class="o">=</span><span class="s2">"#104010"</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id27">
+<a class="reference internal image-reference" href="_images/textbox.png"><img alt="_images/textbox.png" src="_images/textbox.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">一個樣例文本框(textbox)圖片</span><a class="headerlink" href="#id27" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id28">
+<a class="reference internal image-reference" href="_images/easy_say_screen.jpg"><img alt="_images/easy_say_screen.jpg" src="_images/easy_say_screen.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">使用以上描述訂製化配置後的對話</span><a class="headerlink" href="#id28" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="choice-menu">
+<span id="choice-menus"></span><h3>選項菜單(choice menu)<a class="headerlink" href="#choice-menu" title="Link to this heading"></a></h3>
+<p>選項界面使用menu語句向玩家展現選項。同樣的，與選項界面的訂製化配置有關的配置項有好幾個。首先是兩個圖片文件:</p>
+<dl class="simple">
+<dt>gui/button/choice_idle_background.png</dt><dd><p>該圖片用作，未獲取到焦點時，選項按鈕的背景。</p>
+</dd>
+<dt>gui/button/choice_hover_background.png</dt><dd><p>該圖片用作，獲取到焦點，選項按鈕的背景。</p>
+</dd>
+</dl>
+<p>默認情況下，文本被放置在這些圖片的中心左右75%寬度範圍內。還有一堆配置項可能控制選項按鈕文本的顏色。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.choice_button_text_idle_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.choice_button_text_idle_color</span></span> <span class="pre">=</span> <span class="pre">'#888888'</span><a class="headerlink" href="#var-gui.choice_button_text_idle_color" title="Link to this definition"></a></dt>
+<dd><p>未獲取到焦點的選項按鈕文本顏色。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.choice_button_text_hover_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.choice_button_text_hover_color</span></span> <span class="pre">=</span> <span class="pre">'#0066cc'</span><a class="headerlink" href="#var-gui.choice_button_text_hover_color" title="Link to this definition"></a></dt>
+<dd><p>獲取到焦點的選項按鈕文本顏色。</p>
+</dd></dl>
+
+<p>只關注這幾個配置項就可以滿足簡單訂製化需求，而不需要改變圖片尺寸。對於更複雜的訂製化需求，再關注下面這些選項按鈕的部分：</p>
+<figure class="align-default" id="id29">
+<a class="reference internal image-reference" href="_images/choice_idle_background.png"><img alt="_images/choice_idle_background.png" src="_images/choice_idle_background.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/idle_background.png</span></code> 的一個樣例圖片。</span><a class="headerlink" href="#id29" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id30">
+<a class="reference internal image-reference" href="_images/choice_hover_background.png"><img alt="_images/choice_hover_background.png" src="_images/choice_hover_background.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/choice_hover_background.png</span></code> 的一個樣例圖片。</span><a class="headerlink" href="#id30" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id31">
+<a class="reference internal image-reference" href="_images/easy_choice_screen.jpg"><img alt="_images/easy_choice_screen.jpg" src="_images/easy_choice_screen.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">使用以上描述訂製化配置後的選擇界面樣例。</span><a class="headerlink" href="#id31" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="overlay-image">
+<span id="overlay-images"></span><h3>疊加圖片(overlay image)<a class="headerlink" href="#overlay-image" title="Link to this heading"></a></h3>
+<p>還有一些疊加圖片需要介紹。這些圖片用於暗化或者亮化背景圖片，使得按鈕等其他用戶圖形組件更醒目。這些圖片被放在overlay目錄下：</p>
+<dl class="simple">
+<dt>gui/overlay/main_menu.png</dt><dd><p>主選單界面的疊加圖片。</p>
+</dd>
+<dt>gui/overlay/game_menu.png</dt><dd><p>“遊戲菜單類”界面，包括讀檔、存檔、preference(環境設定)、關於(about)、help(幫助)等，使用的疊加圖片。在“The Question”遊戲中，同一個疊加圖像用在包括主選單等各種界面上。</p>
+</dd>
+<dt>gui/overlay/confirm.png</dt><dd><p>用在選擇確認界面暗化背景的疊加圖片。</p>
+</dd>
+</dl>
+<p>這裡有一些疊加圖片樣例文件，以及使用疊加圖片後遊戲界面的感觀變化。</p>
+<figure class="align-default" id="id32">
+<a class="reference internal image-reference" href="_images/main_menu.png"><img alt="_images/main_menu.png" src="_images/main_menu.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/overlay/main_menu.png</span></code> 圖片文件的一個樣例。</span><a class="headerlink" href="#id32" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id33">
+<a class="reference internal image-reference" href="_images/game_menu.png"><img alt="_images/game_menu.png" src="_images/game_menu.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/overlay/game_menu.png</span></code> 圖片文件的一個樣例。</span><a class="headerlink" href="#id33" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id34">
+<a class="reference internal image-reference" href="_images/overlay_main_menu.jpg"><img alt="_images/overlay_main_menu.jpg" src="_images/overlay_main_menu.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">更換疊加圖片後的主選單界面。</span><a class="headerlink" href="#id34" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id35">
+<a class="reference internal image-reference" href="_images/overlay_game_menu.jpg"><img alt="_images/overlay_game_menu.jpg" src="_images/overlay_game_menu.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">更換疊加圖片後的遊戲菜單界面。</span><a class="headerlink" href="#id35" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="colors-fonts-and-font-sizes">
+<span id="id9"></span><h3>顏色，字體和字號<a class="headerlink" href="#colors-fonts-and-font-sizes" title="Link to this heading"></a></h3>
+<p>這裡有一些GUI配置項可用於更改文本的顏色、字體和字號。</p>
+<p>這些顏色配置項應該總是被設置為十六進制的顏色代碼，格式為“#rrggbb”的字串(或者“#rrggbbaa”這樣帶有alpha通道的字串)，類似於在網頁瀏覽器上常用的顏色代碼。例如, "#663399"是 <a href="http://www.economist.com/blogs/babbage/2014/06/digital-remembrance" style="text-decoration: none; color: rebeccapurple">靚紫色</a>的代碼.
+現在有不少線上工具用於查詢HTML顏色代碼，這是
+<a href="http://htmlcolorcodes.com/color-picker/">其中一個</a>.</p><p>除了上面提到的 <a class="reference internal" href="#var-gui.text_color"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.text_color</span></code></a> 、 <code class="xref std std-var docutils literal notranslate"><span class="pre">gui.choice_idle_color</span></code> 、 和 <code class="xref std std-var docutils literal notranslate"><span class="pre">gui.choice_hover_color</span></code> ，
+還有下面這些配置項:</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.accent_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.accent_color</span></span> <span class="pre">=</span> <span class="pre">'#000060'</span><a class="headerlink" href="#var-gui.accent_color" title="Link to this definition"></a></dt>
+<dd><p>在GUI很多地方都會使用的強調色，例如使用在標題和標籤中。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.idle_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.idle_color</span></span> <span class="pre">=</span> <span class="pre">'#606060'</span><a class="headerlink" href="#var-gui.idle_color" title="Link to this definition"></a></dt>
+<dd><p>大多數按鈕在未獲取焦點或未被選擇時的顏色。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.idle_small_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.idle_small_color</span></span> <span class="pre">=</span> <span class="pre">'#404040'</span><a class="headerlink" href="#var-gui.idle_small_color" title="Link to this definition"></a></dt>
+<dd><p>滑鼠指針未懸停在小型文本上(例如存檔槽的日期名字，及快捷菜單按鈕的文字)的顏色。該顏色通常需要比idle_color更亮或者更暗，以抵消文字較小不易突出導致的負面效果。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.hover_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.hover_color</span></span> <span class="pre">=</span> <span class="pre">'#3284d6'</span><a class="headerlink" href="#var-gui.hover_color" title="Link to this definition"></a></dt>
+<dd><p>該顏色用於GUI中獲得焦點(滑鼠懸停)的組件，包括按鈕的文本、滑塊和滾動條(可動區域)的滑塊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.selected_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.selected_color</span></span> <span class="pre">=</span> <span class="pre">'#555555'</span><a class="headerlink" href="#var-gui.selected_color" title="Link to this definition"></a></dt>
+<dd><p>該顏色用於被選擇的按鈕文本。(這項優先度高於hover滑鼠懸停和idle未獲取焦點兩種情況的顏色設置。)</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.insensitive_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.insensitive_color</span></span> <span class="pre">=</span> <span class="pre">'#8888887f'</span><a class="headerlink" href="#var-gui.insensitive_color" title="Link to this definition"></a></dt>
+<dd><p>該顏色用於不接受用戶輸入的按鈕的文本。(例如，一個rollback回滾按鈕然而此時並不允許回滾。)</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.interface_text_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.interface_text_color</span></span> <span class="pre">=</span> <span class="pre">'#404040'</span><a class="headerlink" href="#var-gui.interface_text_color" title="Link to this definition"></a></dt>
+<dd><p>該顏色用於遊戲介面的靜態文本，比如在幫助和關於界面上的文本。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.muted_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.muted_color</span></span> <span class="pre">=</span> <span class="pre">'#6080d0'</span><a class="headerlink" href="#var-gui.muted_color" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.hover_muted_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.hover_muted_color</span></span> <span class="pre">=</span> <span class="pre">'#8080f0'</span><a class="headerlink" href="#var-gui.hover_muted_color" title="Link to this definition"></a></dt>
+<dd><p>沉默色，用於條(bar)、滾動條和滑塊無法正確展示數值或者可視區域時，這些組件某些部分的顏色。(這只會出現在重新生成圖片，而啟動器中圖片無法馬上生效的情況下。)</p>
+</dd></dl>
+
+<p>除了 <a class="reference internal" href="#var-gui.text_font"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.text_font</span></code></a> 外,還有以下配置項與文本字體有關。配置的字體檔案也應該要被放置在遊戲目錄中。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.interface_text_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.interface_text_font</span></span> <span class="pre">=</span> <span class="pre">"ArchitectsDaughter.ttf"</span><a class="headerlink" href="#var-gui.interface_text_font" title="Link to this definition"></a></dt>
+<dd><p>該字體用於用戶介面元素的文本，例如主選單與遊戲菜單、按鈕之類的。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.system_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.system_font</span></span> <span class="pre">=</span> <span class="pre">"DejaVuSans.ttf"</span><a class="headerlink" href="#var-gui.system_font" title="Link to this definition"></a></dt>
+<dd><p>該字體用於系統文本，比如一場資訊和Shift+A後的菜單。該字體應該能顯示ASCII和遊戲內用到的語言文字。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.glyph_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.glyph_font</span></span> <span class="pre">=</span> <span class="pre">"DejaVuSans.ttf"</span><a class="headerlink" href="#var-gui.glyph_font" title="Link to this definition"></a></dt>
+<dd><p>該字體用於某種文本的字形(glyph)，例如用作跳過提示的箭頭標誌。DejaVuSans是一個針對這些字形的字體，而且已經自動包含在Ren’Py遊戲中。</p>
+</dd></dl>
+
+<p>除了 <a class="reference internal" href="#var-gui.text_size"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.text_size</span></code></a> 和 <a class="reference internal" href="#var-gui.name_text_size"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.name_text_size</span></code></a> 外, 下面的幾個配置項控制文本字號。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.interface_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.interface_text_size</span></span> <span class="pre">=</span> <span class="pre">36</span><a class="headerlink" href="#var-gui.interface_text_size" title="Link to this definition"></a></dt>
+<dd><p>遊戲用戶介面靜態文本的字號，也是遊戲介面中按鈕文本的默認字號。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.label_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.label_text_size</span></span> <span class="pre">=</span> <span class="pre">45</span><a class="headerlink" href="#var-gui.label_text_size" title="Link to this definition"></a></dt>
+<dd><p>遊戲用戶介面標籤(label)部分的文本字號。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.notify_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.notify_text_size</span></span> <span class="pre">=</span> <span class="pre">24</span><a class="headerlink" href="#var-gui.notify_text_size" title="Link to this definition"></a></dt>
+<dd><p>通知文本字號。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.title_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.title_text_size</span></span> <span class="pre">=</span> <span class="pre">75</span><a class="headerlink" href="#var-gui.title_text_size" title="Link to this definition"></a></dt>
+<dd><p>遊戲標題字號。</p>
+</dd></dl>
+
+<figure class="align-default" id="id36">
+<a class="reference internal image-reference" href="_images/text.jpg"><img alt="_images/text.jpg" src="_images/text.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">訂製化文本顏色、字體和字號後的遊戲菜單</span><a class="headerlink" href="#id36" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="borders">
+<span id="id10"></span><h3>Borders(邊界)<a class="headerlink" href="#borders" title="Link to this heading"></a></h3>
+<p>有一些GUI組件，例如按鈕(button)和條(bar)，使用可伸縮的背景的話，還可以配置Borders(邊界)對象。在討論如何訂製化按鈕和條(bar)之前，我們首先描述一下邊界的實現機制。</p>
+<p>Borders(邊界)是可視組件中 <a class="reference internal" href="displayables.html#Frame" title="Frame"><code class="xref py py-func docutils literal notranslate"><span class="pre">Frame()</span></code></a> 類的可選成員。
+一個Frame對象會使用一個圖片，然後分割為9塊——4塊角落，4個邊條及1塊中心區域。4個角落總是保持相同的尺寸，左右邊條水平對齊，上下面條垂直對齊，中心區域在兩個維度上都對齊。</p>
+<p>Borders(邊界)對象按照“左、上、右、下”的順序，依次給定了邊界的尺寸。所以如果使用了如下邊界圖片的話:</p>
+<img alt="_images/borders.png" src="_images/borders.png">
+<p>符合如下定義的Borders(邊界)對象:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">Borders</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>一個可能的結果是這樣:</p>
+<img alt="_images/borders1.png" src="_images/borders1.png">
+<p>如果child文字大小發生變化，背景圖片也會跟著變化。</p>
+<p>一個Border對象也可以被給定padding(內邊距)，包括負值的內邊距會讓child能超出原有範圍疊加在邊界上。例如，這樣的Borderss:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="n">Borders</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>允許child能夠疊加在邊條上。注意，由於overlap(疊加)效果導致了邊條變小，因為Borders本身現在也占了更少空間。</p>
+<img alt="_images/borders2.png" src="_images/borders2.png">
+<p>Borders(邊界)也可以被tiled(複製碼放)，而不僅僅是伸縮。這取決於配置項，產生的效果如下：</p>
+<img alt="_images/borders3.png" src="_images/borders3.png">
+<p>這些樣例圖片有一點醜，因為我們需要展現他們的工作機制。在練習環節，系統會產生一些更悅目的成果。一個Frame displayable對象被用於放置用戶介面組件的Frame背景，我們將以這種情況作為案例。</p>
+<p>主Frame窗口可以採用兩種方式實現訂製化。第一種方式是，更換背景圖片文件：</p>
+<dl class="simple">
+<dt>gui/frame.png</dt><dd><p>該圖片用作主Frame窗口背景。</p>
+</dd>
+</dl>
+<p>而第二種方式是訂製化配置項。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.frame_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.frame_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(15,</span> <span class="pre">15,</span> <span class="pre">15,</span> <span class="pre">15)</span><a class="headerlink" href="#var-gui.frame_borders" title="Link to this definition"></a></dt>
+<dd><p>該border用於主Frame窗口。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.confirm_frame_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.confirm_frame_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(60,</span> <span class="pre">60,</span> <span class="pre">60,</span> <span class="pre">60)</span><a class="headerlink" href="#var-gui.confirm_frame_borders" title="Link to this definition"></a></dt>
+<dd><p>該border常用於confirm(確認)提示界面的frame。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.frame_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.frame_tile</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-gui.frame_tile" title="Link to this definition"></a></dt>
+<dd><p>若為True，confirm(確認)提示界面的邊條和中心會被tiled(複製碼放)處理。若為False，做拉伸處理。</p>
+</dd></dl>
+
+<figure class="align-default" id="id37">
+<a class="reference internal image-reference" href="_images/frame.png"><img alt="_images/frame.png" src="_images/frame.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/frame.png</span></code> 的一個樣例圖片。</span><a class="headerlink" href="#id37" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id38">
+<a class="reference internal image-reference" href="_images/frame_confirm.jpg"><img alt="_images/frame_confirm.jpg" src="_images/frame_confirm.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">使用以上的訂製化配置後的確認提示界面。</span><a class="headerlink" href="#id38" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="button">
+<span id="buttons"></span><h3>按鈕(button)<a class="headerlink" href="#button" title="Link to this heading"></a></h3>
+<p>(譯者註：為了避免與鍵盤按鍵key混淆，文件內的button一律翻譯為按鈕。)</p>
+<p>Ren’Py用戶介面包括了大量的按鈕(button)，這些按鈕(button)具有不同的尺寸及不同的用途。最重要的幾類按鈕是:</p>
+<dl class="simple">
+<dt>button</dt><dd><p>基礎按鈕。在用戶介面中，對用戶行為進行引導。</p>
+</dd>
+<dt>choice_button</dt><dd><p>用於遊戲內菜單的單項選擇按鈕。</p>
+</dd>
+<dt>quick_button</dt><dd><p>遊戲內快速進入遊戲菜單的按鈕。</p>
+</dd>
+<dt>navigation_button</dt><dd><p>在主選單和遊戲菜單中，用於引導至其他界面和開始遊戲的按鈕。</p>
+</dd>
+<dt>page_button</dt><dd><p>讀檔和存檔界面用於翻頁的按鈕。</p>
+</dd>
+<dt>slot_button</dt><dd><p>存檔槽位按鈕，包含了一個縮圖、存檔時間和一個可選的存檔名字。後面我們會談到這些內容的具體細節。</p>
+</dd>
+<dt>radio_button</dt><dd><p>在界面中多組單項選擇的按鈕。</p>
+</dd>
+<dt>check_button</dt><dd><p>提供勾選項的按鈕。</p>
+</dd>
+<dt>test_button</dt><dd><p>環境設定設置界面上，用於音訊重播的按鈕。這個按鈕應該在垂直高度上與滑塊一致。</p>
+</dd>
+<dt>help_button</dt><dd><p>用於玩家選擇需要何種幫助的按鈕。</p>
+</dd>
+<dt>confirm_button</dt><dd><p>用在選擇“是”或者“否”的確認界面的按鈕。</p>
+</dd>
+<dt>nvl_button</dt><dd><p>用於NVL模式下菜單選項的按鈕。</p>
+</dd>
+</dl>
+<p>下面這些圖片文件用於訂製化按鈕背景，前提是這些文件存在。</p>
+<dl class="simple">
+<dt>gui/button/idle_background.png</dt><dd><p>用於未獲取焦點按鈕的背景圖片。</p>
+</dd>
+<dt>gui/button/hover_background.png</dt><dd><p>用於獲取焦點按鈕的背景圖片。</p>
+</dd>
+<dt>gui/button/selected_idle_background.png</dt><dd><p>用於被選擇但未獲取焦點按鈕的背景圖片。這個圖片屬於可選的，僅在 <code class="file docutils literal notranslate"><span class="pre">idle_background.png</span></code> 圖片存在的情況下才有用。</p>
+</dd>
+<dt>gui/button/selected_hover_background.png</dt><dd><p>用於被選擇並獲取到焦點按鈕的背景圖片。這個圖片屬於可選的，僅在 <code class="file docutils literal notranslate"><span class="pre">hover_background.png</span></code> 圖片存在的情況下才有用。</p>
+</dd>
+</dl>
+<p>更多特定的背景可以用於對應類型的按鈕，是否適用可以通過圖片名的前綴判斷。例如， <code class="file docutils literal notranslate"><span class="pre">gui/button/check_idle_background.png</span></code> 可以用作check button中沒有獲取焦點選項的背景。</p>
+<p>在radio button和check button中，有4個圖片文件可以用作前景修飾，用於標識該選項是否被選中。</p>
+<dl class="simple">
+<dt>gui/button/check_foreground.png, gui/button/radio_foreground.png</dt><dd><p>這兩個圖片用於check button或radio button未被選擇的選項。</p>
+</dd>
+<dt>gui/button/check_selected_foreground.png, gui/button/radio_selected_foreground.png</dt><dd><p>這兩個圖片用於check button或radio button被選中的選項。</p>
+</dd>
+</dl>
+<p>下面的幾個配置項設置了按鈕的各類屬性:</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_width</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-gui.button_width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_height</span></span> <span class="pre">=</span> <span class="pre">64</span><a class="headerlink" href="#var-gui.button_height" title="Link to this definition"></a></dt>
+<dd><p>按鈕的寬度和高度，使用像素作為單位。如果值配置為“None”，系統會基於兩項內容自訂一個合適的大小。這兩項內容之一是按鈕上的文本尺寸，另一項則是下面提到的borders(邊界)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(10,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.button_borders" title="Link to this definition"></a></dt>
+<dd><p>borders(邊界)以左、上、右、下的順序圍繞一個按鈕。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_tile</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-gui.button_tile" title="Link to this definition"></a></dt>
+<dd><p>如果配置為True，按鈕背景的中心區域和四條邊將增縮自身尺寸，並以tile形式碼放。如果配置為False，則中心區域和四邊將使用縮放功能。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_font</span></span> <span class="pre">=</span> <span class="pre">gui.interface_font</span><a class="headerlink" href="#var-gui.button_text_font" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_size</span></span> <span class="pre">=</span> <span class="pre">gui.interface_text_size</span><a class="headerlink" href="#var-gui.button_text_size" title="Link to this definition"></a></dt>
+<dd><p>按鈕文本的字體與字號。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_idle_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_idle_color</span></span> <span class="pre">=</span> <span class="pre">gui.idle_color</span><a class="headerlink" href="#var-gui.button_text_idle_color" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_hover_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_hover_color</span></span> <span class="pre">=</span> <span class="pre">gui.hover_color</span><a class="headerlink" href="#var-gui.button_text_hover_color" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_selected_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_selected_color</span></span> <span class="pre">=</span> <span class="pre">gui.accent_color</span><a class="headerlink" href="#var-gui.button_text_selected_color" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_insensitive_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_insensitive_color</span></span> <span class="pre">=</span> <span class="pre">gui.insensitive_color</span><a class="headerlink" href="#var-gui.button_text_insensitive_color" title="Link to this definition"></a></dt>
+<dd><p>各種情景下按鈕文本的顏色。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_text_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_text_xalign</span></span> <span class="pre">=</span> <span class="pre">0.0</span><a class="headerlink" href="#var-gui.button_text_xalign" title="Link to this definition"></a></dt>
+<dd><p>按鈕文本的垂直方向對齊方式。0.0為左對齊，0.5為中央對齊，1.0為右對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.button_image_extension">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.button_image_extension</span></span> <span class="pre">=</span> <span class="pre">".png"</span><a class="headerlink" href="#var-gui.button_image_extension" title="Link to this definition"></a></dt>
+<dd><p>按鈕圖像的副檔名。這項可以修改為“.webp”，使用WEBP圖片。</p>
+</dd></dl>
+
+<p>這些變數能以前綴形式，加在某個特定種類的圖像特性前面。例如，
+<a class="reference internal" href="#var-gui.choice_button_text_idle_color"><code class="xref std std-var docutils literal notranslate"><span class="pre">gui.choice_button_text_idle_color</span></code></a> 配置了一個idle狀態單選按鈕的顏色。</p>
+<p>舉個例子，我們在樣例遊戲中將這些變數配置如下：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.navigation_button_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.navigation_button_width</span></span> <span class="pre">=</span> <span class="pre">290</span><a class="headerlink" href="#var-gui.navigation_button_width" title="Link to this definition"></a></dt>
+<dd><p>增加了navigation button的寬度。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.radio_button_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.radio_button_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(40,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.radio_button_borders" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.check_button_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.check_button_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(40,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.check_button_borders" title="Link to this definition"></a></dt>
+<dd><p>增加了radio button和check button的borders(邊界)寬度，為左側的check mark(選定標記)預留出空間。</p>
+</dd></dl>
+
+<p>這有一個遊戲中界面一些元素如何被訂製化例子。</p>
+<figure class="align-default" id="id39">
+<img alt="_images/idle_background.png" src="_images/idle_background.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/idle_background.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id39" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id40">
+<img alt="_images/hover_background.png" src="_images/hover_background.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/hover_background.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id40" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id41">
+<img alt="_images/check_foreground.png" src="_images/check_foreground.png">
+<figcaption>
+<p><span class="caption-text">可用作 <code class="file docutils literal notranslate"><span class="pre">gui/button/check_foreground.png</span></code> 和 <code class="file docutils literal notranslate"><span class="pre">gui/button/radio_foreground.png</span></code> 的樣例圖片。</span><a class="headerlink" href="#id41" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id42">
+<img alt="_images/check_selected_foreground.png" src="_images/check_selected_foreground.png">
+<figcaption>
+<p><span class="caption-text">可用作 <code class="file docutils literal notranslate"><span class="pre">gui/button/check_selected_foreground.png</span></code> 和 <code class="file docutils literal notranslate"><span class="pre">gui/button/radio_selected_foreground.png</span></code> 的樣例圖片。</span><a class="headerlink" href="#id42" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id43">
+<a class="reference internal image-reference" href="_images/button_preferences.jpg"><img alt="_images/button_preferences.jpg" src="_images/button_preferences.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">使用本段討論的各種訂製化配置後的環境設定界面。</span><a class="headerlink" href="#id43" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="save-slot-buttons">
+<span id="id11"></span><h3>存檔槽位按鈕<a class="headerlink" href="#save-slot-buttons" title="Link to this heading"></a></h3>
+<p>讀檔和存檔界面使用存檔槽位按鈕，這類按鈕展示了一個縮圖以及文件保存時間資訊。當用於訂製化存檔槽位尺寸時，下面這些配置項十分有用。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slot_button_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slot_button_width</span></span> <span class="pre">=</span> <span class="pre">414</span><a class="headerlink" href="#var-gui.slot_button_width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slot_button_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slot_button_height</span></span> <span class="pre">=</span> <span class="pre">309</span><a class="headerlink" href="#var-gui.slot_button_height" title="Link to this definition"></a></dt>
+<dd><p>存檔槽位按鈕的寬度和高度。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slot_button_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slot_button_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(15,</span> <span class="pre">15,</span> <span class="pre">15,</span> <span class="pre">15)</span><a class="headerlink" href="#var-gui.slot_button_borders" title="Link to this definition"></a></dt>
+<dd><p>每一個存檔槽位的borders。</p>
+</dd></dl>
+
+<p><a class="reference internal" href="config.html#var-config.thumbnail_width"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.thumbnail_width</span></code></a> = 384 和 <a class="reference internal" href="config.html#var-config.thumbnail_height"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.thumbnail_height</span></code></a> = 216
+設置存檔縮圖的寬度和高度。注意這兩個配置項的定義在命名空間config中，而不在命名空間gui中。透過文件的保存和讀取，這些配置才會生效。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.file_slot_cols">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.file_slot_cols</span></span> <span class="pre">=</span> <span class="pre">3</span><a class="headerlink" href="#var-gui.file_slot_cols" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.file_slot_rows">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.file_slot_rows</span></span> <span class="pre">=</span> <span class="pre">2</span><a class="headerlink" href="#var-gui.file_slot_rows" title="Link to this definition"></a></dt>
+<dd><p>存檔槽位坐標的行數和列數。</p>
+</dd></dl>
+
+<p>這些是用於存檔槽位的背景圖片。</p>
+<dl class="simple">
+<dt>gui/button/slot_idle_background.png</dt><dd><p>未獲取焦點存檔槽位的背景圖片。</p>
+</dd>
+<dt>gui/button/slot_hover_background.png</dt><dd><p>獲取到焦點存檔槽位的背景圖片。</p>
+</dd>
+</dl>
+<p>將這些都投入使用後，我們得到了：</p>
+<figure class="align-default" id="id44">
+<img alt="_images/slot_idle_background.png" src="_images/slot_idle_background.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/slot_idle_background.png</span></code> 樣例圖片</span><a class="headerlink" href="#id44" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id45">
+<img alt="_images/slot_hover_background.png" src="_images/slot_hover_background.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/button/slot/slot_hover_background.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id45" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id46">
+<img alt="_images/slot_save.jpg" src="_images/slot_save.jpg">
+<figcaption>
+<p><span class="caption-text">應用本節討論的各項訂製化後的存檔界面。</span><a class="headerlink" href="#id46" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="slider">
+<span id="sliders"></span><h3>滑塊(slider)<a class="headerlink" href="#slider" title="Link to this heading"></a></h3>
+<p>滑塊(slider)是一類用在環境設定界面的條(bar)，允許玩家可以根據自身喜好調整大量的數值。GUI默認只使用橫向的滑塊，不過遊戲中也往往會用到垂直的滑塊。</p>
+<p>滑塊(slider)可以使用以下圖片進行訂製化：</p>
+<dl class="simple">
+<dt>gui/slider/horizontal_idle_bar.png, gui/slider/horizontal_hover_bar.png, gui/slider/vertical_idle_bar.png, gui/slider/vertical_hover_bar.png</dt><dd><p>用於空閒和指針懸停狀態下垂直或水平滑塊的背景圖片。</p>
+</dd>
+<dt>gui/slider/horizontal_idle_thumb.png, gui/slider/horizontal_hover_thumb.png, gui/slider/vertical_idle_thumb.png, gui/slider/vertical_hover_thumb.png</dt><dd><p>用於條(bar)的thumb(可拖動部分)的圖片。</p>
+</dd>
+</dl>
+<p>以下配置項也會被用到:</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slider_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slider_size</span></span> <span class="pre">=</span> <span class="pre">64</span><a class="headerlink" href="#var-gui.slider_size" title="Link to this definition"></a></dt>
+<dd><p>水平滑動塊的高度，或者垂直滑塊的寬度。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slider_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slider_tile</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-gui.slider_tile" title="Link to this definition"></a></dt>
+<dd><p>若為True，Frame中包含的滑塊會被tile樣式碼放。若為False，則使用縮放模式。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.slider_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.slider_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(6,</span> <span class="pre">6,</span> <span class="pre">6,</span> <span class="pre">6)</span><a class="headerlink" href="#var-gui.slider_borders" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.vslider_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.vslider_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(6,</span> <span class="pre">6,</span> <span class="pre">6,</span> <span class="pre">6)</span><a class="headerlink" href="#var-gui.vslider_borders" title="Link to this definition"></a></dt>
+<dd><p>Frame包含條(bar)圖片時使用的borders(邊界)。</p>
+</dd></dl>
+
+<p>這是一個我們如何訂製化水平滑塊的案例。</p>
+<figure class="align-default" id="id47">
+<img alt="_images/horizontal_idle_bar.png" src="_images/horizontal_idle_bar.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/slider/horizontal_idle_bar.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id47" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id48">
+<img alt="_images/horizontal_hover_bar.png" src="_images/horizontal_hover_bar.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/slider/horizontal_hover_bar.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id48" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id49">
+<img alt="_images/horizontal_idle_thumb.png" src="_images/horizontal_idle_thumb.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/slider/horizontal_idle_thumb.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id49" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id50">
+<img alt="_images/horizontal_hover_thumb.png" src="_images/horizontal_hover_thumb.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/slider/horizontal_hover_thumb.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id50" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id51">
+<a class="reference internal image-reference" href="_images/slider_preferences.jpg"><img alt="_images/slider_preferences.jpg" src="_images/slider_preferences.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">應用本節提到的訂製化後的界面效果。</span><a class="headerlink" href="#id51" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="scrollbar">
+<span id="scrollbars"></span><h3>scrollbar(滾動條)<a class="headerlink" href="#scrollbar" title="Link to this heading"></a></h3>
+<p>scrollbar(滾動條)是用於滾動視點的條(bar)。在GUI中，歷史(history)界面是滾動條明顯會被用到的地方，但垂直滾動條在其他界面也可能會被用到。</p>
+<p>scrollbar(滾動條)可以使用以下圖片訂製化：</p>
+<dl class="simple">
+<dt>gui/scrollbar/horizontal_idle_bar.png, gui/scrollbar/horizontal_hover_bar.png, gui/scrollbar/vertical_idle_bar.png, gui/scrollbar/vertical_hover_bar.png</dt><dd><p>在空閒(未獲取焦點)及滑鼠懸停狀態下，垂直滾動條的背景圖片。</p>
+</dd>
+<dt>gui/scrollbar/horizontal_idle_thumb.png, gui/scrollbar/horizontal_hover_thumb.png, gui/scrollbar/vertical_idle_thumb.png, gui/scrollbar/vertical_hover_thumb.png</dt><dd><p>thumb(可拖動部分)使用圖片——滾動條的可活動滑塊部分。</p>
+</dd>
+</dl>
+<p>還有下面這些配置項可能會被用到：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.scrollbar_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.scrollbar_size</span></span> <span class="pre">=</span> <span class="pre">24</span><a class="headerlink" href="#var-gui.scrollbar_size" title="Link to this definition"></a></dt>
+<dd><p>水平滾動條的高度，也是垂直滾動條的寬度</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.scrollbar_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.scrollbar_tile</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-gui.scrollbar_tile" title="Link to this definition"></a></dt>
+<dd><p>如果該值為True，包含scrollbar(滾動條)的frame(框架)使用tile樣式碼放。如果該值為False，則使用scale縮放樣式。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.scrollbar_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.scrollbar_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(10,</span> <span class="pre">6,</span> <span class="pre">10,</span> <span class="pre">6)</span><a class="headerlink" href="#var-gui.scrollbar_borders" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.vscrollbar_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.vscrollbar_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(6,</span> <span class="pre">10,</span> <span class="pre">6,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.vscrollbar_borders" title="Link to this definition"></a></dt>
+<dd><p>滾動條使用frame(框架)中包含的border(邊界)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.unscrollable">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.unscrollable</span></span> <span class="pre">=</span> <span class="pre">"hide"</span><a class="headerlink" href="#var-gui.unscrollable" title="Link to this definition"></a></dt>
+<dd><p>當一個滾動條無法滾動(即所有內容都可以在一欄內顯示)，該項決定滾動條的展示。“hide”表示隱藏該滾動條，不指定值則表示展示滾動條。</p>
+</dd></dl>
+
+<p>這是一個如何訂製化垂直滾動條的例子。</p>
+<figure class="align-default" id="id52">
+<a class="reference internal image-reference" href="_images/vertical_idle_bar.png"><img alt="_images/vertical_idle_bar.png" height="150" src="_images/vertical_idle_bar.png">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/scrollbar/vertical_idle_bar.png</span></code> 樣例圖片</span><a class="headerlink" href="#id52" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id53">
+<a class="reference internal image-reference" href="_images/vertical_hover_bar.png"><img alt="_images/vertical_hover_bar.png" height="150" src="_images/vertical_hover_bar.png">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/scrollbar/vertical_hover_bar.png</span></code> 樣例圖片</span><a class="headerlink" href="#id53" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id54">
+<a class="reference internal image-reference" href="_images/vertical_idle_thumb.png"><img alt="_images/vertical_idle_thumb.png" height="150" src="_images/vertical_idle_thumb.png">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/scrollbar/vertical_idle_thumb.png</span></code> 樣例圖片</span><a class="headerlink" href="#id54" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id55">
+<a class="reference internal image-reference" href="_images/vertical_hover_thumb.png"><img alt="_images/vertical_hover_thumb.png" height="150" src="_images/vertical_hover_thumb.png">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/scrollbar/vertical_hover_thumb.png</span></code> 樣例圖片</span><a class="headerlink" href="#id55" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id56">
+<a class="reference internal image-reference" href="_images/scrollbar_history.jpg"><img alt="_images/scrollbar_history.jpg" src="_images/scrollbar_history.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">使用本節中提到的訂製化內容後的歷史(history)界面。</span><a class="headerlink" href="#id56" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="bar">
+<h3>條(bar)<a class="headerlink" href="#bar" title="Link to this heading"></a></h3>
+<p>最常見的舊式條(bar)會向用戶展示一個進度數字。條(bar)不會用在GUI中，但會用在創作者定義的(creator-defined)界面中。</p>
+<p>通過編輯以下圖片可以實現條(bar)的訂製化：</p>
+<dl class="simple">
+<dt>gui/bar/left.png, gui/bar/bottom.png</dt><dd><p>用於水平和垂直條(bar)的填充圖片</p>
+</dd>
+<dt>gui/bar/right.png, gui/bar/top.png</dt><dd><p>用於水平和垂直條(bar)的填充圖片</p>
+</dd>
+</dl>
+<p>還有一些用於條(bar)的常用配置項：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.bar_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.bar_size</span></span> <span class="pre">=</span> <span class="pre">64</span><a class="headerlink" href="#var-gui.bar_size" title="Link to this definition"></a></dt>
+<dd><p>水平條(bar)的高度，也是垂直條(bar)的寬度。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.bar_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.bar_tile</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-gui.bar_tile" title="Link to this definition"></a></dt>
+<dd><p>如果該值為True，條(bar)圖片以tile樣式碼放。如果該值為False，條(bar)圖片以scale樣式縮放。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.bar_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.bar_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(10,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.bar_borders" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.vbar_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.vbar_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(10,</span> <span class="pre">10,</span> <span class="pre">10,</span> <span class="pre">10)</span><a class="headerlink" href="#var-gui.vbar_borders" title="Link to this definition"></a></dt>
+<dd><p>包含在frame(框架)中的border(邊界)。</p>
+</dd></dl>
+
+<p>這是一個訂製化水平條(bar)的樣例。</p>
+<figure class="align-default" id="id57">
+<a class="reference internal image-reference" href="_images/left.png"><img alt="_images/left.png" src="_images/left.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/bar/left.png</span></code> 樣例圖片</span><a class="headerlink" href="#id57" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id58">
+<a class="reference internal image-reference" href="_images/right.png"><img alt="_images/right.png" src="_images/right.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/bar/right.png</span></code> 樣例圖片</span><a class="headerlink" href="#id58" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id59">
+<a class="reference internal image-reference" href="_images/bar.jpg"><img alt="_images/bar.jpg" src="_images/bar.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">經過我們訂製化後的條(bar)樣例。</span><a class="headerlink" href="#id59" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="skip-notify">
+<span id="skip-and-notify"></span><h3>跳過(skip)和通知(notify)<a class="headerlink" href="#skip-notify" title="Link to this heading"></a></h3>
+<p>跳過(skip)和通知(notify)界面會同時在主Frame帶著資訊出現。他們共用frame背景圖片：</p>
+<dl class="simple">
+<dt>gui/skip.png</dt><dd><p>跳過(skip)提示的背景圖。</p>
+</dd>
+<dt>gui/notify.png</dt><dd><p>通知(notify)界面的背景圖。</p>
+</dd>
+</dl>
+<p>控制這些的配置項如下:</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.skip_frame_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.skip_frame_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(24,</span> <span class="pre">8,</span> <span class="pre">75,</span> <span class="pre">8)</span><a class="headerlink" href="#var-gui.skip_frame_borders" title="Link to this definition"></a></dt>
+<dd><p>frame中的邊界，用在跳過(skip)界面</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.notify_frame_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.notify_frame_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(24,</span> <span class="pre">8,</span> <span class="pre">60,</span> <span class="pre">8)</span><a class="headerlink" href="#var-gui.notify_frame_borders" title="Link to this definition"></a></dt>
+<dd><p>frame中的邊界，用在通知(notify)界面。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.skip_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.skip_ypos</span></span> <span class="pre">=</span> <span class="pre">15</span><a class="headerlink" href="#var-gui.skip_ypos" title="Link to this definition"></a></dt>
+<dd><p>從窗口頂部算起，跳過(skip)提示的垂直位置，以像素為單位。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.notify_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.notify_ypos</span></span> <span class="pre">=</span> <span class="pre">68</span><a class="headerlink" href="#var-gui.notify_ypos" title="Link to this definition"></a></dt>
+<dd><p>從窗口頂部算起，通知(notify)提示的垂直位置，以像素為單位。</p>
+</dd></dl>
+
+<p>這是一個訂製化跳過(skip)和通知(notify)的樣例。</p>
+<figure class="align-default" id="id60">
+<a class="reference internal image-reference" href="_images/skip.png"><img alt="_images/skip.png" src="_images/skip.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/skip.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id60" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id61">
+<a class="reference internal image-reference" href="_images/notify.png"><img alt="_images/notify.png" src="_images/notify.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/notify.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id61" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id62">
+<img alt="_images/skip_notify.jpg" src="_images/skip_notify.jpg">
+<figcaption>
+<p><span class="caption-text">訂製化後，跳過(skip)和通知(notify)界面的實際情況。</span><a class="headerlink" href="#id62" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="dialogue-continued">
+<span id="id12"></span><h3>對話(dialogue)-續<a class="headerlink" href="#dialogue-continued" title="Link to this heading"></a></h3>
+<p>除了以上提到的簡單訂製化，還有一些控制對話表現方式的路子。</p>
+<section id="textbox">
+<span id="id13"></span><h4>文本框(textbox)<a class="headerlink" href="#textbox" title="Link to this heading"></a></h4>
+<p>對話顯示在文本框(textbox)或者窗口中。除了更換gui/textbox.png圖片之外，下面的配置項也能控制文本框展示效果。</p>
+</section>
+<section id="name-namebox">
+<span id="name-and-namebox"></span><h4>名字(name)和名字框(namebox)<a class="headerlink" href="#name-namebox" title="Link to this heading"></a></h4>
+<p>frame(框架)會使用gui/namebox.png做為名字背景，角色名字則內建在該frame中。並且，有一些配置項控制名字的表現效果。正在說話的角色如果有名字的話，名字框(namebox)是唯一能顯示這個名字的地方(包括名字為空“ ”的情況)。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.name_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.name_xpos</span></span> <span class="pre">=</span> <span class="pre">360</span><a class="headerlink" href="#var-gui.name_xpos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.name_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.name_ypos</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.name_ypos" title="Link to this definition"></a></dt>
+<dd><p>名字(name)和名字框(namebox)的水準和垂直位置。通常我們會在文本框的左端和上端預留幾個像素的空間。把該配置項賦值為0.5，則可以讓名字在文本框內居中(見下面的附圖)。賦值可以是負數——例如，把gui.name_ypos賦值為“-22”就會使其在超過文本框頂端22個像素。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.name_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.name_xalign</span></span> <span class="pre">=</span> <span class="pre">0.0</span><a class="headerlink" href="#var-gui.name_xalign" title="Link to this definition"></a></dt>
+<dd><p>角色名字水平對齊方式。0.0表左對齊，0.5表示居中，1.0表示右對齊。(常用0.0或者0.5)這個配置項會同時應用在兩處：gui.name_xpos相關的名字框(namebox)位置，選擇何種對齊方式及對應邊框的xpos值。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.namebox_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.namebox_width</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-gui.namebox_width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.namebox_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.namebox_height</span></span> <span class="pre">=</span> <span class="pre">None</span><a class="headerlink" href="#var-gui.namebox_height" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.namebox_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.namebox_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(5,</span> <span class="pre">5,</span> <span class="pre">5,</span> <span class="pre">5)</span><a class="headerlink" href="#var-gui.namebox_borders" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.namebox_tile">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.namebox_tile</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-gui.namebox_tile" title="Link to this definition"></a></dt>
+<dd><p>這些配置項控制包含名字框(namebox)frame的顯示效果。</p>
+</dd></dl>
+
+</section>
+<section id="dialogue-2">
+<span id="id14"></span><h4>對話(dialogue)<a class="headerlink" href="#dialogue-2" title="Link to this heading"></a></h4>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.dialogue_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.dialogue_xpos</span></span> <span class="pre">=</span> <span class="pre">402</span><a class="headerlink" href="#var-gui.dialogue_xpos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.dialogue_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.dialogue_ypos</span></span> <span class="pre">=</span> <span class="pre">75</span><a class="headerlink" href="#var-gui.dialogue_ypos" title="Link to this definition"></a></dt>
+<dd><p>實際對話內容的水準和垂直位置。這通常表示從文本框(textbox)的左端或者頂端開始計算，偏離的像質數。如果設置為0.5則會讓對話內容在文本框(textbox)內居中(參見下面的內容)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.dialogue_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.dialogue_width</span></span> <span class="pre">=</span> <span class="pre">1116</span><a class="headerlink" href="#var-gui.dialogue_width" title="Link to this definition"></a></dt>
+<dd><p>該配置項給定了每行對話內容的最大寬度，單位為像素。當對話內容達到最大寬度時，Ren’Py會將文本換行。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.dialogue_text_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.dialogue_text_xalign</span></span> <span class="pre">=</span> <span class="pre">0.0</span><a class="headerlink" href="#var-gui.dialogue_text_xalign" title="Link to this definition"></a></dt>
+<dd><p>對話內容文本的水準對齊方式。0.0為左對齊，0.5為居中，1.0為右對齊。</p>
+</dd></dl>
+
+</section>
+<section id="gui-examples">
+<span id="id15"></span><h4>樣例<a class="headerlink" href="#gui-examples" title="Link to this heading"></a></h4>
+<p>若要角色名字居中，使用:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">name_xpos</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">name_xalign</span> <span class="o">=</span> <span class="mf">0.5</span>
+</pre></div>
+</div>
+<p>若要對話內容文本居中，使用:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">dialogue_xpos</span> <span class="o">=</span> <span class="mf">0.5</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">dialogue_text_xalign</span> <span class="o">=</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>我們提供的示範遊戲中，這些語句訂製了居中的名字框(namebox):</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">namebox_width</span> <span class="o">=</span> <span class="mi">300</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">name_ypos</span> <span class="o">=</span> <span class="o">-</span><span class="mi">22</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">namebox_borders</span> <span class="o">=</span> <span class="n">Borders</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">namebox_tile</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+<figure class="align-default" id="id63">
+<img alt="_images/namebox.png" src="_images/namebox.png">
+<figcaption>
+<p><span class="caption-text"><code class="file docutils literal notranslate"><span class="pre">gui/namebox.png</span></code> 樣例圖片。</span><a class="headerlink" href="#id63" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id64">
+<a class="reference internal image-reference" href="_images/intermediate_dialogue.jpg"><img alt="_images/intermediate_dialogue.jpg" src="_images/intermediate_dialogue.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">應用以上訂製化設置後的樣例遊戲。</span><a class="headerlink" href="#id64" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+<section id="history">
+<span id="gui-history"></span><h3>歷史(history)<a class="headerlink" href="#history" title="Link to this heading"></a></h3>
+<p>這裡有一些配置項可以控制歷史(history)界面的展現效果。</p>
+<p><a class="reference internal" href="config.html#var-config.history_length"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.history_length</span></code></a> 配置項預設值為250，表示Ren’Py會保存的歷史對話段落數。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_height</span></span> <span class="pre">=</span> <span class="pre">210</span><a class="headerlink" href="#var-gui.history_height" title="Link to this definition"></a></dt>
+<dd><p>歷史(history)層(entry)的高度，單位為像素。該項可以為空，這樣可以允許歷史(history)層(entry)高度根據實際情況而定——當define gui.history_height為None時，config.history_length可能需要被明顯調低。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_spacing">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_spacing</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.history_spacing" title="Link to this definition"></a></dt>
+<dd><p>各段歷史對話的間隔距離，單位為像素。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_name_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_name_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.history_name_xpos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_text_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_text_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.history_text_xpos" title="Link to this definition"></a></dt>
+<dd><p>名字標籤(name label)和對話文本的水準位置。這兩者可以是歷史(history)層(entry)左端偏移的像質數量，也可以是0.5表示居中。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_name_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_name_ypos</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.history_name_ypos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_text_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_text_ypos</span></span> <span class="pre">=</span> <span class="pre">60</span><a class="headerlink" href="#var-gui.history_text_ypos" title="Link to this definition"></a></dt>
+<dd><p>名字標籤(name label)和對話文本的垂直位置，與歷史(history)層(entry)上端位置有關，單位為像素。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_name_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_name_width</span></span> <span class="pre">=</span> <span class="pre">225</span><a class="headerlink" href="#var-gui.history_name_width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_text_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_text_width</span></span> <span class="pre">=</span> <span class="pre">1110</span><a class="headerlink" href="#var-gui.history_text_width" title="Link to this definition"></a></dt>
+<dd><p>名字標籤(name label)和對話文本的寬度，單位為像素。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_name_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_name_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.history_name_xalign" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.history_text_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.history_text_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.history_text_xalign" title="Link to this definition"></a></dt>
+<dd><p>名字標籤(name label)和對話文本的對齊方式，及對應的文本對齊時使用的xpos值。0.0為左對齊，0.5為居中，1.0為右對齊。</p>
+</dd></dl>
+
+<figure class="align-default" id="id65">
+<a class="reference internal image-reference" href="_images/history.png"><img alt="_images/history.png" src="_images/history.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">應用以上訂製化配置後的歷史(history)界面。</span><a class="headerlink" href="#id65" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="nvl">
+<span id="id16"></span><h3>NVL<a class="headerlink" href="#nvl" title="Link to this heading"></a></h3>
+<p>nvl界面會顯示NVL模式的對話。這也可以使用一些方式進行訂製化。第一種是訂製化NVL模式的背景圖片：</p>
+<dl class="simple">
+<dt>gui/nvl.png</dt><dd><p>NVL模式中使用的背景圖片。這個圖片應該跟窗口尺寸一致。</p>
+</dd>
+</dl>
+<p>還有一些配置項用於訂製化NVL模式文本下的顯示效果。</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_borders">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_borders</span></span> <span class="pre">=</span> <span class="pre">Borders(0,</span> <span class="pre">15,</span> <span class="pre">0,</span> <span class="pre">30)</span><a class="headerlink" href="#var-gui.nvl_borders" title="Link to this definition"></a></dt>
+<dd><p>NVL模式圍繞背景圖的border(邊界)。由於背景圖不是一個frame，所以只用在淡出NVL模式，以防止直接切換導致的界面四周突兀表現。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_height</span></span> <span class="pre">=</span> <span class="pre">173</span><a class="headerlink" href="#var-gui.nvl_height" title="Link to this definition"></a></dt>
+<dd><p>NVL模式一個層(entry)的高度。配置該值可以調整層(entry)高度，使得在NVL模式下不翻頁也可行，同時展現調整好的一系列層(entry)。將該值賦值為None的話，層(entry)的高度就是可變的(自適應)。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_spacing">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_spacing</span></span> <span class="pre">=</span> <span class="pre">15</span><a class="headerlink" href="#var-gui.nvl_spacing" title="Link to this definition"></a></dt>
+<dd><p>當gui.nvl_height的值為None時，各個層(entry)之間的spacing(間隔)大小，也是NVL模式菜單按鈕的間隔大小。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_name_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_name_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_name_xpos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_text_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_text_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_text_xpos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_thought_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_thought_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_thought_xpos" title="Link to this definition"></a></dt>
+<dd><p>角色名字、對話文本和thought/narration(內心活動/敘述)文本的位置，與層(entry)的左端位置有關。其可以是一個代表像質數的值，或者0.5表示在層(entry)內居中。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_name_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_name_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_name_xalign" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_text_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_text_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_text_xalign" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_thought_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_thought_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_thought_xalign" title="Link to this definition"></a></dt>
+<dd><p>文本對齊。這項同時控制文本對齊方式，及文本起始距離左端的xpos值。0.0為左對齊，0.5為居中，1.0為右對齊。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_name_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_name_ypos</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.nvl_name_ypos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_text_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_text_ypos</span></span> <span class="pre">=</span> <span class="pre">60</span><a class="headerlink" href="#var-gui.nvl_text_ypos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_thought_ypos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_thought_ypos</span></span> <span class="pre">=</span> <span class="pre">0</span><a class="headerlink" href="#var-gui.nvl_thought_ypos" title="Link to this definition"></a></dt>
+<dd><p>角色名字、對話文本、thought/narration(內心活動/敘述)文本的位置，與層(entry)的上端相關。該值應是一個從上端開始的偏移量數值，單位為像素。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_name_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_name_width</span></span> <span class="pre">=</span> <span class="pre">740</span><a class="headerlink" href="#var-gui.nvl_name_width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_text_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_text_width</span></span> <span class="pre">=</span> <span class="pre">740</span><a class="headerlink" href="#var-gui.nvl_text_width" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_thought_width">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_thought_width</span></span> <span class="pre">=</span> <span class="pre">740</span><a class="headerlink" href="#var-gui.nvl_thought_width" title="Link to this definition"></a></dt>
+<dd><p>各種文本的寬度，單位為像素。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_button_xpos">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_button_xpos</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_button_xpos" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.nvl_button_xalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.nvl_button_xalign</span></span> <span class="pre">=</span> <span class="pre">0.5</span><a class="headerlink" href="#var-gui.nvl_button_xalign" title="Link to this definition"></a></dt>
+<dd><p>NVL模式下菜單按鈕的位置和對齊方式。</p>
+</dd></dl>
+
+<p>Ren’Py默認不使用NVL模式。調用NVL模式必須使用NVL模式角色，而NVL模式角色需要在 <code class="file docutils literal notranslate"><span class="pre">script.rpy</span></code> 文件中定義一系列配置項。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">e</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s2">"Eileen"</span><span class="p">,</span> <span class="n">kind</span><span class="o">=</span><span class="k">nvl</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">narrator</span> <span class="o">=</span> <span class="n">nvl_narrator</span>
+<span class="k">define</span> <span class="k">menu</span> <span class="o">=</span> <span class="n">nvl_menu</span>
+</pre></div>
+</div>
+<p>這是一個應用以上訂製化配置後的NVL界面樣例。</p>
+<figure class="align-default" id="id66">
+<a class="reference internal image-reference" href="_images/nvl.jpg"><img alt="_images/nvl.jpg" src="_images/nvl.jpg" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">應用以上訂製化配置後的樣例。</span><a class="headerlink" href="#id66" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="text">
+<span id="gui-text"></span><h3>文本(Text)<a class="headerlink" href="#text" title="Link to this heading"></a></h3>
+<p>大部分文本都可以利用GUI的配置項實現訂製化。以下列出了可以使用的配置項：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.kind_text_font">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.kind_text_font</span></span><a class="headerlink" href="#var-gui.kind_text_font" title="Link to this definition"></a></dt>
+<dd><p>文本字體。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.kind_text_size">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.kind_text_size</span></span><a class="headerlink" href="#var-gui.kind_text_size" title="Link to this definition"></a></dt>
+<dd><p>文本字號。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.kind_text_color">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.kind_text_color</span></span><a class="headerlink" href="#var-gui.kind_text_color" title="Link to this definition"></a></dt>
+<dd><p>文本顏色。</p>
+</dd></dl>
+
+<p>其他 <a class="reference internal" href="style_properties.html#text-style-properties"><span class="std std-ref">文本樣式特性</span></a> 也可以透過相同的方式來設置。 例如，gui.kind_text_outlines設置了
+<a class="reference internal" href="style_properties.html#style-property-outlines"><code class="xref std std-propref docutils literal notranslate"><span class="pre">outlines</span></code></a> 特性。</p>
+<p>指定文本類型的名稱前綴可以省略，這樣訂製化後就是所有文本的默認外觀設置。相反，也可以加上名稱前綴，比如上面提到的各種按鈕類型，或者以下的類型：</p>
+<dl class="simple">
+<dt>interface(介面)</dt><dd><p>針對out-of-game(遊戲本體之外)的interface(介面)的默認文本。</p>
+</dd>
+<dt>input(輸入)</dt><dd><p>針對文本輸入控制項的文本。</p>
+</dd>
+<dt>input_prompt</dt><dd><p>針對文本輸入提示語。</p>
+</dd>
+<dt>label</dt><dd><p>針對裝飾標籤(label)。</p>
+</dd>
+<dt>prompt</dt><dd><p>針對用戶收到的提示確認之類問題。</p>
+</dd>
+<dt>name(名字)</dt><dd><p>針對角色名字(name)。</p>
+</dd>
+<dt>dialogue(對話)</dt><dd><p>針對各種對話(dialogue)。</p>
+</dd>
+<dt>notify(通知)</dt><dd><p>針對通知(notify)的文本。</p>
+</dd>
+</dl>
+<p>樣例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">dialogue_text_outlines</span> <span class="o">=</span> <span class="p">[</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"#00000080"</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>這將在對話文本下方產生右向的drop-shadow樣式投影。</p>
+</section>
+<section id="translation-gui">
+<span id="translation-and-gui-variables"></span><h3>多語言支持(translation)和GUI配置項<a class="headerlink" href="#translation-gui" title="Link to this heading"></a></h3>
+<p>gui命名空間是特殊的，在初始化階段後gui命名空間內的設置將一直保持不變，除非運行到多語言支持(translation)python語句塊。在多語言支持(translation)python語句塊中更改GUI配置項，使得適配第二種語言文字的樣式成為可能。例如，以下代碼改變了默認文本的字體和字號。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="n">japanese</span> <span class="k">python</span><span class="p">:</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_font</span> <span class="o">=</span> <span class="s2">"MTLc3m.ttf"</span>
+    <span class="n">gui</span><span class="o">.</span><span class="na">text_size</span> <span class="o">=</span> <span class="mi">24</span>
+</pre></div>
+</div>
+<p>關於多語言支持(translation)有一點需要注意，那就是在 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 文件的某些語句中，某個配置項已經聲明為一個其他值的情況。例如，在默認的 <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 中包含:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">interface_text_font</span> <span class="o">=</span> <span class="s2">"DejaVuSans.ttf"</span>
+</pre></div>
+</div>
+<p>及:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">button_text_font</span> <span class="o">=</span> <span class="n">gui</span><span class="o">.</span><span class="n">interface_text_font</span>
+</pre></div>
+</div>
+<p>由於這兩個語句都在多語言支持(translation)語句塊執行之前生效，所以這兩個配置項都需要更改。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">translate</span> <span class="n">japanese</span> <span class="k">python</span><span class="p">::</span>
+
+    <span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">interface_text_font</span> <span class="o">=</span> <span class="s2">"MTLc3m.ttf"</span>
+    <span class="k">define</span> <span class="n">gui</span><span class="o">.</span><span class="n">button_text_font</span> <span class="o">=</span> <span class="s2">"MTLc3m.ttf"</span>
+</pre></div>
+</div>
+<p>如果忘了寫第二個語句，DejaVuSans將依然被作為按鈕文本的字體使用。</p>
+</section>
+</section>
+<section id="advanced-customization">
+<span id="more-advanced-gui"></span><span id="id17"></span><h2>高級訂製化<a class="headerlink" href="#advanced-customization" title="Link to this heading"></a></h2>
+<p>更多高級訂製化可以通過訂製化 <code class="file docutils literal notranslate"><span class="pre">screens.rpy</span></code> 文件實現，甚至可以把整個文件清空並填上你自己寫的內容。這裡有幾處要點有助你起步。</p>
+<section id="style">
+<span id="gui-styles"></span><h3>樣式(style)<a class="headerlink" href="#style" title="Link to this heading"></a></h3>
+<p><a class="reference internal" href="style.html"><span class="doc">樣式</span></a> 和 <a class="reference internal" href="style_properties.html"><span class="doc">樣式特性</span></a> 控制可視組件(displayable)的顯示方式。若需要知道某個可視組件(displayable)使用的是什麼樣式(style)，之需要將滑鼠移動到它上面並使用快捷鍵“shift+I”。這將喚起樣式檢測器，並顯示樣式名稱。我們之後對應的樣式名稱後，就可以使用一個樣式(style)語句實現對應樣式的訂製化。</p>
+<p>比如說，我們在編寫GUI有關文件時失了智，想要在對話文本上添加一個高亮的紅色輪廓線。我們可以把滑鼠移動到對應文本上，並按下“shift+I”以找到了使用樣式名為“say_dialogue”。然後我們就可以在一些文件( <code class="file docutils literal notranslate"><span class="pre">screens.rpy</span></code> 結尾，或者 <code class="file docutils literal notranslate"><span class="pre">options.rpy</span></code> 某處)中添加樣式(style)語句。:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">style</span> <span class="n">say_dialogue</span><span class="p">:</span>
+    <span class="na">outlines</span> <span class="p">[</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#f00"</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span> <span class="p">)</span> <span class="p">]</span>
+</pre></div>
+</div>
+<p>利用樣式(style)語句可以實現巨量的訂製化功能。</p>
+</section>
+<section id="screens-navigation">
+<span id="id18"></span><h3>界面——引導(Screens - Navigation)<a class="headerlink" href="#screens-navigation" title="Link to this heading"></a></h3>
+<p>接下去的訂製化就需要修改界面(screen)了。關於界面(screen)部分最重要文件，詳見 <a class="reference internal" href="screens.html"><span class="doc">界面和界面語言</span></a> 和 <a class="reference internal" href="screen_actions.html"><span class="doc">界面行為(action)、值(value)和函數</span></a> 段落。</p>
+<p>最重要的界面之一，是引導(navigation)界面，同時用在主選單和遊戲菜單，提供引導用戶的功能。該界面是可編輯的，比如在界面上增加更多的按鈕。修改引導界面的例子如下:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">navigation</span><span class="p">():</span>
+
+    <span class="k">vbox</span><span class="p">:</span>
+        <span class="na">style_prefix</span> <span class="s2">"navigation"</span>
+
+        <span class="na">xpos</span> <span class="n">gui</span><span class="o">.</span><span class="n">navigation_xpos</span>
+        <span class="na">yalign</span> <span class="mf">0.5</span>
+
+        <span class="na">spacing</span> <span class="n">gui</span><span class="o">.</span><span class="n">navigation_spacing</span>
+
+        <span class="k">if</span> <span class="n">main_menu</span><span class="p">:</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Start"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Start</span><span class="p">()</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Prologue"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Start</span><span class="p">(</span><span class="s2">"prologue"</span><span class="p">)</span>
+
+        <span class="k">else</span><span class="p">:</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Codex"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"codex"</span><span class="p">)</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"History"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"history"</span><span class="p">)</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Save"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"save"</span><span class="p">)</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Load"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"load"</span><span class="p">)</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Preferences"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"preferences"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">_in_replay</span><span class="p">:</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"End Replay"</span><span class="p">)</span> <span class="na">action</span> <span class="n">EndReplay</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+        <span class="k">elif</span> <span class="k">not</span> <span class="n">main_menu</span><span class="p">:</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Main Menu"</span><span class="p">)</span> <span class="na">action</span> <span class="n">MainMenu</span><span class="p">()</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"About"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"about"</span><span class="p">)</span>
+
+        <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Extras"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"extras"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">renpy</span><span class="o">.</span><span class="na">variant</span><span class="p">(</span><span class="s2">"pc"</span><span class="p">):</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Help"</span><span class="p">)</span> <span class="na">action</span> <span class="n">ShowMenu</span><span class="p">(</span><span class="s2">"help"</span><span class="p">)</span>
+
+            <span class="k">textbutton</span> <span class="n">_</span><span class="p">(</span><span class="s2">"Quit"</span><span class="p">)</span> <span class="na">action</span> <span class="n">Quit</span><span class="p">(</span><span class="n">confirm</span><span class="o">=</span><span class="k">not</span> <span class="n">main_menu</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>我們在主選單之前加了一個prologue(序曲)界面，遊戲菜單之前加了一個codex(規則)界面，在主選單和遊戲菜單之前都加了一個extras(附加)界面。</p>
+</section>
+<section id="screens-game-menu">
+<span id="id19"></span><h3>界面——遊戲菜單(Screens - Game Menu)<a class="headerlink" href="#screens-game-menu" title="Link to this heading"></a></h3>
+<p>根據訂製需求，遊戲菜單界面可以被重新製作。新的遊戲菜單界面提供了一個標題和可以滾動的視點。一個最小化的訂製遊戲菜單界面是這樣的:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">codex</span><span class="p">():</span>
+
+    <span class="k">tag</span> <span class="k">menu</span>
+
+    <span class="k">use</span> <span class="n">game_menu</span><span class="p">(</span><span class="n">_</span><span class="p">(</span><span class="s2">"Codex"</span><span class="p">),</span> <span class="n">scroll</span><span class="o">=</span><span class="s2">"viewport"</span><span class="p">):</span>
+
+        <span class="na">style_prefix</span> <span class="s2">"codex"</span>
+
+        <span class="k">has</span> <span class="k">vbox</span><span class="p">:</span>
+            <span class="na">spacing</span> <span class="mi">20</span>
+
+        <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"</span><span class="si">{b}</span><span class="s2">Mechanical Engineering:{/b} Where we learn to build things like missiles and bombs."</span><span class="p">)</span>
+
+        <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"</span><span class="si">{b}</span><span class="s2">Civil Engineering:{/b} Where we learn to build targets."</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>很明顯，一個具有更多功能特性的codex(規則)界面比這要複雜得多。</p>
+<p>請注意“tag menu”這行。這行非常重要，因為這行的功能是，在codex界面展示時，隱藏其他菜單界面。如果沒有這行，規則界面與其他界面之間的切換就會變得很困難。</p>
+</section>
+<section id="screens-click-to-continue">
+<span id="id20"></span><h3>界面——單擊繼續<a class="headerlink" href="#screens-click-to-continue" title="Link to this heading"></a></h3>
+<p>我們希望滑鼠單擊後進入下一個畫面的界面。這是當文本全部顯示完之後會出現的界面。這裡是一個簡單的樣例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">ctc</span><span class="p">(</span><span class="n">arg</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+
+    <span class="k">frame</span><span class="p">:</span>
+        <span class="k">at</span> <span class="n">ctc_appear</span>
+        <span class="na">xalign</span> <span class="mf">.99</span>
+        <span class="na">yalign</span> <span class="mf">.99</span>
+
+        <span class="k">text</span> <span class="n">_</span><span class="p">(</span><span class="s2">"(click to continue)"</span><span class="p">):</span>
+            <span class="na">size</span> <span class="mi">18</span>
+
+<span class="k">transform</span> <span class="n">ctc_appear</span><span class="p">:</span>
+    <span class="na">alpha</span> <span class="mf">0.0</span>
+    <span class="k">pause</span> <span class="mf">5.0</span>
+    <span class="n">linear</span> <span class="mf">0.5</span> <span class="na">alpha</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>這個特殊的ctc界面使用了一個延遲5秒的transform(轉換)效果展現一個frame。CTC動畫延遲幾秒後顯示是個好主意，這給Ren’Py足夠的時間準備和載入圖片文件。</p>
+</section>
+<section id="total-gui-replacement">
+<span id="id21"></span><h3>GUI整體替換<a class="headerlink" href="#total-gui-replacement" title="Link to this heading"></a></h3>
+<p>高級創作者可能會部分甚至全部替換 <code class="file docutils literal notranslate"><span class="pre">screens.rpy</span></code> 文件的內容。這樣做的話， <code class="file docutils literal notranslate"><span class="pre">gui.rpy</span></code> 的部分或全部內容都會失效。調用 <a class="reference internal" href="gui_advanced.html#gui.init" title="gui.init"><code class="xref py py-func docutils literal notranslate"><span class="pre">gui.init()</span></code></a> 重設樣式(style)可能是個好主意 - ——之後，創作者可能就可以為所欲為了。通常需要保證，在部分或所有的 <a class="reference internal" href="screen_special.html"><span class="doc">特殊界面</span></a> 中，用戶能使用Ren’Py本身提供的各種基礎功能。</p>
+</section>
+</section>
+<section id="gui-see-also">
+<span id="id22"></span><h2>更多<a class="headerlink" href="#gui-see-also" title="Link to this heading"></a></h2>
+<p>關於GUI的更新資訊，詳見 <a class="reference internal" href="gui_advanced.html"><span class="doc">高級GUI</span></a> 章節。</p>
+</section>
+<section id="gui-changes">
+<span id="id23"></span><h2>不相容的GUI變更<a class="headerlink" href="#gui-changes" title="Link to this heading"></a></h2>
+<p>由於GUI的變化，有時候某些配置項也需要改名。當GUI被重新生成後，這些變更才會生效——不然，新版本的Ren’Py中，遊戲會繼續使用舊的配置項名稱。</p>
+<section id="id24">
+<h3>6.99.12.3<a class="headerlink" href="#id24" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>gui.default_font -&gt; gui.text_font</p></li>
+<li><p>gui.name_font -&gt; gui.name_text_font</p></li>
+<li><p>gui.interface_font -&gt; gui.interface_text_font</p></li>
+<li><p>gui.text_xpos -&gt; gui.dialogue_xpos</p></li>
+<li><p>gui.text_ypos -&gt; gui.dialogue_ypos</p></li>
+<li><p>gui.text_width -&gt; gui.dialogue_width</p></li>
+<li><p>gui.text_xalign -&gt; gui.dialogue_text_xalign</p></li>
+</ul>
+</section>
+</section>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.textbox_height">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.textbox_height</span></span> <span class="pre">=</span> <span class="pre">278</span><a class="headerlink" href="#var-gui.textbox_height" title="Link to this definition"></a></dt>
+<dd><p>文字框視窗的高度，應與 gui/textbox.png 的高度一致。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-gui.textbox_yalign">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">gui.textbox_yalign</span></span> <span class="pre">=</span> <span class="pre">1.0</span><a class="headerlink" href="#var-gui.textbox_yalign" title="Link to this definition"></a></dt>
+<dd><p>文字框在螢幕上的垂直位置。0.0 為頂部，0.5 為居中，1.0 為底部。</p>
+</dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart.html" class="btn btn-neutral float-left" title="快速入門" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="language_basics.html" class="btn btn-neutral float-right" title="程式語言基礎" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live2D Cubism — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/live2d.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="樣式(style)" href="style.html">
+    <link rel="prev" title="3D舞台" href="3dstage.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Live2D Cubism</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#installing-live2d">安裝Live2D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#gl2">啟用GL2選項</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#defining-animations">定義動畫</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Live2D"><code class="docutils literal notranslate"><span class="pre">Live2D()</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#blend_parameter"><code class="docutils literal notranslate"><span class="pre">blend_parameter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#blend_opacity"><code class="docutils literal notranslate"><span class="pre">blend_opacity()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#using-animations">使用動畫</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scaling">縮放</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#motion-fading">動作平滑過渡</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#aliasing">設置別名</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#loop-and-image-prediction">循環與圖片預載入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#live2d-functions">相關函數</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#renpy.has_live2d"><code class="docutils literal notranslate"><span class="pre">renpy.has_live2d()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../live2d.html">English</a> <a lang="zh-CN" href="../zh-CN/live2d.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/live2d.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Live2D Cubism</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/live2d.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../live2d.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="live2d-cubism">
+<span id="live2d"></span><h1>Live2D Cubism<a class="headerlink" href="#live2d-cubism" title="Link to this heading"></a></h1>
+<p><a class="reference external" href="https://www.live2d.com/en/">Live2D Cubism</a> 是一種使用2D圖片製作動畫的系統，可以用在視覺小說的角色精靈中。
+這些2D圖片會繪製在幾個不同的圖層中——例如，瞳孔和眼睛反光一個圖層，眼白一個圖層，眉毛一個圖層等。</p>
+<p>Live2D軟體允許創作者將這些圖層與網格(mesh)模型關聯，並根據參數對網格變形。
+Live2D軟體允許創作者創建動作文件決定隨時間變化的參數，以及表情文件控制角色表情變化。</p>
+<p>集成在Ren’Py中的Live2D系統可以使用對應的文件並顯示文件內定義的動畫。Ren’Py會根據具體參數值處理動作和表情。
+這些參數實際上會傳給原生的Cubism SDK，Ren’Py得到的返回值是一個待顯示的網格(mesh)列表。
+Ren’Py渲染這些網格之後，就實現了螢幕上的Live2D角色。</p>
+<p>Ren’Py同時支持Cubism 3、Cubism 4和Cubism 5格式的Live2D動畫，即這三種格式的表情與動作播放。</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>在iOS平台安裝Live2D時，需要手工將靜態庫複製到自己的iOS項目中。</p>
+</div>
+<section id="installing-live2d">
+<span id="id2"></span><h2>安裝Live2D<a class="headerlink" href="#installing-live2d" title="Link to this heading"></a></h2>
+<p>使用Live2D之前，你需要下載和安裝原生的Cubism SDK，下載連結為 <a class="reference external" href="https://www.live2d.com/zh-CHS/download/cubism-sdk/download-native/">Live2D 頁面</a> 。
+請注意，如果你的商業項目年收入達到了某個下限，將需要購買一個Live2D使用許可證。</p>
+<p>下載完Live2D後，把 <code class="file docutils literal notranslate"><span class="pre">CubismSdkForNative-5-r.1.zip</span></code> 文件放入Ren’Py的SDK目錄中，接著可以在Ren’Py啟動器中安裝。
+在啟動器中進入“設置”項，選擇“操作”標籤下的“安裝庫”，點擊“安裝 Live2D Cubism SDK for Native”。等待一段時間後，Live2D就安裝成功了。</p>
+</section>
+<section id="gl2">
+<span id="opt-in-to-gl2"></span><h2>啟用GL2選項<a class="headerlink" href="#gl2" title="Link to this heading"></a></h2>
+<p>如果需要使用Live2D，需要啟用基於模型的渲染器。在遊戲項目的任意腳本中添加一行：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">config</span><span class="o">.</span><span class="n">gl2</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+</section>
+<section id="defining-animations">
+<span id="id4"></span><h2>定義動畫<a class="headerlink" href="#defining-animations" title="Link to this heading"></a></h2>
+<p>使用Live2D可視組件與image語句可以定義Live2D動畫：</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="Live2D">
+<span class="sig-name descname"><span class="pre">Live2D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zoom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">base</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alias</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">{}</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">loop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fade</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seamless</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute_function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribute_filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_function</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">old_beziers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Live2D" title="Link to this definition"></a></dt>
+<dd><p>該可視組件會播放一段Live2D動畫。</p>
+<dl>
+<dt><cite>filename</cite></dt><dd><p>該值應該是一個 model3.json 或 .exp3.json 文件，文件內定義了Live2D動畫參數。例如，“Resources/Hiyori/Hiyori.model3.json”。</p>
+</dd>
+<dt><cite>zoom</cite></dt><dd><p>若該值非None，應用一個縮放係數。對 <cite>top</cite> 和 <cite>base</cite> 生效。</p>
+</dd>
+<dt><cite>top</cite></dt><dd><p>圖像的頂部，用於指定圖像大小。該值是一個表示比例的小數，0.0表示圖像最上方，1.0表示圖像最下方。</p>
+</dd>
+<dt><cite>base</cite></dt><dd><p>圖像的底部，用於指定圖像大小。該值是一個表示比例的小數，0.0表示圖像最上方，1.0表示圖像最下方。
+該值也會用來作為默認錨點在y軸方向的值(yanchor)。</p>
+</dd>
+<dt><cite>height</cite></dt><dd><p>圖像最終縮放高度。該值是表示整個螢幕高度比例的小數。</p>
+</dd>
+<dt><cite>loop</cite></dt><dd><p>若為True則循環播放最後一個動作。否則不循環。</p>
+</dd>
+<dt><cite>alias</cite></dt><dd><p>一個字典型數據，用來儲存對應動作或表情的別名。</p>
+</dd>
+<dt><cite>fade</cite></dt><dd><p>True if motion fading should be enabled, False if motion fading
+should not be enabled, and None to use the value of <a class="reference internal" href="#var-_live2d_fade"><code class="xref std std-var docutils literal notranslate"><span class="pre">_live2d_fade</span></code></a>.
+若為True則啟用動作淡入淡出，若為False則不啟用。若為None則使用配置項  <a class="reference internal" href="#var-_live2d_fade"><code class="xref std std-var docutils literal notranslate"><span class="pre">_live2d_fade</span></code></a> 的值。</p>
+</dd>
+<dt><cite>nonexclusive</cite></dt><dd><p>若該值非None，必須是一個非排他性表情名稱的列表。
+表情預設是排他性的，即每次只能顯示一個表情。若表情加入非排他性列表中，則可以同時顯示多個非排他性表情，並附加在某個排他性表情上。</p>
+</dd>
+<dt><cite>seamless</cite></dt><dd><p>該值決定是否啟用無縫循環。無縫循環可以避免單一動作循環時也出現淡入淡出。
+該值為True表示始終啟用無縫循環，False表示禁用無縫循環，也可以是一個循環動作的集合。</p>
+</dd>
+<dt><cite>default_fade</cite></dt><dd><p>預設的動作或表情淡出時間，單位為秒。所有Live2D動作的預設值為1.0，也可能出現不希望出現淡出的情況。
+可以先把該值設置為0.0，根據實際需要顯式賦值。</p>
+</dd>
+<dt><cite>attribute_function</cite></dt><dd><p>若該值非None，應該是一個函數，入參是一個屬性(attribute)元組，返回值是另一個屬性元組。
+該函數可用於更換顯示內容的屬性——前提是顯示的圖像中未使用該屬性。
+需要確保該值至少對應給定表情的某一個屬性。</p>
+</dd>
+<dt><cite>attribute_filter</cite></dt><dd><p>若該值非None，應該是一個函數，入參是一個屬性(attribute)元組，返回值是另一個屬性元組。
+該函數通常用於濾除可能衝突的非排他性屬性。屬性會按最近使用時間排序，從近到遠。
+當屬性發生衝突時，將採用最近使用過的屬性。</p>
+</dd>
+<dt><cite>update_function</cite></dt><dd><p>若該值非None，應該是一個函數，當前動作和表情修改參數並渲染成動畫後，將調用該函數。
+調用該函數時需要有兩個入參：</p>
+<ul class="simple">
+<li><p>Live2D對象。</p></li>
+<li><p>顯示時間，單位為秒。</p></li>
+</ul>
+<p>該函數用於動態修改參數，方法是使用Live2D對象中的 <cite>blend_parameter</cite> 方法。
+該函數應該返回一個數值，單位為秒，表示可以再次調用前的時間間隔；也可以返回None，表示下次交互行為發生時再次調用。
+當可視組件重新渲染時，也可能調用該函數。</p>
+</dd>
+<dt><cite>old_beziers</cite></dt><dd><p>若為True，使用舊的貝茲曲線算法，即緩動函數。若為False，用卡爾達諾法計算貝茲曲線。若為None，使用 <a class="reference internal" href="#var-config.live2d_old_beziers"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.live2d_old_beziers</span></code></a> 的值。</p>
+</dd>
+</dl>
+<p><cite>attribute_function</cite> 與 <cite>attribute_filter</cite> 間的差別是：前者用於用新屬性替換原來的某個屬性；後者用來解決屬性衝突，確保一組屬性中存在唯一真正可用。</p>
+<p>只有 <cite>filename</cite> 是固定位置參數，其他參數都是關鍵字參數。</p>
+<p>相同 <cite>filename</cite> 的Live2D對象擁有相同的 <cite>alias</cite>、<cite>fade</cite>、<cite>nonexclusive</cite>、<cite>seamless</cite>、<cite>default_fade</cite>、<cite>attribute_function</cite>、 <cite>attribute_filter</cite>
+和 <cite>update_function</cite> 值。因此只要指定第一個指定使用 <cite>filename</cite> 的Live2D對象的這系列參數即可。</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="blend_parameter">
+<span class="sig-name descname"><span class="pre">blend_parameter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blend</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#blend_parameter" title="Link to this definition"></a></dt>
+<dd><p>該方法會以參數 <cite>value</cite> 值使用遮罩模式(blend)。在 <cite>update_function</cite> 以外無效果。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>此模型需要修改的參數名稱。</p>
+</dd>
+<dt><cite>blend</cite></dt><dd><p>遮罩模式，應該是“Add”、“Multiply”或“Overwrite”之一。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>使用遮罩時的不透明度數值。</p>
+</dd>
+<dt><cite>weight</cite></dt><dd><p>介於0.0到1.0之間的浮點數，表示使用遮罩後的新值所占權重。</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="blend_opacity">
+<span class="sig-name descname"><span class="pre">blend_opacity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">blend</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">weight</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1.0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#blend_opacity" title="Link to this definition"></a></dt>
+<dd><p>該方法會以參數 <cite>value</cite> 值使用遮罩模式(blend)。在 <cite>update_function</cite> 以外無效果。</p>
+<dl class="simple">
+<dt><cite>name</cite></dt><dd><p>此模型需要修改的參數名稱。</p>
+</dd>
+<dt><cite>blend</cite></dt><dd><p>遮罩模式，應該是“Add”、“Multiply”或“Overwrite”之一。</p>
+</dd>
+<dt><cite>value</cite></dt><dd><p>使用遮罩時的不透明度數值。</p>
+</dd>
+<dt><cite>weight</cite></dt><dd><p>介於0.0到1.0之間的浮點數，表示使用遮罩後的新值所占權重。</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.live2d_old_beziers">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.live2d_old_beziers</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-config.live2d_old_beziers" title="Link to this definition"></a></dt>
+<dd><p>若為True，Live2D使用舊的貝茲曲線算法，即緩動函數。若為False，用卡爾達諾法計算貝茲曲線。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.live2d_pose">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.live2d_pose</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-config.live2d_pose" title="Link to this definition"></a></dt>
+<dd><p>為 True 時，Live2D 可顯示物件會使用模型的姿勢檔案，除非 <a class="reference internal" href="#Live2D" title="Live2D"><code class="xref py py-func docutils literal notranslate"><span class="pre">Live2D()</span></code></a> 的 pose 參數另有指定。為 False 時預設忽略姿勢檔案。請參閱 <a class="reference internal" href="#live2d-poses"><span class="std std-ref">Poses</span></a>。</p>
+</dd></dl>
+
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.live2d_mask_clipping">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.live2d_mask_clipping</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-config.live2d_mask_clipping" title="Link to this definition"></a></dt>
+<dd><p>為 True 時，Live2D 會將裁剪遮罩紋理裁到遮罩形狀的邊界，以節省記憶體。為 False 時，每張遮罩紋理覆蓋模型的整個畫布。</p>
+</dd></dl>
+
+<p>透過一個配置項可用於幫助debug源自 .model3.json 文件的動畫和表情問題：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-config.log_live2d_loading">
+<span class="pre">define</span> <span class="sig-name descname"><span class="pre">config.log_live2d_loading</span></span> <span class="pre">=</span> <span class="pre">False</span><a class="headerlink" href="#var-config.log_live2d_loading" title="Link to this definition"></a></dt>
+<dd><p>若為True，啟動時將會動作和表情記錄到載入目錄中的log.txt文件中。</p>
+</dd></dl>
+
+<p>Live2D可視組件應使用image語句聲明：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">hiyori</span> <span class="o">=</span> <span class="n">Live2D</span><span class="p">(</span><span class="s2">"Resources/Hiyori"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mf">.6</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>聲明時也可以定義屬性(attribute)。在使用相同角色定義不同的縮放時，這非常有用。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">hiyori</span> <span class="n">close</span> <span class="o">=</span> <span class="n">Live2D</span><span class="p">(</span><span class="s2">"Resources/Hiyori"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mf">.6</span><span class="p">)</span>
+<span class="k">image</span> <span class="n">hiyori</span> <span class="n">far</span> <span class="o">=</span> <span class="n">Live2D</span><span class="p">(</span><span class="s2">"Resources/Hiyori"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mf">.9</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>請注意，調用 Live2D()時，用戶的硬體設備可能會不支持初始化Live2D，整個項目可能卡在載入階段。
+創建的遊戲應該可以在不支持Live2D的情況下運行，比如使用跳轉或替代方案：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">MyLive2D</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="n">fallback</span><span class="o">=</span><span class="n">Placeholder</span><span class="p">(</span><span class="k">text</span><span class="o">=</span><span class="s2">"不支持Live2D"</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">renpy</span><span class="o">.</span><span class="n">has_live2d</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">Live2D</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">fallback</span>
+
+<span class="k">image</span> <span class="n">kobayashi</span> <span class="o">=</span> <span class="n">MyLive2D</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<span class="k">image</span> <span class="n">eileen</span> <span class="n">moving</span> <span class="o">=</span> <span class="n">MyLive2D</span><span class="p">(</span><span class="o">...</span><span class="p">,</span> <span class="n">fallback</span><span class="o">=</span><span class="s2">"eileen happy"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="using-animations">
+<span id="id5"></span><h2>使用動畫<a class="headerlink" href="#using-animations" title="Link to this heading"></a></h2>
+<p>顯示Live2D圖像的通用方法是使用show語句。在show語句後面添加屬性(attribute)即可播放對應的表情和動作。</p>
+<p>樣例如下：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">natori</span> <span class="n">exp_00</span> <span class="n">mtn_01</span>
+<span class="k">show</span> <span class="n">hiyori</span> <span class="n">m10</span>
+<span class="k">show</span> <span class="n">hiyori</span> <span class="n">m10</span> <span class="n">m01</span>
+</pre></div>
+</div>
+<p>這裡使用的是Cubism SDK中範例角色的動作名。Ren’Py會從Live2D文件中提取動作和表情的名稱，強制轉換為小寫字母。
+model3.json檔案名相同如果動作或表情名稱的前綴與對應的model3.json檔案名相同，這個前綴和緊跟著的下劃線會刪除，剩下的部分作為屬性。
+(例如，“Hiyori_Motion01”處理後的屬性是“motion01”。)</p>
+<p>排他性表情最多只有一種，非排他性表情和動作可以有任意種。
+同時指定多個動作時，所有動作按順序播放，如果loop參數為True則循環最後一個動作。
+這樣就可以播放完任意表情後，接著播放一個默認待機動畫。
+同時指定多個動作時，同屬性名的動作只能出現一次，除非使用的是同一個動作的多個不同別名。</p>
+<p>There are two special attributes <code class="docutils literal notranslate"><span class="pre">null</span></code> and <code class="docutils literal notranslate"><span class="pre">still</span></code>. The null attribute
+means that no exclusive expression file should be applied, giving the character’s
+default expression. The <code class="docutils literal notranslate"><span class="pre">still</span></code> motion stops all motion.
+還有兩個特殊的屬性： <code class="docutils literal notranslate"><span class="pre">null</span></code> 和 <code class="docutils literal notranslate"><span class="pre">still</span></code> 。
+<code class="docutils literal notranslate"><span class="pre">null</span></code> 屬性表示不使用任何排他性表情文件，給定角色的默認表情。
+<code class="docutils literal notranslate"><span class="pre">still</span></code> 則會停止所有動作。</p>
+<p>非排他性表情將始終存在，除非顯式移除：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">hiyori</span> <span class="o">-</span><span class="n">wave</span>
+</pre></div>
+</div>
+</section>
+<section id="scaling">
+<span id="id6"></span><h2>縮放<a class="headerlink" href="#scaling" title="Link to this heading"></a></h2>
+<p>許多Live2D模型製作時使用了超高的解析度，直接使用會查出螢幕顯示範圍。為了適配這種情況，Ren’Py中有兩種方法縮小Live2D模型。</p>
+<p>第一種方式是使用 <cite>zoom</cite> 參數。這可以直接設置一個模型的縮放值。使用 <cite>zoom</cite> 參數後，其他縮放相關的參數都會忽略。</p>
+<p>另一種方法是，使用 <cite>top</cite>、<cite>base</cite> 和 <cite>height</cite> 參數。前兩個參數指定了圖像顯示範圍的上下限(與Ren’Py中的其他地方相同，0.0表示頂部，1.0表示底部)。
+使用這些參數後，會發生兩件事：</p>
+<ul class="simple">
+<li><p>圖片縮放後，顯示區域介於 <cite>top</cite> and <cite>base</cite> 之間，<cite>height</cite> 表示螢幕高度的一個比例。</p></li>
+<li><p>錨點會調整，使 <cite>base</cite> 正好位於螢幕底部。</p></li>
+</ul>
+<p>When figuring out how to scale a Live2D animation, what I do first is adjust the <cite>base</cite> parameter until the right part of the animation is lined
+up with the bottom of the screen. Then:
+關於如何縮放Live2D動畫的問題，我做的第一件事是調整 <cite>base</cite> 參數，使動畫的底部能夠在螢幕上顯示出來。然後再根據情況：</p>
+<ul class="simple">
+<li><p>如果圖像太大，降低 <cite>height</cite> 的值，知道獲取合適的尺寸。</p></li>
+<li><p>如果圖像太小，增加 <cite>top</cite> 的值，以減少圖像上端與螢幕之間的空白空間。</p></li>
+</ul>
+</section>
+<section id="motion-fading">
+<span id="id7"></span><h2>動作平滑過渡<a class="headerlink" href="#motion-fading" title="Link to this heading"></a></h2>
+<p>Ren’Py支持Live2D動作平滑過渡。一般來說，當Ren’Py中切換動畫時使用硬切換——當前動作停止，新動作再開始。如果使用轉場(transition)，畫面上同時出現兩個動畫。</p>
+<p>Live2D支持另一種模式，通過在不同參數之間計算插值，可以實現新舊動畫間的平滑過渡。
+設想某個角色將自己的手臂移動到某個位置，計算新舊動畫之間位置的插值後用於過渡，而不是使用dissolve方式切換。</p>
+<p>動作平滑過渡使用 <cite>fade</cite> 參數進行控制。若該值為True，啟用動作平滑過渡；相反則使用硬切換。
+若該值為None，根據 <code class="docutils literal notranslate"><span class="pre">_live2d_fade</span></code> 配置項的值決定是否啟用：</p>
+<dl class="std var">
+<dt class="sig sig-object std" id="var-_live2d_fade">
+<span class="sig-name descname"><span class="pre">_live2d_fade</span></span> <span class="pre">=</span> <span class="pre">True</span><a class="headerlink" href="#var-_live2d_fade" title="Link to this definition"></a></dt>
+<dd><p>若為True，Live2D動畫啟用動作平滑過渡。若為False，動畫間硬切換。</p>
+</dd></dl>
+
+</section>
+<section id="aliasing">
+<span id="id8"></span><h2>設置別名<a class="headerlink" href="#aliasing" title="Link to this heading"></a></h2>
+<p><cite>alias</cite> 參數允許創作者為動作設置別名。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">hiyori</span> <span class="o">=</span> <span class="n">Live2D</span><span class="p">(</span><span class="s2">"Resources/Hiyori"</span><span class="p">,</span> <span class="n">base</span><span class="o">=</span><span class="mf">.6</span><span class="p">,</span> <span class="n">aliases</span><span class="o">=</span><span class="p">{</span><span class="s2">"idle"</span> <span class="p">:</span> <span class="s2">"m01"</span><span class="p">})</span>
+</pre></div>
+</div>
+<p>設置別名後可以這樣使用：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">hiyori</span> <span class="na">idle</span>
+</pre></div>
+</div>
+<p>想過與這句相同：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">show</span> <span class="n">hiyori</span> <span class="n">m01</span>
+</pre></div>
+</div>
+</section>
+<section id="loop-and-image-prediction">
+<span id="id9"></span><h2>循環與圖片預載入<a class="headerlink" href="#loop-and-image-prediction" title="Link to this heading"></a></h2>
+<p>當 <cite>loop</cite> 參數設置為True時，Ren’Py將循環播放Live2D的最後一個動畫。
+需要播放某個循環動畫是，很重要的一點是，添加一個0.2秒的暫停時間。
+這能給Ren’Py一些時間執行消耗較大的圖片預載入。(圖片預載入和讀取發生在不同時間情況，這也可以不是必要的。)</p>
+</section>
+<section id="live2d-functions">
+<span id="id10"></span><h2>相關函數<a class="headerlink" href="#live2d-functions" title="Link to this heading"></a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="renpy.has_live2d">
+<span class="sig-prename descclassname"><span class="pre">renpy.</span></span><span class="sig-name descname"><span class="pre">has_live2d</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#renpy.has_live2d" title="Link to this definition"></a></dt>
+<dd><p>當前平台支持Live2D時返回True，否則返回False。</p>
+</dd></dl>
+
+</section>
+<section id="poses">
+<span id="live2d-poses"></span><h2>姿勢<a class="headerlink" href="#poses" title="Link to this heading"></a></h2>
+<p>Live2D 模型可使用姿勢檔案，檔名由 .model3.json 的 <code class="docutils literal notranslate"><span class="pre">Pose</span></code> 項目指定。姿勢檔案將模型零件分成互斥群組，例如同一隻手臂的兩個版本。每組同一時間只會顯示一個零件。</p>
+<p>起初每組顯示第一個零件。動作或表情可設定同組零件的不透明度以切換零件。動作可使用零件不透明度曲線，或使用與零件 ID 相同的參數曲線。表情使用與零件 ID 相同的參數。群組中第一個值非零的零件會被選取，並保留其值直到被變更。若要選取排序較後的零件，須將目前零件的不透明度設為 0。</p>
+<p>切換所選零件時，新舊零件會依姿勢檔案指定的時間交叉淡化，預設為 0.5 秒。動作或表情結束後會保留目前選取的零件，隱藏後再顯示圖像也一樣，直到另一個動作或表情切換為止。</p>
+<p>所選零件不會寫入存檔，也不會隨回溯改變。讀檔後，各組會重新顯示第一個零件。</p>
+<p>update_function 在套用姿勢後執行，因此可用其 <code class="docutils literal notranslate"><span class="pre">blend_opacity</span></code> 方法調整結果。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="3dstage.html" class="btn btn-neutral float-left" title="3D舞台" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="style.html" class="btn btn-neutral float-right" title="樣式(style)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

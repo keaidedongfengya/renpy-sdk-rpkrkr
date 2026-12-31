@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拖放組件 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/drag_drop.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="精靈(sprite)" href="sprites.html">
+    <link rel="prev" title="畫廊、音樂空間和場景重播" href="rooms.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">拖放組件</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#dropping">組件掉落</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#drag-drop-displayables">可視組件</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Drag"><code class="docutils literal notranslate"><span class="pre">Drag</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Drag.bottom"><code class="docutils literal notranslate"><span class="pre">Drag.bottom()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Drag.set_child"><code class="docutils literal notranslate"><span class="pre">Drag.set_child()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Drag.snap"><code class="docutils literal notranslate"><span class="pre">Drag.snap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Drag.top"><code class="docutils literal notranslate"><span class="pre">Drag.top()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#DragGroup"><code class="docutils literal notranslate"><span class="pre">DragGroup</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#DragGroup.add"><code class="docutils literal notranslate"><span class="pre">DragGroup.add()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#DragGroup.get_child_by_name"><code class="docutils literal notranslate"><span class="pre">DragGroup.get_child_by_name()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="#DragGroup.remove"><code class="docutils literal notranslate"><span class="pre">DragGroup.remove()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#drag-drop-examples">樣例</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../drag_drop.html">English</a> <a lang="zh-CN" href="../zh-CN/drag_drop.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/drag_drop.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">拖放組件</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/drag_drop.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../drag_drop.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="drag-and-drop">
+<span id="id1"></span><h1>拖放組件<a class="headerlink" href="#drag-and-drop" title="Link to this heading"></a></h1>
+<p>Ren’Py含有一些拖放組件，這些組件允許使用滑鼠在界面上任意移動。關於拖拽功能的使用有以下要點：</p>
+<ul class="simple">
+<li><p>允許用戶調整window組件坐標，並儲存window組件的坐標。</p></li>
+<li><p>能把卡牌在界面上隨意拖拽的卡牌遊戲。(例如，solitaire紙牌)</p></li>
+<li><p>背包系統。</p></li>
+<li><p>拖拽修改排序系統。</p></li>
+</ul>
+<p>拖放組件提供不僅限於自身的拖放功能。這裡主要涉及兩個類。Drag類提供讓一些東西能夠在界面上拖動的功能，讓其他可拖動組件掉落在自己上面的功能，或者兩者兼有。DragGroup類提供了Drag的群組功能——當拖放發生時，作為同一個DragGroup內的一部分，組內所有Drag對象都需要做出響應。</p>
+<p>拖放系統可以通過 <a class="reference internal" href="screens.html"><span class="doc">界面語言</span></a> 使用，或者直接用作可視組件。當你創建Drag對象後不再需要引用這些對象，最好使用界面語言。典型的情況是，可拖拽組件顯示了一個用於放置在界面裡的窗口。如果你在創建Drag對象後還需要引用，通常更好的做法是直接創建Darg對象並把它們添加到一個DragGroup對象中。</p>
+<section id="dropping">
+<span id="id2"></span><h2>組件掉落<a class="headerlink" href="#dropping" title="Link to this heading"></a></h2>
+<p>Ren’Py有兩種處理的組件掉落(drop)事件的方式：</p>
+<ul class="simple">
+<li><p>如果 <cite>mouse_drop</cite> 的值為True，拖拽組件會直接掉落在當前滑鼠位置的可承接組件掉落的組件上。</p></li>
+<li><p>如果 <cite>mouse_drop</cite> 的值為False，即預設值，拖拽組件掉落後會調整位置到可以完全覆蓋掉落組件的可承接組件上。</p></li>
+</ul>
+<p>與開始拖動組件事件不同，當啟用 <cite>focus_mask</cite> 後，組件掉落時會同時考慮上下兩個組件整個區域是否可拖拽和是否可承接掉落，包括區域內的透明像素。
+創作者設計時就需要把這些問題納入考量。相關的可視組件都可以看作矩形。</p>
+</section>
+<section id="drag-drop-displayables">
+<span id="id3"></span><h2>可視組件<a class="headerlink" href="#drag-drop-displayables" title="Link to this heading"></a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="Drag">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Drag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">draggable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">droppable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_raise</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dragging</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dragged</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dropped</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_handle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.0,</span> <span class="pre">0.0,</span> <span class="pre">1.0,</span> <span class="pre">1.0)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drag_joined</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">...</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">clicked</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hovered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unhovered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mouse_drop</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Drag" title="Link to this definition"></a></dt>
+<dd><p>一個可視組件，提供了一個對象，可以在其有效區域內使用滑鼠拖拽。一個Drag對象還有供其他Drag對象可以掉落在上面的區域。</p>
+<p>一個Drag對象可以在父對象(parent)內部隨意移動。通常，Drag的父對象是一個 <a class="reference internal" href="displayables.html#Fixed" title="Fixed"><code class="xref py py-func docutils literal notranslate"><span class="pre">Fixed()</span></code></a> 或 <a class="reference internal" href="#DragGroup" title="DragGroup"><code class="xref py py-class docutils literal notranslate"><span class="pre">DragGroup</span></code></a> 。</p>
+<p>一個Drag對象有一個子組件。子組件的狀態反映出拖放操作的狀態：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">selected_hover</span></code> - 當其被拖拽時。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">selected_idle</span></code> - 當其被放下時。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hover</span></code> - 滑鼠已點擊而拖拽未發生時。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">idle</span></code> - 其他情況。</p></li>
+</ul>
+<p>拖拽句柄(handle)是一個子組件內的矩形。當滑鼠進到拖拽句柄裡的非透明像素上方時，就允許發生拖拽或點擊。
+若 <a class="reference internal" href="style_properties.html#style-property-focus_mask"><code class="xref std std-propref docutils literal notranslate"><span class="pre">focus_mask</span></code></a> 為True，可響應滑鼠事件的像素不能是透明的。</p>
+<p>一個新創建的可拖拽組件會被添加到預設的DragGroup中。一個可拖拽組件只能在一個DragGroup裡。一旦被添加到另一個組中，就會自動被上一個組移除。</p>
+<p>當某個Drag對象首次渲染時，如果從其所在的DragGroup中無法獲得坐標，就使用標準布局算法計算出它的左上角坐標。
+一旦計算出其坐標，就將其儲存在Drag對象中，並忽略布局特性。</p>
+<dl>
+<dt><cite>d</cite></dt><dd><p>若存在，這就是Drag對象的子組件。如果不是None，Drag對象就使用子組件的樣式。</p>
+</dd>
+<dt><cite>drag_name</cite></dt><dd><p>若非None，表示可拖拽組件的名稱。也可以用作可拖拽對象的名稱特性(property)。如果有或曾經有一個可拖拽組件，名稱相同，也在DragGroup當中，它將取代原來的可拖拽對象的起始位置。</p>
+</dd>
+<dt><cite>draggable</cite></dt><dd><p>若為True，Drag對象可以使用滑鼠拖拽。</p>
+</dd>
+<dt><cite>droppable</cite></dt><dd><p>若為True，其他Drag對象可以放在該Drag對象上。</p>
+</dd>
+<dt><cite>drag_raise</cite></dt><dd><p>若為True，該Drag對象被拖拽是會升到最高層。如果其與其他Drag對象連在一起，相連的Drag對象都會升到最高層。</p>
+</dd>
+<dt><cite>activated</cite></dt><dd><p>當滑鼠在某個拖放組件上面並按下左鍵時，被調用的一個回調函數。調用時帶一個入參，為一個奏效的拖放組件列表。該回調函數的返回值會被忽略。</p>
+</dd>
+<dt><cite>dragging</cite></dt><dd><p>一個回調函數(或回調函數列表)，當Drag對象正在被拖拽時調用。
+有一個入參，即正在被拖拽的Drag對象列表。
+若回調函數返回非None的值，該值會作為此次交互結果並返回。</p>
+</dd>
+<dt><cite>dragged</cite></dt><dd><p>一個回調函數(或回調函數列表)，當Drag對象被拖拽時被調用。調用時使用兩個入參。第一個參數是被拖拽的Drag對象列表。第二個參數是某個可以掉落其上的Drag對象，或者None表示不會落下。如果回調函數返回一個非None，這個值也會作為此次交互行為的返回結果。</p>
+</dd>
+<dt><cite>dropped</cite></dt><dd><p>一個回調函數(或回調函數列表)，當Drag對象落下時被調用。調用時使用兩個入參。第一個參數表示掉落在哪個Drag對象上。第二個參數是一個被拖拽的Drag對象列表。如果回調函數返回一個非None，這個值也會作為此次交互行為的返回結果。</p>
+<p>當dragged和dropped回調函數被同一個事件消息觸發，那麼僅在dragged回調函數返回None的情況dropped回調函數才會被調用。</p>
+</dd>
+<dt><cite>clicked</cite></dt><dd><p>不使用入參的回調函數，當Drag對象僅僅被點擊而沒有移動的情況下調用。droppalbe也可以得到焦點並被點擊。如果回調函數返回一個非None，這個值也會作為此次交互行為的返回結果。</p>
+</dd>
+<dt><cite>alternate</cite></dt><dd><p>在電腦上點擊滑鼠右鍵，或行動裝置上長按螢幕，將會讓Drag對象運行該參數設置的行為。
+移動平台需要先增加一個 <a class="reference internal" href="config.html#var-config.longpress_duration"><code class="xref std std-var docutils literal notranslate"><span class="pre">config.longpress_duration</span></code></a> 。</p>
+</dd>
+<dt><cite>drag_handle</cite></dt><dd><p>一個(x, y, width, height)形式的元組，給定了子組件拖拽句柄的坐標資訊。在這個元組中，整數被看作像質數的值，浮點數被看作子組件尺寸的比例分數。</p>
+</dd>
+<dt><cite>drag_joined</cite></dt><dd><p>使用當前Drag對象作為入參的回調函數。一般返回一個[ (drag, x, y) ]格式的元組列表，表示可拖拽組件連在一起組層一個單元。 <em>x</em> 和 <em>y</em> 是各個拖拽組件之間的偏移量，與Drag左上角的坐標無關。</p>
+</dd>
+<dt><cite>drag_offscreen</cite></dt><dd><p>若為True，draggable可以移出螢幕。這樣設置有潛在風險，使用drag_joined或可以改變尺寸的Drag對象，一旦被拖離出螢幕，就沒有辦法把它們弄回來了。</p>
+</dd>
+<dt><cite>drag_offscreen</cite></dt><dd><p>該參數決定哪些情況下可以將組件拖到界面之外。允許組件拖到界面之外有潛在風險，使用drag_joined或可以改變尺寸的Drag對象，一旦被拖離出螢幕，就沒有辦法把它們弄回來了。</p>
+<p>該參數應是下列值之一：</p>
+<dl>
+<dt>False</dt><dd><p>不允許組件拖出界面範圍。(預設值)</p>
+</dd>
+<dt>True</dt><dd><p>允許組件從任意方向拖出界面範圍</p>
+</dd>
+<dt>“horizontal”</dt><dd><p>只允許組件在水平方向拖出界面範圍。</p>
+</dd>
+<dt>“vertical”</dt><dd><p>只允許組件在垂直方向拖出界面範圍。</p>
+</dd>
+<dt>(width, height)</dt><dd><p>此處指定的寬度和高度必須是整數。拖拽組件可以離開界面的範圍有限制，需要至少使自身的一部分依然處於界面內，這部分的大小至少是(width, height)。如果該參數的值設置為(100, 100)，就能確保某個可視組件至少有一塊100×100像素的區域顯示在界面之內。將該參數設置為可視組件自身的寬度與高度時，等效於不允許將組件拖到界面之外。</p>
+</dd>
+<dt>(min_x, max_x, min_y, max_y)</dt><dd><p>該參數的內部元素都必須是整數。min_x表示離開左側邊界的值，max_x便是離開離開右側邊界的值。min_y和max_y對應上方邊界和下方邊界。設置後，拖拽組件的任何一條邊都無法超出該參數的值。將該參數設置為(0, 0, 0, 0)，等效於不允許將組件拖到界面之外。</p>
+<p>舉個例子，該參數的值為(-100, 200, 0, 0)，組件可以在距離左側邊界100像素與距離右側邊界200像素的範圍內拖動，但不能在垂直方向超出界面頂部或底部。</p>
+<p>該參數可用於拖拽組件在界面的一個包圍框。設置為(200, -200, 200, -200)表示拖拽組件可以最多在界面外各方向200像素的位置。</p>
+<p>設計拖拽組件時，設置額外的“邊框”可以將這項參數可視化，保證拖拽始終在界面範圍內。
+該參數還可以是一個可調用對象。該對象必須接受2個入參，x和y的坐標值，並返回新的xy坐標，x和y是相對於拖拽組件左上角的相對坐標。拖拽行為發生時，該對象會被頻繁調用。例如，下面的函數會將組件的坐標y值設置為300像素的整數倍：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">drag_snap</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+
+    <span class="k">if</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">300</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">elif</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">600</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mi">300</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="mi">600</span>
+
+    <span class="k">return</span> <span class="mi">200</span><span class="p">,</span> <span class="n">y</span>
+</pre></div>
+</div>
+</dd>
+</dl>
+</dd>
+<dt><cite>mouse_drop</cite></dt><dd><p>若為True，Drag對象會掉落在游標下第一層的可承接掉落組件。若為False，也是預設值，Drag對象掉落優先選能完全覆蓋Drag對象的可承接掉落組件。</p>
+</dd>
+<dt><cite>drop_allowable</cite></dt><dd><p>一個回調函數，調用後判斷當前Drag對象此次是否可以落下。
+調用時需要兩個參數。第一個參數是用於判斷此次下落合理性的Drag對象。第二個參數是正在發生拖拽的Drag對象列表。</p>
+</dd>
+<dt><cite>snapped</cite></dt><dd><p>一個回調函數或回調函數列表，當拖拽行為完成一個snap動畫時調用。該函數或列表中的函數會被傳入4個參數。第1個參數是將要應用snap動畫的拖拽對象。第2個和第3個參數是目標坐標的x和y。第4個參數是布林值，True表示snap動畫完成而False表示snap動畫被中斷(例如動畫過程中組件被選中並抓取)。下面的函數會在snap動畫被中斷時，依然將拖拽組件的start_x和start_y設置為目標坐標。</p>
+<blockquote>
+<div><div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">snapped_callback</span><span class="p">(</span><span class="k">drag</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">completed</span><span class="p">):</span>
+    <span class="k">if</span> <span class="k">not</span> <span class="n">completed</span><span class="p">:</span>
+        <span class="k">drag</span><span class="o">.</span><span class="n">start_x</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="k">drag</span><span class="o">.</span><span class="n">start_y</span> <span class="o">=</span> <span class="n">y</span>
+</pre></div>
+</div>
+</div></blockquote>
+</dd>
+</dl>
+<p>除了 <em>d</em> ，所有的參數都在Drag對象的欄位(field)中。除此之外，在Drag對象被渲染後，下列欄位裡的值也變成可用狀態：</p>
+<dl class="simple">
+<dt><cite>x, y</cite></dt><dd><p>Drag對象相對於自身父組件的坐標，單位為像素。</p>
+</dd>
+<dt><cite>start_x, start_y</cite></dt><dd><p>Drag對象相對於自身父組件的起始坐標，單位為像素。</p>
+</dd>
+<dt><cite>grab_x</cite>, <cite>grab_y</cite></dt><dd><p>發生抓取時，Drag對象相對於自身父組件的起始坐標，單位為像素。</p>
+</dd>
+<dt><cite>last_drop</cite></dt><dd><p>當前Drag對象釋放時，允許其掉落的其他所有Drag對象列表中位置最靠後的的一個。如果不存在允許其掉落的其他Drag對象，該參數為None。</p>
+</dd>
+<dt><cite>snapping</cite></dt><dd><p>當Drag對象處於snap動畫中時，該參數為True。</p>
+</dd>
+<dt><cite>w, h</cite></dt><dd><p>Drag對象子組件的寬度和高度，單位為像素。</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="Drag.bottom">
+<span class="sig-name descname"><span class="pre">bottom</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Drag.bottom" title="Link to this definition"></a></dt>
+<dd><p>降低該可視組件的高度，降到其所在drag_group的底層。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Drag.set_child">
+<span class="sig-name descname"><span class="pre">set_child</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">d</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Drag.set_child" title="Link to this definition"></a></dt>
+<dd><p>將該Drag對象的子組件設為d。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Drag.snap">
+<span class="sig-name descname"><span class="pre">snap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Drag.snap" title="Link to this definition"></a></dt>
+<dd><p>修改Drag對象的坐標。如果Drag對象沒有顯示，坐標的改變瞬時完成。否則，坐標的改變會耗時 <em>dalay</em> 秒，生成線性移動的動畫。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Drag.top">
+<span class="sig-name descname"><span class="pre">top</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Drag.top" title="Link to this definition"></a></dt>
+<dd><p>升高該可視組件的高度，升到其所在drag_group的頂層。</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="DragGroup">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DragGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">children</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">properties</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DragGroup" title="Link to this definition"></a></dt>
+<dd><p>表示一個Drag對象組。某個Drag對象受限於整個DragGroup。掉落只在同一個組內的Drag對象間發生。組內的Drag對象可以會被抬升高度。</p>
+<p>DragGroup的布局類似 <a class="reference internal" href="displayables.html#Fixed" title="Fixed"><code class="xref py py-func docutils literal notranslate"><span class="pre">Fixed()</span></code></a> 。</p>
+<p>DragGroup構造函數的所有固定位置參數都是需要添加到DragGroup的Drag對象。</p>
+<dl class="simple">
+<dt><cite>min_overlap</cite></dt><dd><p>一個整數，表示掉落時需要覆蓋至少幾個像素才算有效。</p>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="DragGroup.add">
+<span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DragGroup.add" title="Link to this definition"></a></dt>
+<dd><p>將 <cite>child</cite> 添加到當前DragGroup對象，child必須是Drag對象。新添加的child會處於當前DragGroup頂層，蓋在其他子組件上面。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DragGroup.get_child_by_name">
+<span class="sig-name descname"><span class="pre">get_child_by_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DragGroup.get_child_by_name" title="Link to this definition"></a></dt>
+<dd><p>返回該DragGroup中名為 <cite>name</cite> 的第一個子組件。</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="DragGroup.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">child</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#DragGroup.remove" title="Link to this definition"></a></dt>
+<dd><p>移除該DragGroup中的子組件 <cite>child</cite>。</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="drag-drop-examples">
+<span id="id4"></span><h2>樣例<a class="headerlink" href="#drag-drop-examples" title="Link to this heading"></a></h2>
+<p>這個樣例中，在say界面允許用戶拖拽窗口並選擇放在界面的任意位置。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">say</span><span class="p">(</span><span class="n">who</span><span class="p">,</span> <span class="n">what</span><span class="p">):</span>
+
+    <span class="k">drag</span><span class="p">:</span>
+        <span class="na">drag_name</span> <span class="s2">"say"</span>
+        <span class="na">yalign</span> <span class="mf">1.0</span>
+        <span class="na">drag_handle</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+
+        <span class="na">xalign</span> <span class="mf">0.5</span>
+
+        <span class="k">window</span> <span class="na">id</span> <span class="s2">"window"</span><span class="p">:</span>
+            <span class="c1"># 確保窗口尺寸小於整個界面。</span>
+            <span class="na">xmaximum</span> <span class="mi">600</span>
+
+            <span class="k">has</span> <span class="k">vbox</span>
+
+            <span class="k">if</span> <span class="n">who</span><span class="p">:</span>
+                <span class="k">text</span> <span class="n">who</span> <span class="na">id</span> <span class="s2">"who"</span>
+
+            <span class="k">text</span> <span class="n">what</span> <span class="na">id</span> <span class="s2">"what"</span>
+</pre></div>
+</div>
+<p>這是一個稍微複雜的樣例，展示了如何拖拽功能如何用在遊戲流程中，還有如何使用拖拽功能將一個角色移動到某個位置：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">init</span> <span class="k">python</span><span class="p">:</span>
+
+    <span class="k">def</span> <span class="nf">detective_dragged</span><span class="p">(</span><span class="n">drags</span><span class="p">,</span> <span class="n">drop</span><span class="p">):</span>
+
+        <span class="k">if</span> <span class="k">not</span> <span class="n">drop</span><span class="p">:</span>
+            <span class="k">return</span>
+
+        <span class="n">store</span><span class="o">.</span><span class="n">detective</span> <span class="o">=</span> <span class="n">drags</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="na">drag_name</span>
+        <span class="n">store</span><span class="o">.</span><span class="n">city</span> <span class="o">=</span> <span class="n">drop</span><span class="o">.</span><span class="na">drag_name</span>
+
+        <span class="k">return</span> <span class="kc">True</span>
+
+<span class="k">screen</span> <span class="n">send_detective_screen</span><span class="p">:</span>
+
+    <span class="c1"># 作為背景的地圖。</span>
+    <span class="k">add</span> <span class="s2">"europe.jpg"</span>
+
+    <span class="c1"># DragGroup確保每個偵探可以拖拽到每個城市。</span>
+    <span class="k">draggroup</span><span class="p">:</span>
+
+        <span class="c1"># 偵探們</span>
+        <span class="k">drag</span><span class="p">:</span>
+            <span class="na">drag_name</span> <span class="s2">"Ivy"</span>
+            <span class="na">child</span> <span class="s2">"ivy.png"</span>
+            <span class="na">droppable</span> <span class="kc">False</span>
+            <span class="na">dragged</span> <span class="n">detective_dragged</span>
+            <span class="na">xpos</span> <span class="mi">100</span> <span class="na">ypos</span> <span class="mi">100</span>
+            <span class="k">add</span> <span class="s2">"ivy.png"</span>
+        <span class="k">drag</span><span class="p">:</span>
+            <span class="na">drag_name</span> <span class="s2">"Zack"</span>
+            <span class="na">child</span> <span class="s2">"zack.png"</span>
+            <span class="na">droppable</span> <span class="kc">False</span>
+            <span class="na">dragged</span> <span class="n">detective_dragged</span>
+            <span class="na">xpos</span> <span class="mi">150</span> <span class="na">ypos</span> <span class="mi">100</span>
+            <span class="k">add</span> <span class="s2">"zack.png"</span>
+
+        <span class="c1"># 可選的城市。</span>
+        <span class="k">drag</span><span class="p">:</span>
+            <span class="na">drag_name</span> <span class="s2">"London"</span>
+            <span class="na">child</span> <span class="s2">"london.png"</span>
+            <span class="na">draggable</span> <span class="kc">False</span>
+            <span class="na">xpos</span> <span class="mi">450</span> <span class="na">ypos</span> <span class="mi">140</span>
+            <span class="k">add</span> <span class="s2">"london.png"</span>
+        <span class="k">drag</span><span class="p">:</span>
+            <span class="na">drag_name</span> <span class="s2">"Paris"</span>
+            <span class="na">draggable</span> <span class="kc">False</span>
+            <span class="na">child</span> <span class="s2">"paris.png"</span>
+            <span class="na">xpos</span> <span class="mi">500</span> <span class="na">ypos</span> <span class="mi">280</span>
+            <span class="k">add</span> <span class="s2">"paris.png"</span>
+
+<span class="k">label</span> <span class="n">send_detective</span><span class="p">:</span>
+    <span class="s2">"我們需要調查！應該派誰去哪裡？"</span>
+
+    <span class="k">call</span> <span class="k">screen</span> <span class="n">send_detective_screen</span>
+
+    <span class="s2">"好的，我們派 [detective] 去 [city]。"</span>
+</pre></div>
+</div>
+<p>更複雜的系統需要使用更重要的程式技巧才能搞定。 <a class="reference external" href="http://www.renpy.org/wiki/renpy/Frameworks#Cardgame">Ren’Py cardgame framework</a>
+是一個在複雜系統如何使用拖放功能和製作卡牌遊戲兩方面都很有用的例子。</p>
+<p id="as-example">使用 <code class="docutils literal notranslate"><span class="pre">as</span></code> 分句可以將一個拖拽組件綁定到變數，這樣就可以直接調用組件的各類方法。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">screen</span> <span class="n">snap</span><span class="p">():</span>
+
+    <span class="k">drag</span><span class="p">:</span>
+        <span class="k">as</span> <span class="n">carmen</span>
+        <span class="na">draggable</span> <span class="kc">True</span>
+        <span class="na">xpos</span> <span class="mi">100</span> <span class="na">ypos</span> <span class="mi">100</span>
+        <span class="k">frame</span><span class="p">:</span>
+            <span class="k">style</span> <span class="s2">"empty"</span>
+            <span class="na">background</span> <span class="s2">"carmen.png"</span>
+            <span class="na">xysize</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+
+            <span class="k">vbox</span><span class="p">:</span>
+                <span class="k">textbutton</span> <span class="s2">"London"</span> <span class="na">action</span> <span class="n">Function</span><span class="p">(</span><span class="n">carmen</span><span class="o">.</span><span class="n">snap</span><span class="p">,</span> <span class="mi">450</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+                <span class="k">textbutton</span> <span class="s2">"Paris"</span> <span class="na">action</span> <span class="n">Function</span><span class="p">(</span><span class="n">carmen</span><span class="o">.</span><span class="n">snap</span><span class="p">,</span> <span class="mi">500</span><span class="p">,</span> <span class="mi">280</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="rooms.html" class="btn btn-neutral float-left" title="畫廊、音樂空間和場景重播" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="sprites.html" class="btn btn-neutral float-right" title="精靈(sprite)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

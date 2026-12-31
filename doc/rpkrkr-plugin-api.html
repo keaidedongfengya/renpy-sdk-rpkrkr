@@ -1,0 +1,423 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rpkrkr Plugin API Reference &mdash; rpkrkr</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=0ad1d602" />
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24" />
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7" />
+
+  
+    <link rel="canonical" href="rpkrkr-plugin-api.html" />
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=d0705b81"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+
+<a href="https://www.renpy.org/" style="margin-bottom: 0">Ren'Py Visual Novel Engine
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;" />
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 0px">8.6.2 Documentation</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr Plugin Development</span></p>
+<ul class="current"><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr Plugin Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr Plugin Development Guide</a></li>
+<li class="toctree-l1 current"><a class="reference internal current" href="rpkrkr-plugin-api.html" aria-current="page">rpkrkr Plugin API Reference</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI Customization Guide</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">The Ren'Py Language</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">Language Basics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">Labels &amp; Control Flow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">Dialogue and Narration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">Displaying Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">In-Game Menus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">Conditional Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">Audio</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">Audio Filters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">Movie</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">Voice</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Text, Displayables, Transforms, and Transitions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">Translation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">Displayables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">Transforms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">Transform Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">Transitions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">Layered Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D Stage</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Customizing Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">Styles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">Style Properties</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">Screens and Screen Language</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">Screen Actions, Values, and Functions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">Special Screen Names</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">Screen Language Optimization</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">Configuration Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">Preference Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">Store Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">Custom Mouse Cursors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">Text Shaders</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tools</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">Launcher</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">Developer Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">Interactive Director</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">Automated Testing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Other Functionality</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL-Mode Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">Speech Bubbles</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">Text Input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">Side Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">Image Gallery, Music Room, and Replay Actions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">Drag and Drop</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">Sprites</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">Customizing the Keymap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">Achievements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">Dialogue History</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">Multiple Character Dialogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">Splashscreen and Presplash</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Lifecycle of a Running Ren'Py Game</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python and Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">Statement Equivalents</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">Saving, Loading, and Rollback</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">Persistent Data</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">Advanced GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">Screens and Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">Creator-Defined Displayables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">Creator-Defined Statements</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">Custom Text Tags</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">Character Callbacks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">File Access</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color Class</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">Model-Based Rendering</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">Other Functions and Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py Files - Ren'Py in Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pygame.html">pygame</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pygame_events.html">pygame Events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">HTTPS/HTTP Fetch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">Screenshots</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">User Age</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Building, Updating, and Other Platforms</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">Building Distributions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">Android</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chromebook</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">Raspberry Pi</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">In-App Purchasing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP Updater</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">Downloader for Large Games on Mobile</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">Gestures</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">End-User Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">Security</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">Dealing with Problems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">Environment Variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">Self-Voicing</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Library and Tool Developer Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">Template Projects</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">Command Line Interface</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Engine Developer Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">Text Editor Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">Skins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Translating Ren'Py</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Changes, License, and Credits</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">Changelog (Ren'Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">Changelog (Ren'Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">Incompatible Changes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">License</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren'Py Development Sponsors</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="Documentation language"><span lang="en" aria-current="true">English</span> <a lang="zh-CN" href="zh-CN/rpkrkr-plugin-api.html">简体中文</a> <a lang="zh-TW" href="zh-TW/rpkrkr-plugin-api.html">繁體中文</a> <a lang="ja" href="ja/rpkrkr-plugin-api.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">rpkrkr Plugin API Reference</li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+<section id="rpkrkr-plugin-api">
+<h1>rpkrkr Plugin API Reference</h1>
+<ul class="simple"><li><a href="#registration">Registration and linking</a></li><li><a href="#script">TJS exports, interception, and KAG</a></li><li><a href="#tjs">TJS values and objects</a></li><li><a href="#lifecycle">Lifecycle, scheduling, and cache</a></li><li><a href="#storage">Storage and custom media</a></li><li><a href="#graphics">Layers, images, and fonts</a></li><li><a href="#pixels">RGBA buffer operations</a></li><li><a href="#media">Transitions, audio, and video</a></li><li><a href="#platform">Platform and window capabilities</a></li></ul>
+<p>This SDK provides <code>PLUGIN_API_VERSION = 3</code>. Import <code>PythonPlugin</code> and the version constant from <code>rpkrkr.plugins</code>. Check <code>context.api_version</code> when supporting older builds. Some hosts with API 3 predate <code>image_displayable()</code> or newer pixel helpers. Check for the specific member when supporting those hosts. See the <a href="rpkrkr-plugin-quickstart.html">quickstart</a> and <a href="rpkrkr-plugin-guide.html">development guide</a> for usage examples.</p>
+<section id="registration">
+<h2>Registration and linking</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>PythonPlugin(name, install, *, autoload=False, smart_cache=True)
+register_python_plugin(name, install, *, autoload=False, smart_cache=True)
+Plugins.link(name)
+Plugins.unlink(name)
+Plugins.getList()
+</pre></div></div>
+<p><code>install(context)</code> runs per link and can return a zero-argument uninstall function. <code>context.name</code> is the normalized filename. <code>context.link_name</code> is the exact string used to link. Repeating that exact string reuses a link, while different spellings or paths can create separate links and encounter registration conflicts. <code>link()</code> returns TJS <code>void</code>. <code>unlink()</code> returns whether unloading succeeded. Its uninstall function can veto unloading by returning <code>False</code>. An exception also leaves the link active. Unknown links cause TJS runtime errors. <code>getList()</code> returns the currently linked names in a TJS Array.</p>
+</section>
+<section id="script">
+<h2>TJS exports, interception, and KAG</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.export(name, value)
+context.function(name, callback)
+context.method(target, callback, *, static=False, without_result=None)
+context.property(target, getter, setter=None, *, static=False)
+context.constant(target, value)
+context.intercept(target, handler)
+context.kag_tag(name, handler)
+context.call(target, *args, this=None, result_required=True)
+</pre></div></div>
+<ul>
+<li>Export a TJS value, <code>NativeClass</code>, or <code>NativeObject</code> with <code>export()</code>. Functions, methods, getters, and setters receive <code>(this, args)</code>. The getter receives an empty argument list and the setter receives the value in <code>args[0]</code>. Omit the setter for read-only access. <code>without_result</code> can provide a separate path for method calls that discard the result.</li>
+<li>Use <code>"Class.member"</code> or <code>"Object.member"</code> for member registrations. <code>static=True</code> places a class method or property on the class. Properties target native classes. Constants are members on native classes or objects. Existing members and global names are checked for conflicts during linking.</li>
+<li>An interceptor receives <code>(next_call, this, args)</code> and may call <code>next_call(args)</code> with unchanged or substituted arguments. The most recently linked interceptor runs first. Link the provider first if the target comes from another plugin.</li>
+<li>A KAG handler receives <code>(kag, attrs)</code>. Its return value is passed through to the Conductor. <code>call()</code> accepts a TJS function, a global name, or a member name with <code>this</code> set.</li>
+</ul>
+</section>
+<section id="tjs">
+<h2>TJS values and objects</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.tjs.global_object
+context.tjs.get_global(name)
+context.tjs.get_member(obj, name, *, missing=None, ignore_property=False)
+context.tjs.set_member(obj, name, value, *, ignore_property=False)
+context.tjs.construct(cls, args, *, resolve_name=True)
+context.tjs.is_instance(obj, name)
+context.tjs.class_instance_names(obj)
+context.tjs.require_valid(obj)
+context.tjs.call_function(func, this, args, *, result_required=True)
+context.tjs.invoke(func, this, args)
+context.tjs.call_class_method(cls, name, this, args, *, resolve_name=True)
+context.tjs.set_class_property(cls, name, this, value, *, resolve_name=True)
+context.tjs.read_property_ref(value, context=None)
+context.tjs.write_property_ref(ref, value, context=None)
+context.tjs.on_invalidate(obj, handler)
+context.tjs.enable_missing_member_calls(obj)
+</pre></div></div>
+<p>From <code>rpkrkr.plugins.tjs</code>, import types such as <code>TjsObject</code>, <code>TjsArray</code>, <code>NativeClass</code>, <code>NativeFunction</code>, and <code>PropertyRef</code>, and errors <code>TjsRuntimeError</code> and <code>TjsParseError</code>. <code>None</code> is TJS <code>void</code>, <code>NULL</code> is TJS <code>null</code>, and <code>bytes</code> represents an octet. Use <code>to_bool()</code>, <code>to_int()</code>, <code>to_num()</code>, <code>to_str()</code>, and <code>strict_equal()</code> for TJS semantics. The module also exposes text and structure helpers such as <code>decode_tjs()</code>, <code>parse_text_structure()</code>, and <code>format_tjs_literal()</code>.</p>
+<p><code>ignore_property=True</code> accesses a property slot without invoking its accessor. <code>resolve_name=False</code> keeps a supplied TJS string from being treated as a global class name. Use <code>call_function()</code> for normal script dispatch, or <code>invoke()</code> to invoke an already resolved closure directly. The class-specific calls select the native class implementation. <code>on_invalidate()</code> associates a cleanup handler with the object, so it can run when TJS invalidates that object even if the link has ended.</p>
+</section>
+<section id="lifecycle">
+<h2>Lifecycle, scheduling, and cache</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.on(event, handler)
+context.defer(cleanup)
+context.callback(handler)
+context.schedule(delay_ms, handler)
+context.run_in_background(work)
+context.log(message)
+context.pure(name, compute, *, steps=None)
+cached(*args)
+cached.prepare(*args)
+cached.accepts_size(input_bytes, output_bytes)
+</pre></div></div>
+<ul>
+<li><code>on()</code> takes a zero-argument handler. <code>ready</code> runs after startup or immediately after a later successful link. <code>restore</code> and <code>rollback</code> run after the corresponding operation succeeds. <code>context.state</code> is a temporary dictionary per link and is cleared on unload.</li>
+<li><code>defer()</code> records zero-argument cleanup in reverse execution order for failed installation or successful unload. <code>callback()</code> wraps a callable so it stops executing after unload. <code>schedule()</code> takes a finite nonnegative delay in milliseconds and a zero-argument callback. It returns a cancel function. Unload discards pending scheduled callbacks.</li>
+<li><code>run_in_background()</code> returns <code>False</code> if the host cannot start a worker. Workers must post script calls and rendering work back to the game thread. Plugin-owned workers and resources still need explicit cleanup.</li>
+<li><code>pure()</code> wraps a deterministic computation. Its arguments and result can be <code>None</code>, booleans, integers, floats, strings, bytes, or tuples of these values. Pass all inputs explicitly. <code>prepare()</code> schedules idle work. For Web, <code>steps(*args)</code> must yield between bounded steps and return the same result as <code>compute(*args)</code>. Cache limits may cause normal computation. <code>smart_cache=False</code> disables caching for the declared plugin.</li>
+</ul>
+</section>
+<section id="storage">
+<h2>Storage and custom media</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.storage.storage_exists(name)
+context.storage.storage_open(name)
+context.storage.storage_output(name)
+context.storage.storage_update(name, offset)
+context.storage.storage_directory(name)
+context.storage_media(scheme, media)
+context.zip_domain_mounted(domain)
+context.mount_zip(domain, archive, entries)
+context.unmount_zip(domain, archive)
+</pre></div></div>
+<p>Read a binary stream with <code>with context.storage.storage_open(name) as stream</code>. Use the corresponding <code>storage_output()</code> or <code>storage_update()</code> context manager for seekable writes. The game backend commits on normal exit. Updates start at a byte offset and preserve bytes outside the written range.</p>
+<p>A custom scheme uses lowercase ASCII letters and cannot be <code>file</code> or <code>zip</code>. The media object must provide <code>exists(name)</code>, <code>open(name)</code>, <code>output(name)</code>, <code>update(name, offset)</code>, and <code>directory(name)</code>. Each receives the complete storage name. <code>open()</code> returns a fresh binary stream at its start. The two writers return context managers. <code>directory()</code> returns immediate children with <code>/</code> on subdirectories. Open or list operations on missing paths raise <code>FileNotFoundError</code>.</p>
+<p>ZIP mounting takes an open archive and a normalized entry table. Duplicate domains return <code>False</code>. Unmounting removes only a matching archive, and the plugin remains responsible for closing it.</p>
+</section>
+<section id="graphics">
+<h2>Layers, images, and fonts</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.layer_snapshot(layer)
+context.layer_edit(layer, transform)
+context.layer_has_image(layer)
+context.layer_pixels(layer)
+context.layer_clip(layer)
+context.layer_mark_modified(layer, pixels=None)
+context.layer_commit_pixels(layer, pixels, *, clear_pending=False)
+context.layer_publish_pixels(layer, pixels)
+context.layer_assign_frame(layer, pixels)
+context.resolve_bitmap(name)
+context.read_bitmap(path)
+context.image_displayable(name)
+context.clear_graphic_cache()
+context.font_asset(name)
+context.register_font_faces(faces)
+context.list_fonts()
+context.font_ascent(face, size, bold=False, italic=False, *, face_is_file_name=False)
+context.measure_text_width(face, size, text, *, bold=False, italic=False, face_is_file_name=False)
+context.font_mask(face, size, text, style, antialias, *, face_is_file_name=False)
+</pre></div></div>
+<p><code>layer_snapshot()</code> returns an immutable <code>LayerImage(width, height, rgba)</code> for a live layer's main image. It contains tightly packed RGBA rows from top to bottom. <code>layer_edit()</code> passes that snapshot to <code>transform(image)</code>, which returns <code>bytes</code> of unchanged length. The host rejects concurrent changes to the layer during the transform and publishes changed pixels once.</p>
+<p>For direct edits, take the buffer with <code>layer_pixels()</code> and write through its <code>writable_data()</code> to preserve copy-on-write. <code>layer_clip()</code> returns <code>(x, y, width, height)</code> or <code>None</code>. Use <code>layer_mark_modified()</code> for deferred edits to be submitted by <code>Layer.update()</code>, <code>layer_commit_pixels()</code> for immediate native submission, or <code>layer_publish_pixels()</code> for immediate rendering without script update. <code>layer_assign_frame()</code> sets the layer's main image to a decoded frame.</p>
+<p>Use <code>resolve_bitmap()</code> to resolve an image name and <code>read_bitmap()</code> to decode a resolved path. <code>image_displayable()</code> returns a lazy Ren’Py displayable or <code>None</code>. Font aliases passed to <code>register_font_faces()</code> are withdrawn on unload. Use the font helpers to resolve font files, measure text, or obtain glyph masks through the renderer.</p>
+</section>
+<section id="pixels">
+<h2>RGBA buffer operations</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.pixels.workspace(*, max_bytes=16777216)
+context.pixels.filter_chain(target, width, height)
+context.pixels.fill_into(target, width, height, color, *, rect=None, blend="copy", clip=None)
+context.pixels.blit_into(target, width, height, source, source_width, source_height, source_rect, target_rect, *, blend="copy", opacity=255, interpolation="nearest", clip=None)
+context.pixels.affine_image_into(target, width, height, source, source_width, source_height, source_rect, matrix, *, interpolation="bilinear", clip=None)
+context.pixels.photoshop_blend_into(target, source, width, height, mode, *, opacity=255)
+context.pixels.additive_alpha_over_into(target, source, width, height, *, opacity=255)
+context.pixels.apply_mask_into(target, width, height, mask, mask_width, mask_height, mask_rect=None, position=(0, 0), *, channel=None, mode="multiply", additive=False, clip=None)
+context.pixels.box_blur_into(target, width, height, radius_x, radius_y, *, alpha_weighted=True, clip=None)
+context.pixels.convert_alpha_into(target, width, height, *, additive)
+context.pixels.straight_rgba_for_blit(source, width, height)
+context.pixels.flip_into(target, width, height, *, horizontal, rect=None)
+context.pixels.copy_nine_patch_into(target, width, height, source, source_width, source_height)
+context.pixels.color_key_into(target, width, height, rgb)
+context.pixels.diff_rgba(source, reference, width, height, *, bounds=False)
+context.pixels.paint_rgba_diff_into(target, reference, width, height, *, same=None, changed=None)
+context.pixels.grayscale_into(target, width, height, *, clip=None)
+context.pixels.gamma_into(target, width, height, channels, *, additive=False, clip=None)
+context.pixels.lightness_rgb_into(target, width, height, palette, *, weight=256, clip=None)
+</pre></div></div>
+<p>Use a <code>bytearray</code> target and a <code>bytes</code> or <code>bytearray</code> source. Each buffer must have exactly <code>width * height * 4</code> bytes with positive dimensions, up to 16,777,216 pixels per image. Rectangles are <code>(x, y, width, height)</code>. Source rectangles must lie within the source. The target rectangle and clip are intersected with the target image. When source and target share a buffer, sampling uses the original source bytes. The host chooses the available native, Wasm, or Python implementation.</p>
+<ul>
+<li><code>blit_into()</code> copies or blends straight RGBA. Its interpolation choices are <code>nearest</code>, <code>bilinear</code>, <code>bicubic</code>, <code>lanczos3</code>, and <code>area</code> for no enlargement. The affine matrix is <code>(a, b, c, d, tx, ty)</code> and maps a source-local pixel center <code>(u, v)</code> to <code>(a*u + c*v + tx, b*u + d*v + ty)</code>.</li>
+<li><code>convert_alpha_into()</code> converts RGB between straight and additive alpha. <code>diff_rgba()</code> returns a count, or the smallest bounds with <code>bounds=True</code> and <code>None</code> for no difference. It ignores RGB when both pixels have zero alpha. <code>paint_rgba_diff_into()</code> returns the difference count before recoloring. <code>copy_nine_patch_into()</code> returns the content margins or <code>None</code> when the source is unsuitable.</li>
+<li><code>workspace()</code> retains scratch buffers for sequential work on the creating thread. <code>filter_chain()</code> accumulates grayscale, gamma, and box-blur steps and applies them on successful exit. Buffer operations alone do not publish layer changes.</li>
+</ul>
+</section>
+<section id="media">
+<h2>Transitions, audio, and video</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.transition(name, prepare)
+context.audio_decoder(extension, decode)
+context.video_format(extension, open_overlay)
+context.scoped_pcm_buffer(destination)
+context.resolve_movie(name, *, missing_message=None)
+context.movie_format(path)
+context.play_layer_movie(layer, path, loop, on_frame, on_stop)
+context.stop_layer_movie(layer)
+context.is_layer_movie_playing(layer)
+context.video_viewport(owner)
+</pre></div></div>
+<ul>
+<li><code>prepare(destination, source, option)</code> returns a transition object with <code>duration</code> in seconds and <code>displayable(old, new, origin)</code>. <code>option(name)</code> returns the TJS option or <code>None</code>. The displayable method receives Ren’Py snapshots and the target's canvas position and returns a renderable displayable. The host submits the layers and delivers completion. An in-progress transition may retain its effect object after unlinking.</li>
+<li>Decoder and player extensions begin with a dot and are compared case-insensitively. <code>decode(stream)</code> returns <code>rpkrkr.tjs.wave_pcm.WavePCM(rate, channels, samples)</code> or <code>None</code> to try the host decoder. Samples are interleaved signed 16-bit <code>array("h")</code>. The host owns the stream. A scoped PCM handle is valid only within its context manager.</li>
+<li><code>open_overlay(storage, owner, notify)</code> can return <code>None</code> for host playback or a player implementing <code>set_status(status)</code>, <code>play()</code>, <code>stop()</code>, and <code>close()</code>. Deliver state changes with <code>notify(owner, "onStatusChanged", [status])</code> on the game thread, including <code>"stop"</code> on natural completion. Clean up any player the plugin creates. The layer-movie helpers reuse the host's video channel and deliver their callbacks on the game thread.</li>
+</ul>
+</section>
+<section id="platform">
+<h2>Platform and window capabilities</h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre>context.storage.get_os_name()
+context.storage.supports_desktop_host()
+context.storage.supports_windows_host()
+context.storage.host_storage_unavailable(name)
+context.registry_reader(handler)
+context.window_message_receiver(callback)
+context.main_window()
+context.windows()
+context.detach_window_message_receiver(window, token)
+context.dispatch_window_message_receiver(token, message, wparam, lparam, userdata)
+</pre></div></div>
+<p>Use the storage capability checks to gate desktop operations. <code>host_storage_unavailable(name)</code> checks whether the specified host path is unavailable on the current backend. <code>registry_reader()</code> installs <code>handler(path, next_read)</code> over <code>System.readRegValue()</code>. Use <code>next_read()</code> on unhandled paths. The host's default registry support is Windows only and returns TJS <code>void</code> for unavailable values.</p>
+<p>On Windows, <code>window_message_receiver()</code> returns a token for <code>Window.registerMessageReceiver(0, token, userdata)</code>. The callback takes <code>(message, wparam, lparam, userdata)</code> and returns an integer to consume the message or <code>None</code> to pass it to the host. Use mode <code>1</code> to unregister. <code>main_window()</code> can return <code>None</code>. <code>windows()</code> returns a tuple snapshot.</p>
+</section>
+
+<p><a href="rpkrkr-plugin-quickstart.html">rpkrkr Plugin Quickstart</a> · <a href="rpkrkr-plugin-guide.html">rpkrkr Plugin Development Guide</a></p>
+</section>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>

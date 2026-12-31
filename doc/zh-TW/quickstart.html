@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-TW" data-content_root="./">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>快速入門 — Ren'Py 中文文件</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1">
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e">
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=40c59d4b">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/general.css?v=c0a7eb24">
+      <link rel="stylesheet" type="text/css" href="_static/dark_mode_css/dark.css?v=70edf1c7">
+
+  
+    <link rel="canonical" href="https://www.renpy.cn/forum.php/quickstart.html">
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=214b1c61"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/dark_mode_js/default_light.js?v=c2e647ce"></script>
+      <script src="_static/dark_mode_js/theme_switcher.js?v=358d3910"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html">
+    <link rel="search" title="Search" href="search.html">
+    <link rel="next" title="GUI(圖形用戶介面)訂製化指導" href="gui.html">
+    <link rel="prev" title="歡迎來到Ren’Py的參考文件" href="index.html"> 
+  <link id="rpkrkr-doc-language-css" rel="stylesheet" href="../_static/rpkrkr-doc-languages.css">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search">
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="搜尋文件" aria-label="Search docs">
+    <input type="hidden" name="check_keywords" value="yes">
+    <input type="hidden" name="area" value="default">
+  </form>
+</div>
+
+<a href="https://www.renpy.cn/" style="margin-bottom: 0">Ren'Py 中文空間
+<img src="_static/navbar-logo.png" alt="Logo" style="width: 93px; height: 100px; border-radius: 0; margin: 0 auto; padding: 0; margin-top: 5px; background-color: unset;">
+</a>
+
+<a href="index.html" id="rpkrkr-doc-home" style="margin-bottom: 5px">8.6.2 說明文件首頁</a>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+<!-- rpkrkr-plugin-nav -->
+<p class="caption" role="heading"><span class="caption-text">rpkrkr 外掛開發</span></p>
+<ul><li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-quickstart.html">rpkrkr 外掛快速入門</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-guide.html">rpkrkr 外掛開發指南</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rpkrkr-plugin-api.html">rpkrkr 外掛 API 參考</a></li></ul>
+<!-- /rpkrkr-plugin-nav -->
+              <p class="caption" role="heading"><span class="caption-text">起步</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">快速入門</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#ren-py-launcher">Ren’Py啟動器(launcher)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#a-simple-game">一個簡單遊戲</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#character">角色(character)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#image">圖像(image)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#transition">轉場(transition)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#position">位置(position)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#music-and-sound">音樂和音效</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pause">pause語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#ending-the-game">結束遊戲</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#menu-labeljump">menu，label和jump語句</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#defaultpythonifflag">使用default、Python和if語句實現flag(標識)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#files-in-template">項目模板中的文件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#releasing-your-game">發布你的遊戲</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#the-question">“The Question”的遊戲腳本</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#where-do-we-go-from-here">離開這裡之後我們可以去哪裡進一步學習？</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gui.html">GUI(圖形用戶介面)訂製化指導</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Ren'Py語言</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="language_basics.html">程式語言基礎</a></li>
+<li class="toctree-l1"><a class="reference internal" href="label.html">腳本標籤(label)和主控流程</a></li>
+<li class="toctree-l1"><a class="reference internal" href="dialogue.html">對話(dialogue)和旁白(narration)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying_images.html">顯示圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="menus.html">遊戲內菜單</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Python語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="conditional.html">條件語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio.html">音訊</a></li>
+<li class="toctree-l1"><a class="reference internal" href="audio_filters.html">音訊濾波器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="movie.html">影片</a></li>
+<li class="toctree-l1"><a class="reference internal" href="voice.html">語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">文本、可視組件、變換和轉場</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="text.html">文本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translation.html">多語言支持</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displayables.html">可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transforms.html">變換</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transform_properties.html">變換特性</a></li>
+<li class="toctree-l1"><a class="reference internal" href="transitions.html">轉場(transition)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrixcolor.html">Matrixcolor</a></li>
+<li class="toctree-l1"><a class="reference internal" href="layeredimage.html">層疊式圖像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3dstage.html">3D舞台</a></li>
+<li class="toctree-l1"><a class="reference internal" href="live2d.html">Live2D Cubism</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">訂製化Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="style.html">樣式(style)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="style_properties.html">樣式特性(property)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screens.html">界面和界面語言</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_actions.html">界面行為(action)、值(value)和函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_special.html">特殊界面名稱</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_optimization.html">界面語言最佳化</a></li>
+<li class="toctree-l1"><a class="reference internal" href="config.html">配置項變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="preferences.html">環境設定配置</a></li>
+<li class="toctree-l1"><a class="reference internal" href="store_variables.html">儲存區配置項</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html">訂製滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#hardware-mouse-cursor">硬體滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#displayable-mouse-cursor">可視組件滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mouse.html#using-mouse-cursors">使用滑鼠游標</a></li>
+<li class="toctree-l1"><a class="reference internal" href="textshaders.html">文本著色器</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">工具</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="launcher.html">啟動器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="developer_tools.html">開發者工具</a></li>
+<li class="toctree-l1"><a class="reference internal" href="director.html">互動式編導器(interactive director)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="testcases.html">自動化測試</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">其他功能</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="nvl_mode.html">NVL模式教學</a></li>
+<li class="toctree-l1"><a class="reference internal" href="bubble.html">氣泡式台詞</a></li>
+<li class="toctree-l1"><a class="reference internal" href="input.html">文本輸入</a></li>
+<li class="toctree-l1"><a class="reference internal" href="side_image.html">頭像</a></li>
+<li class="toctree-l1"><a class="reference internal" href="rooms.html">畫廊、音樂空間和場景重播</a></li>
+<li class="toctree-l1"><a class="reference internal" href="drag_drop.html">拖放組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sprites.html">精靈(sprite)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="keymap.html">訂製按鍵映射</a></li>
+<li class="toctree-l1"><a class="reference internal" href="achievement.html">成就</a></li>
+<li class="toctree-l1"><a class="reference internal" href="history.html">對話歷史</a></li>
+<li class="toctree-l1"><a class="reference internal" href="multiple.html">多角色對話</a></li>
+<li class="toctree-l1"><a class="reference internal" href="splashscreen_presplash.html">啟動界面和載入等待</a></li>
+<li class="toctree-l1"><a class="reference internal" href="lifecycle.html">Ren’Py遊戲的生命週期(lifecycle)</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Python和Ren'Py</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="statement_equivalents.html">等效語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="save_load_rollback.html">存檔、讀檔和回滾</a></li>
+<li class="toctree-l1"><a class="reference internal" href="persistent.html">持久化數據</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gui_advanced.html">高級GUI</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screen_python.html">界面與Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cdd.html">創作者定義的可視組件</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cds.html">創作者定義的語句</a></li>
+<li class="toctree-l1"><a class="reference internal" href="custom_text_tags.html">訂製文本標籤</a></li>
+<li class="toctree-l1"><a class="reference internal" href="character_callbacks.html">角色回調函數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="file_python.html">文件讀寫</a></li>
+<li class="toctree-l1"><a class="reference internal" href="color_class.html">Color類</a></li>
+<li class="toctree-l1"><a class="reference internal" href="matrix.html">Matrix</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model.html">基於模型的渲染器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="other.html">其他函數和配置變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ren_py.html">_ren.py 文件——Python中的Ren’Py</a></li>
+<li class="toctree-l1"><a class="reference internal" href="fetch.html">fetch形式的HTTPS/HTTP請求</a></li>
+<li class="toctree-l1"><a class="reference internal" href="screenshot.html">截圖</a></li>
+<li class="toctree-l1"><a class="reference internal" href="clipboard.html">剪貼簿</a></li>
+<li class="toctree-l1"><a class="reference internal" href="age.html">用戶年齡</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">生成分發版、更新和其他平台</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="build.html">構建發行版</a></li>
+<li class="toctree-l1"><a class="reference internal" href="android.html">安卓(Android)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ios.html">iOS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="web.html">Web / HTML5</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chromeos.html">Chrome OS/Chrome瀏覽器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="raspi.html">樹莓派</a></li>
+<li class="toctree-l1"><a class="reference internal" href="iap.html">程序內購</a></li>
+<li class="toctree-l1"><a class="reference internal" href="updater.html">HTTPS/HTTP更新器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="downloader.html">手機端下載大容量遊戲</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gesture.html">手勢</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">終端用戶文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="security.html">安全問題</a></li>
+<li class="toctree-l1"><a class="reference internal" href="problems.html">處理故障</a></li>
+<li class="toctree-l1"><a class="reference internal" href="environment_variables.html">環境變數</a></li>
+<li class="toctree-l1"><a class="reference internal" href="self_voicing.html">自動語音</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">庫和開發工具文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="template_projects.html">項目模板</a></li>
+<li class="toctree-l1"><a class="reference internal" href="cli.html">命令行互動界面</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">引擎開發者文件</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="editor.html">集成文本編輯器</a></li>
+<li class="toctree-l1"><a class="reference internal" href="skins.html">皮膚</a></li>
+<li class="toctree-l1"><a class="reference internal" href="translating_renpy.html">Ren’Py多語言支持</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">變更、許可和製作人員</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="changelog.html">變更日誌(Ren’Py 7.x-)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="changelog6.html">變更日誌 (Ren’Py 6.11 - 6.99)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="incompatible.html">不相容的變更</a></li>
+<li class="toctree-l1"><a class="reference internal" href="license.html">許可證</a></li>
+<li class="toctree-l1"><a class="reference internal" href="credits.html">製作人員</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sponsors.html">Ren’Py開發贊助者</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Ren'Py Visual Novel Engine</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <nav class="rpkrkr-doc-languages" aria-label="文件語言"><a lang="en" href="../quickstart.html">English</a> <a lang="zh-CN" href="../zh-CN/quickstart.html">简体中文</a> <span lang="zh-TW" aria-current="true">繁體中文</span> <a lang="ja" href="../ja/quickstart.html">日本語</a></nav>
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">快速入門</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://gitee.com/kurororo666/Renpydoc-ranslate/tree/master/source/quickstart.rst" class="fa fa-git-square"> 文件捉蟲</a>
+      </li>
+  </ul>
+  <hr>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <p class="rpkrkr-doc-version">此譯本保留了既有譯文，部分章節已依 SDK 隨附的 Ren’Py 8.6.2 修訂。 <a href="../quickstart.html" lang="zh-TW">查看本頁完整的 8.6.2 英文原文</a></p><section id="quickstart">
+<span id="id1"></span><h1>快速入門<a class="headerlink" href="#quickstart" title="Link to this heading"></a></h1>
+<p>歡迎來到Ren’Py快速入門手冊。此手冊意在指導你如何從零起步，
+過一系列簡單的步驟製作一個Ren’Py遊戲。我們通過製作一個簡單遊戲 <em>The Question</em>，來實現這一目標。</p>
+<section id="ren-py-launcher">
+<span id="the-ren-py-launcher"></span><h2>Ren’Py啟動器(launcher)<a class="headerlink" href="#ren-py-launcher" title="Link to this heading"></a></h2>
+<p>在開始製作一個遊戲之前，你最好首先花點時間學習Ren’Py啟動器(launcher)的工作機制。
+啟動器(launcher)允許你創造、管理、編輯和運行Ren’Py項目。</p>
+<p><strong>正式開始。</strong> 正式開始前，你會需要
+<a class="reference external" href="https://www.renpy.org/latest.html">下載 Ren’Py</a>.</p>
+<p>下載Ren’Py，然後解壓並運行。</p>
+<ul class="simple">
+<li><p>在Windows平台上，雙擊下載的可執行文件。它會自動解壓Ren’Py到一個名為 <code class="file docutils literal notranslate"><span class="pre">renpy-</span><em><span class="pre">&lt;version&gt;</span></em></code> 的文件夾。進入這個文件夾並運行 <code class="file docutils literal notranslate"><span class="pre">renpy.exe</span></code>。(在副檔名隱藏的情況下，renpy.exe文件可能名字是 <code class="file docutils literal notranslate"><span class="pre">renpy</span></code>)</p></li>
+<li><p>在Max OS X平台上，雙擊下載驅動器鏡像，將其掛載為一個驅動器。當驅動器打開後，將目錄命名為 <code class="file docutils literal notranslate"><span class="pre">renpy-</span><em><span class="pre">&lt;version&gt;</span></em></code> 並複製到其他任意地方。(複製到哪裡不重要，但不能是只讀驅動器。不要將renpy程序文件移動到其所有目錄之外的地方——不然在其他地方該程序無法工作)進入這個目錄並運行 <code class="file docutils literal notranslate"><span class="pre">renpy</span></code> 程序。</p></li>
+<li><p>在Linux平台上，解tar包，進入 <code class="file docutils literal notranslate"><span class="pre">renpy-</span><em><span class="pre">&lt;version&gt;</span></em></code> 目錄，然後運行 <code class="file docutils literal notranslate"><span class="pre">renpy.sh</span></code> 。</p></li>
+</ul>
+<p>完成以上操作後，Ren’Py啟動器(launcher)應該正常運行了。</p>
+<p>Ren’Py啟動器(launcher)已經被翻譯為多種語言。需要更改語言的話，選擇底部右側的“preferences”項，就可以更改語言了。</p>
+<p>(譯者註：首次運行的啟動器界面預設使用英語。請進入“preferences”，將“Language”修改為“Simplified Chinese”，就能切換為簡體中文了。後續所有圖片和描述均以簡體中文界面為基礎。)</p>
+<p><strong>選擇和啟動一個項目。</strong> 你首先會看到遊戲“The Question”完成之後的樣子。進入Ren’Py啟動器(launcher)，在彈出的第一個窗口選擇“The Question”。然後選擇“啟動項目”進入“The Question”。</p>
+<p>通過同樣的操作，你可以進入Ren’Py示範demo，不過請選擇“教學”而不是“The Question”。</p>
+<figure class="align-default" id="id8">
+<a class="reference internal image-reference" href="_images/launcher.png"><img alt="_images/launcher.png" src="_images/launcher.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">Ren’Py啟動器主界面。</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id9">
+<a class="reference internal image-reference" href="_images/project_name.png"><img alt="_images/project_name.png" src="_images/project_name.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">給一個新項目命名。</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="_images/resolution.png"><img alt="_images/resolution.png" src="_images/resolution.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">選擇項目解析度。</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id11">
+<a class="reference internal image-reference" href="_images/color.png"><img alt="_images/color.png" src="_images/color.png" style="width: 100%;">
+</a>
+<figcaption>
+<p><span class="caption-text">選擇默認主題的強調顏色和背景顏色。</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><strong>創建一個新項目。</strong> 在啟動器(launcher)界面選擇“創建新項目”創建一個新項目。</p>
+<p>如果這是你第一次創建項目，Ren’Py可能會要求你選擇一個項目目錄。這個目錄(或者稱為文件夾)會被用於創建新的項目，並且會掃描已經存在的項目。目錄選擇窗口可能會彈出在Ren’Py主界面窗口後面，我們需要找到這個窗口。</p>
+<p>然後，啟動器(launcher)會詢問項目名稱。由於“The Question”已經被占用了，你需要輸入一個不同的項目名稱，比如“My Question”，然後輸入回車確認。</p>
+<p>之後，啟動器(launcher)會詢問項目解析度。考慮到遊戲(文件)大小和遊戲畫面質量，預設的1280x720解析度是個良好的折中方案。由於是入門示範，我們將選擇1280x720以匹配“The Question”遊戲的美術資源，點擊“繼續”。</p>
+<p>啟動器(launcher)將繼續詢問顏色主題——新GUI(用戶圖形界面)的強調色和背景色。此時你選擇什麼顏色都不要緊，所以隨心所欲選擇，然後點擊“繼續”。</p>
+<p>到了這一步，Ren’Py會處理一些(後台)工作，然後輸出一個簡單的遊戲模板。該模板使用預置的美術和文本資源，但是可以運行的，並且支持一些預置的特性，例如回滾、讀檔、存檔等。選擇“啟動項目”運行這個項目。</p>
+</section>
+<section id="a-simple-game">
+<span id="id2"></span><h2>一個簡單遊戲<a class="headerlink" href="#a-simple-game" title="Link to this heading"></a></h2>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="s2">"希爾維亞"</span> <span class="s2">"嗨！今天的課怎麼樣？"</span>
+
+    <span class="s2">"我"</span> <span class="s2">"挺好的……"</span>
+
+    <span class="s2">"我當然不會承認，上課的時候內容只是左耳進右耳出。"</span>
+
+    <span class="s2">"我"</span> <span class="s2">"你現在要回家了嗎？要不要跟我一起走？"</span>
+
+    <span class="s2">"希爾維亞"</span> <span class="s2">"當然！"</span>
+</pre></div>
+</div>
+<p>這是一個非常簡單的Ren’Py遊戲。它不包含任何圖片和音樂，但它展示了兩個角色之間的一次對話，以及一行旁白。</p>
+<p>如果想要嘗試，從啟動器(launcher)頂端選擇“My Question”項目，進入“編輯文件”並選擇 <code class="file docutils literal notranslate"><span class="pre">script.rpy</span></code> 。如果這是你首次進入編輯模式，Ren’Py會詢問選用哪一款編輯器。
+我們向新人推薦Visual Studio Code，並設置為固定選項。啟動器還會幫忙下載VS Code。之後啟動器就會使用剛才選擇的編輯器打開腳本文件。</p>
+<p>編輯器打開後，清除script.rpy裡所有內容。我們將從零開始，所以你不需要原來的那些內容。將上面案例複製到script.rpy裡並保存文件。</p>
+<p>現在萬事俱備，可以運行這個樣例了。回到啟動器(launcher)主界面，選擇“啟動項目”。Ren’Py會啟動運行。注意，不需要額外的工作量，Ren’Py就已經提供了可以讀檔和存檔以及改變配置項的菜單選項。當這些工作都完成時，點擊“啟動項目”，就可以玩這個樣例遊戲了。</p>
+<p>這個樣例展示了一些常用的Ren’Py語句。</p>
+<p>第一行是一個 <a class="reference internal" href="label.html#label-statement"><span class="std std-ref">label語句</span></a>。label語句常用於在程序中給某個腳本點命名。在這個例子中，我們創建了一個名為 <code class="docutils literal notranslate"><span class="pre">start</span></code> 的標籤。start標籤是特殊的，因為當用戶點擊主選單的“開始遊戲”時，Ren’Py腳本會從這個標籤開始運行。</p>
+<p>其他行是 <a class="reference internal" href="dialogue.html#say-statement"><span class="std std-ref">say語句</span></a>。say語句有兩種格式。一種格式是，一行單獨字串(雙引號開頭，雙引號結束，中間文字)，用於表現主視角角色的陳述或者內心想法。另一種格式有兩個字串組成。常用於對話，第一個字串是說話角色名字，第二個字串是該角色正在說的話。</p>
+<p>注意，所有say語句都要用4個空格(半形)縮進.這是因為say語句屬於同一個標籤語句下的語句塊(block)。在Ren’Py中，語句塊(block)必須相對於從屬的主語句縮進，並且同一個語句塊(block)的語句使用同樣的縮進量。</p>
+<p>當文本自身包含雙引號時，需要使用反斜槓作為轉義符。例如</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="s2">"希爾維亞"</span> <span class="s2">"你有沒有聽過林肯著名的格言， </span><span class="se">\"</span><span class="s2">網路無真相</span><span class="se">\"</span><span class="s2">？"</span>
+</pre></div>
+</div>
+<p>當然這個簡單遊戲沒什麼可多看的，它只是一個示範如何在Ren’Py裡簡單構建框架的樣例。之後我們會添加一些圖片，不過首先，讓我們看看如何定義角色。</p>
+</section>
+<section id="character">
+<span id="characters"></span><h2>角色(character)<a class="headerlink" href="#character" title="Link to this heading"></a></h2>
+<p><em>主要內容參見</em> <a class="reference internal" href="dialogue.html#defining-character-objects"><span class="std std-ref">定義角色(character)對象</span></a></p>
+<p>在第一個樣例裡存在一個問題，每當角色說話時，你需要反覆輸入角色名字。在一個對話為主的遊戲中，這可能是很繁重的工作。還有，遊戲啟動後角色名字始終會以強調色顯示。為了解決這些問題，Ren’Py允許你在開頭就定義角色。這可以使你用一個短名關聯一個角色，並且能夠改變角色名字顯示的顏色。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'希爾維亞'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">m</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'我'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8c8ff"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="n">s</span> <span class="s2">"嗨！今天的課怎麼樣？"</span>
+
+    <span class="n">m</span> <span class="s2">"挺好的……"</span>
+
+    <span class="s2">"我當然不會承認，上課的時候內容只是左耳進右耳出。"</span>
+
+    <span class="n">s</span> <span class="s2">"你現在要回家了嗎？要不要跟我一起走？"</span>
+
+    <span class="n">m</span> <span class="s2">"當然！"</span>
+</pre></div>
+</div>
+<p>第一和第二行語句定義了角色。第一行定義一個短名為“s”，長名為“希爾維亞”的角色，名字顏色為淡綠色。(如同網頁裡常見的，這裡的顏色使用RGB的16進制字元表示)</p>
+<p>第二行創建一個短名為“m”，長名為“我”的角色，名字顏色為淡藍色。其他角色的定義可以使用“複製-黏貼”，修改角色的長名、短名和名字顏色。</p>
+<p>我們也已經使用角色對象代替了角色名字字串。這會告訴Ren’Py使用我們定義的對應角色。</p>
+</section>
+<section id="image">
+<span id="quickstart-images"></span><h2>圖像(image)<a class="headerlink" href="#image" title="Link to this heading"></a></h2>
+<p><em>主要內容參見</em> <a class="reference internal" href="displaying_images.html"><span class="doc">顯示圖像</span></a></p>
+<p>一個視覺小說如果沒有圖像的話就稱不上視覺小說了。在“The Question”裡還有另外一個場景。這也包含了一些語句展現角色圖像。如果你想嘗試的話，用這段內容完全覆蓋之前那個腳本。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">define</span> <span class="n">s</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'希爾維亞'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8ffc8"</span><span class="p">)</span>
+<span class="k">define</span> <span class="n">m</span> <span class="o">=</span> <span class="n">Character</span><span class="p">(</span><span class="s1">'我'</span><span class="p">,</span> <span class="na">color</span><span class="o">=</span><span class="s2">"#c8c8ff"</span><span class="p">)</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+
+    <span class="s2">"不久之後，我們就抵達了牧場，也是我們兩人出生的地方"</span>
+
+    <span class="s2">"我就是在這樣的風景環繞之中成長起來的。這裡的秋天格外秀美。"</span>
+
+    <span class="s2">"童年時，我們經常在牧場裡玩耍，所以這裡滿滿充斥著回憶。"</span>
+
+    <span class="n">m</span> <span class="s2">"嗨……唔……"</span>
+
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span>
+
+    <span class="s2">"她把臉轉向我，上面掛著微笑。她看起來興致高昂。我覺得自己剛才的緊張情緒已經消散。"</span>
+
+    <span class="s2">"我得問問她！"</span>
+
+    <span class="n">m</span> <span class="s2">"嗯呣……你是否可以……"</span>
+
+    <span class="n">m</span> <span class="s2">"你是否可以做我的視覺小說畫師？"</span>
+
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">surprised</span>
+
+    <span class="s2">"沉默。"</span>
+</pre></div>
+</div>
+<p>這段腳本出現了兩種新的語句。第6行的 <code class="docutils literal notranslate"><span class="pre">scene</span></code> 語句清除了所有圖像並顯示了一個背景圖像。從第16行至第26行的 <code class="docutils literal notranslate"><span class="pre">show</span></code> 語句在背景上顯示了一個精靈(sprite)， 並根據預設改變展示的精靈。</p>
+<p>在Ren’Py中，每個圖像都有一個名稱。該名稱包含一個tag(譯者註：圖像標籤，與label腳本標籤不同)，以及一個以上的可選屬性(attribute)。tag標籤和屬性名必須以字母開頭，包含字母、數字和下劃線。例如：</p>
+<ul class="simple">
+<li><p>第6行的scene語句中，tag標籤是“bg”，屬性是“meadow”。按照習慣，背景圖像應該使用bg作為tag標籤。</p></li>
+<li><p>第16行的第一個show語句中，tag標籤是“sylvie”，屬性是“green”和“smile”。</p></li>
+<li><p>第26行的第二個show語句中，tag標籤是“sylvie”，屬性是“green”和“surprised”。</p></li>
+</ul>
+<p>給定tag標籤時，每次只能展示一副圖像。當擁有同樣tag標籤的第二副圖像需要展示時，它會直接替換第一副圖像，如同在第26行裡發生的情況。</p>
+<p>Ren’Py會在images目錄下搜尋圖像文件，可以通過啟動器(launcher)的“打開目錄”選項裡選擇“images”完成配置。Ren’Py能使用PNG或者WEBP文件作為角色美術資源，JPG、JPEG、PNG或者WEBP文件作為背景美術資源。文件的命名相當重要，Ren’py將使用除去副檔名後，強制字母變為小寫的檔案名來作為圖像名。</p>
+<p>例如，images目錄下的這些文件，定義了下列圖像：</p>
+<ul class="simple">
+<li><p>“bg meadow.jpg” -&gt; <code class="docutils literal notranslate"><span class="pre">bg</span> <span class="pre">meadow</span></code></p></li>
+<li><p>“sylvie green smile.png” -&gt; <code class="docutils literal notranslate"><span class="pre">sylvie</span> <span class="pre">green</span> <span class="pre">smile</span></code></p></li>
+<li><p>“sylvie green surprised.png” -&gt; <code class="docutils literal notranslate"><span class="pre">sylvie</span> <span class="pre">green</span> <span class="pre">surprised</span></code></p></li>
+</ul>
+<p>因為檔案名會被轉換為小寫字母，所以下面這種方式也可行。</p>
+<ul class="simple">
+<li><p>“Sylvie Green Surprised.png” -&gt; <code class="docutils literal notranslate"><span class="pre">sylvie</span> <span class="pre">green</span> <span class="pre">surprised</span></code></p></li>
+</ul>
+<p>圖像可以被放在images目錄的子目錄(子文件夾)中。目錄名忽略，只使用檔案名定義圖像名。</p>
+<p><strong>hide語句。</strong> Ren’Py也支持hide語句，可以用來隱藏圖像。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">leaving</span><span class="p">:</span>
+
+    <span class="n">s</span> <span class="s2">"我立刻去辦！"</span>
+
+    <span class="k">hide</span> <span class="n">sylvie</span>
+
+    <span class="s2">"..."</span>
+
+    <span class="n">m</span> <span class="s2">"我不是這個意思！"</span>
+</pre></div>
+</div>
+<p>實際上，你需要使用hide語句的情況非常少見。show語句能用在角色情感變化，而scene語句用在所有人離開的情況。當某個角色離開但場景不變化時，你才需要使用hide語句。</p>
+<p><strong>image語句。</strong> 有時候，製作者可能不想讓Ren’Py自動定義圖像。這時image語句就能派上用場。它應該出現在文件最頂層(不縮進，在label標籤前面)，為圖像文件指定對應的圖像名稱。例如：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">image</span> <span class="n">logo</span> <span class="o">=</span> <span class="s2">"renpy logo.png"</span>
+<span class="k">image</span> <span class="n">eileen</span> <span class="n">happy</span> <span class="o">=</span> <span class="s2">"eileen_happy_blue_dress.png"</span>
+</pre></div>
+</div>
+<p>image語句於初始化階段就會運行，早於label標籤開始以及其他的遊戲腳本與玩家交互。</p>
+<p>image語句也用於比較複雜的任務，但我們會在 <a class="reference internal" href="displaying_images.html"><span class="doc">其他地方</span></a> 討論這部分。</p>
+</section>
+<section id="transition">
+<span id="quickstart-transitions"></span><h2>轉場(transition)<a class="headerlink" href="#transition" title="Link to this heading"></a></h2>
+<p><em>主要內容參見</em> <a class="reference internal" href="transitions.html"><span class="doc">轉場(transition)</span></a></p>
+<p>在上面的腳本中，圖像的切換十分生硬。由於切換地點或者角色的出場、離場很重要，Ren’Py支持圖像的各種轉場效果。</p>
+<p>轉場切換用於顯示在最後一個交互(對話、菜單或來源於其他語句的轉場)發生後，到下一個scene、show或hide語句運行之間。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">with</span> <span class="n">fade</span>
+
+    <span class="s2">"不久之後，我們就抵達了牧場，也是我們兩人出生的地方。"</span>
+
+    <span class="s2">"我就是在這樣的風景環繞之中成長起來的。這裡的秋天格外秀美。"</span>
+
+    <span class="s2">"童年時，我們經常在牧場裡玩耍，所以這裡滿滿充斥著回憶。"</span>
+
+    <span class="n">m</span> <span class="s2">"嗨……唔……"</span>
+
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+
+    <span class="s2">"她把臉轉向我，上面掛著微笑。她看起來興致高昂。我覺得自己剛才的緊張情緒已經消散。"</span>
+
+    <span class="s2">"我得問問她！"</span>
+
+    <span class="n">m</span> <span class="s2">"嗯呣……你是否可以……"</span>
+
+    <span class="n">m</span> <span class="s2">"你是否可以做我的視覺小說畫師？"</span>
+</pre></div>
+</div>
+<p>這裡的with語句決定了需要使用的轉場效果名。最常用的轉場效果是 <code class="docutils literal notranslate"><span class="pre">dissolve</span></code> (溶解)。 另一個有用的轉場效果是 <code class="docutils literal notranslate"><span class="pre">fade</span></code> (褪色)，能讓界面褪為全黑，然後逐漸亮起成新的界面。</p>
+<p>當在多個scene、show、hide語句之後有一個轉場效果，將對以上所有語句都有效。如果你寫成這樣：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>“bg meadow”和“sylvie green smile”圖像會同時使用dissolve轉場。如果想要每次只讓其中之一使用dissolve轉場，你需要寫兩個轉場語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>場景meadow裡有第一個dissolve效果，而角色sylvie裡有第二個dissolve效果。如果你想要立刻展現meadow場景，然後使用轉場效果展現角色sylvie，你可以這樣寫：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">scene</span> <span class="n">bg</span> <span class="n">meadow</span>
+    <span class="k">with</span> <span class="kc">None</span>
+    <span class="k">show</span> <span class="n">sylvie</span> <span class="n">smile</span>
+    <span class="k">with</span> <span class="n">dissolve</span>
+</pre></div>
+</div>
+<p>這裡的“None”被用於標識一個特殊轉場效果，對玩家來說主界面沒有產生任何特殊效果。</p>
+</section>
+<section id="position">
+<span id="positions"></span><h2>位置(position)<a class="headerlink" href="#position" title="Link to this heading"></a></h2>
+<p><em>主要內容參見</em> <a class="reference internal" href="transforms.html"><span class="doc">變換</span></a></p>
+<p>圖像在展示時默認水平居中，圖像底部與界面底部相接。這樣設計通常對背景和單個角色沒問題，但當界面上需要展現1個以上角色時，重新調整圖像位置也是十分合理的。同樣，基於劇情需要，調整單一角色的圖像位置也可以理解。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+     <span class="k">show</span> <span class="n">sylvie</span> <span class="n">green</span> <span class="n">smile</span> <span class="k">at</span> <span class="n">right</span>
+</pre></div>
+</div>
+<p>為了重新調整圖像位置，需要在show語句中添加一個at分句。at分句指定了圖像的展示位置。Ren’Py中包含了多個域定義的位置關鍵字:  <code class="docutils literal notranslate"><span class="pre">left</span></code> 表示界面左端， <code class="docutils literal notranslate"><span class="pre">right</span></code> 表示螢幕右端， <code class="docutils literal notranslate"><span class="pre">center</span></code> 表示水平居中(默認位置)， <code class="docutils literal notranslate"><span class="pre">truecenter</span></code> 表示水平和垂直同時居中。</p>
+<p>創作者可以自己定義位置關鍵字，甚至複雜的位置移動，不過那超過了本章“快速入門”的範疇。</p>
+</section>
+<section id="music-and-sound">
+<span id="id3"></span><h2>音樂和音效<a class="headerlink" href="#music-and-sound" title="Link to this heading"></a></h2>
+<p><em>主要內容參見</em> <a class="reference internal" href="audio.html"><span class="doc">音訊</span></a></p>
+<p>大多數Ren’Py遊戲都會播放背景音樂。音樂播放需要使用play music語句。play music語句將語句中指定的檔案名識別為一個音訊檔案並播放。Ren’Py跟識別音訊檔案名並在game目錄下尋找關聯文件。音訊檔案應該是opus、ogg vorbis或者mp3格式的文件。</p>
+<p>舉例:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">play</span> <span class="k">music</span> <span class="s2">"audio/illurock.ogg"</span>
+</pre></div>
+</div>
+<p>更換音樂時，我們可以使用一個fadeout and fadein分句，fadeout and fadein分句用於舊音樂的淡出和新音樂的淡入。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">play</span> <span class="k">music</span> <span class="s2">"audio/illurock.ogg"</span> <span class="n">fadeout</span> <span class="mf">1.0</span> <span class="n">fadein</span> <span class="mf">1.0</span>
+</pre></div>
+</div>
+<p>queue music語句表示，在當前音樂播放完畢後播放的音訊檔案。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">queue</span> <span class="k">music</span> <span class="s2">"audio/next_track.opus"</span>
+</pre></div>
+</div>
+<p>音樂播放可以使用stop music語句停止，這個語句也可選用fadeout分句。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">stop</span> <span class="k">music</span>
+</pre></div>
+</div>
+<p>音效可以使用play sound語句來播放。與音樂不同，音效不會循環播放。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">play</span> <span class="k">sound</span> <span class="s2">"audio/effect.ogg"</span>
+</pre></div>
+</div>
+<p>在 <code class="file docutils literal notranslate"><span class="pre">game/audio</span></code> 目錄中的音訊檔案，如果其檔案名去掉文件副檔名後符合Python變數的命名規則(以字母開頭且僅包含英文字母、數字或下劃線)，
+則可以直接不帶引號，直接使用檔案名播放音訊檔案。</p>
+<p>例如，存在一個音訊檔案 <code class="file docutils literal notranslate"><span class="pre">game/audio/illurock.ogg</span></code> 。我們可以直接在腳本中寫：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">play</span> <span class="k">music</span> <span class="n">illurock</span>
+</pre></div>
+</div>
+<p>詳見 <a class="reference internal" href="audio.html#audio-namespace"><span class="std std-ref">音訊命名空間</span></a>。</p>
+</section>
+<section id="pause">
+<span id="pause-statement"></span><h2>pause語句<a class="headerlink" href="#pause" title="Link to this heading"></a></h2>
+<p>pause語句可以讓整個Ren’Py進程暫停，直到出現滑鼠單擊事件。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">pause</span>
+</pre></div>
+</div>
+<p>如果pause語句中給定一個數字，就只會暫停數字對應的秒數。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="k">pause</span> <span class="mf">3.0</span>
+</pre></div>
+</div>
+</section>
+<section id="ending-the-game">
+<span id="id4"></span><h2>結束遊戲<a class="headerlink" href="#ending-the-game" title="Link to this heading"></a></h2>
+<p>通過運行return語句，你可以結束遊戲，而不需要做其他任何事。在此之前，最好設置一些東西能夠提示遊戲已經結束，並且可能的話給用戶一個結局數字或者結局名稱。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="s2">".:. Good 結局。"</span>
+
+    <span class="k">return</span>
+</pre></div>
+</div>
+<p>這就是你製作一個動態小說(kinetic novel)所需要做的，動態小說是指沒有任何分支選項的遊戲。現在，我們將關注如何在遊戲中為用戶提供菜單。</p>
+</section>
+<section id="menu-labeljump">
+<span id="menus-labels-and-jumps"></span><h2>menu，label和jump語句<a class="headerlink" href="#menu-labeljump" title="Link to this heading"></a></h2>
+<p><em>主要內容參見</em> <a class="reference internal" href="menus.html"><span class="doc">遊戲內菜單</span></a> <em>和</em> <a class="reference internal" href="label.html"><span class="doc">腳本標籤(label)和主控流程</span></a></p>
+<p>menu語句能夠給玩家提供一個分支選項:</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span>
+    <span class="n">s</span> <span class="s2">"當然，不過，什麼是</span><span class="se">\"</span><span class="s2">視覺小說</span><span class="se">\"</span><span class="s2">？"</span>
+
+<span class="k">menu</span><span class="p">:</span>
+
+    <span class="s2">"是一種電視遊戲。"</span><span class="p">:</span>
+        <span class="k">jump</span> <span class="n">game</span>
+
+    <span class="s2">"是一種互動小說。"</span><span class="p">:</span>
+        <span class="k">jump</span> <span class="n">book</span>
+
+<span class="k">label</span> <span class="n">game</span><span class="p">:</span>
+
+    <span class="n">m</span> <span class="s2">"是一種可以在電腦和主機上玩的電視遊戲。"</span>
+
+    <span class="k">jump</span> <span class="n">marry</span>
+
+<span class="k">label</span> <span class="n">book</span><span class="p">:</span>
+
+    <span class="n">m</span> <span class="s2">"就像一種可以在電腦和主機上閱讀的互動式圖書。"</span>
+
+    <span class="k">jump</span> <span class="n">marry</span>
+
+<span class="k">label</span> <span class="n">marry</span><span class="p">:</span>
+
+    <span class="s2">"那麼，我們已經成為視覺小說創作二人組了。"</span>
+</pre></div>
+</div>
+<p>這個例子展示了在Ren’Py中如何使用menu語句。menu語句提供了一個遊戲內的分支選項。menu語句使用一段縮進的文字，每一段文字後都跟著一個冒號。這段文字描述是提供給玩家的選項。每一個選項下面一行的縮進文字，是選擇之後對應選項後會運行的腳本內容。</p>
+<p>在這個例子中，兩個選項中各運行一個jump語句。jump語句將控制轉換至label(腳本標籤)對應的label語句。在跳轉後，腳本會執行label下的語句。</p>
+<p>在上面的例子中，Sylvie提出她的問題後，玩家會面臨“二選一”的分支選項。如果玩家選擇“是一種電視遊戲。”，第一個jump語句會執行，Ren’Py會跳轉到 <code class="docutils literal notranslate"><span class="pre">game</span></code> label腳本位置。這會引發主視角角色說“是一種可以在電腦和主機上玩的電視遊戲。”，然後Ren’Py將跳轉到 <code class="docutils literal notranslate"><span class="pre">marry</span></code> label。</p>
+<p>如果label後面相關的語句塊(block)之後沒有jump語句，Ren’Py會順序執行後面的語句。最後的jump語句在技術上不是必須的，不過帶上一個會讓遊戲流程顯得更清晰。</p>
+<p>遊戲目錄中任意後綴為 .rpy 的文件中都可以定義label。對於Ren’Py來說檔案名無關緊要，只有文件裡的label才是重點。你可以認為，所有這些rpy文件的合集等價於一個很大的rpy文件，用於跳轉和轉換控制。這種設計提供了你“構建一個更龐大遊戲”的腳本所需的靈活度。</p>
+</section>
+<section id="defaultpythonifflag">
+<span id="supporting-flags-using-the-default-python-and-if-statements"></span><h2>使用default、Python和if語句實現flag(標識)<a class="headerlink" href="#defaultpythonifflag" title="Link to this heading"></a></h2>
+<p><em>主要內容參見</em> <a class="reference internal" href="python.html"><span class="doc">Python語句</span></a> <em>和</em> <a class="reference internal" href="conditional.html"><span class="doc">條件語句</span></a></p>
+<p>上面那些語句已經足以用於製作某些遊戲，其他一些遊戲則需要保存數據及提取數據。例如，製作者需要遊戲記下玩家做出的一個選擇，先返回主線流程中，並在後面的流程中根據之前的選擇出現對應的遊戲變動，這是個合理的需求。這就是Ren’Py支持內嵌Python代碼的原因。</p>
+<p>這一段，我們將示範如何儲存一個flag(標識)，該flag(標識)包含了玩家做過的某個選擇。我們需要先初始化flag(標識)，在start腳本標籤(label)之前，使用default語句。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="c1"># 如果玩家決定將視覺小說比作一本圖書，則設置為True。</span>
+<span class="k">default</span> <span class="n">book</span> <span class="o">=</span> <span class="kc">False</span>
+
+<span class="k">label</span> <span class="n">start</span><span class="p">:</span>
+
+    <span class="n">s</span> <span class="s2">"嗨！今天的課怎麼樣？"</span>
+</pre></div>
+</div>
+<p>名為“book”的flag(標識)被初始化為特殊值 <code class="docutils literal notranslate"><span class="pre">False</span></code> (請注意首字母大寫)，表示該flag還未被設置。如果label “book”對應的路徑被選擇，我們將使用一個Python賦值語句將其設置為True。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">label</span> <span class="n">book</span><span class="p">:</span>
+
+    <span class="k">$</span> <span class="n">book</span> <span class="o">=</span> <span class="kc">True</span>
+
+    <span class="n">m</span> <span class="s2">"就像一種可以在電腦和主機上閱讀的互動式圖書。"</span>
+
+    <span class="k">jump</span> <span class="n">marry</span>
+</pre></div>
+</div>
+<p>以美元標誌符“$”開頭那行文本會被識別為Python語句。assignment(賦值)語句將這裡的“book”判定為一個變數而不是一個值。Ren’Py已經支持一些其他包含Python代碼的辦法，例如多行的Python語句。我們將在本手冊的其他章節討論這點。
+Ren’Py現在支持Python 2.7。不過我們還是強烈推薦寫可以同時在Python2和Python3兩個版本正常運行的Python語句。</p>
+<p>需要檢查flag(標識)時，請使用if語句：</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">book</span><span class="p">:</span>
+
+    <span class="s2">"我們的第一個遊戲是基於希爾維亞的一個主意，但是後面我想實現一個自己設計的故事。"</span>
+</pre></div>
+</div>
+<p>如果結果為True，if語句下的腳本語句塊(block)將執行。相反，if語句下的腳本語句塊(block)將被跳過。if語句也可以包含一個else分句，當if結果為False時，將執行else分句中的腳本語句塊(block)。</p>
+<div class="highlight-renpy notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">book</span><span class="p">:</span>
+
+    <span class="s2">"我們的第一個遊戲是基於希爾維亞的一個主意，但是後面我想實現一個自己設計的故事。"</span>
+
+<span class="k">else</span><span class="p">:</span>
+
+    <span class="s2">"我們的第一個電視遊戲中，希爾維亞在腳本方面給了很多幫助。"</span>
+</pre></div>
+</div>
+<p>Python變數不僅僅可以是簡單的布林值。變數也可以儲存玩家名字、分數或者其他一些想要記錄的事情。由於Ren’Py支持Python程式語言的所有功能，許多想法都可能實現。</p>
+</section>
+<section id="files-in-template">
+<span id="id5"></span><h2>項目模板中的文件<a class="headerlink" href="#files-in-template" title="Link to this heading"></a></h2>
+<p>創建的項目中game目錄下會包含下列目錄和文件。</p>
+<dl class="simple">
+<dt><strong>audio/</strong></dt><dd><p>該目錄用戶保存音訊檔案。詳見 <a class="reference internal" href="audio.html"><span class="doc">音訊</span></a>。</p>
+</dd>
+<dt><strong>cache/</strong></dt><dd><p>該目錄包含快取文件。創作者不需要編輯這些文件。</p>
+</dd>
+<dt><strong>gui/</strong></dt><dd><p>該目錄保存GUI使用的圖片文件。詳見 <a class="reference internal" href="gui.html#gui"><span class="std std-ref">GUI訂製化指導</span></a>。</p>
+</dd>
+<dt><strong>images/</strong></dt><dd><p>該目錄用於保存圖片文件。詳見 <a class="reference internal" href="displaying_images.html"><span class="doc">顯示圖像</span></a>。</p>
+</dd>
+<dt><strong>tl/</strong></dt><dd><p>該目錄保存翻譯文件。詳見 <a class="reference internal" href="translation.html"><span class="doc">多語言支持</span></a>。</p>
+</dd>
+<dt><strong>gui.rpy</strong></dt><dd><p>所有GUI相關變數都定義在該文件中。詳見 <a class="reference internal" href="gui.html#gui"><span class="std std-ref">GUI訂製化指導</span></a>。</p>
+</dd>
+<dt><strong>options.rpy</strong></dt><dd><p>配置和構築相關變數，一部分環境設定配置，以及一部分GUI的變數都定義在該文件中。
+詳見 <a class="reference internal" href="config.html"><span class="doc">配置項變數</span></a>、<a class="reference internal" href="preferences.html"><span class="doc">環境設定配置</span></a>、<a class="reference internal" href="build.html"><span class="doc">構建發行版</span></a> 和 <a class="reference internal" href="gui.html#gui"><span class="std std-ref">GUI訂製化指導</span></a>。</p>
+</dd>
+<dt><strong>screens.rpy</strong></dt><dd><p>界面都定義在該文件中。創作者可以編輯該文件，實現 <a class="reference internal" href="gui.html#more-advanced-gui"><span class="std std-ref">高級GUI訂製化</span></a>。
+詳見 <a class="reference internal" href="style.html"><span class="doc">樣式(style)</span></a>、<a class="reference internal" href="style_properties.html"><span class="doc">樣式特性(property)</span></a>、<a class="reference internal" href="screens.html"><span class="doc">界面和界面語言</span></a>、<a class="reference internal" href="screen_actions.html"><span class="doc">界面行為(action)、值(value)和函數</span></a>、<a class="reference internal" href="screen_special.html"><span class="doc">特殊界面名稱</span></a> 和 <a class="reference internal" href="screen_optimization.html"><span class="doc">界面語言最佳化</span></a>。</p>
+</dd>
+<dt><strong>script.rpy</strong></dt><dd><p>該文件用於在劇情腳本，並可以引入其他腳本文件。
+創作者也可以根據需要添加或刪減 <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> 文件。
+詳見 <a class="reference internal" href="language_basics.html"><span class="doc">程式語言基礎</span></a>。</p>
+</dd>
+<dt><strong>*.rpyc</strong></dt><dd><p>這些文件是 <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> 文件編譯後的產物，用於節省載入時間。
+如果不刪除對應的 <code class="file docutils literal notranslate"><span class="pre">.rpy</span></code> 文件，僅修改這些文件是沒有效果的。詳見 <a class="reference internal" href="language_basics.html"><span class="doc">程式語言基礎</span></a>。</p>
+</dd>
+</dl>
+</section>
+<section id="releasing-your-game">
+<span id="id6"></span><h2>發布你的遊戲<a class="headerlink" href="#releasing-your-game" title="Link to this heading"></a></h2>
+<p>一旦你製作了一個遊戲，在你發布它之前還有一些事情需要完成。</p>
+<dl>
+<dt><strong>檢查Ren’Py版本更新</strong></dt><dd><p>基線的新版Ren’Py通常會修復bug和添加新特性。發布前，你需要在啟動器(launcher)中點擊“更新”，更新到最新版本的Ren’Py。你也可以手動下載新版本並查看版本更新列表，以上工作可以使用這個頁面 <a class="reference external" href="https://www.renpy.org/latest.html">https://www.renpy.org/latest.html</a>。</p>
+<p>少數情況下，Ren’Py版本升級變更後會要求你修改原來的遊戲腳本。 <a class="reference internal" href="incompatible.html"><span class="doc">不相容的變更</span></a>  頁面列出了這些變更明細。</p>
+</dd>
+<dt><strong>檢查腳本</strong></dt><dd><p>在啟動器(launcher)的前端頁面，選擇“生成分發版”。基於options.rpy文件中的資訊，啟動器(launcher)會建立一個或多個包含創作者所作遊戲的歸檔文件。</p>
+</dd>
+<dt><strong>打包</strong></dt><dd><p>在啟動器的首頁，選擇 “生成分發版”。基於 options.rpy 中所包含的資訊，啟動器將會建立一個或者更多個包含有遊戲文件的歸檔文件。</p>
+</dd>
+<dt><strong>測試</strong></dt><dd><p>lint代碼檢查工具不能替代完整的使用測試。在發布你的遊戲之前，你有責任進行檢查。可以考慮請求你的朋友們幫忙進行beta測試，測試者往往能發現你未能發現的問題。</p>
+</dd>
+<dt><strong>發布</strong></dt><dd><p>一旦遊戲完成並通過測試，你可以將生成的歸檔文件上傳到網路上，好讓別人能找到它們。(如果你沒有自己的網站，試試 <a class="reference external" href="https://itch.io">https://itch.io</a> 該站點裡有一大票視覺小說。) 恭喜，你已經完成了人生中的第一部視覺小說！</p>
+<p>還有幾個地方可以發布遊戲資訊：</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://games.renpy.org">Ren’Py Games List</a> 幫助我們追蹤記錄製作中的Ren’Py遊戲。</p></li>
+<li><p><a class="reference external" href="https://lemmasoft.renai.us/forums/viewforum.php?f=11">Completed Games section of the Lemma Soft Forums</a> 是個向後來人訴說關於你遊戲故事的好地方。</p></li>
+</ul>
+</dd>
+</dl>
+<p>更多訂製化遊戲打包的高級方式詳見 <a class="reference internal" href="build.html"><span class="doc">構建發行版</span></a> 章節。</p>
+</section>
+<section id="the-question">
+<span id="script-of-the-question"></span><h2>“The Question”的遊戲腳本<a class="headerlink" href="#the-question" title="Link to this heading"></a></h2>
+<p>你可以在 <a class="reference internal" href="thequestion.html#thequestion"><span class="std std-ref">這裡</span></a> 查看完整的“The Question”遊戲腳本。</p>
+</section>
+<section id="where-do-we-go-from-here">
+<span id="id7"></span><h2>離開這裡之後我們可以去哪裡進一步學習？<a class="headerlink" href="#where-do-we-go-from-here" title="Link to this heading"></a></h2>
+<p>從零開始的快速入門只是Ren’Py功能的驚鴻一瞥。限於篇幅原因，我們省略了很多Ren’Py支持的特性，並盡可能地做出簡化——專注於“製作一部視覺小說”的最小功能特性集。</p>
+<p>想要感受Ren’Py所有功能的話，請玩一些示範遊戲，可能的話通過網站 <a class="reference external" href="https://www.renpy.org/">Ren’Py website</a> 了解一些遊戲特性。你也可能會想要閱讀本手冊的其他內容，從GUI(用戶圖形界面)訂製嚮導開始吧。</p>
+<p>除此之外，我們推薦你看看 <a class="reference external" href="https://lemmasoft.renai.us/forums">Lemma Soft Forums</a> 論壇的Ren’Py版塊，該版塊裡有三個子版塊，分別用於問答、各類庫的使用手冊以及可以用於二次開發的樣例。Lemma Soft Forums論壇是Ren’Py的交流中樞，我們非常歡迎新近入坑的創作者以及他們帶來的問題。</p>
+<p>感謝你選擇Ren’Py視覺小說引擎。我們期待著您使用它創造出作品的那一天！</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="歡迎來到Ren’Py的參考文件" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="gui.html" class="btn btn-neutral float-right" title="GUI(圖形用戶介面)訂製化指導" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(false);
+      });
+  </script> 
+
+</body>
+</html>
